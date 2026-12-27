@@ -32,7 +32,7 @@ int LaserStripDraw::Draw()
     base.z = edge.z + base.z;
     edge.SetPolarXY(NormalizeAngle((float)(angle - 1.5707963705062866)), 1.0f);
 
-    AnmDrawLeaf::ApplyState(&body, g_AnmManager);
+    AnmDrawLeaf::ApplyState(g_AnmManager, &body);
     g_AnmManager->FlushSpriteBatch();
     g_Supervisor.d3dDevice->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESS);
 

@@ -264,7 +264,7 @@ void FlushAnmSpriteBatch()
 // reviewed target owner is AnmDrawLeaf::ApplyState, with an explicit manager.
 void ApplyAnmVmRenderState(AnmVm *vm)
 {
-    AnmDrawLeaf::ApplyState(vm, GetGlobalAnmManager());
+    AnmDrawLeaf::ApplyState(GetGlobalAnmManager(), vm);
 }
 
 int DrawAnmVmVertices(
@@ -1786,13 +1786,13 @@ int __fastcall UpdateAnmVmEffect10(AnmVm *vm)
 }
 
 namespace AnmDrawLeaf {
-int __stdcall TriangleFan(AnmVm *vm, AnmManager *manager, const void *vertices, int vertexCount);
+int __stdcall TriangleFan(AnmManager *manager, AnmVm *vm, const void *vertices, int vertexCount);
 }
 
 int __fastcall DrawAnmVmEffect10(AnmVm *vm)
 {
     // The leading 0x1C bytes are the center vertex, followed by the perimeter.
-    AnmDrawLeaf::TriangleFan(vm, g_AnmManager, vm->extraData, 33);
+    AnmDrawLeaf::TriangleFan(g_AnmManager, vm, vm->extraData, 33);
     return 0;
 }
 

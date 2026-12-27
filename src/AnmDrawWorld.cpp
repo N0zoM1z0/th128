@@ -42,12 +42,18 @@ namespace
         unsigned char channels[4];
     };
 
-    __forceinline void ModulateChannel(unsigned char &channel, unsigned char factor)
+    inline void CopyWithXScale(D3DMATRIX &out, const D3DMATRIX &in, double scale)
+    {
+        out = in;
+        out._11 = (float)(scale * out._11);
+    }
+
+    inline unsigned char ModulateChannel(unsigned char channel, unsigned char factor)
     {
         unsigned int scaled = ((unsigned int)channel * factor) >> 7;
         if (scaled >= 256)
             scaled = 255;
-        channel = (unsigned char)scaled;
+        return (unsigned char)scaled;
     }
 }
 
@@ -66,27 +72,32 @@ int __stdcall AnmDrawLeaf::WorldMatrixSprite(AnmVm *vm, AnmManager *manager)
     if (manager->spriteBatchCount != 0)
         manager->FlushSpriteBatch();
 
-    if ((vm->flags & 0x8000) == 0 && (vm->flags & 0xC) != 0)
+    const unsigned int flags = vm->flags;
+    if ((flags & 0x8000) == 0 && (flags & 0xC) != 0)
     {
-        D3DMATRIX &matrix = reinterpret_cast<D3DMATRIX &>(vm->textureTransformMatrix);
-        matrix = reinterpret_cast<D3DMATRIX &>(vm->transformMatrix);
-        matrix._11 *= vm->scale2X * vm->scaleX;
-        matrix._22 *= vm->scale2Y * vm->scaleY;
-        vm->flags = vm->flags & ~8U;
+        CopyWithXScale(*reinterpret_cast<D3DMATRIX *>(vm->textureTransformMatrix),
+            *reinterpret_cast<const D3DMATRIX *>(vm->transformMatrix),
+            (double)vm->scale2X * vm->scaleX);
+        reinterpret_cast<D3DMATRIX *>(vm->textureTransformMatrix)->_22 =
+            vm->scale2Y * vm->scaleY * reinterpret_cast<D3DMATRIX *>(vm->textureTransformMatrix)->_22;
+        vm->flags = flags & ~8U;
         if (vm->unknown024 != 0.0f)
         {
             D3DXMatrixRotationX(&rotation, vm->unknown024);
-            D3DXMatrixMultiply(&matrix, &matrix, &rotation);
+            D3DXMatrixMultiply(reinterpret_cast<D3DMATRIX *>(vm->textureTransformMatrix),
+                reinterpret_cast<D3DMATRIX *>(vm->textureTransformMatrix), &rotation);
         }
         if (vm->unknown028 != 0.0f)
         {
             D3DXMatrixRotationY(&rotation, vm->unknown028);
-            D3DXMatrixMultiply(&matrix, &matrix, &rotation);
+            D3DXMatrixMultiply(reinterpret_cast<D3DMATRIX *>(vm->textureTransformMatrix),
+                reinterpret_cast<D3DMATRIX *>(vm->textureTransformMatrix), &rotation);
         }
         if (vm->unknown02C != 0.0f)
         {
             D3DXMatrixRotationZ(&rotation, vm->unknown02C);
-            D3DXMatrixMultiply(&matrix, &matrix, &rotation);
+            D3DXMatrixMultiply(reinterpret_cast<D3DMATRIX *>(vm->textureTransformMatrix),
+                reinterpret_cast<D3DMATRIX *>(vm->textureTransformMatrix), &rotation);
         }
         vm->flags &= ~4U;
     }
@@ -122,16 +133,16 @@ int __stdcall AnmDrawLeaf::WorldMatrixSprite(AnmVm *vm, AnmManager *manager)
     }
     world._43 = vm->position.z + vm->secondaryPosition.z;
 
-    AnmDrawLeaf::ApplyState(vm, manager);
+    AnmDrawLeaf::ApplyState(manager, vm);
     AnmWorldState *const state = reinterpret_cast<AnmWorldState *>(manager);
     AnmWorldColor color;
     color.value = ((vm->flags >> 16) & 3) != 0 ? vm->secondaryColor : vm->color;
     if (manager->colorModulationEnabled != 0)
     {
-        ModulateChannel(color.channels[2], manager->colorModulation[2]);
-        ModulateChannel(color.channels[1], manager->colorModulation[1]);
-        ModulateChannel(color.channels[0], manager->colorModulation[0]);
-        ModulateChannel(color.channels[3], manager->colorModulation[3]);
+        color.channels[2] = ModulateChannel(color.channels[2], manager->colorModulation[2]);
+        color.channels[1] = ModulateChannel(color.channels[1], manager->colorModulation[1]);
+        color.channels[0] = ModulateChannel(color.channels[0], manager->colorModulation[0]);
+        color.channels[3] = ModulateChannel(color.channels[3], manager->colorModulation[3]);
     }
     if (state->textureFactor != color.value)
     {

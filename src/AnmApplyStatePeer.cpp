@@ -4,7 +4,7 @@ namespace AnmDrawLeaf {
 
 void __stdcall ApplyStatePeer(AnmVm *vm, AnmManager *manager)
 {
-    ApplyState(vm, manager);
+    ApplyState(manager, vm);
 }
 
 } // namespace AnmDrawLeaf

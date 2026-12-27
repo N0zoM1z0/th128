@@ -1061,7 +1061,7 @@ target_address = 0x004636E0
 size = 27
 linkages = [
   { offset = 3, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
-  { offset = 19, type = "REL32", symbol = "?TriangleFan@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@PBXH@Z", target = 0x00461A00 },
+  { offset = 19, type = "REL32", symbol = "?TriangleFan@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@PBXH@Z", target = 0x00461A00 },
 ]
 
 [units.anm-vm-effect10-set-polar-linked]
@@ -1149,7 +1149,7 @@ symbol = "?ApplyStatePeer@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z"
 target_address = 0x0045E910
 size = 5
 linkages = [
-  { offset = 1, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+  { offset = 1, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
 ]
 
 [units.anm-renderer-apply-vm-state]
@@ -1160,7 +1160,7 @@ output_dir = "build/match-linked/AnmDraw"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnmCoreProbe@48"
 functions = ["AnmDrawLeaf::ApplyState"]
-symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z"
+symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z"
 target_address = 0x0045E770
 size = 416
 linkages = [
@@ -1195,13 +1195,13 @@ output_dir = "build/match-linked/AnmTriangleFan"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "BulletPoolDrawProbe@16"
 functions = ["AnmDrawLeaf::TriangleFan"]
-symbol = "?TriangleFan@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@PBXH@Z"
+symbol = "?TriangleFan@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@PBXH@Z"
 target_address = 0x00461A00
 size = 242
 linkages = [
   { offset = 19, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
   { offset = 33, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 63, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+  { offset = 63, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
   { offset = 94, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
   { offset = 114, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
   { offset = 119, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
@@ -3477,10 +3477,10 @@ frontier = true # The live AnmCore callers recover the 1209 B owner and all fiel
 artifact_kind = "linked-pe"
 source = "src/AnmVmView.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmVmView.hpp", "src/AnmManager.hpp", "src/AnmResource.hpp", "src/ZunTimer.hpp", "src/Supervisor.hpp", "src/ThreadInf.hpp", "src/Chain.hpp", "src/AngleMath.hpp"]
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmDraw.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmViewMode0Cohort"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmDraw.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-leaf-context.cpp"]
+output_dir = "build/match-linked/AnmDrawLeafFamilyAnmVmView"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawLeafProbe@16"
 functions = ["BuildAnmVmViewCornersMode0"]
 symbol = "?BuildAnmVmViewCornersMode0@@YGXPBUAnmVm@@PAM111@Z"
 target_address = 0x0045F110
@@ -3496,10 +3496,10 @@ frontier = true # LTCG measurement for the target's private register convention 
 artifact_kind = "linked-pe"
 source = "src/AnmVmView.cpp"
 inputs = ["src/AnmVm.hpp", "src/AnmVmView.hpp"]
-support_sources = ["probes/anm-vm-view-context.cpp"]
-output_dir = "build/match-linked/AnmVmView"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmDraw.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamilyAnmVmView"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmVmViewProbe@20"
+entry = "AnmDrawProbe@12"
 functions = ["BuildAnmVmViewCornersMode23"]
 symbol = "?BuildAnmVmViewCornersMode23@@YGXPBUAnmVm@@PAM111@Z"
 target_address = 0x0045F610
@@ -8214,13 +8214,12 @@ linkages = [
 ]
 
 [units.anm-draw-dispatch]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmDraw"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamily"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawProbe@12"
 functions = ["AnmVm::Draw"]
 symbol = "?Draw@AnmVm@@QAEHPAUAnmManager@@@Z"
 target_address = 0x00461B00
@@ -8231,30 +8230,30 @@ linkages = [
   { offset = 132, type = "REL32", symbol = "?RotatedSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045FD40 },
   { offset = 174, type = "REL32", symbol = "?ProjectedSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x00460240 },
   { offset = 215, type = "REL32", symbol = "?WorldMatrixBatchSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x00460B50 },
-  { offset = 256, type = "REL32", symbol = "?FogSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x00460270 },
-  { offset = 297, type = "REL32", symbol = "?WorldFogSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x00460B80 },
+  { offset = 256, type = "REL32", symbol = "?ProjectedFogSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@@Z", target = 0x00460270 },
+  { offset = 297, type = "REL32", symbol = "?WorldFogSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@@Z", target = 0x00460B80 },
   { offset = 336, type = "REL32", symbol = "?WorldMatrixSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x00460DD0 },
-  { offset = 372, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 8 },
+  { offset = 372, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 8, target = 0x004D2E60 },
   { offset = 377, type = "REL32", symbol = "?Enable@AnmFogState@@QAEJXZ", target = 0x00434A70 },
   { offset = 385, type = "REL32", symbol = "?WorldMatrixSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x00460DD0 },
   { offset = 390, type = "REL32", symbol = "?Disable@AnmFogState@@QAEJXZ", target = 0x00434AB0 },
   { offset = 427, type = "REL32", symbol = "?TriangleStrip@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@PBXH@Z", target = 0x004615A0 },
-  { offset = 462, type = "REL32", symbol = "?TriangleFan@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@PBXH@Z", target = 0x00461A00 },
+  { offset = 462, type = "REL32", symbol = "?TriangleFan@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@PBXH@Z", target = 0x00461A00 },
   { offset = 503, type = "REL32", symbol = "?UnrotatedSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045FA10 },
   { offset = 545, type = "REL32", symbol = "?AlternateRotatedSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045FD70 },
-  { offset = 592, type = "REL32", symbol = "?GetAnmVmDrawPosition@@YG?AUZunVec3@@PBUAnmVm@@@Z", target = 0x004630F0 },
-  { offset = 620, type = "REL32", symbol = "?GetAnmVmDrawPosition@@YG?AUZunVec3@@PBUAnmVm@@@Z", target = 0x004630F0 },
-  { offset = 692, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+  { offset = 592, type = "REL32", symbol = "?GetDrawPosition@AnmVm@@QBE?AUAnmDrawVector@@XZ", target = 0x004630F0 },
+  { offset = 620, type = "REL32", symbol = "?GetDrawPosition@AnmVm@@QBE?AUAnmDrawVector@@XZ", target = 0x004630F0 },
+  { offset = 692, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
   { offset = 721, type = "DIR32", local = true, target = 0x00462054 },
   { offset = 776, type = "REL32", symbol = "?Rectangle@AnmDrawLeaf@@YGHPAUAnmManager@@MMMMMI@Z", target = 0x004620E0 },
   { offset = 848, type = "REL32", symbol = "?GradientRectangle@AnmDrawLeaf@@YGHPAUAnmManager@@MMMMMII@Z", target = 0x004626B0 },
   { offset = 915, type = "REL32", symbol = "?OutlinedRectangle@AnmDrawLeaf@@YGHPAUAnmManager@@MMMMMI@Z", target = 0x004628D0 },
   { offset = 988, type = "REL32", symbol = "?OutlinedGradientRectangle@AnmDrawLeaf@@YGHPAUAnmManager@@MMMMMII@Z", target = 0x00462960 },
-  { offset = 1027, type = "REL32", symbol = "?GetAnmVmDrawPosition@@YG?AUZunVec3@@PBUAnmVm@@@Z", target = 0x004630F0 },
-  { offset = 1055, type = "REL32", symbol = "?GetAnmVmDrawPosition@@YG?AUZunVec3@@PBUAnmVm@@@Z", target = 0x004630F0 },
-  { offset = 1116, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
-  { offset = 1189, type = "REL32", symbol = "?Line@AnmDrawLeaf@@YGXPAUAnmManager@@MMMMHI@Z", target = 0x00462D60 },
-  { offset = 1261, type = "REL32", symbol = "?Circle@AnmDrawLeaf@@YGXPAUAnmManager@@MMMMHII@Z", target = 0x00462A00 },
+  { offset = 1027, type = "REL32", symbol = "?GetDrawPosition@AnmVm@@QBE?AUAnmDrawVector@@XZ", target = 0x004630F0 },
+  { offset = 1055, type = "REL32", symbol = "?GetDrawPosition@AnmVm@@QBE?AUAnmDrawVector@@XZ", target = 0x004630F0 },
+  { offset = 1116, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
+  { offset = 1189, type = "REL32", symbol = "?DrawCircleOutline@Aw3AnmManager@th128@@QAEHMMMMHI@Z", target = 0x00462D60 },
+  { offset = 1261, type = "REL32", symbol = "?DrawFilledCircle@Aw3AnmManager@th128@@QAEHMMMMHII@Z", target = 0x00462A00 },
   { offset = 1276, type = "DIR32", local = true, target = 0x00461B45 },
   { offset = 1280, type = "DIR32", local = true, target = 0x00461B6B },
   { offset = 1284, type = "DIR32", local = true, target = 0x00461CDB },
@@ -8293,11 +8292,13 @@ support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript
 output_dir = "build/match-linked/AnmDraw"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "AnmCoreProbe@48"
-functions = ["GetAnmVmDrawPosition"]
-symbol = "?GetAnmVmDrawPosition@@YG?AUZunVec3@@PBUAnmVm@@@Z"
+functions = ["AnmVm::GetDrawPosition"]
+symbol = "?GetDrawPosition@AnmVm@@QBE?AUAnmDrawVector@@XZ"
 target_address = 0x004630F0
 size = 108
-linkages = []
+linkages = [
+
+]
 
 [units.anm-vm-draw-triangle-strip]
 artifact_kind = "linked-pe"
@@ -8316,7 +8317,7 @@ linkages = [
   { offset = 110, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
   { offset = 131, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
   { offset = 153, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 184, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+  { offset = 184, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
   { offset = 189, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
   { offset = 203, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
   { offset = 225, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
@@ -8345,13 +8346,12 @@ linkages = [
 ]
 
 [units.anm-build-world-sprite-matrix]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmWorldQuad.cpp"
-support_sources = ["src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/BulletPoolDraw.cpp", "src/AnmDraw.cpp", "src/AngleMath.cpp", "src/AnmManager.cpp", "probes/bullet-pool-draw-context.cpp"]
-output_dir = "build/match-linked/AnmWorldQuad"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmDraw.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamilyAnmWorldQuad"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "BulletPoolDrawProbe@16"
+entry = "AnmDrawProbe@12"
 functions = ["AnmDrawLeaf::BuildWorldSpriteMatrix"]
 symbol = "?BuildWorldSpriteMatrix@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z"
 target_address = 0x004609C0
@@ -8382,106 +8382,177 @@ linkages = [
 ]
 
 [units.anm-projected-fog-sprite]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmFogSprite.cpp"
-support_sources = ["src/AnmProjectedSprite.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp"]
-output_dir = "build/match-linked/AnmFogSprite"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmDraw.cpp", "src/AnmProjectedSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-leaf-context.cpp"]
+output_dir = "build/match-linked/AnmDrawLeafFamilyAnmFogSprite"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawLeafProbe@16"
 functions = ["AnmDrawLeaf::ProjectedFogSprite"]
 symbol = "?ProjectedFogSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@@Z"
 target_address = 0x00460270
 size = 1868
 linkages = [
-  { offset = 0x12, type = "REL32", symbol = "?BuildProjectedSprite@AnmDrawLeaf@@YIHPAUAnmVm@@@Z", target = 0x45fda0 },
-  { offset = 0x1f, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x4d33b4 },
-  { offset = 0xd2, type = "REL32", symbol = "__CIsqrt", target = 0x490090 },
-  { offset = 0xf8, type = "DIR32", local = true, target = 0x4609ac },
-  { offset = 0x1b9, type = "DIR32", symbol = "?g_AnmProjectedFogStart@@3MA", target = 0x4d3168 },
-  { offset = 0x1f9, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", target = 0x4d3170 },
-  { offset = 0x1fe, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
-  { offset = 0x234, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x10 },
-  { offset = 0x23e, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", target = 0x4d3170, addend = 0x4 },
-  { offset = 0x243, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
-  { offset = 0x27d, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x11 },
-  { offset = 0x287, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", target = 0x4d3170, addend = 0x8 },
-  { offset = 0x28c, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
-  { offset = 0x2c6, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x12 },
-  { offset = 0x302, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x13 },
-  { offset = 0x308, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x10 },
-  { offset = 0x316, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x10 },
-  { offset = 0x31e, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x2c },
-  { offset = 0x324, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x48 },
-  { offset = 0x32a, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x64 },
-  { offset = 0x335, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x45e920 },
-  { offset = 0x470, type = "DIR32", symbol = "?g_AnmProjectedFogStart@@3MA", target = 0x4d3168 },
-  { offset = 0x4a6, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", target = 0x4d3170 },
-  { offset = 0x4ab, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
-  { offset = 0x4e7, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x10 },
-  { offset = 0x4f1, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", target = 0x4d3170, addend = 0x4 },
-  { offset = 0x4f6, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
-  { offset = 0x532, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x11 },
-  { offset = 0x53c, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", target = 0x4d3170, addend = 0x8 },
-  { offset = 0x541, type = "REL32", symbol = "__ftol2_sse", target = 0x48fac0 },
-  { offset = 0x57d, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x12 },
-  { offset = 0x5bf, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x13 },
-  { offset = 0x608, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x64 },
-  { offset = 0x635, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x65 },
-  { offset = 0x681, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x10 },
-  { offset = 0x687, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x66 },
-  { offset = 0x6b2, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x67 },
-  { offset = 0x6b7, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x64 },
-  { offset = 0x6cb, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x10 },
-  { offset = 0x6d0, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x64 },
-  { offset = 0x6e6, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x2c },
-  { offset = 0x6f2, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x48 },
-  { offset = 0x6f7, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x45e920 },
-  { offset = 0x705, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x48 },
-  { offset = 0x711, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x4daf28, addend = 0x2c },
-  { offset = 0x716, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x45e920 },
-  { offset = 0x72d, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x45e920 },
-  { offset = 0x73c, type = "DIR32", local = true, target = 0x46036c },
-  { offset = 0x740, type = "DIR32", local = true, target = 0x46036c },
-  { offset = 0x744, type = "DIR32", local = true, target = 0x4605b2 },
-  { offset = 0x748, type = "DIR32", local = true, target = 0x4605b2 },
+  { offset = 18, type = "REL32", symbol = "?BuildProjectedSprite@AnmDrawLeaf@@YIHPAUAnmVm@@@Z", target = 0x0045FDA0 },
+  { offset = 31, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
+  { offset = 210, type = "REL32", symbol = "__CIsqrt", target = 0x00490090 },
+  { offset = 248, type = "DIR32", local = true, target = 0x004609AC },
+  { offset = 441, type = "DIR32", symbol = "?g_AnmProjectedFogStart@@3MA", target = 0x004D3168 },
+  { offset = 505, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", target = 0x004D3170 },
+  { offset = 510, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 564, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 16, target = 0x004DAF28 },
+  { offset = 574, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", addend = 4, target = 0x004D3170 },
+  { offset = 579, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 637, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 17, target = 0x004DAF28 },
+  { offset = 647, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", addend = 8, target = 0x004D3170 },
+  { offset = 652, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 710, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 18, target = 0x004DAF28 },
+  { offset = 770, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 19, target = 0x004DAF28 },
+  { offset = 776, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 16, target = 0x004DAF28 },
+  { offset = 790, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 16, target = 0x004DAF28 },
+  { offset = 798, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 44, target = 0x004DAF28 },
+  { offset = 804, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 72, target = 0x004DAF28 },
+  { offset = 810, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 100, target = 0x004DAF28 },
+  { offset = 821, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
+  { offset = 1136, type = "DIR32", symbol = "?g_AnmProjectedFogStart@@3MA", target = 0x004D3168 },
+  { offset = 1190, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", target = 0x004D3170 },
+  { offset = 1195, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1255, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 16, target = 0x004DAF28 },
+  { offset = 1265, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", addend = 4, target = 0x004D3170 },
+  { offset = 1270, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1330, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 17, target = 0x004DAF28 },
+  { offset = 1340, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", addend = 8, target = 0x004D3170 },
+  { offset = 1345, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 1405, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 18, target = 0x004DAF28 },
+  { offset = 1471, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 19, target = 0x004DAF28 },
+  { offset = 1544, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 100, target = 0x004DAF28 },
+  { offset = 1589, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 101, target = 0x004DAF28 },
+  { offset = 1665, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 16, target = 0x004DAF28 },
+  { offset = 1671, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 102, target = 0x004DAF28 },
+  { offset = 1714, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 103, target = 0x004DAF28 },
+  { offset = 1719, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 100, target = 0x004DAF28 },
+  { offset = 1739, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 16, target = 0x004DAF28 },
+  { offset = 1744, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 100, target = 0x004DAF28 },
+  { offset = 1766, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 44, target = 0x004DAF28 },
+  { offset = 1778, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 72, target = 0x004DAF28 },
+  { offset = 1783, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
+  { offset = 1797, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 72, target = 0x004DAF28 },
+  { offset = 1809, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 44, target = 0x004DAF28 },
+  { offset = 1814, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
+  { offset = 1837, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
+  { offset = 1852, type = "DIR32", local = true, target = 0x0046036C },
+  { offset = 1856, type = "DIR32", local = true, target = 0x0046036C },
+  { offset = 1860, type = "DIR32", local = true, target = 0x004605B2 },
+  { offset = 1864, type = "DIR32", local = true, target = 0x004605B2 },
+]
+
+[units.anm-world-fog-sprite]
+artifact_kind = "linked-pe"
+source = "src/AnmWorldFog.cpp"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmDraw.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-leaf-context.cpp"]
+output_dir = "build/match-linked/AnmDrawLeafFamilyAnmWorldFog"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmDrawLeafProbe@16"
+functions = ["AnmDrawLeaf::WorldFogSprite"]
+symbol = "?WorldFogSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@@Z"
+target_address = 0x00460B80
+size = 585
+linkages = [
+  { offset = 10, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 37, type = "REL32", symbol = "?BuildWorldSpriteMatrix@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z", target = 0x004609C0 },
+  { offset = 49, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
+  { offset = 109, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 19, target = 0x004DAF28 },
+  { offset = 134, type = "DIR32", symbol = "__imp__D3DXVec3Transform@12", target = 0x0049A2B0 },
+  { offset = 142, type = "DIR32", symbol = "?g_AnmWorldFogEye@@3UZunVec3@@A", target = 0x004D306C },
+  { offset = 155, type = "DIR32", symbol = "?g_AnmWorldFogEye@@3UZunVec3@@A", addend = 4, target = 0x004D306C },
+  { offset = 168, type = "DIR32", symbol = "?g_AnmWorldFogEye@@3UZunVec3@@A", addend = 8, target = 0x004D306C },
+  { offset = 213, type = "REL32", symbol = "__CIsqrt", target = 0x00490090 },
+  { offset = 231, type = "DIR32", symbol = "?g_AnmProjectedFogStart@@3MA", target = 0x004D3168 },
+  { offset = 280, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
+  { offset = 328, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", target = 0x004D3170 },
+  { offset = 384, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", addend = 4, target = 0x004D3170 },
+  { offset = 447, type = "DIR32", symbol = "?g_AnmProjectedFogColor@@3UZunVec3@@A", addend = 8, target = 0x004D3170 },
+  { offset = 516, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 131, target = 0x004DAF28 },
+  { offset = 537, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
+  { offset = 549, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 96, target = 0x004DAF28 },
+  { offset = 556, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 68, target = 0x004DAF28 },
+  { offset = 563, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 40, target = 0x004DAF28 },
+  { offset = 570, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 12, target = 0x004DAF28 },
+  { offset = 577, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+]
+
+[units.anm-world-matrix-sprite]
+artifact_kind = "linked-pe"
+source = "src/AnmDrawWorld.cpp"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmDraw.cpp", "src/AnmProjectedSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-leaf-context.cpp"]
+output_dir = "build/match-linked/AnmDrawLeafFamilyAnmDrawWorld"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "AnmDrawLeafProbe@16"
+functions = ["AnmDrawLeaf::WorldMatrixSprite"]
+symbol = "?WorldMatrixSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z"
+target_address = 0x00460DD0
+size = 1429
+linkages = [
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 59, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 90, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 170, type = "DIR32", symbol = "__imp__D3DXMatrixMultiply@12", target = 0x0049A2BC },
+  { offset = 220, type = "DIR32", symbol = "__imp__D3DXMatrixRotationX@8", target = 0x0049A2C0 },
+  { offset = 273, type = "DIR32", symbol = "__imp__D3DXMatrixRotationY@8", target = 0x0049A2E0 },
+  { offset = 326, type = "DIR32", symbol = "__imp__D3DXMatrixRotationZ@8", target = 0x0049A2B4 },
+  { offset = 357, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 709, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
+  { offset = 905, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 918, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 943, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1011, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1123, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1221, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1244, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1265, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1287, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1316, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 1330, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1352, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1374, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 1386, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 1421, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
 
 [units.anm-build-projected-sprite]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmProjectedSprite.cpp"
-support_sources = ["src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp"]
-output_dir = "build/match-linked/AnmProjectedSprite"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmDraw.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-leaf-context.cpp"]
+output_dir = "build/match-linked/AnmDrawLeafFamilyAnmProjectedSprite"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawLeafProbe@16"
 functions = ["AnmDrawLeaf::BuildProjectedSprite"]
 symbol = "?BuildProjectedSprite@AnmDrawLeaf@@YIHPAUAnmVm@@@Z"
 target_address = 0x0045FDA0
 size = 1171
 linkages = [
-  { offset = 0x00D, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
-  { offset = 0x037, type = "DIR32", symbol = "__imp__D3DXVec3Project@24", target = 0x0049A2D4 },
-  { offset = 0x056, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
-  { offset = 0x126, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
-  { offset = 0x1A7, type = "REL32", symbol = "__CIsqrt", target = 0x00490090 },
-  { offset = 0x1B5, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
-  { offset = 0x1FB, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 92 },
-  { offset = 0x201, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 64 },
-  { offset = 0x207, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 36 },
-  { offset = 0x20D, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 8 },
-  { offset = 0x297, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
-  { offset = 0x33B, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
-  { offset = 0x3A7, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 0x3C3, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 4 },
-  { offset = 0x3E1, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
-  { offset = 0x3F6, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 32 },
-  { offset = 0x414, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
-  { offset = 0x42B, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 60 },
-  { offset = 0x44D, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
-  { offset = 0x462, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 88 },
-  { offset = 0x472, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
-  { offset = 0x48B, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 13, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 55, type = "DIR32", symbol = "__imp__D3DXVec3Project@24", target = 0x0049A2D4 },
+  { offset = 86, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
+  { offset = 294, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
+  { offset = 423, type = "REL32", symbol = "__CIsqrt", target = 0x00490090 },
+  { offset = 437, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 507, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 92, target = 0x004DAF28 },
+  { offset = 513, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 64, target = 0x004DAF28 },
+  { offset = 519, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 36, target = 0x004DAF28 },
+  { offset = 525, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 8, target = 0x004DAF28 },
+  { offset = 663, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 827, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 935, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
+  { offset = 963, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 4, target = 0x004DAF28 },
+  { offset = 993, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
+  { offset = 1014, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 32, target = 0x004DAF28 },
+  { offset = 1044, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 56, target = 0x004DAF28 },
+  { offset = 1067, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 60, target = 0x004DAF28 },
+  { offset = 1101, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 84, target = 0x004DAF28 },
+  { offset = 1122, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 88, target = 0x004DAF28 },
+  { offset = 1138, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 1163, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
 ]
 
 [units.anm-depth-write-enable]
@@ -8619,55 +8690,52 @@ linkages = [
 ]
 
 [units.anm-sprite-rotated]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmDraw"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamily"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawProbe@12"
 functions = ["AnmDrawLeaf::RotatedSprite"]
 symbol = "?RotatedSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z"
 target_address = 0x0045FD40
 size = 48
 linkages = [
   { offset = 7, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 12, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
-  { offset = 17, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
-  { offset = 22, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
+  { offset = 12, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 84, target = 0x004DAF28 },
+  { offset = 17, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 56, target = 0x004DAF28 },
+  { offset = 22, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
   { offset = 27, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
   { offset = 37, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
 ]
 
 [units.anm-sprite-alternate-rotated]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmDraw"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamily"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawProbe@12"
 functions = ["AnmDrawLeaf::AlternateRotatedSprite"]
 symbol = "?AlternateRotatedSprite@AnmDrawLeaf@@YGHPAUAnmVm@@PAUAnmManager@@@Z"
 target_address = 0x0045FD70
 size = 48
 linkages = [
   { offset = 7, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 12, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
-  { offset = 17, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
-  { offset = 22, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
+  { offset = 12, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 84, target = 0x004DAF28 },
+  { offset = 17, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 56, target = 0x004DAF28 },
+  { offset = 22, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
   { offset = 27, type = "REL32", symbol = "?BuildAnmVmViewCornersMode1@@YGXPBUAnmVm@@PAM111@Z", target = 0x0045FAD0 },
   { offset = 37, type = "REL32", symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z", target = 0x0045E920 },
 ]
 
 [units.anm-sprite-submit]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmDraw"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamily"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawProbe@12"
 functions = ["AnmDrawLeaf::SubmitSprite"]
 symbol = "?SubmitSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PAUAnmVm@@I@Z"
 target_address = 0x0045E920
@@ -8675,83 +8743,83 @@ size = 1532
 linkages = [
   { offset = 5, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
   { offset = 31, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 43, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 4 },
-  { offset = 49, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 4 },
-  { offset = 55, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
-  { offset = 67, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
-  { offset = 79, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 32 },
-  { offset = 85, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 32 },
-  { offset = 91, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
-  { offset = 103, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
-  { offset = 115, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 60 },
-  { offset = 121, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 60 },
-  { offset = 127, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
-  { offset = 139, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
-  { offset = 151, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 88 },
-  { offset = 157, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 88 },
+  { offset = 43, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 4, target = 0x004DAF28 },
+  { offset = 49, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 4, target = 0x004DAF28 },
+  { offset = 55, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
+  { offset = 67, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
+  { offset = 79, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 32, target = 0x004DAF28 },
+  { offset = 85, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 32, target = 0x004DAF28 },
+  { offset = 91, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 56, target = 0x004DAF28 },
+  { offset = 103, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 56, target = 0x004DAF28 },
+  { offset = 115, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 60, target = 0x004DAF28 },
+  { offset = 121, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 60, target = 0x004DAF28 },
+  { offset = 127, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 84, target = 0x004DAF28 },
+  { offset = 139, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 84, target = 0x004DAF28 },
+  { offset = 151, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 88, target = 0x004DAF28 },
+  { offset = 157, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 88, target = 0x004DAF28 },
   { offset = 165, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 173, type = "DIR32", symbol = "__real@3f000000", target = 0x004A5B5C },
-  { offset = 179, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
-  { offset = 187, type = "DIR32", symbol = "__real@3f000000", target = 0x004A5B5C },
-  { offset = 193, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 4 },
-  { offset = 201, type = "DIR32", symbol = "__real@3f000000", target = 0x004A5B5C },
-  { offset = 207, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 60 },
-  { offset = 215, type = "DIR32", symbol = "__real@3f000000", target = 0x004A5B5C },
-  { offset = 221, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 60 },
-  { offset = 227, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 88 },
-  { offset = 233, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 4 },
-  { offset = 239, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 32 },
-  { offset = 245, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
-  { offset = 251, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
+  { offset = 173, type = "DIR32", symbol = "?kAnmSpriteHalfPixel@@3MB", target = 0x004A5B5C },
+  { offset = 179, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
+  { offset = 187, type = "DIR32", symbol = "?kAnmSpriteHalfPixel@@3MB", target = 0x004A5B5C },
+  { offset = 193, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 4, target = 0x004DAF28 },
+  { offset = 201, type = "DIR32", symbol = "?kAnmSpriteHalfPixel@@3MB", target = 0x004A5B5C },
+  { offset = 207, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 60, target = 0x004DAF28 },
+  { offset = 215, type = "DIR32", symbol = "?kAnmSpriteHalfPixel@@3MB", target = 0x004A5B5C },
+  { offset = 221, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 60, target = 0x004DAF28 },
+  { offset = 227, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 88, target = 0x004DAF28 },
+  { offset = 233, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 4, target = 0x004DAF28 },
+  { offset = 239, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 32, target = 0x004DAF28 },
+  { offset = 245, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
+  { offset = 251, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 84, target = 0x004DAF28 },
   { offset = 257, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 263, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
+  { offset = 263, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 56, target = 0x004DAF28 },
   { offset = 268, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 289, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 4 },
-  { offset = 301, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 8 },
-  { offset = 312, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
-  { offset = 324, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 32 },
-  { offset = 336, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 36 },
-  { offset = 347, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
-  { offset = 359, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 60 },
-  { offset = 371, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 64 },
-  { offset = 382, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
-  { offset = 394, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 88 },
-  { offset = 406, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 92 },
-  { offset = 418, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 20 },
-  { offset = 433, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 24 },
-  { offset = 465, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 48 },
-  { offset = 480, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 52 },
-  { offset = 495, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 76 },
-  { offset = 527, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 80 },
-  { offset = 559, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 104 },
-  { offset = 591, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 108 },
+  { offset = 289, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 4, target = 0x004DAF28 },
+  { offset = 301, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 8, target = 0x004DAF28 },
+  { offset = 312, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
+  { offset = 324, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 32, target = 0x004DAF28 },
+  { offset = 336, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 36, target = 0x004DAF28 },
+  { offset = 347, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 56, target = 0x004DAF28 },
+  { offset = 359, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 60, target = 0x004DAF28 },
+  { offset = 371, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 64, target = 0x004DAF28 },
+  { offset = 382, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 84, target = 0x004DAF28 },
+  { offset = 394, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 88, target = 0x004DAF28 },
+  { offset = 406, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 92, target = 0x004DAF28 },
+  { offset = 418, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 20, target = 0x004DAF28 },
+  { offset = 433, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 24, target = 0x004DAF28 },
+  { offset = 465, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 48, target = 0x004DAF28 },
+  { offset = 480, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 52, target = 0x004DAF28 },
+  { offset = 495, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 76, target = 0x004DAF28 },
+  { offset = 527, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 80, target = 0x004DAF28 },
+  { offset = 559, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 104, target = 0x004DAF28 },
+  { offset = 591, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 108, target = 0x004DAF28 },
   { offset = 597, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 603, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
-  { offset = 627, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 56 },
-  { offset = 648, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 84 },
-  { offset = 669, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 4 },
-  { offset = 675, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 32 },
-  { offset = 702, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 60 },
-  { offset = 723, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 88 },
+  { offset = 603, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
+  { offset = 627, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 56, target = 0x004DAF28 },
+  { offset = 648, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 84, target = 0x004DAF28 },
+  { offset = 669, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 4, target = 0x004DAF28 },
+  { offset = 675, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 32, target = 0x004DAF28 },
+  { offset = 702, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 60, target = 0x004DAF28 },
+  { offset = 723, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 88, target = 0x004DAF28 },
   { offset = 744, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 750, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
+  { offset = 750, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
   { offset = 765, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
-  { offset = 773, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 28 },
+  { offset = 773, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 28, target = 0x004DAF28 },
   { offset = 880, type = "DIR32", symbol = "?g_AnmSpriteViewport@@3PAUAnmSpriteViewport@@A", target = 0x004D33B4 },
   { offset = 907, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
   { offset = 947, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
   { offset = 985, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
   { offset = 1023, type = "DIR32", symbol = "__real@4f800000", target = 0x004A6660 },
   { offset = 1064, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
-  { offset = 1077, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 1077, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
   { offset = 1106, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
   { offset = 1151, type = "DIR32", local = true, target = 0x0045EF0C },
   { offset = 1195, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
   { offset = 1212, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
   { offset = 1229, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
   { offset = 1246, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
-  { offset = 1257, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 72 },
-  { offset = 1262, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 100 },
+  { offset = 1257, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 72, target = 0x004DAF28 },
+  { offset = 1262, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 100, target = 0x004DAF28 },
   { offset = 1314, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
   { offset = 1333, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
   { offset = 1350, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
@@ -8760,13 +8828,13 @@ linkages = [
   { offset = 1393, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
   { offset = 1410, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
   { offset = 1427, type = "REL32", symbol = "?BlendColorChannel@AnmInterpHelpers@@YGIEE@Z", target = 0x0045E750 },
-  { offset = 1445, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 100 },
-  { offset = 1456, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 44 },
-  { offset = 1461, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 72 },
-  { offset = 1469, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 72 },
-  { offset = 1474, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 44 },
-  { offset = 1479, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28, addend = 16 },
-  { offset = 1486, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+  { offset = 1445, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 100, target = 0x004DAF28 },
+  { offset = 1456, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 44, target = 0x004DAF28 },
+  { offset = 1461, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 72, target = 0x004DAF28 },
+  { offset = 1469, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 72, target = 0x004DAF28 },
+  { offset = 1474, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 44, target = 0x004DAF28 },
+  { offset = 1479, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", addend = 16, target = 0x004DAF28 },
+  { offset = 1486, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
   { offset = 1491, type = "DIR32", symbol = "?g_AnmSpriteVertices@@3PAUAnmVmEffect10Vertex@@A", target = 0x004DAF28 },
   { offset = 1498, type = "REL32", symbol = "?AppendSprite@AnmDrawLeaf@@YGHPAUAnmManager@@PBUAnmVmEffect10Vertex@@@Z", target = 0x0045F040 },
   { offset = 1516, type = "DIR32", local = true, target = 0x0045EDA3 },
@@ -8792,13 +8860,12 @@ linkages = [
 ]
 
 [units.anm-rectangle-solid]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmDraw"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamily"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawProbe@12"
 functions = ["AnmDrawLeaf::Rectangle"]
 symbol = "?Rectangle@AnmDrawLeaf@@YGHPAUAnmManager@@MMMMMI@Z"
 target_address = 0x004620E0
@@ -8807,25 +8874,24 @@ linkages = [
   { offset = 76, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
   { offset = 273, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
   { offset = 310, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
-  { offset = 315, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 315, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
   { offset = 335, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
-  { offset = 350, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 372, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 350, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 372, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
   { offset = 394, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
-  { offset = 415, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 437, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 466, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 490, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 415, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 437, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 466, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 490, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
 ]
 
 [units.anm-rectangle-gradient]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmDraw"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamily"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawProbe@12"
 functions = ["AnmDrawLeaf::GradientRectangle"]
 symbol = "?GradientRectangle@AnmDrawLeaf@@YGHPAUAnmManager@@MMMMMII@Z"
 target_address = 0x004626B0
@@ -8834,25 +8900,24 @@ linkages = [
   { offset = 78, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
   { offset = 286, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
   { offset = 312, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
-  { offset = 317, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 317, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
   { offset = 337, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
-  { offset = 352, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 374, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 352, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 374, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
   { offset = 396, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
-  { offset = 417, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 439, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 468, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
-  { offset = 492, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 417, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 439, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 468, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
+  { offset = 492, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", addend = 16, target = 0x004D2E60 },
 ]
 
 [units.anm-rectangle-outlined]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmDraw"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamily"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawProbe@12"
 functions = ["AnmDrawLeaf::OutlinedRectangle"]
 symbol = "?OutlinedRectangle@AnmDrawLeaf@@YGHPAUAnmManager@@MMMMMI@Z"
 target_address = 0x004628D0
@@ -8863,13 +8928,12 @@ linkages = [
 ]
 
 [units.anm-rectangle-gradient-outlined]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/AnmDraw.cpp"
-support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "probes/anm-core-context.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp"]
-output_dir = "build/match-linked/AnmDraw"
+support_sources = ["src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVmEffects.cpp", "src/AnmVmTransitions.cpp", "src/AnmVmView.cpp", "src/ZunTimer.cpp", "src/AngleMath.cpp", "src/ThreadInf.cpp", "src/AnmLoading.cpp", "src/Chain.cpp", "src/GameErrorContext.cpp", "probes/anm-load-context.cpp", "src/AnmInterp.cpp", "src/AnmProjectedSprite.cpp", "src/AnmFogSprite.cpp", "src/AnmWorldFog.cpp", "src/AnmDrawWorld.cpp", "src/AnmWorldQuad.cpp", "src/AnmTriangleFan.cpp", "src/AnmTriangleStrip.cpp", "src/AnmWave3.cpp", "src/AnmDrawSingleVm.cpp", "probes/anm-draw-context.cpp"]
+output_dir = "build/match-linked/AnmDrawFamily"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "AnmCoreProbe@48"
+entry = "AnmDrawProbe@12"
 functions = ["AnmDrawLeaf::OutlinedGradientRectangle"]
 symbol = "?OutlinedGradientRectangle@AnmDrawLeaf@@YGHPAUAnmManager@@MMMMMII@Z"
 target_address = 0x00462960
@@ -34989,7 +35053,7 @@ target_address = 0x00412DA0
 size = 73
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
-  { offset = 16, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+  { offset = 16, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
   { offset = 27, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
   { offset = 64, type = "REL32", symbol = "?DrawFilledCircle@Aw3AnmManager@th128@@QAEHMMMMHII@Z", target = 0x00462A00 },
 ]
@@ -35023,7 +35087,7 @@ target_address = 0x00412B00
 size = 44
 linkages = [
   { offset = 1, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
-  { offset = 16, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmVm@@PAUAnmManager@@@Z", target = 0x0045E770 },
+  { offset = 16, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
   { offset = 35, type = "REL32", symbol = "?DrawSceneRingLine@th128@@YAHPBUAw3Vec2@1@PBIH@Z", target = 0x00462B90 },
 ]
 

@@ -20,7 +20,17 @@ struct AnmFogState
 typedef char AnmFogStateDeviceOffset[(offsetof(AnmFogState, device) == 8) ? 1 : -1];
 typedef char AnmFogStateEnabledOffset[(offsetof(AnmFogState, enabled) == 0x990) ? 1 : -1];
 
-ZunVec3 __stdcall GetAnmVmDrawPosition(const AnmVm *vm);
+// A vector with a constructor: callers receive it in place, without a copy.
+struct AnmDrawVector : ZunVec3
+{
+    AnmDrawVector() {}
+    AnmDrawVector(float xx, float yy, float zz)
+    {
+        x = xx;
+        y = yy;
+        z = zz;
+    }
+};
 
 // Shared transformed sprite quad at 0x004DAF28, in TL, TR, BL, BR order.
 extern AnmVmEffect10Vertex g_AnmSpriteVertices[4];
@@ -28,7 +38,7 @@ extern AnmVmEffect10Vertex g_AnmSpriteVertices[4];
 namespace AnmDrawLeaf
 {
     void __stdcall ResetBuffers();
-    void __stdcall ApplyState(AnmVm *vm, AnmManager *manager);
+    void __stdcall ApplyState(AnmManager *manager, AnmVm *vm);
     int __stdcall AppendSprite(AnmManager *manager, const AnmVmEffect10Vertex *vertices);
     int __stdcall PixelAlignedSprite(AnmVm *vm, AnmManager *manager);
     int __stdcall UnrotatedSprite(AnmManager *manager, AnmVm *vm);

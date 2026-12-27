@@ -7,6 +7,7 @@
 struct AnmId;
 struct AnmVm;
 struct AnmManager;
+struct AnmDrawVector;
 struct AnmResource;
 struct AnmFileEntry;
 
@@ -194,6 +195,7 @@ struct AnmVm
     void UpdateTextureRectFromView();
     void UpdateWorldMatrix(float matrix[4][4], bool applyAlignment);
     int Update();
+    AnmDrawVector GetDrawPosition() const;
     int Draw(AnmManager *manager);
 
     int ResolveIntegerOperand(int operand);

@@ -25,8 +25,26 @@ union FogColor {
 };
 
 inline unsigned char Modulate(unsigned char component, unsigned char factor) {
-    const unsigned int value = (static_cast<unsigned int>(component) * factor) >> 7;
-    return static_cast<unsigned char>(value < 256 ? value : 255);
+    unsigned int scaled = (static_cast<unsigned int>(component) * factor) >> 7;
+    if (scaled >= 256)
+        scaled = 255;
+    return static_cast<unsigned char>(scaled);
+}
+
+inline AnmDrawVector Add(const ZunVec3 &a, const ZunVec3 &b) {
+    AnmDrawVector result;
+    result.x = a.x + b.x;
+    result.y = a.y + b.y;
+    result.z = a.z + b.z;
+    return result;
+}
+
+inline AnmDrawVector Subtract(const ZunVec3 &a, const ZunVec3 &b) {
+    AnmDrawVector result;
+    result.x = a.x - b.x;
+    result.y = a.y - b.y;
+    result.z = a.z - b.z;
+    return result;
 }
 
 inline unsigned char MixChannel(unsigned char value, int fog, float fade) {
@@ -44,96 +62,88 @@ int __stdcall ProjectedFogSprite(AnmManager *manager, AnmVm *vm) {
 
     const FogCamera &camera = *reinterpret_cast<const FogCamera *>(g_AnmSpriteViewport);
     const float range = camera.fogStart - camera.fogEnd;
-    const ZunVec3 base = {vm->position.x + vm->secondaryPosition.x,
-        vm->position.y + vm->secondaryPosition.y, vm->position.z + vm->secondaryPosition.z};
-    const ZunVec3 world = {vm->alternatePosition.x + base.x,
-        vm->alternatePosition.y + base.y, vm->alternatePosition.z + base.z};
-    const ZunVec3 delta = {world.x - camera.position.x,
-        world.y - camera.position.y, world.z - camera.position.z};
-    const float lengthSquared = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
+    const AnmDrawVector world = Add(Add(vm->position, vm->secondaryPosition), vm->alternatePosition);
+    const AnmDrawVector delta = Subtract(world, camera.position);
+    const float lengthSquared = delta.y * delta.y + delta.x * delta.x + delta.z * delta.z;
     const float distance = sqrtf(lengthSquared);
-    const unsigned int mode = (vm->flags >> 16) & 3u;
-    switch (mode) {
+    float fade;
+    FogColor color, secondary;
+    switch ((vm->flags >> 16) & 3u) {
     case 0:
     case 1: {
-        FogColor color;
-        color.value = mode == 0 ? vm->color : vm->secondaryColor;
+        color.value = ((vm->flags >> 16) & 3u) == 0 ? vm->color : vm->secondaryColor;
         if (manager->colorModulationEnabled) {
             color.channel.red = Modulate(color.channel.red, manager->colorModulation[2]);
             color.channel.green = Modulate(color.channel.green, manager->colorModulation[1]);
             color.channel.blue = Modulate(color.channel.blue, manager->colorModulation[0]);
             color.channel.alpha = Modulate(color.channel.alpha, manager->colorModulation[3]);
         }
-        if (!(distance > g_AnmProjectedFogStart)) {
-            g_AnmSpriteVertices[0].color = color.value;
-        } else {
-            const float fade = (g_AnmProjectedFogStart - distance) / range;
+        if (g_AnmProjectedFogStart < distance) {
+            fade = (g_AnmProjectedFogStart - distance) / range;
             if (fade >= 1.0f)
                 return -1;
             unsigned char *out = reinterpret_cast<unsigned char *>(&g_AnmSpriteVertices[0].color);
-            out[0] = MixChannel(color.channel.blue, static_cast<int>(g_AnmProjectedFogColor.x), fade);
-            out[1] = MixChannel(color.channel.green, static_cast<int>(g_AnmProjectedFogColor.y), fade);
-            out[2] = MixChannel(color.channel.red, static_cast<int>(g_AnmProjectedFogColor.z), fade);
+            const int blue = static_cast<int>(g_AnmProjectedFogColor.x);
+            out[0] = MixChannel(color.channel.blue, blue, fade);
+            const int green = static_cast<int>(g_AnmProjectedFogColor.y);
+            out[1] = MixChannel(color.channel.green, green, fade);
+            const int red = static_cast<int>(g_AnmProjectedFogColor.z);
+            out[2] = MixChannel(color.channel.red, red, fade);
             out[3] = FadeAlpha(color.channel.alpha, fade);
             color.value = g_AnmSpriteVertices[0].color;
+        } else {
+            g_AnmSpriteVertices[0].color = color.value;
         }
         g_AnmSpriteVertices[1].color = color.value;
         g_AnmSpriteVertices[2].color = color.value;
         g_AnmSpriteVertices[3].color = color.value;
-        return SubmitSprite(manager, vm, 2);
+        break;
     }
     case 2:
     case 3: {
-        FogColor primary, secondary;
-        primary.value = vm->color;
+        color.value = vm->color;
         secondary.value = vm->secondaryColor;
         if (manager->colorModulationEnabled) {
-            primary.channel.red = Modulate(primary.channel.red, manager->colorModulation[2]);
-            primary.channel.green = Modulate(primary.channel.green, manager->colorModulation[1]);
-            primary.channel.blue = Modulate(primary.channel.blue, manager->colorModulation[0]);
-            primary.channel.alpha = Modulate(primary.channel.alpha, manager->colorModulation[3]);
+            color.channel.red = Modulate(color.channel.red, manager->colorModulation[2]);
+            color.channel.green = Modulate(color.channel.green, manager->colorModulation[1]);
+            color.channel.blue = Modulate(color.channel.blue, manager->colorModulation[0]);
+            color.channel.alpha = Modulate(color.channel.alpha, manager->colorModulation[3]);
             secondary.channel.red = Modulate(secondary.channel.red, manager->colorModulation[2]);
             secondary.channel.green = Modulate(secondary.channel.green, manager->colorModulation[1]);
             secondary.channel.blue = Modulate(secondary.channel.blue, manager->colorModulation[0]);
             secondary.channel.alpha = Modulate(secondary.channel.alpha, manager->colorModulation[3]);
         }
-        if (distance > g_AnmProjectedFogStart) {
-            const float fade = (g_AnmProjectedFogStart - distance) / range;
+        if (g_AnmProjectedFogStart < distance) {
+            fade = (g_AnmProjectedFogStart - distance) / range;
             if (fade >= 1.0f)
                 return -1;
             unsigned char *first = reinterpret_cast<unsigned char *>(&g_AnmSpriteVertices[0].color);
             unsigned char *last = reinterpret_cast<unsigned char *>(&g_AnmSpriteVertices[3].color);
             const int blue = static_cast<int>(g_AnmProjectedFogColor.x);
-            first[0] = MixChannel(primary.channel.blue, blue, fade);
+            first[0] = MixChannel(color.channel.blue, blue, fade);
             const int green = static_cast<int>(g_AnmProjectedFogColor.y);
-            first[1] = MixChannel(primary.channel.green, green, fade);
+            first[1] = MixChannel(color.channel.green, green, fade);
             const int red = static_cast<int>(g_AnmProjectedFogColor.z);
-            first[2] = MixChannel(primary.channel.red, red, fade);
-            first[3] = FadeAlpha(primary.channel.alpha, fade);
+            first[2] = MixChannel(color.channel.red, red, fade);
+            first[3] = FadeAlpha(color.channel.alpha, fade);
             last[0] = MixChannel(secondary.channel.blue, blue, fade);
             last[1] = MixChannel(secondary.channel.green, green, fade);
             last[2] = MixChannel(secondary.channel.red, red, fade);
             last[3] = FadeAlpha(secondary.channel.alpha, fade);
         } else {
-            g_AnmSpriteVertices[0].color = primary.value;
+            g_AnmSpriteVertices[0].color = color.value;
             g_AnmSpriteVertices[3].color = secondary.value;
         }
         if (((vm->flags >> 16) & 3u) == 2) {
             g_AnmSpriteVertices[1].color = g_AnmSpriteVertices[3].color;
             g_AnmSpriteVertices[2].color = g_AnmSpriteVertices[0].color;
-            return SubmitSprite(manager, vm, 2);
+        } else {
+            g_AnmSpriteVertices[2].color = g_AnmSpriteVertices[3].color;
+            g_AnmSpriteVertices[1].color = g_AnmSpriteVertices[0].color;
         }
-        g_AnmSpriteVertices[2].color = g_AnmSpriteVertices[3].color;
-        g_AnmSpriteVertices[1].color = g_AnmSpriteVertices[0].color;
-        return SubmitSprite(manager, vm, 2);
+        break;
     }
     }
     return SubmitSprite(manager, vm, 2);
-}
-
-// Keep the existing draw dispatcher declaration available to its isolated
-// contexts. The target fog owner itself takes manager first on the stack.
-int __stdcall FogSprite(AnmVm *vm, AnmManager *manager) {
-    return ProjectedFogSprite(manager, vm);
 }
 }

@@ -10037,6 +10037,9 @@ current owner observations (`.analysis/anm-sprite-canonical-draw.json`).
 
 ## Maintained sprite submission and ambient rounding (2026-11-26)
 
+Superseded 2026-12-27: `SubmitSprite` is byte-exact. The rounding is an original
+x87 `frndint` block written as `__asm`; see "The sprite drawing family" at the end.
+
 `AnmDrawLeaf::SubmitSprite` now supplies the complete natural source for
 original Japanese TH12.8 v1.00a `0x0045E920`, including offsets, snapping,
 XYZ cache, UVs, viewport rejection, texture/vertex-format caches, all four
@@ -43072,3 +43075,73 @@ VC10 RTM, `/GL`. Closed `FinalizeNextEntry` (`0x00465770`, 1,000 B),
   swapped and no declaration order helped. Simulating the sort showed that the
   original table has one loop counter with the summed references: both loops
   share one `int i`.
+
+## The sprite drawing family (2026-12-27)
+
+VC10 RTM, `/GL`. Closed `AnmVm::Draw` (`0x00461B00`) with its leaves: sprite
+submission, both rectangles, the projected, world-matrix, world-fog and
+projected-fog sprites. Units link in `AnmDrawFamily` and `AnmDrawLeafFamily`.
+
+**Parameters**
+
+- LTCG sets up register arguments from the last declared parameter to the first,
+  so a target call site gives the parameter order. A member function that
+  returns a struct has the list `(this, result pointer)`.
+- A parameter travels in a register only if its stack home is read once, at
+  entry. A second rematerialised read keeps it on the stack
+  (`MdmFlexParams`, `MdmAllocateFlexParam`).
+- A vector type with a constructor is returned in place; a plain aggregate is
+  copied. The callee needs a named local that is assigned and returned.
+
+**Probes**
+
+- A probe that stores the address of a global (`&g_AnmManager`) makes C2 assume
+  that vertex stores can alias it, and a load moves. Define the global in the
+  probe and do not take its address.
+- Whether a leaf has `and esp,-8` depends on its callers. A leaf called only by
+  aligned functions trusts them (`CgFinalDoubleAlignDecision`, RVA `0x36140`).
+  In the original these leaves align themselves; one more, unaligned caller in
+  `probes/anm-draw-leaf-context.cpp` gives that. Why the original does so is not
+  known.
+
+**Source forms that decide the bytes**
+
+- Rounding in `SubmitSprite` is an `__asm` block: `fld`, `frndint`, `fsub` four
+  times, with the 0.5 constant at `0x004A5B5C`. The rectangles use
+  `if (angle != 0) { fsincos ... } else { ... }`.
+- **Stack slots show variable reuse.** In `BuildProjectedSprite` one slot holds
+  the distance scale and later the centre `x`: the source has one variable for
+  both. Two separate `const float` locals differ by eleven instructions.
+  Slots shared by a 12-byte vector and a `float[4]` are separate locals with
+  disjoint lifetimes, not a union.
+- A cached pointer is often wrong. Writing `g_AnmSpriteViewport->...`,
+  `manager->quad[i]` and `g_AnmSpriteVertices[i].color` in full at each use
+  removed the last differences of three functions; a local `camera`, `quad` or
+  `out` pointer changes the order in which loop pointers are initialised.
+- `start < distance` and `fade >= 1.0f` give `fld start` first and
+  `test ah,0x41`; `!(distance <= start)` does not.
+- Two `switch` cases that share a block share one colour local in the source.
+- A colour channel helper that takes the colour by value keeps it in a register
+  (`shr eax,16; movzx eax,al`); by reference it reads bytes from memory.
+
+## Float compares, ranges and the stack slot order (2026-12-27)
+
+VC10 RTM, `/GL`. Found while aligning the laser counters (`0x00431800`,
+`0x0042D230`, `0x0042E200`), which are still frontiers.
+
+- `x >= C` emits `fld C; fcomp x; test ah,0x41; jp`. `C <= x` emits
+  `fld x; fcomp C; test ah,1; jne`. A constant written on the left is swapped.
+- A float constant stays a dword memory operand only when the member itself is
+  compared. After an inline helper it becomes a double constant on the stack.
+- `v >= 4.0f && v < 12.0f` keeps `12.0f` on the x87 stack for the second test.
+- A box test written as `!(x < -half || x > half || ...)` gives the original
+  jumps; `-half <= x && ...` is two bytes longer.
+- If the target loads a field right after an inlined lookup, the dereference is
+  inside the inline accessor, not at the call.
+- `z = 0` before `SetPolarXY` leaves a load of `z`; after it, the zero is
+  propagated (`fldz; fadd st0,st0`).
+- **Slot order.** `StkQSort` (`0x3F130`) is the plain recursive quicksort that
+  swaps the middle element to the front. It is not stable, so slots with equal
+  `1000 * references / size` change places when an unrelated scalar is added or
+  removed. The input comes ordered by size, references and symbol. The slot
+  order therefore also gives the number and the use counts of the scalars.

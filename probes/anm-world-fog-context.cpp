@@ -6,7 +6,7 @@
 
 namespace AnmDrawLeaf
 {
-    int __stdcall WorldFogSprite(AnmVm *, AnmManager *);
+    int __stdcall WorldFogSprite(AnmManager *, AnmVm *);
 }
 
 Supervisor g_Supervisor;
@@ -18,5 +18,5 @@ ZunVec3 g_AnmWorldFogEye;
 
 extern "C" int __stdcall AnmWorldFogProbe(AnmVm *vm)
 {
-    return AnmDrawLeaf::WorldFogSprite(vm, g_AnmManager);
+    return AnmDrawLeaf::WorldFogSprite(g_AnmManager, vm);
 }

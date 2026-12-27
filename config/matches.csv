@@ -1676,6 +1676,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045E750,AnmInterpHelpers::BlendColorChannel,25,exact,100.00,anm-interp-blend-color-channel,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 25-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045E770,AnmDrawLeaf::ApplyState,416,exact,100.00,anm-renderer-apply-vm-state,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 416-byte primary-TU PDB contribution; all 21 reviewed fields and physical tails replay with zero byte differences.
 0x0045E910,AnmDrawLeaf::ApplyStatePeer,5,exact,100.00,anm-apply-state-peer,Cold pinned VC10 RTM /GL replay; complete 5-byte primary-TU PDB contribution and tail-jump field with zero differences.
+0x0045E920,AnmDrawLeaf::SubmitSprite,1532,exact,100.00,anm-sprite-submit,"compare-linked-function.py --unit anm-sprite-submit: complete 1532 B, zero differences."
 0x0045EF20,AnmDrawLeaf::ResetBuffers,56,exact,100.00,anm-draw-reset-buffers,Cold VC10 RTM /GL complete owner and singleton field; zero differences.
 0x0045EF60,FlushAnmSpriteBatch,213,exact,100.00,anm-manager-flush-sprite-batch,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 213-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0045F040,AnmDrawLeaf::AppendSprite,138,exact,100.00,anm-sprite-append,Cold pinned VC10 /GL /Ob1 linked-PE replay; complete 138-byte primary-TU PDB contribution; all 0 reviewed fields and physical tails replay with zero byte differences.
@@ -1686,8 +1687,15 @@ address,name,size,status,match_percent,unit,evidence
 0x0045FA50,SetRotatedAnmViewPoint(ZunVec2*),54,exact,100.00,anm-view-point-rotate-2d,"Cold pinned VC10 /GL linked comparison: complete 54B public primary-TU PDB contribution, no address fields, all raw bytes equal."
 0x0045FA90,SetRotatedAnmViewPoint(ZunVec3*),54,exact,100.00,anm-view-point-rotate-xy,"Cold pinned VC10 /GL linked comparison: complete 54B public primary-TU PDB contribution, no address fields, all raw bytes equal."
 0x0045FAD0,BuildAnmVmViewCornersMode1,623,exact,100.00,anm-vm-view-corners-mode1-linked,Cold VC10 RTM /GL linked-PE replay; complete 623-byte primary-TU PDB contribution; the DIR32 0.5 constant field replays; zero byte differences. Consumers: 101 exact units replayed.
+0x0045FD40,AnmDrawLeaf::RotatedSprite,48,exact,100.00,anm-sprite-rotated,"compare-linked-function.py --unit anm-sprite-rotated: complete 48 B, zero differences."
+0x0045FD70,AnmDrawLeaf::AlternateRotatedSprite,48,exact,100.00,anm-sprite-alternate-rotated,"compare-linked-function.py --unit anm-sprite-alternate-rotated: complete 48 B, zero differences."
+0x0045FDA0,AnmDrawLeaf::BuildProjectedSprite,1171,exact,100.00,anm-build-projected-sprite,"compare-linked-function.py --unit anm-build-projected-sprite: complete 1171 B, zero differences."
 0x00460240,AnmDrawLeaf::ProjectedSprite,40,exact,100.00,anm-projected-sprite,Cold pinned VC10 RTM /GL complete primary-TU contribution and both linked calls with zero differences.
+0x00460270,AnmDrawLeaf::ProjectedFogSprite,1868,exact,100.00,anm-projected-fog-sprite,"compare-linked-function.py --unit anm-projected-fog-sprite: complete 1868 B, zero differences."
+0x004609C0,AnmDrawLeaf::BuildWorldSpriteMatrix,385,exact,100.00,anm-build-world-sprite-matrix,"compare-linked-function.py --unit anm-build-world-sprite-matrix: complete 385 B, zero differences."
 0x00460B50,AnmDrawLeaf::WorldMatrixBatchSprite,48,exact,100.00,anm-world-matrix-batch-sprite,Cold pinned VC10 RTM /GL complete primary-TU contribution and all six linked fields with zero differences.
+0x00460B80,AnmDrawLeaf::WorldFogSprite,585,exact,100.00,anm-world-fog-sprite,"compare-linked-function.py --unit anm-world-fog-sprite: complete 585 B, zero differences."
+0x00460DD0,AnmDrawLeaf::WorldMatrixSprite,1429,exact,100.00,anm-world-matrix-sprite,"compare-linked-function.py --unit anm-world-matrix-sprite: complete 1429 B, zero differences."
 0x00461370,th128::Zc10BuildRibbonU,248,exact,100.00,zc10-build-ribbon-u,Exact VC10 LTCG match via ZeroCallMedium10Probe@56
 0x00461470,th128::Zc10BuildRibbonV,248,exact,100.00,zc10-build-ribbon-v,Exact VC10 LTCG match via ZeroCallMedium10Probe@56
 0x00461570,AnmVm::FillVertexColors,34,exact,100.00,tw1-fill-vertex-colors,linked-pe-exact
@@ -1695,16 +1703,21 @@ address,name,size,status,match_percent,unit,evidence
 0x00461760,AdcwAnmManager::DrawTriangleStrip2D,335,exact,100.00,adcw_draw_triangle_strip_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_strip_2d.json
 0x004618B0,AdcwAnmManager::DrawTriangleFan2D,335,exact,100.00,adcw_draw_triangle_fan_2d,build/match-linked/AnmDrawChainWave/adcw_draw_triangle_fan_2d.json
 0x00461A00,AnmDrawLeaf::TriangleFan,242,exact,100.00,anm-renderer-draw-vm-vertices,Cold pinned VC10 RTM /GL complete 242-byte primary-TU contribution and all ten linked fields with zero differences.
+0x00461B00,AnmVm::Draw,1392,exact,100.00,anm-draw-dispatch,"compare-linked-function.py --unit anm-draw-dispatch: complete 1392 B, zero differences."
 0x00462070,BuildAnmVmViewCorners,104,exact,100.00,anm-vm-view-corners-dispatch,Cold VC10 RTM /GL complete primary PDB contribution and all eight linked fields including the four dispatch table entries; zero differences.
+0x004620E0,AnmDrawLeaf::Rectangle,533,exact,100.00,anm-rectangle-solid,"compare-linked-function.py --unit anm-rectangle-solid: complete 533 B, zero differences."
 0x00462300,th128::AnmDrawStrip::CentredRectangle,500,exact,100.00,anm-draw-strip-centred,linked-pe cold replay exact match (500B)
 0x00462500,th128::AnmDrawStrip::CornerRectangle,422,exact,100.00,anm-draw-strip-corner,linked-pe cold replay exact match (422B)
+0x004626B0,AnmDrawLeaf::GradientRectangle,535,exact,100.00,anm-rectangle-gradient,"compare-linked-function.py --unit anm-rectangle-gradient: complete 535 B, zero differences."
+0x004628D0,AnmDrawLeaf::OutlinedRectangle,139,exact,100.00,anm-rectangle-outlined,"compare-linked-function.py --unit anm-rectangle-outlined: complete 139 B, zero differences."
+0x00462960,AnmDrawLeaf::OutlinedGradientRectangle,160,exact,100.00,anm-rectangle-gradient-outlined,"compare-linked-function.py --unit anm-rectangle-gradient-outlined: complete 160 B, zero differences."
 0x00462A00,AnmManager::DrawFilledCircle,396,exact,100.00,anm-draw-filled-circle,build/probe-ltcg/AnmWave3
 0x00462D60,th128::Aw3AnmManager::DrawCircleOutline,368,exact,100.00,anm-draw-circle-outline,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x004630A0,th128::Aw3Vertex::SetPolar,32,exact,100.00,aw3-vertex-set-polar,linked-pe cold replay exact match (32B)
 0x004630C0,th128::TinyField4630C0::Get,7,exact,100.00,tiny-field-get-4630c0,Cold VC10 RTM /GL linked-PE comparison; complete 7B primary contribution replayed with zero differences
 0x004630D0,th128::TinyFloat4630D0::Get,4,exact,100.00,tiny-float-get-4630d0,Cold VC10 RTM /GL linked-PE comparison; complete 4B primary contribution replayed with zero differences
 0x004630E0,th128::TinyFloat4630E0::Get,4,exact,100.00,tiny-float-get-4630e0,Cold VC10 RTM /GL linked-PE comparison; complete 4B primary contribution replayed with zero differences
-0x004630F0,GetAnmVmDrawPosition,108,exact,100.00,anm-draw-position,Cold pinned VC10 RTM /GL /Ob1 /Oy-; complete 108B public primary-TU PDB contribution in the genuine AnmDraw family; exhaustive empty linkage set and zero byte differences. Evidence: .analysis/anm-position-value/canonical-results.json.
+0x004630F0,AnmVm::GetDrawPosition,108,exact,100.00,anm-draw-position,Cold pinned VC10 RTM /GL /Ob1 /Oy-; complete 108B public primary-TU PDB contribution in the genuine AnmDraw family; exhaustive empty linkage set and zero byte differences. Evidence: .analysis/anm-position-value/canonical-results.json.
 0x004631A0,AnmVm::StartEffect10,764,exact,100.00,anm-vm-effect10-start,Cold VC10 RTM /GL whole primary-TU contribution and all 46 linked fields with zero differences in the live interpreter registration context.
 0x004634A0,UpdateAnmVmEffect10,561,exact,100.00,anm-vm-effect10-update,Cold VC10 RTM /GL replay of the complete 561-byte frame callback and all three linked fields with zero differences.
 0x004636E0,DrawAnmVmEffect10,27,exact,100.00,anm-vm-effect10-draw,Cold VC10 RTM /GL complete 27B primary-TU contribution and two linked fields with zero differences in the live interpreter registration link.

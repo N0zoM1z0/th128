@@ -1934,7 +1934,7 @@ th128::Aw3Vertex::SetPolar,0x004630A0,function
 th128::TinyField4630C0::Get,0x004630C0,function
 th128::TinyFloat4630D0::Get,0x004630D0,function
 th128::TinyFloat4630E0::Get,0x004630E0,function
-GetAnmVmDrawPosition,0x004630F0,function
+AnmVm::GetDrawPosition,0x004630F0,function
 AnmVm::StartEffect10,0x004631A0,function
 UpdateAnmVmEffect10,0x004634A0,function
 DrawAnmVmEffect10,0x004636E0,function

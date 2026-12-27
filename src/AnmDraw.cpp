@@ -2,10 +2,10 @@
 #include "AnmManager.hpp"
 #include "AnmResource.hpp"
 #include "AnmInterp.hpp"
-#include "AnmSpriteRounding.hpp"
 #include "AnmVmView.hpp"
 #include "AnmViewport.hpp"
 #include "Supervisor.hpp"
+#include "AnmWave3.hpp"
 
 #include <d3d9.h>
 
@@ -15,16 +15,17 @@ namespace AnmDrawLeaf
 {
     int __stdcall ProjectedSprite(AnmVm *, AnmManager *);          // 0x00460240
     int __stdcall WorldMatrixBatchSprite(AnmVm *, AnmManager *);   // 0x00460B50
-    int __stdcall FogSprite(AnmVm *, AnmManager *);                // 0x00460270
-    int __stdcall WorldFogSprite(AnmVm *, AnmManager *);           // 0x00460B80
+    int __stdcall ProjectedFogSprite(AnmManager *, AnmVm *);       // 0x00460270
+    int __stdcall WorldFogSprite(AnmManager *, AnmVm *);           // 0x00460B80
     int __stdcall WorldMatrixSprite(AnmVm *, AnmManager *);        // 0x00460DD0
     int __stdcall TriangleStrip(AnmManager *, AnmVm *, const void *, int); // 0x004615A0
-    int __stdcall TriangleFan(AnmVm *, AnmManager *, const void *, int);   // 0x00461A00
-    void __stdcall Circle(AnmManager *, float, float, float, float, int, unsigned int, unsigned int); // 0x00462A00
-    void __stdcall Line(AnmManager *, float, float, float, float, int, unsigned int); // 0x00462D60
+    int __stdcall TriangleFan(AnmManager *, AnmVm *, const void *, int);   // 0x00461A00
 }
 
 AnmVmEffect10Vertex g_AnmSpriteVertices[4];
+
+// 0x004A5B5C, referenced only by the edge rounding in SubmitSprite.
+extern const float kAnmSpriteHalfPixel = 0.5f;
 
 namespace
 {
@@ -71,19 +72,9 @@ namespace
         } channels;
     };
 
-    struct DrawVector : ZunVec3
+    inline AnmDrawVector AddDrawVectors(const ZunVec3 &left, const ZunVec3 &right)
     {
-        DrawVector(float xx, float yy, float zz)
-        {
-            x = xx;
-            y = yy;
-            z = zz;
-        }
-    };
-
-    inline DrawVector AddDrawVectors(const ZunVec3 &left, const ZunVec3 &right)
-    {
-        return DrawVector(left.x + right.x, left.y + right.y, left.z + right.z);
+        return AnmDrawVector(left.x + right.x, left.y + right.y, left.z + right.z);
     }
 }
 
@@ -98,7 +89,7 @@ void __stdcall AnmDrawLeaf::ResetBuffers()
     buffers->primitiveStart = buffers->primitiveVertices;
 }
 
-void __stdcall AnmDrawLeaf::ApplyState(AnmVm *vm, AnmManager *manager)
+void __stdcall AnmDrawLeaf::ApplyState(AnmManager *manager, AnmVm *vm)
 {
     AnmSpriteState *state = reinterpret_cast<AnmSpriteState *>(manager);
     if (state->blendMode != ((vm->flags >> 5) & 7U))
@@ -193,15 +184,32 @@ int __stdcall AnmDrawLeaf::SubmitSprite(AnmManager *manager, AnmVm *vm, unsigned
 
     if ((flags & 1U) != 0)
     {
-        const unsigned int roundingMode = _control87(0, 0);
-        const float left = SnapAnmSpriteEdge(g_AnmSpriteVertices[0].x, roundingMode);
-        const float right = SnapAnmSpriteEdge(g_AnmSpriteVertices[1].x, roundingMode);
-        const float top = SnapAnmSpriteEdge(g_AnmSpriteVertices[0].y, roundingMode);
-        const float bottom = SnapAnmSpriteEdge(g_AnmSpriteVertices[2].y, roundingMode);
-        g_AnmSpriteVertices[2].y = g_AnmSpriteVertices[3].y = bottom;
-        g_AnmSpriteVertices[0].y = g_AnmSpriteVertices[1].y = top;
-        g_AnmSpriteVertices[1].x = g_AnmSpriteVertices[3].x = right;
-        g_AnmSpriteVertices[0].x = g_AnmSpriteVertices[2].x = left;
+        // Original x87 block, 0x0045E9C3..0x0045EA2A: VC10 has no FRNDINT
+        // intrinsic, and all four edges stay on the x87 stack until the
+        // stores. Offsets are vertex * 28 + {x: 0, y: 4}.
+        __asm
+        {
+            fld dword ptr g_AnmSpriteVertices[0]
+            frndint
+            fsub kAnmSpriteHalfPixel
+            fld dword ptr g_AnmSpriteVertices[28]
+            frndint
+            fsub kAnmSpriteHalfPixel
+            fld dword ptr g_AnmSpriteVertices[4]
+            frndint
+            fsub kAnmSpriteHalfPixel
+            fld dword ptr g_AnmSpriteVertices[60]
+            frndint
+            fsub kAnmSpriteHalfPixel
+            fst dword ptr g_AnmSpriteVertices[60]
+            fstp dword ptr g_AnmSpriteVertices[88]
+            fst dword ptr g_AnmSpriteVertices[4]
+            fstp dword ptr g_AnmSpriteVertices[32]
+            fst dword ptr g_AnmSpriteVertices[28]
+            fstp dword ptr g_AnmSpriteVertices[84]
+            fst dword ptr g_AnmSpriteVertices[0]
+            fstp dword ptr g_AnmSpriteVertices[56]
+        }
     }
 
     vm->drawVertices[0] = *reinterpret_cast<const ZunVec3 *>(&g_AnmSpriteVertices[0].x);
@@ -209,28 +217,23 @@ int __stdcall AnmDrawLeaf::SubmitSprite(AnmManager *manager, AnmVm *vm, unsigned
     vm->drawVertices[2] = *reinterpret_cast<const ZunVec3 *>(&g_AnmSpriteVertices[2].x);
     vm->drawVertices[3] = *reinterpret_cast<const ZunVec3 *>(&g_AnmSpriteVertices[3].x);
 
-    const float (*rect)[4] = vm->textureRect;
-    g_AnmSpriteVertices[0].u = rect[0][0] + vm->textureScrollX;
-    g_AnmSpriteVertices[0].v = rect[0][1] + vm->textureScrollY;
-    g_AnmSpriteVertices[1].u = (rect[0][2] - rect[0][0]) * vm->unknown058 +
-        (rect[0][0] + vm->textureScrollX);
-    g_AnmSpriteVertices[1].v = rect[0][3] + vm->textureScrollY;
-    g_AnmSpriteVertices[2].u = vm->textureScrollX + rect[1][0];
-    g_AnmSpriteVertices[2].v = (rect[1][1] - rect[0][1]) * vm->unknown05C +
-        (rect[0][1] + vm->textureScrollY);
-    g_AnmSpriteVertices[3].u = (rect[1][2] - rect[1][0]) * vm->unknown058 +
-        (vm->textureScrollX + rect[1][0]);
-    g_AnmSpriteVertices[3].v = (rect[1][3] - rect[0][3]) * vm->unknown05C +
-        (rect[0][3] + vm->textureScrollY);
+    g_AnmSpriteVertices[0].u = vm->textureRect[0][0] + vm->textureScrollX;
+    g_AnmSpriteVertices[0].v = vm->textureRect[0][1] + vm->textureScrollY;
+    g_AnmSpriteVertices[1].u = vm->textureRect[0][0] + vm->textureScrollX + (vm->textureRect[0][2] - vm->textureRect[0][0]) * vm->unknown058;
+    g_AnmSpriteVertices[1].v = vm->textureRect[0][3] + vm->textureScrollY;
+    g_AnmSpriteVertices[2].u = vm->textureRect[1][0] + vm->textureScrollX;
+    g_AnmSpriteVertices[2].v = vm->textureRect[0][1] + vm->textureScrollY + (vm->textureRect[1][1] - vm->textureRect[0][1]) * vm->unknown05C;
+    g_AnmSpriteVertices[3].u = vm->textureRect[1][0] + vm->textureScrollX + (vm->textureRect[1][2] - vm->textureRect[1][0]) * vm->unknown058;
+    g_AnmSpriteVertices[3].v = vm->textureRect[0][3] + vm->textureScrollY + (vm->textureRect[1][3] - vm->textureRect[0][3]) * vm->unknown05C;
 
-    float maxX = g_AnmSpriteVertices[1].x < g_AnmSpriteVertices[0].x
+    float maxX = g_AnmSpriteVertices[0].x > g_AnmSpriteVertices[1].x
         ? g_AnmSpriteVertices[0].x : g_AnmSpriteVertices[1].x;
-    if (maxX < g_AnmSpriteVertices[2].x) maxX = g_AnmSpriteVertices[2].x;
-    if (maxX < g_AnmSpriteVertices[3].x) maxX = g_AnmSpriteVertices[3].x;
-    float maxY = g_AnmSpriteVertices[1].y < g_AnmSpriteVertices[0].y
+    if (g_AnmSpriteVertices[2].x > maxX) maxX = g_AnmSpriteVertices[2].x;
+    if (g_AnmSpriteVertices[3].x > maxX) maxX = g_AnmSpriteVertices[3].x;
+    float maxY = g_AnmSpriteVertices[0].y > g_AnmSpriteVertices[1].y
         ? g_AnmSpriteVertices[0].y : g_AnmSpriteVertices[1].y;
-    if (maxY < g_AnmSpriteVertices[2].y) maxY = g_AnmSpriteVertices[2].y;
-    if (maxY < g_AnmSpriteVertices[3].y) maxY = g_AnmSpriteVertices[3].y;
+    if (g_AnmSpriteVertices[2].y > maxY) maxY = g_AnmSpriteVertices[2].y;
+    if (g_AnmSpriteVertices[3].y > maxY) maxY = g_AnmSpriteVertices[3].y;
     float minX = g_AnmSpriteVertices[0].x < g_AnmSpriteVertices[1].x
         ? g_AnmSpriteVertices[0].x : g_AnmSpriteVertices[1].x;
     if (g_AnmSpriteVertices[2].x < minX) minX = g_AnmSpriteVertices[2].x;
@@ -242,8 +245,8 @@ int __stdcall AnmDrawLeaf::SubmitSprite(AnmManager *manager, AnmVm *vm, unsigned
 
     const D3DVIEWPORT9 *viewport = &g_AnmSpriteViewport->viewport;
     if (maxX < viewport->X || maxY < viewport->Y ||
-        (viewport->X + viewport->Width) < minX ||
-        (viewport->Y + viewport->Height) < minY)
+        minX > viewport->X + viewport->Width ||
+        minY > viewport->Y + viewport->Height)
         return 0;
 
     AnmSpriteState *state = reinterpret_cast<AnmSpriteState *>(manager);
@@ -264,7 +267,7 @@ int __stdcall AnmDrawLeaf::SubmitSprite(AnmManager *manager, AnmVm *vm, unsigned
     {
         const unsigned int colorMode = (vm->flags >> 16) & 3U;
         AnmSpriteColor primary, secondary;
-        switch (colorMode)
+        switch ((vm->flags >> 16) & 3U)
         {
         case 0:
         case 1:
@@ -311,7 +314,7 @@ int __stdcall AnmDrawLeaf::SubmitSprite(AnmManager *manager, AnmVm *vm, unsigned
             break;
         }
     }
-    ApplyState(vm, manager);
+    ApplyState(manager, vm);
     AppendSprite(manager, g_AnmSpriteVertices);
     return 0;
 }
@@ -349,33 +352,44 @@ int __stdcall AnmDrawLeaf::Rectangle(AnmManager *manager,
 {
     AnmDrawBuffers *buffers = reinterpret_cast<AnmDrawBuffers *>(manager);
     AnmPrimitiveVertex *vertices = buffers->primitiveCursor;
-    float cosine = 1.0f;
-    float sine = 0.0f;
+    float sine, cosine;
     if (angle != 0.0f)
     {
-        cosine = (float)cos((double)angle);
-        sine = (float)sin((double)angle);
+        // Original x87 sequence, 0x0046210C and its copy in the gradient form.
+        const float radians = angle;
+        __asm
+        {
+            fld radians
+            fsincos
+            fstp cosine
+            fstp sine
+        }
+    }
+    else
+    {
+        sine = 0.0f;
+        cosine = 1.0f;
     }
     width = (float)(width * 0.5);
     height = (float)(height * 0.5);
-    vertices[0].x = (width * cosine - height * sine) + x;
-    vertices[0].y = (width * sine + height * cosine) + y;
+    vertices[0].x = (cosine * width - sine * height) + x;
+    vertices[0].y = (sine * width + cosine * height) + y;
     vertices[0].z = 0.0f;
-    vertices[1].x = x - (width * cosine + height * sine);
-    vertices[1].y = (height * cosine - width * sine) + y;
+    vertices[1].x = x - (cosine * width + sine * height);
+    vertices[1].y = (cosine * height - sine * width) + y;
     vertices[1].z = 0.0f;
-    vertices[2].x = (width * cosine + height * sine) + x;
-    vertices[2].y = (width * sine - height * cosine) + y;
+    vertices[2].x = (cosine * width + sine * height) + x;
+    vertices[2].y = (sine * width - cosine * height) + y;
     vertices[2].z = 0.0f;
-    vertices[3].x = (height * sine - width * cosine) + x;
-    vertices[3].y = y - (width * sine + height * cosine);
+    vertices[3].x = (sine * height - cosine * width) + x;
+    vertices[3].y = y - (sine * width + cosine * height);
     vertices[3].z = 0.0f;
     vertices[3].color = color;
     vertices[2].color = color;
     vertices[1].color = color;
     vertices[0].color = color;
-    vertices[3].reciprocalW = vertices[2].reciprocalW =
-        vertices[1].reciprocalW = vertices[0].reciprocalW = 1.0f;
+    vertices[0].reciprocalW = vertices[1].reciprocalW =
+        vertices[2].reciprocalW = vertices[3].reciprocalW = 1.0f;
 
     g_AnmManager->FlushSpriteBatch();
     g_Supervisor.d3dDevice->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
@@ -405,33 +419,44 @@ int __stdcall AnmDrawLeaf::GradientRectangle(AnmManager *manager,
 {
     AnmDrawBuffers *buffers = reinterpret_cast<AnmDrawBuffers *>(manager);
     AnmPrimitiveVertex *vertices = buffers->primitiveCursor;
-    float cosine = 1.0f;
-    float sine = 0.0f;
+    float sine, cosine;
     if (angle != 0.0f)
     {
-        cosine = (float)cos((double)angle);
-        sine = (float)sin((double)angle);
+        // Original x87 sequence, 0x0046210C and its copy in the gradient form.
+        const float radians = angle;
+        __asm
+        {
+            fld radians
+            fsincos
+            fstp cosine
+            fstp sine
+        }
+    }
+    else
+    {
+        sine = 0.0f;
+        cosine = 1.0f;
     }
     width = (float)(width * 0.5);
     height = (float)(height * 0.5);
-    vertices[0].x = (width * cosine - height * sine) + x;
-    vertices[0].y = (width * sine + height * cosine) + y;
+    vertices[0].x = (cosine * width - sine * height) + x;
+    vertices[0].y = (sine * width + cosine * height) + y;
     vertices[0].z = 0.0f;
-    vertices[1].x = x - (width * cosine + height * sine);
-    vertices[1].y = (height * cosine - width * sine) + y;
+    vertices[1].x = x - (cosine * width + sine * height);
+    vertices[1].y = (cosine * height - sine * width) + y;
     vertices[1].z = 0.0f;
-    vertices[2].x = (width * cosine + height * sine) + x;
-    vertices[2].y = (width * sine - height * cosine) + y;
+    vertices[2].x = (cosine * width + sine * height) + x;
+    vertices[2].y = (sine * width - cosine * height) + y;
     vertices[2].z = 0.0f;
-    vertices[3].x = (height * sine - width * cosine) + x;
-    vertices[3].y = y - (width * sine + height * cosine);
+    vertices[3].x = (sine * height - cosine * width) + x;
+    vertices[3].y = y - (sine * width + cosine * height);
     vertices[3].z = 0.0f;
     vertices[2].color = leftColor;
     vertices[0].color = leftColor;
     vertices[3].color = rightColor;
     vertices[1].color = rightColor;
-    vertices[3].reciprocalW = vertices[2].reciprocalW =
-        vertices[1].reciprocalW = vertices[0].reciprocalW = 1.0f;
+    vertices[0].reciprocalW = vertices[1].reciprocalW =
+        vertices[2].reciprocalW = vertices[3].reciprocalW = 1.0f;
 
     g_AnmManager->FlushSpriteBatch();
     g_Supervisor.d3dDevice->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
@@ -476,10 +501,12 @@ int __stdcall AnmDrawLeaf::OutlinedGradientRectangle(AnmManager *manager,
     return 0;
 }
 
-ZunVec3 __stdcall GetAnmVmDrawPosition(const AnmVm *vm)
+AnmDrawVector AnmVm::GetDrawPosition() const
 {
-    return AddDrawVectors(AddDrawVectors(vm->secondaryPosition, vm->position),
-        vm->alternatePosition);
+    AnmDrawVector result;
+    result = AddDrawVectors(AddDrawVectors(secondaryPosition, position),
+        alternatePosition);
+    return result;
 }
 
 long AnmFogState::Enable()
@@ -506,49 +533,59 @@ long AnmFogState::Disable()
 
 int AnmVm::Draw(AnmManager *manager)
 {
-    AnmVm *vm = this;
-    if ((vm->flags & 1U) == 0 || (vm->flags & 2U) == 0 ||
-        (vm->flags & 0x20000000U) != 0)
+    if ((flags & 1U) == 0)
+        return -1;
+    if ((flags & 2U) == 0)
+        return -1;
+    if ((flags & 0x20000000U) != 0)
         return -1;
 
-    switch ((vm->flags >> 24) & 0x1FU)
+    switch ((flags >> 24) & 0x1FU)
     {
     case 0:
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
-        return AnmDrawLeaf::PixelAlignedSprite(vm, manager);
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
+        return AnmDrawLeaf::PixelAlignedSprite(this, manager);
     case 1:
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
-        return AnmDrawLeaf::RotatedSprite(vm, manager);
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
+        return AnmDrawLeaf::RotatedSprite(this, manager);
     case 4:
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
-        return AnmDrawLeaf::ProjectedSprite(vm, manager);
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
+        return AnmDrawLeaf::ProjectedSprite(this, manager);
     case 5:
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
-        return AnmDrawLeaf::WorldMatrixBatchSprite(vm, manager);
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
+        return AnmDrawLeaf::WorldMatrixBatchSprite(this, manager);
     case 6:
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
-        return AnmDrawLeaf::FogSprite(vm, manager);
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
+        return AnmDrawLeaf::ProjectedFogSprite(manager, this);
     case 7:
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
-        return AnmDrawLeaf::WorldFogSprite(vm, manager);
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
+        return AnmDrawLeaf::WorldFogSprite(manager, this);
     case 8:
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
-        return AnmDrawLeaf::WorldMatrixSprite(vm, manager);
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
+        return AnmDrawLeaf::WorldMatrixSprite(this, manager);
     case 18:
     {
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
         AnmFogState *fog = reinterpret_cast<AnmFogState *>(
             reinterpret_cast<unsigned char *>(&g_Supervisor) + 8);
         fog->Enable();
-        AnmDrawLeaf::WorldMatrixSprite(vm, manager);
+        AnmDrawLeaf::WorldMatrixSprite(this, manager);
         fog->Disable();
         return 0;
     }
@@ -556,53 +593,53 @@ int AnmVm::Draw(AnmManager *manager)
     case 12:
     case 13:
     case 14:
-        return AnmDrawLeaf::TriangleStrip(manager, vm, vm->extraData,
-            vm->integerVariables[0] * 2);
+        return AnmDrawLeaf::TriangleStrip(manager, this, extraData,
+            integerVariables[0] * 2);
     case 11:
-        return AnmDrawLeaf::TriangleFan(vm, manager, vm->extraData,
-            vm->integerVariables[0] * 2);
+        return AnmDrawLeaf::TriangleFan(manager, this, extraData,
+            integerVariables[0] * 2);
     case 2:
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
-        return AnmDrawLeaf::UnrotatedSprite(manager, vm);
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
+        return AnmDrawLeaf::UnrotatedSprite(manager, this);
     case 3:
-        if ((vm->color & 0xFF000000U) == 0 &&
-            (vm->secondaryColor & 0xFF000000U) == 0) return -1;
-        return AnmDrawLeaf::AlternateRotatedSprite(vm, manager);
+        if (reinterpret_cast<const AnmSpriteColor &>(color).channels.alpha == 0 &&
+            reinterpret_cast<const AnmSpriteColor &>(secondaryColor).channels.alpha == 0)
+            return -1;
+        return AnmDrawLeaf::AlternateRotatedSprite(this, manager);
     case 15:
     case 19:
     case 20:
     case 21:
     {
-        float angle = vm->unknown02C;
-        float width = vm->uvScrollX * vm->scaleX;
-        float height = vm->uvScrollY * vm->scaleY;
-        ZunVec3 center = GetAnmVmDrawPosition(vm);
-        AnmVm *parent = vm->parentVm;
-        if (parent != 0 && (vm->stateFlags & 0x100U) == 0)
+        float angle = unknown02C;
+        float width = uvScrollX * scaleX;
+        float height = uvScrollY * scaleY;
+        AnmDrawVector center = GetDrawPosition();
+        if (parentVm != 0 && (stateFlags & 0x100U) == 0)
         {
-            ZunVec3 parentPosition = GetAnmVmDrawPosition(parent);
-            center.x = parentPosition.x + center.x;
-            center.y = parentPosition.y + center.y;
-            parent = vm->parentVm;
-            width = parent->scaleX * width;
-            height = parent->scaleY * height;
-            angle = parent->unknown02C + angle;
+            AnmDrawVector parentPosition = parentVm->GetDrawPosition();
+            center.x = center.x + parentPosition.x;
+            center.y = center.y + parentPosition.y;
+            width = parentVm->scaleX * width;
+            height = parentVm->scaleY * height;
+            angle = parentVm->unknown02C + angle;
         }
-        AnmDrawLeaf::ApplyState(vm, manager);
-        switch ((vm->flags >> 24) & 0x1FU)
+        AnmDrawLeaf::ApplyState(manager, this);
+        switch ((flags >> 24) & 0x1FU)
         {
         case 15:
-            AnmDrawLeaf::Rectangle(manager, center.x, center.y, width, height, angle, vm->color);
+            AnmDrawLeaf::Rectangle(manager, center.x, center.y, width, height, angle, color);
             break;
         case 19:
-            AnmDrawLeaf::GradientRectangle(manager, center.x, center.y, width, height, angle, vm->color, vm->secondaryColor);
+            AnmDrawLeaf::GradientRectangle(manager, center.x, center.y, width, height, angle, color, secondaryColor);
             break;
         case 20:
-            AnmDrawLeaf::OutlinedRectangle(manager, center.x, center.y, width, height, angle, vm->color);
+            AnmDrawLeaf::OutlinedRectangle(manager, center.x, center.y, width, height, angle, color);
             break;
         case 21:
-            AnmDrawLeaf::OutlinedGradientRectangle(manager, center.x, center.y, width, height, angle, vm->color, vm->secondaryColor);
+            AnmDrawLeaf::OutlinedGradientRectangle(manager, center.x, center.y, width, height, angle, color, secondaryColor);
             break;
         }
         return 0;
@@ -610,29 +647,27 @@ int AnmVm::Draw(AnmManager *manager)
     case 16:
     case 17:
     {
-        float angle = vm->unknown02C;
-        float radius = vm->uvScrollX * vm->scaleX;
-        ZunVec3 center = GetAnmVmDrawPosition(vm);
-        AnmVm *parent = vm->parentVm;
-        if (parent != 0 && (vm->stateFlags & 0x100U) == 0)
+        float angle = unknown02C;
+        float radius = uvScrollX * scaleX;
+        AnmDrawVector center = GetDrawPosition();
+        if (parentVm != 0 && (stateFlags & 0x100U) == 0)
         {
-            ZunVec3 parentPosition = GetAnmVmDrawPosition(parent);
-            center.x = parentPosition.x + center.x;
-            center.y = parentPosition.y + center.y;
-            parent = vm->parentVm;
-            radius = parent->scaleX * radius;
-            angle = parent->unknown02C + angle;
+            AnmDrawVector parentPosition = parentVm->GetDrawPosition();
+            center.x = center.x + parentPosition.x;
+            center.y = center.y + parentPosition.y;
+            radius = parentVm->scaleX * radius;
+            angle = parentVm->unknown02C + angle;
         }
-        AnmDrawLeaf::ApplyState(vm, manager);
-        switch ((vm->flags >> 24) & 0x1FU)
+        AnmDrawLeaf::ApplyState(manager, this);
+        switch ((flags >> 24) & 0x1FU)
         {
         case 17:
-            AnmDrawLeaf::Line(manager, center.x, center.y, radius, angle,
-                vm->integerVariables[0], vm->color);
+            reinterpret_cast<th128::Aw3AnmManager *>(manager)->DrawCircleOutline(center.x, center.y, radius, angle,
+                integerVariables[0], color);
             break;
         case 16:
-            AnmDrawLeaf::Circle(manager, center.x, center.y, radius, angle,
-                vm->integerVariables[0], vm->color, vm->secondaryColor);
+            reinterpret_cast<th128::Aw3AnmManager *>(manager)->DrawFilledCircle(center.x, center.y, radius, angle,
+                integerVariables[0], color, secondaryColor);
             break;
         }
         return 0;

@@ -8,13 +8,13 @@ extern ZunVec3 g_AnmProjectedFogColor; // 0x004D3170, B/G/R as floats
 extern ZunVec3 g_AnmWorldFogEye;       // 0x004D306C
 
 extern "C" {
-__declspec(dllimport) float *__stdcall D3DXVec3TransformCoord(
+__declspec(dllimport) float *__stdcall D3DXVec3Transform(
     float *out, const float *point, const D3DMATRIX *matrix);
 }
 
 namespace AnmDrawLeaf {
 int __stdcall BuildWorldSpriteMatrix(AnmVm *vm, AnmManager *manager);
-int __stdcall WorldFogSprite(AnmVm *vm, AnmManager *manager);
+int __stdcall WorldFogSprite(AnmManager *manager, AnmVm *vm);
 
 namespace {
 struct WorldFogCamera {
@@ -40,7 +40,7 @@ struct WorldFogCorner {
 }
 
 // 0x00460B80: the world-matrix quad with per-corner distance fog.
-int __stdcall WorldFogSprite(AnmVm *vm, AnmManager *manager)
+int __stdcall WorldFogSprite(AnmManager *manager, AnmVm *vm)
 {
     BuildWorldSpriteMatrix(vm, manager);
     const WorldFogCamera *const camera =
@@ -48,33 +48,32 @@ int __stdcall WorldFogSprite(AnmVm *vm, AnmManager *manager)
     const float range = camera->fogStart - camera->fogEnd;
     const unsigned int color = ((vm->flags >> 16) & 3) != 0 ? vm->secondaryColor : vm->color;
 
-    const WorldFogQuadVertex *const quad =
-        reinterpret_cast<const WorldFogManager *>(manager)->quad;
-    const D3DMATRIX *const matrix = reinterpret_cast<const D3DMATRIX *>(manager->vmWorldMatrix);
     WorldFogCorner corners[4];
     for (int i = 0; i < 4; ++i) {
-        D3DXVec3TransformCoord(&corners[i].x, quad[i].position, matrix);
-        const float x = corners[i].x - g_AnmWorldFogEye.x;
-        const float y = corners[i].y - g_AnmWorldFogEye.y;
-        const float z = corners[i].z - g_AnmWorldFogEye.z;
-        const float distance = sqrtf(x * x + y * y + z * z);
-        unsigned char *const out =
-            reinterpret_cast<unsigned char *>(&g_AnmSpriteVertices[i].color);
-        if (!(distance <= g_AnmProjectedFogStart)) {
+        D3DXVec3Transform(&corners[i].x,
+            reinterpret_cast<const WorldFogManager *>(manager)->quad[i].position,
+            reinterpret_cast<const D3DMATRIX *>(manager->vmWorldMatrix));
+        const ZunVec3 delta = {corners[i].x - g_AnmWorldFogEye.x,
+            corners[i].y - g_AnmWorldFogEye.y, corners[i].z - g_AnmWorldFogEye.z};
+        const float distance = sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+        if (g_AnmProjectedFogStart < distance) {
             const float fade = (g_AnmProjectedFogStart - distance) / range;
             const unsigned char *const channel = reinterpret_cast<const unsigned char *>(&color);
-            if (!(fade < 1.0f)) {
+            if (fade >= 1.0f) {
                 g_AnmSpriteVertices[i].color =
                     reinterpret_cast<const WorldFogCamera *>(g_AnmSpriteViewport)->fogColor;
-                out[3] = channel[3];
+                reinterpret_cast<unsigned char *>(&g_AnmSpriteVertices[i].color)[3] = channel[3];
             } else {
-                out[0] = (unsigned char)(channel[0] -
+                reinterpret_cast<unsigned char *>(&g_AnmSpriteVertices[i].color)[0] =
+                    (unsigned char)(channel[0] -
                     (int)((channel[0] - g_AnmProjectedFogColor.x) * fade));
-                out[1] = (unsigned char)(channel[1] -
+                reinterpret_cast<unsigned char *>(&g_AnmSpriteVertices[i].color)[1] =
+                    (unsigned char)(channel[1] -
                     (int)((channel[1] - g_AnmProjectedFogColor.y) * fade));
-                out[2] = (unsigned char)(channel[2] -
+                reinterpret_cast<unsigned char *>(&g_AnmSpriteVertices[i].color)[2] =
+                    (unsigned char)(channel[2] -
                     (int)((channel[2] - g_AnmProjectedFogColor.z) * fade));
-                out[3] = channel[3];
+                reinterpret_cast<unsigned char *>(&g_AnmSpriteVertices[i].color)[3] = channel[3];
             }
         } else {
             g_AnmSpriteVertices[i].color = color;

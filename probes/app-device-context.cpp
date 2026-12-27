@@ -4,7 +4,7 @@
 
 extern "C" int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int);
 namespace AnmDrawLeaf {
-int __stdcall TriangleFan(AnmVm *, AnmManager *, const void *, int);
+int __stdcall TriangleFan(AnmManager *, AnmVm *, const void *, int);
 }
 
 // Non-runnable link context: WinMain owns device setup; the real triangle fan
@@ -13,6 +13,6 @@ extern "C" int __stdcall AppDeviceProbe(HINSTANCE instance, AnmVm *vm, AnmManage
                                          const void *vertices, int vertexCount)
 {
     if (vm != 0)
-        return AnmDrawLeaf::TriangleFan(vm, manager, vertices, vertexCount);
+        return AnmDrawLeaf::TriangleFan(manager, vm, vertices, vertexCount);
     return WinMain(instance, 0, 0, SW_SHOWDEFAULT);
 }

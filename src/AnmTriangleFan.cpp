@@ -15,7 +15,7 @@ struct FanRenderState
 };
 }
 
-int __stdcall TriangleFan(AnmVm *vm, AnmManager *manager, const void *vertices, int vertexCount)
+int __stdcall TriangleFan(AnmManager *manager, AnmVm *vm, const void *vertices, int vertexCount)
 {
     if (manager->spriteBatchCount != 0)
         manager->FlushSpriteBatch();
@@ -25,7 +25,7 @@ int __stdcall TriangleFan(AnmVm *vm, AnmManager *manager, const void *vertices, 
         g_Supervisor.d3dDevice->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
         state->vertexFormatMode = 3;
     }
-    ApplyState(vm, manager);
+    ApplyState(manager, vm);
     void **slot = vm->anmFileEntry->texture;
     if (state->textureSlot != slot)
     {

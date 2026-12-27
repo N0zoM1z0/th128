@@ -38,7 +38,7 @@ int __stdcall TriangleStrip(AnmManager *manager, AnmVm *vm, const void *vertices
         g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
         state->vertexFormatMode = 3;
     }
-    ApplyState(vm, manager);
+    ApplyState(manager, vm);
     if (g_AnmManager->spriteStageMode != 1)
     {
         g_Supervisor.d3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);

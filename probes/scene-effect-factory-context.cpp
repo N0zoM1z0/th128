@@ -17,7 +17,7 @@ extern "C" unsigned int __stdcall SceneEffectEmissionGraphicsProbe(void *context
     unsigned int result = th128::g_SceneEffectDefinition.Create(context).id;
     result += th128::SceneEffectEmissionCallback(vm);
     result += th128::SceneEffectEmissionDrawCallback(vm);
-    AnmDrawLeaf::ApplyState(vm, manager);
+    AnmDrawLeaf::ApplyState(manager, vm);
     result += reinterpret_cast<th128::Aw3AnmManager *>(manager)->DrawFilledCircle(
         geometry[0], geometry[1], geometry[2], geometry[3], segments, colors[0], colors[1]);
     return result;

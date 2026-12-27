@@ -211,6 +211,7 @@ AnmViewportTan
 AnmVm::AnmVm
 AnmVm::Draw
 AnmVm::FillVertexColors
+AnmVm::GetDrawPosition
 AnmVm::RegisterUiVmAtHead
 AnmVm::RegisterUiVmAtTail
 AnmVm::RegisterWorldVmAtHead
@@ -915,7 +916,6 @@ GdiFont::Recreate
 GdiFont::SetFace
 GdiFont::~GdiFont
 Geometry::RectsOverlap
-GetAnmVmDrawPosition
 GetElapsedSeconds
 GetGameManagerField4
 GetWindowsVersionCode

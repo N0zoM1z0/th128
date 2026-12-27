@@ -46,7 +46,7 @@ int __fastcall SceneRingEffectUpdate(AnmVm *vm) {
 }
 int __fastcall SceneRingEffectDraw(AnmVm *vm) {
     SceneRingEffectData *data = static_cast<SceneRingEffectData *>(vm->extraData);
-    AnmDrawLeaf::ApplyState(vm, g_AnmManager);
+    AnmDrawLeaf::ApplyState(g_AnmManager, vm);
     DrawSceneRingLine(
         reinterpret_cast<Aw3Vec2 *>(data->points),
         reinterpret_cast<unsigned int *>(data->colors), data->timer.current);

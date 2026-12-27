@@ -60,7 +60,7 @@ int __fastcall SceneEffectEmissionCallback(AnmVm *vm) {
 namespace th128 {
 int __fastcall SceneEffectEmissionDrawCallback(AnmVm *vm) {
     SceneEffectEmissionData *data = static_cast<SceneEffectEmissionData *>(vm->extraData);
-    AnmDrawLeaf::ApplyState(vm, g_AnmManager);
+    AnmDrawLeaf::ApplyState(g_AnmManager, vm);
     reinterpret_cast<Aw3AnmManager *>(g_AnmManager)->DrawFilledCircle(
         data->position.x, data->position.y, data->scale, 0.0f, 32, data->color, data->color2);
     return 0;
