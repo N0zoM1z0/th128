@@ -42499,6 +42499,14 @@ instructions went from 551 to 222 of 725; 686 now align. Still a frontier.
 - **`StopSfx` is called in state 4 but inlined in the tail**, next to an
   inlined timer reset. The tail is therefore a separate inline helper.
   `SoundManager.cpp` needs `/Ob1` in this link to stay a call.
+  Follow-up (2026-12-28): the current player link pairs 714 of 725 target
+  instructions, but its stop callee is 144 B versus 137 B in the target. It
+  takes `this` in `ECX` and counts down the channels; the target takes only the
+  ID in `EAX` and compares the channel pointer against the end address. Defining
+  `g_SoundManager` in the probe, publishing its address, and adding a second
+  ordinary call all left the gap unchanged. The standalone exact callee's
+  `/O2` profile without `/Ob1` expands the player owner from 2,896 to 2,992 B,
+  so copying that profile alone does not give the original calls.
 - `and esp,-8` is still wrong. The caller aligns its own frame, so
   `MoveFromInput`, `AnmVm::Update` and `StepPosition` drop their alignment.
   The original has it the other way round.
@@ -42896,7 +42904,9 @@ entry and `jl`/`js`, rank VM block order, and five-entry physical jump table
 remain open. The owner is still 4,548/4,540 B, so the strict comparator rejects
 the extent and no exact credit was recorded. All ten exact consumers of
 `CardEffectUpdate.cpp` still pass complete linked replay. Explicit sign-mask
-and shift forms emitted a longer TEST, not the target sign branch.
+and shift forms emitted a longer TEST, not the target sign branch. An
+unsigned high-bit bound instead emits `cmp eax, 0x80000000; jae`; reusing the
+same coordinates in the subsequent grid cleanup does not fix the slot pair.
 
 Reproduce the diagnostic on the canonical `CardEffectUpdate` link with
 `whole.py --dir build/match-linked/CardEffectUpdate --diff
