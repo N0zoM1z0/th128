@@ -179,20 +179,25 @@ change the prior motion residual.
 JP 1.00a / VC10 RTM `/GL`, object limit `0x0040FD00` and enemy limit
 `0x0041E290`. The game's beam update is the sole observed caller of both.
 The ordered rejection tests and an inline squared-length calculation restore
-the target's x87 branch tests and most of both schedules: **136/143** and
-**136/144** instructions pair, up from 110 each. Both have all six reviewed
-binding identities. They still inherit aligned incoming stacks in the
-beam link and emit `sub esp,0x38`; the target locally aligns ESP before
-`sub esp,0x34`. Candidate extents are **388/432 B** and **406/447 B**;
-the strict extent gates reject both. A wide projection temporary, float
-math overloads, and either one inline blocker wrapper or two separate
-wrappers did not change that alignment decision. Existing exact recipes
-are unaffected, and the cold beam compare retains the same six differing
-bytes. Next: recover alignment from a real context without changing the
-EDI origin argument or two direct calls.
+the target's x87 branch tests and most of both schedules. Using the same in-place `RotateXY` as the laser cancel
+sampler restores the rotation at both sites. The object owner now pairs
+**141/143** instructions, with only the prologue differing after diagnostic
+normalization (which ignores stack homes and branch displacements). The enemy
+owner pairs **137/144** and still differs in the squared-distance test.
+Both preserve all six reviewed binding identities. They inherit aligned stacks
+and emit `sub esp,0x30`; the target locally aligns ESP before `sub esp,0x34`.
+Candidate extents are **388/432 B** and **408/447 B**, so both fail the strict
+extent gate. A wide projection temporary, float math overloads, and inline
+blocker wrappers did not change the alignment decision. The only exact
+consumer, `laser-beam-frame`, passed cold with all 39 fields and zero
+differences. Next: recover local alignment without changing the EDI origin
+argument or the two direct calls.
+[Rotation controls](../.analysis/laser-beam-current/blocker-in-place-rotation.log) ·
+[Distance controls](../.analysis/laser-beam-current/blocker-squared-range.log) ·
+[Exact consumer](../.analysis/laser-beam-current/blocker-rotation-beam-strict.json).
 [Callers](../.analysis/laser-beam-current/blockers-xrefs.txt) ·
-[Object listing](../.analysis/laser-beam-current/laser-beam-object-limit-blockers-cold.list) ·
-[Enemy listing](../.analysis/laser-beam-current/laser-beam-enemy-limit-blockers-cold.list) ·
+[Object listing](../.analysis/laser-beam-current/laser-beam-object-limit-rotation-cold.list) ·
+[Enemy listing](../.analysis/laser-beam-current/laser-beam-enemy-limit-rotation-cold.list) ·
 [Compiler graph](../.analysis/laser-beam-current/blocker-aligngraph.trace).
 
 The third ray helper, `Ew1bRayCircleIntersect` (`0x0046BF70`), is now
@@ -202,12 +207,11 @@ scans, it inherits the caller's alignment; the target realigns locally. The
 target rejects a ray when `fabsf(ry) > radius` and compares a rounded squared
 distance against the squared radius. The first early-return rewrite restores
 the first branch's x87 status mask but moves the next reject and shared miss
-path. Keep the current source until those paths agree. Wrapping beam motion
-and translation in separate inline helpers did not move its Z add.
+path. Keep the current source until those paths agree. The blocker rotation
+change is neutral for the ray/circle helper in the same link.
 [Target span](../.analysis/laser-beam-current/ray-circle-target.txt) ·
-[Cold listing](../.analysis/laser-beam-current/ray-circle-cold.list) ·
-[Rejection controls](../.analysis/laser-beam-current/ray-circle-shape.log) ·
-[Motion controls](../.analysis/laser-beam-current/beam-motion-owner-context.log).
+[Cold listing](../.analysis/laser-beam-current/ray-circle-after-blocker-rotation.list) ·
+[Rejection controls](../.analysis/laser-beam-current/ray-circle-shape.log).
 
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 

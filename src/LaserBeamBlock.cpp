@@ -1,4 +1,5 @@
 #include "LaserBeamBlock.hpp"
+#include "LaserSampling.hpp"
 
 #include <math.h>
 
@@ -60,14 +61,9 @@ float __stdcall LaserBeamObjectLimit(const ZunVec3 *origin, float angle)
         if (object->delay > 0 || object->age <= 5)
             continue;
         const float radius = object->size * 0.65f;
-        const float dx = object->position.x - origin->x;
-        const float dy = object->position.y - origin->y;
-        const float negative = -angle;
-        const float sine = sinf(negative);
-        const float cosine = cosf(negative);
         ZunVec3 local;
-        local.x = cosine * dx - sine * dy;
-        local.y = sine * dx + cosine * dy;
+        DifferenceVector(&local, object->position, *origin);
+        RotateXY(local, -angle);
         if (fabsf(local.y) > radius)
             continue;
         if (local.x < -radius)
@@ -100,14 +96,9 @@ float __stdcall LaserBeamEnemyLimit(const ZunVec3 *origin, float angle)
         if ((enemy->flags & 0x1000) == 0)
             continue;
         const float radius = enemy->size * 0.5f;
-        const float dx = enemy->position.x - origin->x;
-        const float dy = enemy->position.y - origin->y;
-        const float negative = -angle;
-        const float sine = sinf(negative);
-        const float cosine = cosf(negative);
         ZunVec3 local;
-        local.x = cosine * dx - sine * dy;
-        local.y = sine * dx + cosine * dy;
+        DifferenceVector(&local, enemy->position, *origin);
+        RotateXY(local, -angle);
         if (fabsf(local.y) > radius)
             continue;
         if (local.x < -radius)

@@ -60,8 +60,10 @@ sweep sums. [Strict result](../.analysis/laser-beam-current/move-origin-strict.j
 The beam's three ray helpers (`laser-beam-object-limit`,
 `laser-beam-enemy-limit`, `laser-ray-circle-intersect`) have frontier
 recipes with the same caller. All three still inherit its stack alignment,
-where the target realigns in the helpers. The ray/circle helper also needs
-its ordered rejection branches and rounded squared-distance comparison.
+where the target realigns in the helpers. In-place rotation leaves the
+object limiter at 141/143 paired; the enemy limiter still differs in its
+squared-distance test. The ray/circle helper still needs its ordered rejection
+branches and rounded squared-distance comparison.
 [Cold comparisons and controls](KNOWLEDGE_BASE.md#the-two-beam-blocker-calls-inherit-the-wrong-frame-alignment).
 
 Other leads: `item-manager-calc` still differs at the kind-8 lower clamp,
