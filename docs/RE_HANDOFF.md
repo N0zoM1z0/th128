@@ -120,7 +120,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `laser-curve-run-ex` | 1976/1976 | 84 (514), 12-28 | Opcode, bounce and volley lanes improved. Split the two interval-successor tails to recover a polar call and the end literal. The remap bytes agree; dispatch targets still differ. |
 | `bullet-frame-update` | 1832/1804 | 21 (493), 12-28 | The exact path-return leaf fixed the receiver. Remaining: the two effect-ID slots, active position reference and hitbox multiply order. |
 | `laser-line-cancel-box` | 1781/1773 | 2 (525), 12-28 | Inline sample setup fixes the leading-cut X addition. Initial X order, loop alignment and the slot pair remain. |
-| `gui-overlay-draw` | 1741/1750 | 59 (423) | |
+| `gui-overlay-draw` | 1739/1750 | 51 (423), 12-28 | Copy the VM ID value before lookup; keep its address for the miss path. Next: preserve the world-VM alpha write before the inline full-color store, then recover vector copies and Boss argument registers. |
 | `laser-line-commands` | 1739/1734 | 25 (386) | |
 | `ending-script-run` | 1696/1696 | 64 (514) | Wait-5 manager lane; keep `IDIV` and the two live line-ID samples. |
 | `player-move-from-input` | 1614/1682 | 147 (432) | |

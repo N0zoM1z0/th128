@@ -19,7 +19,8 @@ struct OverlayPosition : ZunVec3 {
 };
 
 static inline AnmVm *ResolveOverlayVm(AnmId *id) {
-    AnmVm *vm = g_AnmManager->GetVmById(*id);
+    const AnmId current = *id;
+    AnmVm *vm = g_AnmManager->GetVmById(current);
     if (vm == NULL)
         id->id = 0;
     return vm;

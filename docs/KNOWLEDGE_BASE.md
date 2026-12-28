@@ -16115,6 +16115,27 @@ pointer, and assigning a complete AsciiColor value all left the same
 Snapshots/logs: `.analysis/gui-overlay-{first,alpha,timer-id,color-value}.*`.
 No profile search, artificial clobber or fake callee was used.
 
+### VM lookup snapshot (2026-12-28)
+
+In the same VC10 RTM overlay context, copying `AnmId` before calling
+`GetVmById` lets VC10 retain the original slot address across the lookup.
+The completed-timer block at GUI `+0x58D4` now clears through ESI and uses
+EDX for its zero tests, as in the target. It still loads the ID in EAX
+instead of ECX. The full `DrawGuiOverlay` candidate is **1739/1750 B**,
+with 372 of 423 instructions paired (was 364) and 74 positional differences
+(was 91). The ownership-size gate still rejects it. All five affected
+exact units passed across four links; see
+[scoped replay](../.analysis/replay/gui-overlay-id-snapshot.log) and the
+[cold listing](../.analysis/work/focus/gui-overlay-id-snapshot-cold.list).
+
+Keeping the world-VM alpha store remains a separate issue. The original
+writes the alpha byte before overwriting the whole color word. Calling the
+real `AsciiInf::SetColor` across TUs in the shadow link preserves the alpha
+store and can reach 1750 B, but leaves an external call where the target
+stores inline. That variant is not equivalent at the field level and was
+not retained. An ordinary inline color setter or byte view still loses
+that store. See [color controls](../.analysis/work/focus/gui-overlay-id-color.log).
+
 The corresponding `0x00422D80` callback is 10B, with its sole REL32 field at
 +4 naming the actual overlay owner. The real body generates its EBX save,
 ECX-to-EBX transfer and call naturally. The original explicit callback versus
