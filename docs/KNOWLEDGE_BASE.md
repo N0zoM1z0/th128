@@ -17,8 +17,19 @@ in Git and most were deleted (see
 **Entry points:** [codegen profile and subsystem map](#vc10-whole-binary-codegen-profile-and-subsystem-map-2026-11-25),
 [unmapped source](#unmapped-source-is-common-scan-for-it-before-writing-new-code-2026-12-22),
 [primary source and unwind frames](#the-units-primary-source-can-decide-an-unwind-frame-2026-12-22),
-[larger frontiers](RE_HANDOFF.md#larger-frontiers),
+[open functions](RE_HANDOFF.md#open-functions),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
+
+**How VC10 behaves, by symptom** (2026-12-24 to 2026-12-27):
+
+| Symptom | Section |
+| --- | --- |
+| Registers, saved registers or argument passing differ | [callees and register sets](#a-callee-defined-in-a-header-has-no-known-register-set-2026-12-25), [complete callees](#player-update-complete-callees-and-the-timer-decrement-2026-12-25), [unreachable functions](#a-function-the-probe-entry-cannot-reach-is-compiled-differently-2026-12-27) |
+| `and esp,-8` or the frame size differs | [register pushes at entry](#register-pushes-at-entry-mean-an-aligned-caller-and-an-eight-byte-local-2026-12-25), [when VC10 aligns a frame](#when-vc10-aligns-a-frame-and-why-a-register-save-moves-2026-12-26) |
+| x87 or integer operands are swapped | [operand order](#how-vc10-orders-commutative-operands-2026-12-24), [id conditions](#id-conditions-for-three-x87-order-frontiers-2026-12-26), [laser cancels](#the-laser-cancels-and-an-inline-helper-that-fixes-operand-order-2026-12-27) |
+| Stack slots are swapped | [stack slots and link context](#stack-slots-and-link-context-2026-12-26), [slot order](#float-compares-ranges-and-the-stack-slot-order-2026-12-27), [callee pointers](#a-callees-use-of-a-pointer-decides-the-callers-stack-layout-2026-12-26) |
+| A global is reloaded or not | [address-taken globals](#a-global-whose-address-is-taken-anywhere-is-reloaded-everywhere-2026-12-26), [supervisor fields](#supervisor-fields-are-members-not-separate-globals-2026-12-25) |
+| `/GS` cookie or alignment without a reason | [deleted branch](#leftover-stack-protection-and-alignment-point-to-a-deleted-branch-2026-12-27) |
 
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
@@ -27847,7 +27858,7 @@ TH128 JP v1.00a / VC10 RTM: **RibReplayMgr::LoadReplay,
 0x00441E20..0x0044200D**, now has maintained source in `src/ReplayLoad.cpp`.
 The complete candidate is **495/494B, 25/25 identities, 321 normalized byte
 differences**. Strict `rib-replay-load` rejects the complete owner size;
-there is no new exact credit. The [current five-TU receipt](../build/match-linked/ReplayLoad/linked.receipt.json)
+there is no new exact credit. The current five-TU receipt (not kept)
 and [complete private observations](../.analysis/replay-loader-natural/first-observations/results.json)
 cover all actual bytes and all seven DIR32 / eighteen REL32 fields. The whole
 10B `replay/%s` format equals the attested target payload at 0x004A3998.
@@ -42380,6 +42391,13 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
 - Releasing a slot through a reference (`ReplayManagerView *&slot =
   replaySlots[i]; delete slot; slot = 0;`) restored every name-character
   operand order in `TickStageClear`.
+- The current strict stage-clear comparison replays all 144 fields and leaves
+  four differing bytes (+708, +720, +749, +754), all the numbered-file loop's
+  counter (`ESI` in the candidate, `EBX` in the target). The exact game-over
+  loop uses `ESI` and reloads the cursor reference immediately after the loop;
+  stage-clear reloads it only at the shared cancel check. Swapping local
+  declarations, a `do` loop, postincrement, or a filename/load helper leaves
+  the counter in `ESI`; indexing the slot array adds other differences.
 
 `PauseMenuUpdate::Tick` is exact (3,572 B). Its last two `strcpy` stores were
 fixed by two inline readers: `bool ReadMenuDirections(MenuCursor &)`, which
