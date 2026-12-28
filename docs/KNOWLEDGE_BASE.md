@@ -24125,12 +24125,23 @@ rejects it. No exact recipe consumes the changed input.
 
 The two VM-byte stores recover the immediate word after `ResetForReuse`,
 but change register allocation well beyond `0x200`, including in the
-volley. The word copy is neutral. Moving both turn/bounce operand reads
-past the cursor advanced neither tail. Keep those controls out of source.
+volley. With both cursor fixes they reach the target **1,734 B** but lose
+16 pairs. Borrowing the launch-type record reaches **1,735 B** and recovers
+the latch position, yet loads and spills the pool resource too early and
+loses 17 pairs. A scalar word copy is neutral; copying a two-byte array
+instead grows the body. Moving the turn and bounce operand reads after
+incrementing does not reproduce the target's load, increment and store
+sequence in the required registers.
+
+Moving X accumulation ahead of the packed word is neutral. Early type and
+color captures regress the volley; keeping `ways` and the lookahead flags
+live trades two pairs in one region for two in another without recovering
+the X operand order. None of these controls is retained.
 [Cold listing](../.analysis/work/focus/line-ex-cursor-latches-cold.list) ·
 [Cursor window proof](../.analysis/replay/line-ex-cursor-latches-windows.log) ·
 [Field census](../.analysis/replay/line-ex-cursor-latches-fields.log) ·
-[Controls](../.analysis/work/focus/line-ex-cursor-and-vm.log).
+[Rebind controls](../.analysis/work/focus/line-ex-rebind-lifetimes.log) ·
+[Volley controls](../.analysis/work/focus/line-ex-volley-snapshots.log).
 
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
