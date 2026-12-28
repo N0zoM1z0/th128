@@ -3,7 +3,6 @@
 #include <math.h>
 
 namespace th128 {
-namespace {
 struct BeamBlockObject {
     unsigned char unknown00[0x10];
     ZunVec3 position;                           // +0x10
@@ -37,14 +36,19 @@ struct BeamEnemyOwner {
     unsigned char unknown00[0xB8];
     BeamEnemyNode *head;                        // +0xB8
 };
-
-}
-}
+} // namespace th128
 
 extern th128::BeamObjectOwner *g_BeamObjectOwner;   // 0x004B8938
 extern th128::BeamEnemyOwner *g_BeamEnemyOwner;     // 0x004B8948
 
 namespace th128 {
+namespace {
+inline float BeamLocalLengthSquared(const ZunVec3 &point)
+{
+    return point.x * point.x + point.y * point.y;
+}
+} // namespace
+
 // 0x0040FD00
 float __stdcall LaserBeamObjectLimit(const ZunVec3 *origin, float angle)
 {
@@ -64,21 +68,21 @@ float __stdcall LaserBeamObjectLimit(const ZunVec3 *origin, float angle)
         ZunVec3 local;
         local.x = cosine * dx - sine * dy;
         local.y = sine * dx + cosine * dy;
-        if (radius < fabsf(local.y))
+        if (fabsf(local.y) > radius)
             continue;
-        if (-radius > local.x)
+        if (local.x < -radius)
             continue;
         if (local.x < 0.0f) {
-            const float distance = local.x * local.x + local.y * local.y;
+            const float distance = BeamLocalLengthSquared(local);
             if (distance > radius * radius)
                 continue;
         }
         const float ratio = local.y / radius;
         const float halfChord = sqrtf(1.0f - ratio * ratio) * radius;
         const float entry = local.x - halfChord;
-        if (limit > entry) {
+        if (entry < limit) {
             limit = entry;
-            if (0.0f >= entry)
+            if (entry <= 0.0f)
                 return 0.0f;
         }
     }
@@ -104,24 +108,24 @@ float __stdcall LaserBeamEnemyLimit(const ZunVec3 *origin, float angle)
         ZunVec3 local;
         local.x = cosine * dx - sine * dy;
         local.y = sine * dx + cosine * dy;
-        if (radius < fabsf(local.y))
+        if (fabsf(local.y) > radius)
             continue;
-        if (-radius > local.x)
+        if (local.x < -radius)
             continue;
         if (local.x < 0.0f) {
-            const float distance = local.x * local.x + local.y * local.y;
+            const float distance = BeamLocalLengthSquared(local);
             if (distance > radius * radius)
                 continue;
         }
         const float ratio = local.y / radius;
         const float halfChord = sqrtf(1.0f - ratio * ratio) * radius;
         const float entry = local.x - halfChord;
-        if (limit > entry) {
+        if (entry < limit) {
             limit = entry;
-            if (0.0f >= entry)
+            if (entry <= 0.0f)
                 return 0.0f;
         }
     }
     return limit;
 }
-}
+} // namespace th128

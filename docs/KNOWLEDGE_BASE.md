@@ -163,6 +163,27 @@ change the prior motion residual.
 [Origin controls](../.analysis/laser-beam-current/beam-origin-lifetime.log) ·
 [Depth controls](../.analysis/laser-beam-current/beam-motion-depth-ownership.log).
 
+### The two beam blocker calls inherit the wrong frame alignment
+
+JP 1.00a / VC10 RTM `/GL`, object limit `0x0040FD00` and enemy limit
+`0x0041E290`. The game's beam update is the sole observed caller of both.
+The ordered rejection tests and an inline squared-length calculation restore
+the target's x87 branch tests and most of both schedules: **136/143** and
+**136/144** instructions pair, up from 110 each. Both have all six reviewed
+binding identities. They still inherit aligned incoming stacks in the
+beam link and emit `sub esp,0x38`; the target locally aligns ESP before
+`sub esp,0x34`. Candidate extents are **388/432 B** and **406/447 B**;
+the strict extent gates reject both. A wide projection temporary, float
+math overloads, and either one inline blocker wrapper or two separate
+wrappers did not change that alignment decision. Existing exact recipes
+are unaffected, and the cold beam compare retains the same six differing
+bytes. Next: recover alignment from a real context without changing the
+EDI origin argument or two direct calls.
+[Callers](../.analysis/laser-beam-current/blockers-xrefs.txt) ·
+[Object listing](../.analysis/laser-beam-current/laser-beam-object-limit-blockers-cold.list) ·
+[Enemy listing](../.analysis/laser-beam-current/laser-beam-enemy-limit-blockers-cold.list) ·
+[Compiler graph](../.analysis/laser-beam-current/blocker-aligngraph.trace).
+
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold
