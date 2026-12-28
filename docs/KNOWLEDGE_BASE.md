@@ -18716,6 +18716,30 @@ and five checked support owners unchanged in this link.
 [Peer parity](../.analysis/player-movement-g41/pair-peers-final.log) ·
 [C2 trace](../.analysis/player-movement-g41/align.log).
 
+**Restore the movement ANM call context and facing join (2026-12-28).**
+In the pinned VC10 RTM `/GL` movement link, a real `StopVmById` call with
+variable interrupt and ID keeps the interrupt in EBX. The movement call
+now restores EBX from the saved Y direction after stopping the focus VM,
+as in the target. Selecting diagonal speed first restores the direction
+branch polarity. The two right-facing animations share one bind; the
+left-facing release keeps its own bind and the following comparison
+resamples the previous X direction. A separate focus-effect helper passes
+the ID and position by reference, and the common option path handles
+interpolation before the cold position-reset arm.
+
+The cold `MoveFromInput` candidate is **1,648/1,682 B**, down from 276 to
+**218** positional instruction differences, with **343/432** paired (was
+285). It still lacks the second input read; 37 of 38 external identities
+and one field offset agree. The strict size gate rejects the owner. All
+three affected exact units passed in three builds. The direction-table
+scale, clamping and the option cursor remain open.
+Neither rebinding the input word to the real `Ow4InputState` nor flattening
+the direction table restores the read or the original scale sequence.
+[Cold listing](../.analysis/work/focus/player-movement-staggered-cold.list) ·
+[Field census](../.analysis/replay/player-movement-staggered-fields.log) ·
+[Scoped replay](../.analysis/replay/player-movement-staggered.log) ·
+[Facing controls](../.analysis/work/focus/player-movement-joined-path.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.

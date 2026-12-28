@@ -30,6 +30,18 @@ inline PlayerOptionMotionCallback MotionCallback(const PlayerOption &option) {
 }
 }
 
+static __forceinline void MoveFocusEffect(AnmId &effectId, const ZunVec3 &position) {
+    AnmManager *manager = g_AnmManager;
+    if (manager->GetVmById(effectId) == 0) {
+        effectId.id = 0;
+    } else {
+        const ZunVec3 point = {(float)(position.x + 128.0 + 192.0), (float)(position.y + 16.0), position.z};
+        AnmVm *effect = manager->GetVmById(effectId);
+        if (effect != 0)
+            effect->position = point;
+    }
+}
+
 int PlayerUpdateState::MoveFromInput() {
     unsigned int buttons = g_PlayerUpdateButtons;
     int &directionIndex = *reinterpret_cast<int *>(unknownF64 + 8);
@@ -54,13 +66,11 @@ int PlayerUpdateState::MoveFromInput() {
 
     int &focused = reinterpret_cast<PlayerStageResetState *>(this)->focused;
     int &blend = PlayerOptionBlendPercent(*this);
-    if (g_PlayerUpdateStage == 0 || !g_PlayerUpdateStage->running || aliveTimer.current < 4) {
-        focused = 0;
-        blend = 30;
-    } else if ((g_PlayerUpdateButtons & 8) != 0 || cooldown.current >= 12) {
-        focused = 1;
+    if (g_PlayerUpdateStage != 0 && g_PlayerUpdateStage->running && aliveTimer.current >= 4) {
+        focused = (g_PlayerUpdateButtons & 8) != 0 || cooldown.current >= 12;
     } else {
         focused = 0;
+        blend = 30;
     }
 
     const PlayerOptionFixedPosition axis = g_PlayerMoveDirections[directionIndex];
@@ -69,14 +79,14 @@ int PlayerUpdateState::MoveFromInput() {
     if (focused) {
         if (effectId.id == 0)
             effectId = g_CardEffectResources->resource->CreateVmByScript(0x50, 0, 12, 0);
-        vx = (directionIndex < 5 ? motion.focusedSpeed : motion.focusedDiagonalSpeed) * axis.x;
-        vy = (directionIndex < 5 ? motion.focusedSpeed : motion.focusedDiagonalSpeed) * axis.y;
+        vx = (directionIndex >= 5 ? motion.focusedDiagonalSpeed : motion.focusedSpeed) * axis.x;
+        vy = (directionIndex >= 5 ? motion.focusedDiagonalSpeed : motion.focusedSpeed) * axis.y;
     } else {
         if (g_AnmManager->GetVmById(effectId) != 0)
             g_AnmManager->StopVmById(effectId, 1);
         effectId.id = 0;
-        vx = (directionIndex < 5 ? motion.straightSpeed : motion.diagonalSpeed) * axis.x;
-        vy = (directionIndex < 5 ? motion.straightSpeed : motion.diagonalSpeed) * axis.y;
+        vx = (directionIndex >= 5 ? motion.diagonalSpeed : motion.straightSpeed) * axis.x;
+        vy = (directionIndex >= 5 ? motion.diagonalSpeed : motion.straightSpeed) * axis.y;
     }
     vx = (int)(vx * speed);
     vy = (int)(vy * speed);
@@ -84,12 +94,18 @@ int PlayerUpdateState::MoveFromInput() {
     int &previousY = *reinterpret_cast<int *>(unknownF64 + 4);
     if (vx < 0 && previousX >= 0)
         resource->BindVmScript(&vms[0], 1);
-    if (vx == 0 && previousX < 0)
-        resource->BindVmScript(&vms[0], 2);
-    if (vx > 0 && previousX <= 0)
-        resource->BindVmScript(&vms[0], 3);
-    else if (vx == 0 && previousX > 0)
-        resource->BindVmScript(&vms[0], 4);
+    int rightScript = 0;
+    if (vx > 0) {
+        if (previousX <= 0)
+            rightScript = 3;
+    } else if (vx == 0) {
+        if (previousX < 0)
+            resource->BindVmScript(&vms[0], 2);
+        if (previousX > 0)
+            rightScript = 4;
+    }
+    if (rightScript != 0)
+        resource->BindVmScript(&vms[0], rightScript);
     previousX = vx;
     previousY = vy;
 
@@ -114,15 +130,7 @@ int PlayerUpdateState::MoveFromInput() {
     const double pixel = 0.0078125;
     position.x = (float)(fixedPosition.x * pixel);
     position.y = (float)(fixedPosition.y * pixel);
-    AnmManager *manager = g_AnmManager;
-    if (manager->GetVmById(effectId) == 0) {
-        effectId.id = 0;
-    } else {
-        const ZunVec3 point = {(float)(position.x + 128.0 + 192.0), (float)(position.y + 16.0), position.z};
-        AnmVm *effect = manager->GetVmById(effectId);
-        if (effect != 0)
-            effect->position = point;
-    }
+    MoveFocusEffect(effectId, position);
 
     unsigned int &collapseFrames = unknown438F0[0];
     if ((flags & 0x10) != 0)
@@ -148,18 +156,20 @@ int PlayerUpdateState::MoveFromInput() {
                 continue;
             }
         }
-        if (option.needsReset) {
+        if (!option.needsReset) {
+            if (blend >= 30) {
+                const int x = (option.position.x - option.previousPosition.x) * blend / 100;
+                const int y = (option.position.y - option.previousPosition.y) * blend / 100;
+                if (x != 0 || y != 0) {
+                    option.previousPosition.x += x;
+                    option.previousPosition.y += y;
+                } else {
+                    option.previousPosition = option.position;
+                }
+            }
+        } else {
             option.needsReset = 0;
             option.previousPosition = option.position;
-        } else if (blend >= 30) {
-            const int x = (option.position.x - option.previousPosition.x) * blend / 100;
-            const int y = (option.position.y - option.previousPosition.y) * blend / 100;
-            if (x != 0 || y != 0) {
-                option.previousPosition.x += x;
-                option.previousPosition.y += y;
-            } else {
-                option.previousPosition = option.position;
-            }
         }
 
         const PlayerOptionFloatPosition xy = {(float)(option.previousPosition.x * pixel),
