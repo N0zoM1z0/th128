@@ -42360,6 +42360,18 @@ and less accurate. Neither change was adopted: the constructor does not
 resolve the remaining duplicated paths and operand orders, and a source
 change affects 40 exact units across 20 builds.
 
+A typed word view preserves the 7,453 B extent (112 positional differences)
+but moves the ten-instruction integer push tail and still reverses the
+standalone `Push` payload SIB. Splitting all tagged pushes into typed
+primitives is worse for the helper: with only untagged calls left to it,
+LTCG specializes the 74 B body down to 48 B. Keep the shared entry until a
+source shape preserves both bodies. For the direct `CallSub` helper, the
+root-word `Push`/`memcpy` forms are neutral at 678/677 B; joining the two
+return records by pointer or value moves the checks and regresses layout.
+[Cursor controls](../.analysis/work/focus/ecl-push-cursor.log) ·
+[Tagged controls](../.analysis/work/focus/ecl-tagged-operands.log) ·
+[Call-frame controls](../.analysis/work/focus/ecl-call-frame-word.log).
+
 ### Loads through a member address: the value id modulo 4 (2026-12-26)
 
 This is the usual cause of a lone wrong `fld`/`fadd` or `fld`/`fmul` pair where
@@ -43002,6 +43014,15 @@ the extent and no exact credit was recorded. All ten exact consumers of
 and shift forms emitted a longer TEST, not the target sign branch. An
 unsigned high-bit bound instead emits `cmp eax, 0x80000000; jae`; reusing the
 same coordinates in the subsequent grid cleanup does not fix the slot pair.
+Pointer traversal with explicit row and column countdowns also retains the
+swap and moves timer branches; reusing the pulse or bullet count for the
+survivor count is neutral. Returning the laser hit via an output reference
+gives the same listing as the pointer return. Testing the rank VM miss
+first removes four bytes, but drops one of the target's two invalid-ID zero
+stores and still puts the hit branch on the wrong side of the HUD code.
+[Grid controls](../.analysis/work/focus/card-grid-walk.log) ·
+[Lifetime controls](../.analysis/work/focus/card-lifetime.log) ·
+[Sweep and rank controls](../.analysis/work/focus/card-sweep-rank.log).
 
 Reproduce the diagnostic on the canonical `CardEffectUpdate` link with
 `whole.py --dir build/match-linked/CardEffectUpdate --diff
