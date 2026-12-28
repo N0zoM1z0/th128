@@ -52,6 +52,7 @@ logs cited below are available only on the originating machine.
 | `player-initialize` | 1483/1485 | All 43 field identities and the rebased 41 B shot-cost publication agree. Error/cache block order, timer/config lifetimes and X-add order remain. [Fields](../.analysis/replay/player-init-shared-cost-owner-fields.log). |
 | `laser-line-commands` | 1736/1734 | `0x400` advances the live cursor and `0x800` reuses the zero latch. Next: `0x200` resource/script order, the immediate VM word, and the volley fields. [Windows](../.analysis/replay/line-ex-cursor-latches-windows.log). |
 | `laser-line-cancel-box` | 1781/1773 | Two near branches account for the eight extra bytes even though their final displacements match. The positive-count scan shortens them but regresses x87 order. Initial X and slot assignments also differ. [Displacements](../.analysis/replay/line-box-final-branch-displacements.log). |
+| `laser-reflect` | 1405/1469 | The real bounds and segment-test providers recover the inlined bounds and ESI/EDX point-output ABI. Next: manager reloads per wall, ID clamping and tail insertion. Its sole intersection callee, `segment-intersect-point`, is 473/480 B; only x87 pop placement and the success exits differ. [Cold listings](../.analysis/laser-reflect-current/). |
 
 Other leads: `item-manager-calc` still differs at the kind-8 lower clamp,
 kind-3 panning receiver and x87 pairs; `player-update-state` still needs a

@@ -31,6 +31,35 @@ evidence, others to pruned experiments (see
 | A global is reloaded or not | [address-taken globals](#a-global-whose-address-is-taken-anywhere-is-reloaded-everywhere-2026-12-26), [supervisor fields](#supervisor-fields-are-members-not-separate-globals-2026-12-25) |
 | `/GS` cookie or alignment without a reason | [deleted branch](#leftover-stack-protection-and-alignment-point-to-a-deleted-branch-2026-12-27) |
 
+## The line-laser reflection needs the complete segment intersection chain
+
+JP 1.00a / VC10 RTM `/GL`: `LaserReflect::Reflect` at `0x0042B2E0` owns
+**1,469 B** with no interior entry. Vtable slot 19 is its only incoming
+reference. Its four wall arms are the only callers of `IntersectSegments`
+(`0x0046BD20`). Retaining the real `IsOutsidePlayfield` provider inlines
+its four x87 bounds tests. Adding `CiHitTestSegments` under the real
+intersection provider retains `this` in EDI and makes the output arguments
+ESI/EDX rather than EDI/ESI. The cold wall-bounce owner is **1,405/1,469 B**,
+with 314 of 386 instructions paired and 36 candidate fields against 39
+target fields. Both missing manager loads and the missing `-192.0f` reload
+are lifetime/layout differences. Capturing the manager across walls restores
+some loads but regresses the receiver and allocation path; recomputing the
+packet address through the laser owner is neutral.
+
+The intersection callee computes the intercept as
+`ay - (by - ay) * ax / (bx - ax)`, independently of the rounded slope, and
+stores the originating X as the intercept for a vertical line. Keep the
+both-sloped and both-vertical cases separate from the one-vertical results.
+This recovers **174 of 177** paired instructions, up from 114 in the same
+warm context. The cold **473/480 B** leaf has all three required field
+identities; its remaining gaps are one x87 pop's placement and the two
+success exits that reuse a computed `EAX=1` instead of setting it locally.
+Both strict comparisons reject the extent. No existing exact unit consumes
+the changed geometry source.
+[Target spans and cold comparisons](../.analysis/laser-reflect-current/) ·
+[Manager lifetime controls](../.analysis/laser-reflect-current/manager-with-geometry.log) ·
+[Intersection exit controls](../.analysis/laser-reflect-current/intersect-three-tests.log).
+
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold
