@@ -149,12 +149,16 @@ void LaserLineInf::Slot01()
             continue;
         }
         case 0x400:
-            ++commandIndex;
+        {
+            int &cursor = commandIndex;
+            ++cursor;
             state = 3;
             continue;
+        }
         case 0x800:
             g_SoundManager.PlaySfxWithPan(command.operand[0], position.x);
-            break;
+            ++commandIndex;
+            continue;
         case 0x1000:
             busy |= command.type;
             SetLineTimer(motion.interval, command.operand[0]);

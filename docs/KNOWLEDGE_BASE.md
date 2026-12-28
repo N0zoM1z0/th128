@@ -24114,6 +24114,24 @@ Fix those inputs rather than padding the recovered tail.
 [Receiver and flag ordering](../.analysis/laser-line-g227/receiver-pairs.log) ·
 [Rebased tail proof](../.analysis/laser-line-g227/receiver-proof.log).
 
+**Advance the live line cursor in the state and pan arms (2026-12-28).**
+In JP 1.00a / VC10 RTM `/GL`, a local cursor reference in `0x400` restores
+its 13-byte increment-and-state block. Incrementing explicitly after the
+panned SFX in `0x800` reaches the existing `FLDZ` and cursor check instead
+of issuing a second `FLDZ`. The cold result is **1,736/1,734 B**,
+**362/386** paired, with **62** positional differences and all **23** field
+identities (**12** positioned, no extras). The full extent gate still
+rejects it. No exact recipe consumes the changed input.
+
+The two VM-byte stores recover the immediate word after `ResetForReuse`,
+but change register allocation well beyond `0x200`, including in the
+volley. The word copy is neutral. Moving both turn/bounce operand reads
+past the cursor advanced neither tail. Keep those controls out of source.
+[Cold listing](../.analysis/work/focus/line-ex-cursor-latches-cold.list) ·
+[Cursor window proof](../.analysis/replay/line-ex-cursor-latches-windows.log) ·
+[Field census](../.analysis/replay/line-ex-cursor-latches-fields.log) ·
+[Controls](../.analysis/work/focus/line-ex-cursor-and-vm.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
