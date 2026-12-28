@@ -2,6 +2,7 @@
 #include "AnmResource.hpp"
 #include "AsciiInf.hpp"
 #include "CleanBatchD.hpp"
+#include "CoreMath.hpp"
 #include "GameThreadFrame.hpp"
 #include "GuiStageCleanup.hpp"
 #include "OpusWave02.hpp"
@@ -15,8 +16,8 @@ namespace {
 struct StageGuiResetView
 {
     unsigned int unknown000[2];
-    ChainElem *calc;                         // +0x0008
-    ChainElem *draw;                         // +0x000C
+    ChainElem *calc;                             // +0x0008
+    ChainElem *draw;                             // +0x000C
     AnmVm lifeVms[8];                            // +0x0010
     AnmVm bombVms[8];                            // +0x2750
     AnmVm frameVm;                               // +0x4E90
@@ -26,21 +27,9 @@ struct StageGuiResetView
     unsigned char unknown58C8[0x58DC - 0x58C8];
     AnmId meterId;                               // +0x58DC
     unsigned char unknown58E0[0x58F4 - 0x58E0];
-    ChainElem *extra;                        // +0x58F4
+    ChainElem *extra;                            // +0x58F4
     unsigned char unknown58F8[0x5904 - 0x58F8];
-    AnmResource *frontResource;                  // +0x5904
-    unsigned char unknown5908[0x5914 - 0x5908];
-    int counter5914;                             // +0x5914
-    unsigned char unknown5918[0x5954 - 0x5918];
-    int counter5954;                             // +0x5954
-    unsigned char unknown5958[0x5968 - 0x5958];
-    int counter5968;                             // +0x5968
-    unsigned char unknown596C[0x59A8 - 0x596C];
-    int counter59A8;                             // +0x59A8
-    unsigned char unknown59AC[0x59BC - 0x59AC];
-    int counter59BC;                             // +0x59BC
-    unsigned char unknown59C0[0x59FC - 0x59C0];
-    int counter59FC;                             // +0x59FC
+    GuiRowState rows[3];                         // +0x5904
     unsigned char unknown5A00[0x5A30 - 0x5A00];
     AnmId rankId;                                // +0x5A30
     AnmResource *resource;                       // +0x5A34
@@ -56,17 +45,31 @@ __forceinline void EnableChain(ChainElem *elem)
         elem->flags |= 2;
 }
 
+__forceinline void GroundPosition(ZunVec3 &position, ZunVec2 horizontal)
+{
+    position.x = horizontal.x;
+    position.y = horizontal.y;
+    position.z = 0.0f;
+}
+
 __forceinline unsigned int SpawnGuiVm(AnmResource *resource, int script)
 {
     g_Supervisor.EnterCriticalSection(9);
     ++resource->activeVmCount;
     AnmVm *const vm = AllocateAnmVm();
-    const ZunVec3 zero = {0.0f, 0.0f, 0.0f};
+    struct WorldCreateResult
+    {
+        AnmId registration;
+        ZunVec3 origin;
+    } result;
+    const ZunVec2 ground = {0.0f, 0.0f};
+    GroundPosition(result.origin, ground);
     vm->stateFlags |= 2u;
     vm->scriptState = 23;
-    vm->position = zero;
+    vm->position = result.origin;
     resource->BindVmScript(vm, script);
-    const unsigned int id = vm->RegisterWorldVmAtTail().id;
+    result.registration = vm->RegisterWorldVmAtTail();
+    const unsigned int id = result.registration.id;
     g_Supervisor.LeaveCriticalSection(9);
     return id;
 }
@@ -145,8 +148,8 @@ void RebuildFrameGui()
 
     if (g_FrameNextScene != 8 && (g_RibGameState.flags & 0x20) == 0)
     {
-        SpawnGuiVm(gui->frontResource, 0);
-        SpawnGuiVm(gui->frontResource, 3);
+        SpawnGuiVm(gui->rows[0].resource, 0);
+        SpawnGuiVm(gui->rows[0].resource, 3);
     }
     if ((g_RibGameState.flags & 0x20) != 0)
         SpawnGuiVm(gui->resource, 79);
@@ -160,15 +163,13 @@ void RebuildFrameGui()
         banner.id = SpawnGuiVm(gui->resource, g_RibGameState.rank + 66);
         gui->bannerId = banner;
         InterruptTree(banner, 3);
-        InterruptTree(gui->bannerId, 3);
     }
+    InterruptTree(gui->bannerId, 3);
 
-    gui->counter5914 = 0;
-    gui->counter5968 = 0;
-    gui->counter59BC = 0;
-    gui->counter5954 = 0;
-    gui->counter59A8 = 0;
-    gui->counter59FC = 0;
+    for (int row = 0; row < 3; ++row)
+        gui->rows[row].current = 0;
+    for (int row = 0; row < 3; ++row)
+        gui->rows[row].timer = 0;
     const int rank = reinterpret_cast<Ow2Gauge &>(g_RibGameState).GetRank();
     HideTree(gui->rankId);
     PlayerStageResetState *const player = g_PlayerStageReset;

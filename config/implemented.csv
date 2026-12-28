@@ -1373,7 +1373,6 @@ ReplayManager::PlaybackFrame
 ResetBombTrackedObjects
 ResetDebugLog
 ResetScalarTransitionTimer
-th128::RebuildFrameGui
 ResetTransitionTimer
 ResetViewTransitionTimer
 ResolveAnmVmId
@@ -2049,6 +2048,7 @@ th128::ReadEnemyIntArg
 th128::ReadEnemyIntArg0Ptr
 th128::ReadShiftJisLine
 th128::RebindFontVm
+th128::RebuildFrameGui
 th128::ReflectBulletTopWall
 th128::RefreshTitleRouteDisplay
 th128::RegisterPlayerGraze

@@ -16138,28 +16138,34 @@ The overlay review also corrects an earlier interpretation: VM +0x3F3 is
 color alpha, not font. AsciiInf receives it at color +0x1C84F; its independent
 font field is +0x1C854. Preserve those distinct fields in the overlay source.
 
-## Stage HUD reset borrows the published banner ID only for the second interrupt (2026-12-28)
+## Stage HUD reset: independent banner interrupt and aligned caller (2026-12-28)
 
-In `th128::RebuildFrameGui` (`0x004203C0`, 1708 B), the world-VM
-registration result becomes a scalar before section 9 is released. The
-first interrupt looks up that scalar; the second reads `gui+0x58C4` again
-and performs an independent lookup, after the first VM's callbacks can
-have changed the slot. The rank label follows the same scalar return path.
-The player owner at `0x004B8A80` is sampled before clearing the old rank ID,
-and the new rank script is `GetRank() * 3 + 26`.
+[`th128::RebuildFrameGui`](../src/GuiStageReset.cpp) at `0x004203C0`
+matches all 1708 bytes and 80 linked fields with VC10 RTM `/GL`.
+[Strict cold result](../.analysis/replay/gui-stage-reset-ground-position.json);
+[448-instruction listing](../.analysis/work/focus/gui-stage-reset-ground-position-cold.list).
 
-The [canonical VC10 RTM `/GL` frontier](../src/GuiStageReset.cpp) implements
-the symbol already used by the game-thread and debug-menu callers and uses
-the existing GUI, player and scene owners. Saving the meter factory result
-in an `AnmId` local recovers the return-slot load. The scalar return by
-itself regresses register allocation; combining it with the independent
-banner reads and rank retirement moves the isolated build from 1691 B
-and 288 aligned instructions to 1707 B and 410/448. The [cold listing](../.analysis/work/focus/gui-stage-reset-publication-cold.list)
-and [field trace](../.analysis/replay/gui-stage-reset-publication-fields.log)
-resolve all 80 external identities, with 44 positioned. The strict checker
-still rejects the contribution size. The third world spawn, frame saves,
-and inlined interrupt-loop tails remain open; the context does not prove
-original TU membership. See the [shadow controls](../.analysis/work/focus/gui-stage-reset-publication.log).
+- The world-VM registration result becomes a scalar before section 9 is
+  released. The first interrupt uses the new banner ID. The second lookup
+  always runs, even on the clear-flag path (`0x00420702 -> 0x0042085A`);
+  it rereads the published slot at GUI `+0x58C4`. The first VM's callbacks
+  may have changed it. Leaving that lookup inside the spawn branch moved
+  the interrupt loops and made VC10 spill the third spawn's VM pointer.
+- The three `GuiRowState` currents clear before all three timers. Keeping
+  the two row loops restores when VC10 materializes the rank receiver.
+  Sample the player before clearing the old rank ID and publish the new
+  label from the scalar result of script `GetRank() * 3 + 26`.
+- A real aligned `RunGameThreadFrame` call and a by-value XY origin
+  restore the saved-register positions. Write the lifted position into
+  the spawn record by reference: returning it by value moved every
+  origin spill eight bytes farther down the frame. A direct two-lane copy
+  shortened the owner to 1670 B. Both the real game-thread frame and
+  debug-menu callers align in the target; the selected recipe uses the
+  frame plus an independent meter-factory input to avoid specialization.
+  This does not establish the original TU partition.
+
+[Publication controls](../.analysis/work/focus/gui-stage-reset-publication.log)
+and [frame controls](../.analysis/work/focus/gui-stage-reset-lift.log).
 
 ## GUI overlay: real 1750B source frontier and callback context (2026-11-30)
 

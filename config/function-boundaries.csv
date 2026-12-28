@@ -803,7 +803,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00420220,0x0042034C,reviewed,high,gui-resource-initialize-boundary,"Complete contiguous 301B owner, two reviewed callers, no interior references, following padding; loop alignment retained."
 0x00420350,0x0042037D,reviewed,high,ow22-preload-front-anm-boundary,target-exact
 0x00420380,0x004203B4,reviewed,high,ow19-release-front-anm-boundary,target-exact
-0x004203C0,0x00420A6B,reviewed,high,bdesc-exact,start padding; refs callx3; descent body 0x004203C0..0x00420A6B (1708 bytes) ends with ret; then padding-then-start 0x00420A70; 3 filler hole(s)
+0x004203C0,0x00420A6B,reviewed,high,gui-stage-reset-boundary,"0x004203C0..0x00420A6B inclusive, 1708 bytes through plain RET; three direct callers and next owner at 0x00420A70."
 0x00420A70,0x00420BEC,reviewed,high,gui-clear-dialogue-boundary,target-exact
 0x00420BF0,0x00420C4D,reviewed,high,gui-dialog-destroy-boundary,target-exact
 0x00420C50,0x00420CD7,reviewed,high,gui-stage-cleanup-boundary,target-exact
