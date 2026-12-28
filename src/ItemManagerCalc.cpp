@@ -120,6 +120,12 @@ __forceinline void AdjustPickupRank(int delta) {
     else if (state.rank < -1024)
         state.rank = -1024;
 }
+
+__forceinline void FinishPickup(ItemCalcEntry &item) {
+    item.state = 0;
+    g_SoundManager.PlaySfxWithPan(0x26, item.position.x);
+    g_AnmManager->StopVmById(item.markerVm, 1);
+}
 }
 
 __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
@@ -242,7 +248,8 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                         g_SoundManager.PlaySfxWithPan(13, item.position.x);
                         AdjustPickupRank(12);
                     }
-                    break;
+                    FinishPickup(item);
+                    continue;
                 case 1:
                     reinterpret_cast<Iw1Item *>(&item)->CollectPoint();
                     break;
@@ -296,9 +303,7 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                     CardInfActions::AddScore(10);
                     break;
                 }
-                item.state = 0;
-                g_SoundManager.PlaySfxWithPan(0x26, item.position.x);
-                g_AnmManager->StopVmById(item.markerVm, 1);
+                FinishPickup(item);
                 continue;
             }
             if (item.state != 4 && item.state != 3) {

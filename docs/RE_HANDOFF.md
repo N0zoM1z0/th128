@@ -113,7 +113,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `ecl-run-main` | 7453/7453 | 47 (1840) | A different `Push` leaves 39 operand orders but breaks the exact standalone `Push`; see "`ecl-run-main` stack helpers" in the knowledge base. |
 | `card-effect-manager-update` | 4548/4540 | 14 (1221), 12-28 | Sharing `x`/`y` fixed the sweep slots. Next: rows-remaining/surviving-area slot pair, sweep entry/`js`, rank VM block order, and the physical table. |
 | `player-update-state` | 2896/2896 | 11 (725) | Two x87 orders, and `SoundManager::StopSfx`: called without a receiver register at the first two sites, inlined at the last two. Then `mov eax,1` at the first `return 1`. |
-| `item-manager-calc` | 2820/2824 | 44 (722), 12-28 | The score-arm merge includes the late load of the popup position into `EDI`; argument reordering did not move it. Four step adds still have x87 operand-order differences. |
+| `item-manager-calc` | 2824/2824 | 22 (722), 12-28 | Separate kind-8 retirement restores both score call pairs and 109/113 field offsets. Next: the displaced kind-8 lower clamp, the kind-3 pan load, and eight x87 operand pairs across four step adds. |
 | `title-main-menu` | 2816/2816 | 1 (864) | The value-first timer setter reproduces the whole main menu in isolation, but regresses exact ANM, pause and GUI callers. Keep the maintained setter unchanged. |
 | `app-win-main` | 2396/2444 | 87 (655), 12-28 | Unified window flags and clocks and the byte flag reload improve reset/teardown. Chain zero lane, ANM null path and frame/teardown flow remain. |
 | `create-game-window` | 566/566 | 12 (166), 12-28 | In WinMain's link: only the ESI/EDI swap between width and the cached metrics import remains. |

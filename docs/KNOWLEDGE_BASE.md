@@ -18440,6 +18440,31 @@ manager's score arms. [Exact evidence](../.analysis/replay/item-popup-split.json
 [Scoped replay](../.analysis/replay/item-popup-split.log) ·
 [Controls](../.analysis/work/focus/item-popup-split-sentinel.log).
 
+### A separate kind-8 retirement restores both item score call pairs
+
+JP v1.00a / VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): call the
+same inline `FinishPickup` both inside case 8 (then `continue`) and after
+all other cases. The distinct exit before optimization restores separate
+popup/score pairs for height-scaled and normal scores. Moving only the
+cleanup label or moving the score calls into their own source helper did
+not split the suffix. Inverting the graze-spend guard to break on a miss
+loses the compact layout.
+
+The cold body is **2,824/2,824 B**, with **700/722** instructions paired
+and **109/113** linked fields at their target offsets. All 113 bindings are
+present; the old rank, power and threshold names in the item recipe now
+use addends on the same run-state owner that the compiled source uses. The
+four moved fields belong to the displaced kind-8 lower clamp and cleanup.
+The comparator still rejects the field offsets; the item function is not
+exact. Also open: the case-3 panning load uses ECX rather than EDX and
+falls on the opposite side of the push, and eight x87 pairs across four
+movement blocks still load the position first. All four existing exact
+consumers of the item TU pass.
+[Cold listing](../.analysis/work/focus/item-pickup-finalizer-cold.list) ·
+[Field census](../.analysis/replay/item-pickup-finalizer-bindings.log) ·
+[Scoped replay](../.analysis/replay/item-pickup-finalizer.log) ·
+[Exit controls](../.analysis/work/focus/item-pickup-score-exit.log).
+
 ### Player initialization roots the real shot and chain providers
 
 JP v1.00a / VC10 RTM `/GL`, `player-initialize`: the complete source
