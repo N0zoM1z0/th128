@@ -118,7 +118,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `app-win-main` | 2396/2444 | 76 (655), 12-28 | Real configuration I/O restores ECX at `LoadConfig`. Next: the Chain zero and store order, ANM allocation join, frame entry/reset, and extra metrics import. |
 | `create-game-window` | 566/566 | 12 (166), 12-28 | In WinMain's link: only the ESI/EDI swap between width and the cached metrics import remains. |
 | `laser-curve-run-ex` | 1976/1976 | 84 (514), 12-28 | Opcode, bounce and volley lanes improved. Split the two interval-successor tails to recover a polar call and the end literal. The remap bytes agree; dispatch targets still differ. |
-| `bullet-frame-update` | 1832/1804 | 21 (493), 12-28 | The exact path-return leaf fixed the receiver. Remaining: the two effect-ID slots, active position reference and hitbox multiply order. |
+| `bullet-frame-update` | 1840/1804 | 14 (493), 12-28 | Both scaled-rectangle x87 windows agree. Next: keep the active position in EDI and restore the two effect-ID slots and drift storage. |
 | `laser-line-cancel-box` | 1781/1773 | 2 (525), 12-28 | Inline sample setup fixes the leading-cut X addition. Initial X order, loop alignment and the slot pair remain. |
 | `gui-overlay-draw` | 1739/1750 | 51 (423), 12-28 | Copy the VM ID value before lookup; keep its address for the miss path. Next: preserve the world-VM alpha write before the inline full-color store, then recover vector copies and Boss argument registers. |
 | `laser-line-commands` | 1736/1734 | 24 (386), 12-28 | `0x400` advances the memory cursor and `0x800` reuses the zero-reload latch. Next: `0x200` resource/script scheduling and the volley packet. |

@@ -43641,6 +43641,7 @@ Open:
   the ids count as escaped in the original. Named ids, a pointer variable, a
   by-value wrapper and a reference inside `ResolveVmIdPtr` do not do it.
 - `hitbox * scale` loads the factor first; the target loads `hitbox.x` first.
+  The scalar-scale construction below fixes both sites.
 - **The path-return step is exact in its own link (2026-12-28).**
   `StepExFlag20000` (`0x0040B7D0`, 409 B) takes `this` in `EAX`. Returning the
   subtraction as a constructed `IbVec3` removes the spurious security cookie;
@@ -43653,6 +43654,28 @@ Open:
   It pairs 472 of 493 instructions at 1,832/1,804 B in the unchanged caller
   context. Copying the drift into a separate typed vector made the frame
   larger, not smaller; inverting the impact branch also lost matches.
+
+**Construct the scaled rectangle from the two hitbox coordinates.** In
+`BulletFrameOwner::Update` (JP 1.00a, VC10 RTM `/GL`), take the scale as a
+`float` and construct `IbVec2` from the borrowed hitbox coordinates.
+Both scaled-rectangle x87 sequences match all **36** bytes each. The
+state-2 rectangle starts at `+0x187` in both owners; the active rectangle
+is still 12 bytes late and uses an EBX-relative center instead of EDI.
+
+Cold **1,840/1,804 B**, **479/493** paired, **82** positional differences
+(was 119). The additional eight bytes are four required x87 instructions;
+all **57** external field identities resolve, **30** are positioned, and
+two switch destinations agree. The physical table remains displaced and
+the extent gate still fails. Copying the box and scaling in place regresses;
+borrowing the active position before or after motion still folds its address.
+Named references to the effect IDs do not recover their separate homes and
+instead lose the returned-pointer handoff to `ResolveVmIdPtr`.
+All 13 affected exact units passed across eight linked contexts.
+[Scoped replay](../.analysis/replay/bullet-frame-scaled-hitbox-scope.log) ·
+[Cold listing](../.analysis/work/focus/bullet-frame-scaled-hitbox-cold.list) ·
+[Window and field proof](../.analysis/replay/bullet-frame-scaled-hitbox-fields.log) ·
+[Controls](../.analysis/work/focus/bullet-frame-borrowed-position.log) ·
+[Combined controls](../.analysis/work/focus/bullet-frame-hitbox-and-position.log).
 
 ## `CullSceneObject` is exact: caller shape and a predicted id shift (2026-12-26)
 

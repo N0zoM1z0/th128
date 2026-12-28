@@ -67,7 +67,9 @@ int BulletFrameOwner::Update() {
                 }
             } else {
                 if (!(flags & 0x10U)) {
-                    IbVec2 size = hitbox * scale;
+                    const float hitboxScale = scale;
+                    const IbVec2 &primaryHitbox = hitbox;
+                    IbVec2 size(primaryHitbox.x * hitboxScale, primaryHitbox.y * hitboxScale);
                     collision = g_EnemyFramePlayer->CollideRectangle(reinterpret_cast<const CoreFloat3 *>(&position), &size);
                 } else {
                     collision = g_EnemyFramePlayer->CollideCircle(reinterpret_cast<const CoreFloat3 *>(&position), hitbox.x * scale);
@@ -135,7 +137,9 @@ int BulletFrameOwner::Update() {
                 }
             } else {
                 if (!(flags & 0x10U)) {
-                    IbVec2 size = hitbox * scale;
+                    const float hitboxScale = scale;
+                    const IbVec2 &primaryHitbox = hitbox;
+                    IbVec2 size(primaryHitbox.x * hitboxScale, primaryHitbox.y * hitboxScale);
                     collision = g_EnemyFramePlayer->CollideRectangle(reinterpret_cast<const CoreFloat3 *>(&position), &size);
                 } else {
                     collision = g_EnemyFramePlayer->CollideCircle(reinterpret_cast<const CoreFloat3 *>(&position), hitbox.x * scale);
