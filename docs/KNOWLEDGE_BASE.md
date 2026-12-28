@@ -14870,6 +14870,17 @@ owner. No shared Chain input was changed or cold-replayed for these controls.
 [Inline controls](../.analysis/work/focus/app-inline-chain-construction.log) ·
 [Callback controls](../.analysis/work/focus/app-chain-callback-record.log).
 
+Member initialization changes the Chain schedule, but in the wrong direction.
+In the same JP 1.00a / VC10 RTM `/GL` WinMain context, initializing `priority`
+and the callbacks in the initializer list puts the priority store first for
+both sentinels. Giving `ChainNode` its own member initializer moves the calc
+links before the callbacks and the draw links before its flags clear. Both
+keep the 2,444 B extent but increase the positional mismatches. Separating
+the original flags read from the masked write is neutral. The shared Chain
+sources remain unchanged; the canonical comparison still has 223 replayed
+fields and 26 ordinary differing bytes.
+[Member initialization controls](../.analysis/work/focus/app-chain-member-initializers.log).
+
 In that same render-owner context, linking the real COFF `WindowProc` is
 neutral for both `WinMain` and `CreateGameWindow`. Adding the real frame
 provider as well increases the caller differences without changing the
