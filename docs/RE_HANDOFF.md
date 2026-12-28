@@ -46,6 +46,7 @@ logs cited below are available only on the originating machine.
 | --- | --- | --- |
 | `ecl-run-main` | 7453/7453 | Opcode 61's writeback and both dispatch tables are now positioned; all 180 fields replay. The 68 ordinary differences are in 34 SIB encodings and 12 branches. A cursor reference only in 60 restores 62's two late-flow exits but moves 73's true edges to 64. Use the paired trace to recover the remaining float routes without disturbing exact `Push` or `GetIntArg`. [Strict result](../.analysis/work/focus/ecl-positioned-left-strict.json) · [Routes](../.analysis/work/focus/ecl-late-flow-route-summary.log). |
 | `card-effect-manager-update` | 4548/4540 | Sweep entry/sign branch, exchanged stack slots, rank VM layout, and the physical table. Inlining the sweep alone restores `JS` but still leaves a gap and regresses the pulse lookup. [Controls](../.analysis/work/focus/card-local-sweep-branches.log). |
+| `player-update-state` | 2896/2896 | Private singleton-sound and borrowed-bounds control replays all 102 fields, with 28 ordinary bytes left. A five-byte success result positions the blocked tail but is not yet the target `MOV EAX,1`. The real negative-ID teardown fixes that caller's sound binding, not Player Update's ECX loads. [Private proof](../.analysis/player-stop-current/player-borrowed-bounds-strict.json). |
 | `player-active-system` | 1449/1454 | HUD, indicator creation and positioning agree only as rebased windows. Next: fire tick reload, charge timer and sound receiver/stop ABI; four extra sound receiver fields remain. [Windows](../.analysis/replay/player-active-indicator-scale-windows.log) · [Fields](../.analysis/replay/player-active-indicator-scale-fields.log). |
 | `bullet-frame-update` | 1840/1804 | Both 36 B x87 rectangle windows agree. The active rectangle still uses an EBX-relative center instead of EDI and is late; track its position lifetime, two effect-ID slots and drift vector. Preserve the exact `StepExFlag20000` helper. [Fields and windows](../.analysis/replay/bullet-frame-scaled-hitbox-fields.log). |
 | `player-initialize` | 1483/1485 | All 43 field identities and the rebased 41 B shot-cost publication agree. Error/cache block order, timer/config lifetimes and X-add order remain. [Fields](../.analysis/replay/player-init-shared-cost-owner-fields.log). |
@@ -67,8 +68,7 @@ branches and rounded squared-distance comparison.
 [Cold comparisons and controls](KNOWLEDGE_BASE.md#the-two-beam-blocker-calls-inherit-the-wrong-frame-alignment).
 
 Other leads: `item-manager-calc` still differs at the kind-8 lower clamp,
-kind-3 panning receiver and x87 pairs; `player-update-state` still needs a
-solution for `StopSfx` that preserves its exact consumers. The title main menu
+kind-3 panning receiver and x87 pairs. The title main menu
 matches with a private value-first timer ABI, but that breaks exact ANM, pause
 and dialogue contexts. Borrowing both step coordinates in the 303 B scene mesh
 rectangle changes exact `scene-calc`. Consult the

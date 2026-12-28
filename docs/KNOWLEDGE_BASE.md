@@ -43550,6 +43550,28 @@ this does not justify replaying its 138 consumers for a partial match.
 [Singleton controls](../.analysis/work/focus/player-stop-singleton.log) ·
 [HUD tail controls](../.analysis/work/focus/player-hud-tail-child.log).
 
+**The blocked tail aligns once the active exit is five bytes wide (2026-12-29).**
+In the private singleton-sound control, testing `UpdatePlayerSharedSystem`'s
+zero success result instead of immediately returning `1` puts the
+blocked-tail sound and ANM walks back at the target offsets. It emits a five-byte
+`NEG`/`SBB`/`INC` instead of the target's five-byte `MOV EAX,1`; the earlier
+`LEA` was three bytes. The full **2,896 B** cold control replays all **102
+fields**, and borrowing the player position inside an inline bounds helper
+reduces the remaining ordinary differences from **51 to 28 bytes**. Four
+floating-point add pairs, two branches that should skip the rank join's
+`XOR EBX,EBX`, and the success return remain. The bounds helper with the
+ordinary return in the maintained link regresses, so neither edit is retained.
+[Strict private comparison](../.analysis/player-stop-current/player-borrowed-bounds-strict.json) ·
+[Exit controls](../.analysis/player-stop-current/player-blocked-tail-layout.log) ·
+[Bounds controls](../.analysis/player-stop-current/player-bounds-and-clock-lifetimes.log).
+
+The negative-ID score teardown and variable-ID sound menu are genuine callers,
+but linking either or both into the Player Update diagnostic context leaves
+its extra ECX loads and the 144 B support-owned `StopSfx` unchanged. The
+same source is exact in the narrow score teardown link. Keep those contexts
+separate: the new sound binding is exact in teardown, not a fix for this
+caller. [Real caller controls](../.analysis/player-stop-current/player-real-stop-callers.log).
+
 The multiply by 1.0 in its timer decrements is solved; see "A kept multiply by
 1.0 is an added -1.0" below.
 
