@@ -18740,6 +18740,26 @@ the direction table restores the read or the original scale sequence.
 [Scoped replay](../.analysis/replay/player-movement-staggered.log) ·
 [Facing controls](../.analysis/work/focus/player-movement-joined-path.log).
 
+**Read the focus byte separately; interpolate between position references.**
+The same input word is sampled twice. A byte view of its representation
+restores the second `test byte ptr [input],8` without changing storage or
+adding a volatile access; a cast from the word is folded into the first
+sample. Use a sign test on the low byte for the right-button case. Passing
+only the previous and target positions to `SmoothOptionPosition` restores
+EDI at player `+0x8814`, four bytes before the old cursor, and preserves the
+original option field displacements. Inlining a helper that takes the
+whole option instead is neutral.
+
+The cold owner is now **1,649/1,682 B**, **194** positional differences,
+and **358/432** paired. All **38** field identities are present; the
+second input read is at `+0xCF` rather than `+0xD8`, and one field offset
+agrees overall. No exact promotion. All three affected exact consumers
+passed again; no other exact units were rebuilt.
+[Byte controls](../.analysis/work/focus/player-movement-focus-input-byte.log) ·
+[Display controls](../.analysis/work/focus/player-movement-display-reference.log) ·
+[Cold fields](../.analysis/replay/player-movement-display-reference-fields.log) ·
+[Scoped replay](../.analysis/replay/player-movement-display-reference.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.

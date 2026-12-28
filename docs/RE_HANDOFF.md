@@ -123,7 +123,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `gui-overlay-draw` | 1739/1750 | 51 (423), 12-28 | Copy the VM ID value before lookup; keep its address for the miss path. Next: preserve the world-VM alpha write before the inline full-color store, then recover vector copies and Boss argument registers. |
 | `laser-line-commands` | 1739/1734 | 25 (386) | |
 | `ending-script-run` | 1696/1696 | 50 (514), 12-28 | Borrow the wait-6 timer before its first test: 16/19 local fields now agree. Next: line-3 slot lifetime and wait-6 sound exit; keep both live line-ID samples and signed `IDIV`. |
-| `player-move-from-input` | 1648/1682 | 89 (432), 12-28 | Restore variable ANM interrupts, the right-facing bind join, and the cold option reset branch. Next: the second input read, direction table scale, and option loop's position cursor. |
+| `player-move-from-input` | 1649/1682 | 74 (432), 12-28 | Focus-byte reload and display interpolation restore all 38 field identities and the EDI option cursor. Next: direction branch/table scale, stack homes, and the interpolation divide and clamp schedule. |
 | `laser-curve-initialize` | 1570/1570 | 13 (416), 12-28 | Scope the time publication and keep the default interval's timing together. Next: distance-copy and default-origin scheduling; the end literal is six bytes late. |
 | `player-initialize` | 1468/1485 | 72 (323) | |
 | `laser-reflect` | 1387/1469 | 182 (386), 12-27 | The playfield test is inline with `0.0f` margins; `SpawnLaser(g_GlwLaserMgr, &shot)` has its own copy of the manager. |

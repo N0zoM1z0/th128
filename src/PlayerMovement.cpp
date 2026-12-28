@@ -42,6 +42,19 @@ static __forceinline void MoveFocusEffect(AnmId &effectId, const ZunVec3 &positi
     }
 }
 
+static __forceinline void SmoothOptionPosition(PlayerOptionFixedPosition &current, const PlayerOptionFixedPosition &target, int blend) {
+    if (blend >= 30) {
+        const int x = (target.x - current.x) * blend / 100;
+        const int y = (target.y - current.y) * blend / 100;
+        if (x != 0 || y != 0) {
+            current.x += x;
+            current.y += y;
+        } else {
+            current = target;
+        }
+    }
+}
+
 int PlayerUpdateState::MoveFromInput() {
     unsigned int buttons = g_PlayerUpdateButtons;
     int &directionIndex = *reinterpret_cast<int *>(unknownF64 + 8);
@@ -59,7 +72,7 @@ int PlayerUpdateState::MoveFromInput() {
         directionIndex = 1;
     else if (buttons & 0x40)
         directionIndex = 3;
-    else if (buttons & 0x80)
+    else if ((signed char)buttons < 0)
         directionIndex = 4;
     else
         directionIndex = 0;
@@ -67,7 +80,8 @@ int PlayerUpdateState::MoveFromInput() {
     int &focused = reinterpret_cast<PlayerStageResetState *>(this)->focused;
     int &blend = PlayerOptionBlendPercent(*this);
     if (g_PlayerUpdateStage != 0 && g_PlayerUpdateStage->running && aliveTimer.current >= 4) {
-        focused = (g_PlayerUpdateButtons & 8) != 0 || cooldown.current >= 12;
+        const unsigned char focusButtons = *reinterpret_cast<const unsigned char *>(&g_PlayerUpdateButtons);
+        focused = (focusButtons & 8) != 0 || cooldown.current >= 12;
     } else {
         focused = 0;
         blend = 30;
@@ -157,16 +171,7 @@ int PlayerUpdateState::MoveFromInput() {
             }
         }
         if (!option.needsReset) {
-            if (blend >= 30) {
-                const int x = (option.position.x - option.previousPosition.x) * blend / 100;
-                const int y = (option.position.y - option.previousPosition.y) * blend / 100;
-                if (x != 0 || y != 0) {
-                    option.previousPosition.x += x;
-                    option.previousPosition.y += y;
-                } else {
-                    option.previousPosition = option.position;
-                }
-            }
+            SmoothOptionPosition(option.previousPosition, option.position, blend);
         } else {
             option.needsReset = 0;
             option.previousPosition = option.position;
