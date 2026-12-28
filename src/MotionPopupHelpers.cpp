@@ -15,12 +15,12 @@ void __stdcall ShowNumericPopup(const ZunVec3 *position, int value, int style) {
                 value /= 10;
             } while (value != 0);
         }
-        if (count == 0) {
+    }
+    if (count == 0) {
+        if (value < 0)
+            entry->digits[0] = 10;
+        else
             entry->digits[0] = 0;
-            count = 1;
-        }
-    } else {
-        entry->digits[0] = 10;
         count = 1;
     }
     entry->digitCount = (unsigned char)count;

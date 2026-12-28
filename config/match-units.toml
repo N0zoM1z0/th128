@@ -32075,7 +32075,6 @@ linkages = [
 ]
 
 [units.numeric-popup-show]
-frontier = true # 206B candidate versus 210B target; negative sentinel block is not outlined after the main return
 artifact_kind = "linked-pe"
 source = "src/MotionPopupHelpers.cpp"
 inputs = ["src/MotionPopupHelpers.hpp"]

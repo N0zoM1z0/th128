@@ -18423,6 +18423,23 @@ these controls separates the two score call pairs.
 [Rounding forms](../.analysis/item-calc-current/score-rounding-phase.log) ·
 [Cursor forms](../.analysis/item-calc-current/item-cursor-homes.log).
 
+### Resolve the numeric-popup sentinel after decimal conversion
+
+JP v1.00a / VC10 RTM `/GL`, `ShowNumericPopup` (`0x00444010`), a
+callee of `IlItemMgrCalc`: let the decimal loop produce a count, then test
+for an empty result before choosing the zero or negative sentinel. Separate
+nonnegative and nonzero checks keep the zero path in the hot block and lay
+out the negative store after `ret 8`. A single `value > 0` guard reaches
+210 B but moves the sign check to the tail instead. Publishing separately
+on the two paths changes the timer store order.
+
+The pinned cold comparison passes the complete **210 B** and both linked
+fields (popup manager and time scale); the 16 existing exact consumers pass
+across eight link contexts. This proves the popup helper, not the item
+manager's score arms. [Exact evidence](../.analysis/replay/item-popup-split.json) ·
+[Scoped replay](../.analysis/replay/item-popup-split.log) ·
+[Controls](../.analysis/work/focus/item-popup-split-sentinel.log).
+
 ### Player initialization roots the real shot and chain providers
 
 JP v1.00a / VC10 RTM `/GL`, `player-initialize`: the complete source
