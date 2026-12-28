@@ -7434,6 +7434,16 @@ in EBX; the extra reload displaces fields before the wait cases.
 [Cold fields](../.analysis/replay/ending-wait-timer-reference-fields.log) ·
 [Scoped replay](../.analysis/replay/ending-wait-timer-reference.log).
 
+With that wait-6 reference in place, borrowing `timer.currentF` for the
+slow tick restores `fld currentF; fadd [speed]`. Simply reversing the
+source sum is neutral. An explicit instruction sample used by the initial
+image operations or a pointer walk over the first line's five IDs also
+restores that x87 pair, without restoring EBX ownership of the first ID.
+All three reach 68 rather than 70 positional differences. None changes the
+misplaced sound block, so these two-instruction gains were not replayed
+or retained on their own. [Line controls](../.analysis/work/focus/ending-line-slot-lifetime.log) ·
+[Cursor controls](../.analysis/work/focus/ending-instruction-cursor.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
@@ -43304,6 +43314,16 @@ from these trials.
 [Lifetime](../.analysis/work/focus/card-grid-slot-lifetime.log) ·
 [HUD exit](../.analysis/work/focus/card-rank-hud-owner.log) ·
 [Resolver](../.analysis/work/focus/card-rank-resolve-path.log).
+
+Using sweep `x` directly as the rows-remaining counter disturbed more
+than the two grid slots: it introduced 51 paired non-branch differences.
+Using `y` instead placed the row count at `ESP+0x14`, not the target
+`ESP+0x18`. A local row/survivor record changed the entire frame layout.
+Unsigned counts and separate rank VM result variables were neutral;
+returning the player from an inline rank helper grew the owner by four
+bytes. The maintained source was not changed.
+[Cursor controls](../.analysis/work/focus/card-cursor-reuse.log) ·
+[Rank controls](../.analysis/work/focus/card-rank-result-split.log).
 
 Reproduce the diagnostic on the canonical `CardEffectUpdate` link with
 `whole.py --dir build/match-linked/CardEffectUpdate --diff
