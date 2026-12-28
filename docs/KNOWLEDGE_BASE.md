@@ -3638,6 +3638,26 @@ contexts before changing the result declaration again.
 [Join controls](../.analysis/title-main-menu-g62/create-vm-joins.log) ·
 [Release order](../.analysis/title-main-menu-g62/resource-word-publish.norm).
 
+### Reordering the real timer parameters fixes the main menu in isolation
+
+JP TH128 v1.00a, VC10 RTM `/GL`: spelling the shared setter as
+`SetUpdateTimerCurrent(int value, ZunTimer *timer)` instead of pointer-first
+puts `lea eax,[edi+0x2b4]` before `push 0x3c` at the title entrance. A cold
+`title-main-menu` build in the work copy matched the complete **2,816 B** and
+**118 linked fields**. The setter itself still emitted 61 B with the same
+instructions; the private calling convention still passes the timer in EAX.
+Reordering only an inline wrapper, binding the timer reference early, or
+rearranging the entrance edges did not change the call.
+
+**This is not a maintained exact match.** In the same experiment, the
+value-first signature regressed exact callers: the ANM VM update lost 16 B,
+`TickStageClear` differed at 22 instruction positions, and the dialogue
+interpreter differed at 279. A compatibility overload for the old spelling
+still gave 22 stage-clear differences. The signature experiment would affect
+284 exact units in 129 linked build groups, so it was restored rather than
+replaying the whole set against an already failing candidate. Do not promote
+this result or infer the original source declaration from the isolated match.
+
 ## Title label refreshes need both slot 1 and slot 2 callers
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `title-option-labels` (`0x00446CB0`,

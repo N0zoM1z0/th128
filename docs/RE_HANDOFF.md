@@ -114,7 +114,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `card-effect-manager-update` | 4548/4540 | 14 (1221), 12-28 | Sharing `x`/`y` fixed the sweep slots. Next: rows-remaining/surviving-area slot pair, sweep entry/`js`, rank VM block order, and the physical table. |
 | `player-update-state` | 2896/2896 | 11 (725) | Two x87 orders, and `SoundManager::StopSfx`: called without a receiver register at the first two sites, inlined at the last two. Then `mov eax,1` at the first `return 1`. |
 | `item-manager-calc` | 2820/2824 | 44 (722), 12-28 | The score-arm merge includes the late load of the popup position into `EDI`; argument reordering did not move it. Four step adds still have x87 operand-order differences. |
-| `title-main-menu` | 2816/2816 | 1 (864) | The original computes `lea eax,[edi+0x2b4]` before `push 0x3c` at the `SetUpdateTimerCurrent` call. References, wrappers and timer helpers do not move it. |
+| `title-main-menu` | 2816/2816 | 1 (864) | The value-first timer setter reproduces the whole main menu in isolation, but regresses exact ANM, pause and GUI callers. Keep the maintained setter unchanged. |
 | `app-win-main` | 2380/2444 | 111 (655) | Which register holds zero at the start and in the `Chain` constructor, and the last block's `EDI`/`ESI` pair. An unlanded draft had 43. |
 | `bullet-shoot-single` | 2196/2196 | 4 (578) | Set aside. |
 | `laser-curve-run-ex` | 1980/1976 | 108 (514) | |
