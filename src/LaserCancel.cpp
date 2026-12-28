@@ -357,6 +357,15 @@ __forceinline bool LaserLineCancel::CutLeading(const ZunVec3 &step, float leadin
     return false;
 }
 
+inline void InitializeLineSamples(ZunVec3 &point, ZunVec3 &step, const ZunVec3 &position)
+{
+    ZunVec3 initial;
+    SumVectors(&initial, position, step);
+    point = initial;
+    point.z = 0.0f;
+    SumVectors(&step, step, step);
+}
+
 // 0x0042C180: cut the line at the samples a rotated box covers.
 int LaserLineCancel::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
     float boxAngle, int, int skipProtected)
@@ -387,11 +396,8 @@ int LaserLineCancel::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
     ZunVec3 step;
     step.SetPolarXY(angle, 8.0f);
     step.z = 0.0f;
-    ZunVec3 initial;
-    SumVectors(&initial, position, step);
-    ZunVec3 point = initial;
-    point.z = 0.0f;
-    SumVectors(&step, step, step);
+    ZunVec3 point;
+    InitializeLineSamples(point, step, position);
 
     if (16.0 <= length) {
         do {

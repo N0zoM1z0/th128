@@ -43370,13 +43370,20 @@ counts were also replayed.
   one. The line box cancel has the first form.
 - `!(distance > radius)` is the original compare of the circle cancels.
 
-**Open: `LaserLineCancel::CancelInBox`** (`0x0042C180`): 1,781/1,773 B, 521 of
-525 paired. Left: `position.x + step.x` loads the position first (the original
-loads `step.x`), and `samples` shares its stack weight with one temporary and
-lands in the other slot (`+0x2C` instead of `+0x30`). Swapping the declarations
-of `hits` and `samples`, helper functions for each part, and about 4,000 other
-spellings do not reach it. The same head is exact in the infinite version, so
-look for what differs after the sampling loop.
+**Open: `LaserLineCancel::CancelInBox`** (`0x0042C180`): 1,781/1,773 B, 523 of
+525 paired. Keeping the half-step point and the doubling of the stride in
+one inline `InitializeLineSamples` fixes the later X addition in `CutLeading`,
+though the helper runs before the loop. The initial `position.x + step.x`
+still loads the position first; the original loads `step.x`. The `samples`
+and rotation scratch slots still exchange `+0x2C` and `+0x30`, and one loop
+alignment instruction differs. The pinned cold extent rejects; all three
+exact cancel siblings replay in the same link. Moving the sample count into
+a mask record changes the frame, and changing the mask's element type does
+not fix the slots. Keep the shared `SumVectors` unchanged.
+[Cold listing](../.analysis/work/focus/line-box-setup-cold.list) ·
+[Scope replay](../.analysis/replay/line-box-setup.log) ·
+[Slot and operand traces](../.analysis/work/focus/line-box-slots.trace),
+[operand keys](../.analysis/work/focus/line-box-keys.trace).
 
 ### Sort keys of x87 operands
 

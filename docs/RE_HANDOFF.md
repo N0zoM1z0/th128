@@ -120,7 +120,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `laser-curve-run-ex` | 1980/1976 | 108 (514) | |
 | `scene-calc` | 1834/1831 | 48 (484) | |
 | `bullet-frame-update` | 1832/1804 | 21 (493), 12-28 | The exact path-return leaf fixed the receiver. Remaining: the two effect-ID slots, active position reference and hitbox multiply order. |
-| `laser-line-cancel-box` | 1781/1773 | 4 (525), 12-27 | One `fld` order and one slot pair; see "The laser cancels". |
+| `laser-line-cancel-box` | 1781/1773 | 2 (525), 12-28 | Inline sample setup fixes the leading-cut X addition. Initial X order, loop alignment and the slot pair remain. |
 | `gui-overlay-draw` | 1741/1750 | 59 (423) | |
 | `laser-line-commands` | 1739/1734 | 25 (386) | |
 | `ending-script-run` | 1696/1696 | 64 (514) | Wait-5 manager lane; keep `IDIV` and the two live line-ID samples. |
