@@ -22443,6 +22443,17 @@ The EX listing is unchanged; all five existing exact consumers pass.
 [Field census](../.analysis/replay/curve-init-sample-lanes-fields.log) ·
 [Scoped replay](../.analysis/replay/curve-init-sample-lanes.log).
 
+A reference to the initial timer keeps the borrowed-head load after the
+three timer stores. Publishing the default speed before the link and grouping
+timing before the origin reduce the cold listing to **21** positional
+differences (**403/416** paired). The end literal is still six bytes late;
+all 28 bindings are present and 27 remain positioned. Splitting the distance
+copy between both branches expands the owner; raw scalar copies widen the
+frame. The EX listing is unchanged and all five consumers pass again.
+[Control listings](../.analysis/work/focus/curve-init-linear-owner.log) ·
+[Cold listing](../.analysis/work/focus/curve-init-field-order-cold.list) ·
+[Scoped replay](../.analysis/replay/curve-init-field-order.log).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

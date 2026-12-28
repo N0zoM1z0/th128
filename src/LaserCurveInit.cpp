@@ -184,10 +184,11 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
         timer3c.scale = &g_LfbTimeScale;
         timer3c.flags |= 1U;
     }
+    LfbTimer &clock = timer3c;
     const int initialTick = (int)initialTime;
-    timer3c.curF = initialTime;
-    timer3c.cur = initialTick;
-    timer3c.prev = initialTick - 1;
+    clock.curF = initialTime;
+    clock.cur = initialTick;
+    clock.prev = initialTick - 1;
 
     if (const Ow20CurveInterval *head = state.BorrowedIntervals())
     {
@@ -207,16 +208,16 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     }
     else
     {
-        intervals.next = 0;
         intervals.speed = motion.speed;
+        intervals.next = 0;
         intervals.angle = NormalizeAngle(motion.angle);
         intervals.direction.SetPolarXY(motion.angle, 1.0f);
         const ZunVec3 origin = motion.position;
         intervals.direction.z = 0.0f;
         intervals.start = 0.0f;
-        intervals.origin = origin;
         intervals.end = 999999.0f;
         intervals.motion = 0;
+        intervals.origin = origin;
     }
     samples[0].velocity = motion.velocity;
     for (int i = 0; i < state.curveParameter; ++i)
