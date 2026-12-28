@@ -18958,6 +18958,33 @@ open. `player-shot-burst-polar` passed the scoped cold replay.
 [Field census](../.analysis/replay/player-active-hud-publication-fields.log) ·
 [Color controls](../.analysis/work/focus/player-active-hud-color-publish.log).
 
+**Retain both indicator clears and borrow the pair of VM scales.** In the
+pinned VC10 RTM `/GL` active-player context, publish the created
+`AnmId::id` from its result slot, not from the returned pointer. Separate
+the lookup miss and the successful stop: each clears the ID, then the
+shared path clears the saved gauge. Sample a fresh ID before looking up
+the position target. That restores the **37-byte** creation and **86-byte**
+position windows, including **eight** bindings. The **213-byte** label
+window remains independent.
+
+Use the two-float view of `scaleX`/`scaleY` so the transform-dirty write
+stays between them. A dirty bitfield alone changes nothing; reading Y's
+value back from X grows the candidate. Cold **1,449/1,454 B**, **313/344**
+paired and **101** positional differences. All **64** identities resolve,
+three positioned; the four sound receiver fields are still extra. A
+reachable sound probe with two runtime IDs retains the general stop body,
+but does not prevent specialization/inlining at the constant-ID call sites
+and regresses the primary. Using the player owner directly for all charge
+reads recovers some cursor loads but puts the player in EBX instead of ESI.
+Keep both controls out of the maintained graph. `player-shot-burst-polar`
+passed the scoped cold replay.
+[Indicator proof](../.analysis/replay/player-active-indicator-scale-windows.log) ·
+[Scoped replay](../.analysis/replay/player-active-indicator-scale-scope.log) ·
+[Field census](../.analysis/replay/player-active-indicator-scale-fields.log) ·
+[Scale controls](../.analysis/work/focus/player-active-vm-scale-controls.log) ·
+[Charge controls](../.analysis/work/focus/player-active-charge-owner.log) ·
+[Sound controls](../.analysis/work/focus/player-active-reachable-sound.log).
+
 Reversing the chained text assignments restores the target order of
 **five store pairs**: four X/Y scale publications and one alignment reset.
 Only ten displacement bytes change; all 64 candidate fields and the

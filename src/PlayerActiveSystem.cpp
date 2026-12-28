@@ -152,17 +152,26 @@ int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
     if (player->cooldown.current > 0) {
         if (player->indicatorId.id == 0) {
             AnmResource *resource = static_cast<AnmResource *>(g_EnemyMgrMini->field65DDC);
-            player->indicatorId = resource->CreateVmByScript(30, 0, 23, 0);
+            const AnmId id = resource->CreateVmByScript(30, 0, 23, 0);
+            player->indicatorId.id = id.id;
         }
     } else {
-        if (g_AnmManager->GetVmById(player->indicatorId) != 0)
+        const AnmId id = {player->indicatorId.id};
+        AnmManager *manager = g_AnmManager;
+        if (manager->GetVmById(id) == 0) {
+            player->indicatorId.id = 0;
+        } else {
             g_AnmManager->StopVmById(player->indicatorId, 1);
-        player->indicatorId.id = 0;
+            player->indicatorId.id = 0;
+        }
         player->unknown438F0[1] = 0;
     }
-    if (player->indicatorId.id != 0) {
+    AnmId indicatorId;
+    memcpy(&indicatorId, &player->indicatorId, sizeof(indicatorId));
+    if (indicatorId.id != 0) {
+        AnmManager *manager = g_AnmManager;
         const ZunVec3 &position = CurrentPlayerPosition();
-        AnmVm *indicator = g_AnmManager->GetVmById(player->indicatorId);
+        AnmVm *indicator = manager->GetVmById(indicatorId);
         if (indicator != 0) {
             indicator->position.x = (float)(position.x + 128.0 + 192.0);
             indicator->position.y = (float)(position.y + 16.0);
@@ -171,13 +180,14 @@ int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
     }
 
     AnmVm &vm = player->vms[1];
+    CoreFloat2 &scale = reinterpret_cast<CoreFloat2 &>(vm.scaleX);
     const int gauge = g_Ow9Game.iceGauge;
     if (gauge < 3000) {
         vm.flags = (vm.flags & ~0xC0u) | 0x20u;
         vm.stateFlags &= ~4u;
-        vm.scaleX = 1.1f;
+        scale.x = 1.1f;
         vm.flags |= 8u;
-        vm.scaleY = 1.1f;
+        scale.y = 1.1f;
         vm.color = 0x00FFFFFFu;
         return 0;
     }
@@ -189,9 +199,9 @@ int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
         vm.color = 0xC0FFFF00u;
     }
     vm.stateFlags &= ~4u;
-    vm.scaleX = 1.3f;
+    scale.x = 1.3f;
     vm.flags |= 8u;
-    vm.scaleY = 1.3f;
+    scale.y = 1.3f;
     return 0;
 }
 
