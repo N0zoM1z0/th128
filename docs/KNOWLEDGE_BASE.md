@@ -17765,6 +17765,9 @@ Evidence: `.analysis/scene-calc-{guarded-loops,pod-displacement,scoped-relative,
 color-union}.{cpp,log}`. These private drivers verify the current canonical
 receipt and reuse all three support objects (real probe, Rng.cpp and
 AnmVmScript.cpp); the generic-consumer diagnostic recompiles its changed probe.
+Only the ordered predicate and scalar float rectangle steps were maintained
+at that checkpoint. No shared header, support source, tool or exact ledger
+changed; replay was limited to this four-TU family and its two full owners.
 
 ### Scene Calc is exact with independent radial phases
 
@@ -17791,12 +17794,14 @@ and 12 bytes differing at four x87 instructions; that helper is not exact.
 [Target phase tail](../.analysis/work/focus/scene-radial-phase-target.txt) ·
 [Exact evidence](../.analysis/replay/scene-calc-phase-order.json) ·
 [Scope replay](../.analysis/replay/scene-calc-phase-order.log).
-Only the ordered predicate and scalar float rectangle steps are maintained.
-No shared header, support source, tool or exact ledger changed; the affected
-replay was limited to this four-TU family and its two full owners. Totals remain
-1523 exact functions / 118220B. Next investigate the x87 addition operand
-selection or the Calc local/copy lifetimes from real source/consumer evidence,
-using the two canonical commands above after a source change.
+
+For the rectangle, explicit sums, parentheses, and inline scalar step
+helpers leave both x87 pairs unchanged. Scalarizing the grid cursor or
+reusing the width/height parameter slots worsens the helper. References to
+both cursor coordinates also change the parent, so check `scene-calc` in
+the same link before attempting a strict promotion.
+[Step trials](../.analysis/work/focus/scene-mesh-rectangle-steps.log) ·
+[Cursor trials](../.analysis/work/focus/scene-rectangle-walk-storage.log).
 
 
 ### Exact secondary scene draw and a four-byte 3D camera frontier
