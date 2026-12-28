@@ -42093,6 +42093,15 @@ first score arm. The original keeps both arms and has the exit block in case 8.
 The four `position += step` sites still load the operands in the other x87
 order.
 
+Follow-up (2026-12-28): the target's two score arms load the popup position
+into `EDI` **before** pushing either color. The candidate loads `EDI` after
+pushing the color, making that load part of the common suffix that can merge.
+Both other source positions for the register argument, the real item-manager
+callback, and writing the common exit inside case 8 left the merge unchanged.
+Do not change the popup ABI on that evidence. Explicit component additions
+without the vector operator eliminated the binary32 step spills and were
+further away.
+
 `.analysis/tools/order.gdb.py` prints a function's block order at each late
 pass and `merge.gdb.py` prints every merge attempt; both run under
 `cgtrace.py`.
@@ -42273,6 +42282,14 @@ All of them still break one operand order of the standalone `Push`, so
 neither is committed. Scripts: `.analysis/ecl-ids/` (`grid2.py` scores
 spellings by operand order, `fitall.sh` traces and solves the shift).
 
+Follow-up (2026-12-28): passing the payload by pointer or reference into the
+`WordTransfer` constructor preserves the standalone 74-byte listing and
+improves Run from 1,793 to 1,799 aligned instructions (273 to 258 positional
+differences, still 7,453 B). The typed by-value wrapper makes Run shorter
+and less accurate. Neither change was adopted: the constructor does not
+resolve the remaining duplicated paths and operand orders, and a source
+change affects 40 exact units across 20 builds.
+
 ### Loads through a member address: the value id modulo 4 (2026-12-26)
 
 This is the usual cause of a lone wrong `fld`/`fadd` or `fld`/`fmul` pair where
@@ -42391,10 +42408,11 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
 - Releasing a slot through a reference (`ReplayManagerView *&slot =
   replaySlots[i]; delete slot; slot = 0;`) restored every name-character
   operand order in `TickStageClear`.
-- The current strict stage-clear comparison replays all 144 fields and leaves
-  four differing bytes (+708, +720, +749, +754), all the numbered-file loop's
-  counter (`ESI` in the candidate, `EBX` in the target). The exact game-over
-  loop uses `ESI` and reloads the cursor reference immediately after the loop;
+- Before the final fix, the strict stage-clear comparison replayed all 144
+  fields and left four differing bytes (+708, +720, +749, +754), all in the
+  numbered-file loop's counter (`ESI` in the candidate, `EBX` in the target).
+  The exact game-over loop also uses `ESI` and reloads the cursor reference
+  immediately after the loop;
   stage-clear reloads it only at the shared cancel check. Swapping local
   declarations, a `do` loop, postincrement, or a filename/load helper left
   the counter in `ESI`; indexing the slot array added other differences.
@@ -42990,6 +43008,9 @@ Open:
   five linked fields. The parent link already enters through the aligned
   bullet pool, so this helper does not align itself in that context. The
   parent remains a frontier; it now passes this helper's receiver in `EAX`.
+  It pairs 472 of 493 instructions at 1,832/1,804 B in the unchanged caller
+  context. Copying the drift into a separate typed vector made the frame
+  larger, not smaller; inverting the impact branch also lost matches.
 
 ## `CullSceneObject` is exact: caller shape and a predicted id shift (2026-12-26)
 

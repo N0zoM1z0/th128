@@ -113,13 +113,13 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `ecl-run-main` | 7453/7453 | 47 (1840) | A different `Push` leaves 39 operand orders but breaks the exact standalone `Push`; see "`ecl-run-main` stack helpers" in the knowledge base. |
 | `card-effect-manager-update` | 4548/4540 | 14 (1221), 12-28 | Sharing `x`/`y` fixed the sweep slots. Next: rows-remaining/surviving-area slot pair, sweep entry/`js`, rank VM block order, and the physical table. |
 | `player-update-state` | 2896/2896 | 11 (725) | Two x87 orders, and `SoundManager::StopSfx`: called without a receiver register at the first two sites, inlined at the last two. Then `mov eax,1` at the first `return 1`. |
-| `item-manager-calc` | 2820/2824 | 44 (722) | One merge of the two score arms and the x87 order of four position steps; see "When VC10 merges two equal block ends". |
+| `item-manager-calc` | 2820/2824 | 44 (722), 12-28 | The score-arm merge includes the late load of the popup position into `EDI`; argument reordering did not move it. Four step adds still have x87 operand-order differences. |
 | `title-main-menu` | 2816/2816 | 1 (864) | The original computes `lea eax,[edi+0x2b4]` before `push 0x3c` at the `SetUpdateTimerCurrent` call. References, wrappers and timer helpers do not move it. |
 | `app-win-main` | 2380/2444 | 111 (655) | Which register holds zero at the start and in the `Chain` constructor, and the last block's `EDI`/`ESI` pair. An unlanded draft had 43. |
 | `bullet-shoot-single` | 2196/2196 | 4 (578) | Set aside. |
 | `laser-curve-run-ex` | 1980/1976 | 108 (514) | |
 | `scene-calc` | 1834/1831 | 48 (484) | |
-| `bullet-frame-update` | - | 22 (493) | See "Bullet frame update" in the knowledge base. |
+| `bullet-frame-update` | 1832/1804 | 21 (493), 12-28 | The exact path-return leaf fixed the receiver. Remaining: the two effect-ID slots, active position reference and hitbox multiply order. |
 | `laser-line-cancel-box` | 1781/1773 | 4 (525), 12-27 | One `fld` order and one slot pair; see "The laser cancels". |
 | `gui-overlay-draw` | 1741/1750 | 59 (423) | |
 | `laser-line-commands` | 1739/1734 | 25 (386) | |
