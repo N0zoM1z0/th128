@@ -138,6 +138,20 @@ exact unit consumes the changed beam source.
 [Frame and lifetime controls](../.analysis/laser-beam-current/beam-ray-distances.log) ·
 [Center controls](../.analysis/laser-beam-current/beam-center-structure.log).
 
+**Give the velocity scaling its own inline writer.** This keeps the same
+scratch vector but changes its x87 operand IDs: all nine later center
+translations now load the step first. The cold 1,410 B owner still
+replays all 39 fields; the only **12 ordinary differences** are the early
+Y/Z position-update pairs. Those swaps change both instruction widths
+within each pair, not the size or placement of the pair. The compiler trace
+shows the step field keys moved above the center field keys, while the
+initial Y/Z receiver keys also rose. Moving just the turn snapshot or timer
+reference, copying the boss vector, using a typed step constructor, and
+switching the visible addition operands did not restore the early pairs.
+[Strict result](../.analysis/laser-beam-current/scale-helper-strict.json) ·
+[Compiler operand trace](../.analysis/laser-beam-current/beam-keys-step-helper.trace) ·
+[Motion controls](../.analysis/laser-beam-current/beam-motion-source-context.log).
+
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold

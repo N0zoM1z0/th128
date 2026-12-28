@@ -41,6 +41,15 @@ extern th128::LaserBeamEnemyMgr *g_LaserBeamEnemyMgr;   // 0x004B8948
 extern th128::LaserBeamCard *g_LaserBeamCard;           // 0x004B8934
 
 namespace th128 {
+namespace {
+__forceinline void ScaleBeamVelocity(ZunVec3 &step, const ZunVec3 &velocity)
+{
+    step.x = velocity.x * g_LfbTimeScale;
+    step.y = velocity.y * g_LfbTimeScale;
+    step.z = velocity.z * g_LfbTimeScale;
+}
+} // namespace
+
 // 0x00432260
 int LaserBeamFrame::Update()
 {
@@ -51,8 +60,8 @@ int LaserBeamFrame::Update()
             position = boss->position;
     }
     // The polar updates below reuse this vector and replace only X/Y.
-    ZunVec3 step = {velocity.x * g_LfbTimeScale, velocity.y * g_LfbTimeScale,
-        velocity.z * g_LfbTimeScale};
+    ZunVec3 step;
+    ScaleBeamVelocity(step, velocity);
     position += step;
 
     const int &frame = timer.current;
