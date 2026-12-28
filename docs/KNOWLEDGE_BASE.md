@@ -22422,6 +22422,27 @@ All five existing exact consumers passed across two builds.
 [Field census](../.analysis/replay/curve-ex-command-lanes-fields.log) ·
 [Scoped replay](../.analysis/replay/curve-ex-command-lanes.log).
 
+**Curve initializer frame and borrowed head (2026-12-28).** In
+`Ow20LaserTwoVm::Slot03` (`0x0042F100`), sample the preceding speed and
+angle and the current sample time as named floats, then call the existing
+selector. This removes the early position-pointer spill and restores the
+`0x1C` frame. Use `CopyCurveInterval` for the borrowed head as well as the
+later links; VC10 retains the source in ECX and reloads the head for the
+loop. An aggregate copy did not preserve the fieldwise sequence. Snapshot
+the default origin after the polar call, before initializing the interval.
+
+The cold owner reaches **1,570/1,570 B**, **399/416** paired instructions
+and **28** positional differences (formerly 102). All **28** field identities
+are present and **27** have the right offsets; the `999999.0f` literal moves
+from `+0x483` to `+0x489`. The default interval stores, the position copy
+around the distance test, and the borrowed-head load crossing the timer
+stores remain open. Strict comparison still rejects the field offsets.
+The EX listing is unchanged; all five existing exact consumers pass.
+[Sample and head trials](../.analysis/work/focus/curve-init-borrowed-head.log) ·
+[Cold listing](../.analysis/work/focus/curve-init-sample-lanes-cold.list) ·
+[Field census](../.analysis/replay/curve-init-sample-lanes-fields.log) ·
+[Scoped replay](../.analysis/replay/curve-init-sample-lanes.log).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

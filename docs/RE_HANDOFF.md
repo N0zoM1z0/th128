@@ -125,7 +125,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `laser-line-commands` | 1739/1734 | 25 (386) | |
 | `ending-script-run` | 1696/1696 | 64 (514) | Wait-5 manager lane; keep `IDIV` and the two live line-ID samples. |
 | `player-move-from-input` | 1614/1682 | 147 (432) | |
-| `laser-curve-initialize` | 1574/1570 | 42 (416) | The interval copy keeps its source in `ECX`, argument pops after two calls, store order in the first-interval branch. |
+| `laser-curve-initialize` | 1570/1570 | 17 (416), 12-28 | Sampling and borrowed-head copy recover the frame and 27/28 field positions. Next: distance-copy and default-interval scheduling; the end literal is six bytes late. |
 | `player-initialize` | 1468/1485 | 72 (323) | |
 | `laser-reflect` | 1387/1469 | 182 (386), 12-27 | The playfield test is inline with `0.0f` margins; `SpawnLaser(g_GlwLaserMgr, &shot)` has its own copy of the manager. |
 | `game-thread-startup` | 1455/1467 | 69 (366) | |

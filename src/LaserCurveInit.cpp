@@ -191,17 +191,7 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
 
     if (const Ow20CurveInterval *head = state.BorrowedIntervals())
     {
-        intervals.next = head->next;
-        intervals.previous = head->previous;
-        intervals.start = head->start;
-        intervals.end = head->end;
-        intervals.motion = head->motion;
-        intervals.direction = head->direction;
-        intervals.origin = head->origin;
-        intervals.angle = head->angle;
-        intervals.speed = head->speed;
-        intervals.acceleration = head->acceleration;
-        intervals.accelerationAngle = head->accelerationAngle;
+        CopyCurveInterval(&intervals, head);
         Ow20CurveInterval *dest = &intervals;
         for (const Ow20CurveInterval *src = state.BorrowedIntervals(); src != 0; src = src->next)
         {
@@ -221,17 +211,22 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
         intervals.speed = motion.speed;
         intervals.angle = NormalizeAngle(motion.angle);
         intervals.direction.SetPolarXY(motion.angle, 1.0f);
+        const ZunVec3 origin = motion.position;
         intervals.direction.z = 0.0f;
         intervals.start = 0.0f;
-        intervals.origin = motion.position;
+        intervals.origin = origin;
         intervals.end = 999999.0f;
         intervals.motion = 0;
     }
     samples[0].velocity = motion.velocity;
     for (int i = 0; i < state.curveParameter; ++i)
     {
-        intervals.SampleAt(&samples[i].position, &samples[i].speed, &samples[i].angle,
-            &samples[i - 1].position, samples[i - 1].speed, samples[i - 1].angle, timer3c.curF - i, i);
+        Ow20CurveSample *sample = &samples[i];
+        const float previousSpeed = sample[-1].speed;
+        const float previousAngle = sample[-1].angle;
+        const float time = timer3c.curF - i;
+        intervals.SampleAt(&sample->position, &sample->speed, &sample->angle,
+            &sample[-1].position, previousSpeed, previousAngle, time, i);
     }
     timer5a0.SetInt(30);
     if (state.sound >= 0)
