@@ -42618,6 +42618,29 @@ instructions went from 551 to 222 of 725; 686 now align. Still a frontier.
   `MoveFromInput`, `AnmVm::Update` and `StepPosition` drop their alignment.
   The original has it the other way round.
 
+**Shared shot update closed (2026-12-28).** `UpdatePlayerSharedSystem`
+(`0x0043F760`) matches all **1,164 B and 43 linked fields**, including its
+four case destinations. On the missing-primary-VM path, snapshot the ANM
+manager and clear the state word with `memset` before loading the secondary
+ID. The intrinsic lowers to the original DWORD store before the ID load;
+a scalar assignment or copying the ID with `memcpy` lets VC10 schedule
+the load first. The exact `player-handle-death` consumer also replays.
+[Cold comparison](../.analysis/replay/player-shared-retire.json) ·
+[Scoped replay](../.analysis/replay/player-shared-retire.log).
+
+In the player update link, using a local reference to the singleton inside
+`SoundManager::StopSfx` recovers the **137 B** listing and removes the two
+spurious ECX loads in the caller, still with `/Ob1`. Writing the global
+members directly produces 132 B instead. This diagnostic moves
+`UpdatePlayerState` from 90 to 44 positional instruction differences, but
+shortens it to **2,880/2,896 B**. The first success exit still uses
+`lea eax,[ebx+1]` instead of `mov eax,1` (two bytes), before the missing
+alignment in the second queue walk and child list walk. The two vector
+operand pairs also remain. The shared SoundManager source is unchanged;
+this does not justify replaying its 138 consumers for a partial match.
+[Singleton controls](../.analysis/work/focus/player-stop-singleton.log) ·
+[HUD tail controls](../.analysis/work/focus/player-hud-tail-child.log).
+
 The multiply by 1.0 in its timer decrements is solved; see "A kept multiply by
 1.0 is an added -1.0" below.
 

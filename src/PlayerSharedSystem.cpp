@@ -5,6 +5,7 @@
 #include "AnmVmView.hpp"
 #include "AnmHelpers.hpp"
 #include "AngleMath.hpp"
+#include <string.h>
 
 namespace th128 {
 namespace {
@@ -39,9 +40,10 @@ __forceinline void AdvanceShotVelocity(CoreMotionState &motion) {
 }
 
 inline void RetireShotWithMissingVm(PlayerShotSlot &shot) {
-    shot.state = 0;
-    const AnmId secondary = shot.secondaryVm;
-    AnmVm *other = g_AnmManager->GetVmById(secondary);
+    AnmManager *manager = g_AnmManager;
+    memset(&shot.state, 0, sizeof(shot.state));
+    const AnmId secondary = {shot.secondaryVm.id};
+    AnmVm *other = manager->GetVmById(secondary);
     if (other != 0) {
         other->flags |= 0x20000000u;
         if (other->childNode.previous == 0) {

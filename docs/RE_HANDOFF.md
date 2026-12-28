@@ -133,7 +133,6 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `laser-beam-frame` | 1454/1410 | 58 (416), 12-27 | One `offset` vector serves as side and as second step; the ray loop is `for (ray = 0; ray < width; ray += 1.0)`; the player position pointer is a local. |
 | `game-thread-shutdown` | 1237/1233 | 52 (332) | |
 | `title-frame-update` | 1180/1180 | 142 (305) | |
-| `player-shared-system` | 1164/1164 | 2 (373), 12-24 | Where a shot without a VM is retired, the original reads the manager, stores the state, then reads the secondary id. |
 | `laser-curve-cancel-box` | 1071/1065 | 70 (281), 12-27 | `malloc(state.curveParameter)`; the timer advance is inlined with `*speed > (double)0.99f && *speed < 1.01f`. |
 | `player-shot-emit` | 998/1023 | 114 (302) | |
 

@@ -38990,7 +38990,6 @@ linkages = [
 ]
 
 [units.player-shared-system]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerSharedSystem.cpp"
 support_sources = ["probes/player-update-context.cpp", "src/PlayerUpdate.cpp", "src/PlayerMovement.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp", "src/AngleMath.cpp", "src/AnmVmView.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp"]
