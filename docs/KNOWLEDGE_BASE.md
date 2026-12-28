@@ -14857,6 +14857,19 @@ across three links.
 [Caption controls](../.analysis/work/focus/app-caption-join.log) ·
 [Allocation controls](../.analysis/work/focus/app-chain-allocation-context.log).
 
+In the post-reset, post-teardown WinMain link, choosing explicit null
+callbacks for either Chain sentinel, moving the constructor inline, or
+putting the shutdown flag in the initializer list leaves the six-instruction
+positional residual. Moving the flags clear after the callback assignments
+or using `SetCallback(0)` likewise does not change the schedule. Grouping
+node links or callback pointers into a record changes both the constructor
+and later alignment; clearing the contiguous callback bytes also grows the
+owner. No shared Chain input was changed or cold-replayed for these controls.
+[Sentinel controls](../.analysis/work/focus/app-chain-sentinel-construction.log) ·
+[Element controls](../.analysis/work/focus/app-chain-element-schedule.log) ·
+[Inline controls](../.analysis/work/focus/app-inline-chain-construction.log) ·
+[Callback controls](../.analysis/work/focus/app-chain-callback-record.log).
+
 In that same render-owner context, linking the real COFF `WindowProc` is
 neutral for both `WinMain` and `CreateGameWindow`. Adding the real frame
 provider as well increases the caller differences without changing the
