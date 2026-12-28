@@ -43934,6 +43934,17 @@ slots. Keep the maintained body. [Sweep](../.analysis/work/focus/card-local-swee
 [Rank](../.analysis/work/focus/card-bounds-and-rank-placement.log) ·
 [Coordinate record](../.analysis/work/focus/card-coordinate-record.log).
 
+A read-only C2 trace confirms that bit `4` of a label's flags at `+0x43`
+marks an alignment candidate. `FgInsertAirlockBlock` can transfer it to the
+new entry block, and `EncSetOffsets` calls `AlignmentWins` before adding
+padding. A marked label is not proof of padding: at the sweep's line-78
+labels, the final pass takes the padding path at `+0x8EF` and `+0x909`, but
+not `+0x951`. Extracting the first sample shortens the owner to 4,532 B
+but pairs only 1,204 of 1,221 target instructions. Keep the baseline.
+[Loop trace](../.analysis/work/focus/card-loop-labels.trace) ·
+[Probe](../.analysis/tools/card-loop-labels.gdb.py) ·
+[First-sample controls](../.analysis/work/focus/card-sweep-first-sample.log).
+
 Reproduce the diagnostic on the canonical `CardEffectUpdate` link with
 `whole.py --dir build/match-linked/CardEffectUpdate --diff
 card-effect-manager-update --full`; `align.py --listing` exposes the changed
@@ -44035,6 +44046,20 @@ All 13 affected exact units passed across eight linked contexts.
 [Window and field proof](../.analysis/replay/bullet-frame-scaled-hitbox-fields.log) ·
 [Controls](../.analysis/work/focus/bullet-frame-borrowed-position.log) ·
 [Combined controls](../.analysis/work/focus/bullet-frame-hitbox-and-position.log).
+
+Separating active movement and the collision selector does not recover EDI;
+the best tied the 1,840 B extent and lost two aligned instructions. Typed
+impact drift, whether shared, constructed, or produced in an inline transfer,
+keeps the same 1,840 B / 479 paired result. Sharing the half-step buffers with
+the drift instead shortens to 1,784 B and loses at least 53 aligned instructions.
+The baseline C2 stack trace shows separate six-reference vector temporaries and
+two address-taken 12-byte drift homes, so focus on the half-step and the effect
+callers' lifetimes before trying another field-type substitution. No source
+change was retained.
+[Active controls](../.analysis/work/focus/bullet-frame-active-hit-owner.log) ·
+[Stack trace](../.analysis/work/focus/bullet-frame-slot-layout.trace) ·
+[Drift controls](../.analysis/work/focus/bullet-frame-drift-storage.log) ·
+[Shared step](../.analysis/work/focus/bullet-frame-shared-motion-scratch.log).
 
 ## `CullSceneObject` is exact: caller shape and a predicted id shift (2026-12-26)
 
@@ -44334,6 +44359,24 @@ Passing the half-step coordinates preserves neither the initial X order
 nor later operand scheduling; passing the vector by value grows the
 frame. Moving the rotation or grouping the scan index and distance also
 moves unrelated slots. Keep the independent initialization helper.
+
+**One provisional alignment decision explains both long branches.** A
+read-only trace of VC10 RTM `EncLengthenBranches` shows the baseline's first
+pass grows the forward branch before the sample loop by four bytes. Loop
+label 130 already fits `+0x230`, so the four provisional padding bytes drop
+out, but the running delta still includes the branch growth. Both later
+forward tests overestimate by four: **+129** and **+131**. C2 expands them
+and does not shrink them on the next pass at **+125** and **+127**. In the
+early-position-reference control, the loop moves from provisional `+0x230`
+to `+0x234` with no pad, so the estimates are +125/+127 from the start and
+both stay short. That control is 1,777 B but regresses to 515/525 paired;
+explicit float rounding and larger sampler helpers also regress. Fix the
+initial X schedule and sample-loop alignment together before touching the
+two downstream branches. The target's provisional offsets are not observed.
+[Baseline trace](../.analysis/work/focus/line-box-branch-relaxation.trace) ·
+[Control trace](../.analysis/work/focus/line-box-branch-relaxation-control.trace) ·
+[Probe](../.analysis/tools/line-box-branches.gdb.py) ·
+[Origin controls](../.analysis/work/focus/line-box-origin-owner.log) ·
 [Raw branches](../.analysis/replay/line-box-final-branch-displacements.log) ·
 [Branch controls](../.analysis/work/focus/line-box-short-branches.log) ·
 [Combined controls](../.analysis/work/focus/line-box-cut-and-step.log) ·
