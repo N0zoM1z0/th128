@@ -47,6 +47,23 @@ static __forceinline void SetVmFrame2(AnmVm *vm, short frame) {
     vm->currentFrame = frame;
 }
 
+static __forceinline bool CreateStartupManagers()
+{
+    if ((g_StartupGame.flags & 9u) == 0) {
+        if (EmEnemyMgr::Create(g_StartupStageInfo->enemyScript) == NULL)
+            return false;
+    } else {
+        GtEnemyTimerMgr::ResetTimerAndLists();
+    }
+    return CreateItemManager() != NULL && CreateBombState() != NULL &&
+        CardInf::Create() != NULL && CsdCreateCardEffectMgr() != NULL;
+}
+
+static __forceinline void RestartLoadingIndicator(AnmVm *&screen, short frame) {
+    SetVmFrame2(screen, frame);
+    screen->Update();
+}
+
 int RunGameThreadStartup() {
     FrameThreadState *frame = g_FrameThread;
     frame->flags |= 4u;
@@ -58,8 +75,7 @@ int RunGameThreadStartup() {
     if (g_StartupMode == 0)
         Sleep(60);
     {
-        SetVmFrame2(g_StartupVm, 2);
-        g_StartupVm->Update();
+        RestartLoadingIndicator(g_StartupVm, 2);
     }
     g_TimeScale = 1.0f;
     g_StartupGame.elapsedFrames = 0;
@@ -78,8 +94,9 @@ int RunGameThreadStartup() {
         if (g_PlayerStageResetGui != NULL)
             CbdUpdateMeterB(g_PlayerStageResetGui, 2, g_StartupGame.bombPieces);
         g_StartupGame.initialPowerMinimum = g_StartupInitialPowerMinimum[g_StartupGame.rank] * 100;
-        g_StartupGame.initialPowerMaximum = g_StartupInitialPowerMaximum[g_StartupGame.rank] * 100;
+        const int initialMaximum = g_StartupInitialPowerMaximum[g_StartupGame.rank] * 100;
         g_StartupGame.bombPieces = 0;
+        g_StartupGame.initialPowerMaximum = initialMaximum;
         const double powerUnits = g_StartupGame.initialPowerMinimum / 100.0;
         const float power = (float)powerUnits;
         g_StartupGame.powerThreshold = (int)(100.0 * power);
@@ -109,8 +126,10 @@ int RunGameThreadStartup() {
             if (g_StartupScores[g_StartupGame.route].plays < 99999)
                 ++g_StartupScores[g_StartupGame.route].plays;
         }
-        g_StartupGame.powerDelta = (g_StartupGame.flags & 8u) != 0 ? -512 : 0;
+        const unsigned char modeFlags = (unsigned char)g_StartupGame.flags;
+        const int initialDelta = (modeFlags & 8u) != 0 ? -512 : 0;
         g_StartupGame.extendIndex = 0;
+        g_StartupGame.powerDelta = initialDelta;
     } else {
         int best = g_StartupScores[g_StartupGame.route].ranks[g_StartupGame.rank].highScore;
         g_StartupGame.highScore = g_StartupGame.score;
@@ -130,27 +149,25 @@ int RunGameThreadStartup() {
     frame->drawElement = g_Chain->CreateAndRegisterDraw(GameThreadStartupDrawCallback, frame, 62);
     static_cast<GlwConfig &>(frame->settings) = g_StartupSettings;
     frame->unknown004 = g_StartupStageInfo->stageId;
-    if ((g_StartupGame.flags & 2u) == 0) {
-        if (EbaCreateReplayA(frame->replayMode) == NULL ||
-            EbaCreateStage(g_StartupStageInfo->stageArgument) == NULL ||
-            GuiStageState::Create() == NULL || CreateDebugBulletPool() == NULL ||
-            EbaCreateLaserMgr() == NULL || CreateLaserManager() == NULL ||
-            CreateStartupPauseManager() == NULL || CreateNumericPopupPanel() == NULL)
-            goto failed;
-    } else {
-        Zc3ReplayStageInit();
-        InitializeGuiResources(g_GuiStageState);
-        if (EbaCreateStage(g_StartupStageInfo->stageArgument) == NULL)
+    {
+        const void *lastCreated;
+        if ((g_StartupGame.flags & 2u) == 0) {
+            if (EbaCreateReplayA(frame->replayMode) == NULL ||
+                EbaCreateStage(g_StartupStageInfo->stageArgument) == NULL ||
+                GuiStageState::Create() == NULL || CreateDebugBulletPool() == NULL ||
+                EbaCreateLaserMgr() == NULL || CreateLaserManager() == NULL ||
+                CreateStartupPauseManager() == NULL)
+                goto failed;
+            lastCreated = CreateNumericPopupPanel();
+        } else {
+            Zc3ReplayStageInit();
+            InitializeGuiResources(g_GuiStageState);
+            lastCreated = EbaCreateStage(g_StartupStageInfo->stageArgument);
+        }
+        if (lastCreated == NULL)
             goto failed;
     }
-    if ((g_StartupGame.flags & 9u) == 0) {
-        if (EmEnemyMgr::Create(g_StartupStageInfo->enemyScript) == NULL)
-            goto failed;
-    } else {
-        GtEnemyTimerMgr::ResetTimerAndLists();
-    }
-    if (CreateItemManager() == NULL || CreateBombState() == NULL ||
-        CardInf::Create() == NULL || CsdCreateCardEffectMgr() == NULL)
+    if (!CreateStartupManagers())
         goto failed;
     if ((g_StartupGame.flags & 0x20u) == 0) {
         Ow8BgmRestart();
@@ -189,8 +206,11 @@ failed:
     }
     if (g_LoadingScreenVisible != 0)
         g_LoadingScreenVisible = 0;
-    g_FrameLoader.running = 0;
-    g_FrameLoader.stopRequested = 1;
+    {
+        ThreadInf &loader = g_FrameLoader;
+        loader.running = 0;
+        loader.stopRequested = 1;
+    }
     if (frame->calcElement != NULL)
         frame->calcElement->flags |= 2u;
     if (frame->drawElement != NULL)

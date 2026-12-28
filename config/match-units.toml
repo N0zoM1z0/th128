@@ -33952,7 +33952,7 @@ normal_support_sources = ["src/AngleMath.cpp"]
 support_profiles = { "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/GameThreadStartup"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "GameThreadStartupProbe@16"
+entry = "GameThreadStartupProbe@24"
 functions = ["th128::GameThreadStartupEntry"]
 symbol = "?GameThreadStartupEntry@th128@@YAHXZ"
 target_address = 0x00426420
@@ -33962,7 +33962,6 @@ linkages = [
 ]
 
 [units.game-thread-startup]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/GameThreadStartup.cpp"
 inputs = ["src/GameThreadStartup.hpp"]
@@ -33971,7 +33970,7 @@ normal_support_sources = ["src/AngleMath.cpp"]
 support_profiles = { "src/AnmVmCtor.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmVm.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/GameThreadStartup"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "GameThreadStartupProbe@16"
+entry = "GameThreadStartupProbe@24"
 functions = ["th128::RunGameThreadStartup"]
 symbol = "?RunGameThreadStartup@th128@@YAHXZ"
 target_address = 0x00425E60

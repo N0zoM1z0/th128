@@ -17099,6 +17099,38 @@ inputs, so no redundant cold replay is needed. Failed source and diagnostic:
 `.analysis/game-thread-startup-inline-power.log`. Do not repeat that extraction
 without new evidence for the original helper/context.
 
+### Complete game-thread startup match (2026-12-28)
+
+`th128::RunGameThreadStartup` at `0x00425E60` is exact for JP TH128 v1.00a
+with pinned VC10 RTM `/GL /Ob1 /Oy-`: **1,467 B, 366 instructions and all
+152 linked fields**, including both return paths. Zero differences in
+[the cold comparison](../.analysis/replay/game-thread-startup-combined.json).
+The startup entry (5 B / one field) and title music room update (2,480 B /
+87 fields) pass in their two affected links; no unrelated families were
+rebuilt.
+
+- The startup-only link specialized away both chain callback arguments and
+  the `RebuildOptions` receiver. Give the real factories independent runtime
+  callback and receiver inputs in `probes/game-thread-startup-context.cpp`.
+  This restores both callback fields, the EDI player load, and ESI ownership
+  of the frame. It does not replace or modify the real callees.
+- Join the two stage-startup paths at a common check of their final factory
+  result. The inline `CreateStartupManagers` predicate keeps the failure
+  block after the last manager call, instead of between the enemy check
+  and the replay reset path. Reversing the replay branch or adding goto
+  edges did not reproduce that layout.
+- Reset the bomb pieces before publishing the opening maximum and the
+  extend index before publishing the low-byte-derived power delta.
+  `RestartLoadingIndicator` holds the pointer slot by reference so the
+  `Update` receiver is reloaded after the interrupt/frame write. A scoped
+  `ThreadInf` reference on failure keeps both loader stores ahead of the
+  first chain element load.
+
+[Manager layout controls](../.analysis/work/focus/game-thread-startup-manager-exit.log) ·
+[Publication controls](../.analysis/work/focus/game-thread-startup-publication.log) ·
+[Final scheduling controls](../.analysis/work/focus/game-thread-startup-final-schedule.log).
+This match does not establish the source-level launcher callback bridge or
+original TU partition.
 
 ## Complete player option reconstruction and real caller closure (2026-12-01)
 
