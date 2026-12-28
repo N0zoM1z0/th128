@@ -3,6 +3,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Win32 imports called directly by this unit.
+extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *module, char *path, unsigned long size); // import 0x0049A0B4
+
 void TaAnmVm::SetFloat60Flag3(float v)
 {
     flags4B0 |= 8U;
@@ -372,7 +375,7 @@ void TaResolvePath(char *dst, const char *src)
         strcpy(dst, src);
         return;
     }
-    g_TaGetModuleFileNameA(NULL, dst, 0x104);
+    GetModuleFileNameA(NULL, dst, 0x104);
     char *slash = strrchr(dst, '\\');
     if (slash == NULL)
     {

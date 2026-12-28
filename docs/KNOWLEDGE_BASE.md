@@ -43222,3 +43222,47 @@ ids.
 
 Taking the address of the hit tests in the probe (`void *g_HitTests[2]`) keeps
 `and esp,-8` in those callees and out of their caller.
+
+## Wrong bindings can pass the linked comparison (2026-12-27)
+
+`compare-linked-function.py` replays each field at the target address that the
+unit declares. It does not know whether the declared symbol is the right name
+for that address. An audit of all exact units against the import table, and for
+symbols with two addresses, found these wrong names. The bytes were right; the
+source was not:
+
+| Address | Was | Is |
+| --- | --- | --- |
+| `0x0046A7F0` | `IsWindowMinimized`, `ShowWindow` | `WindowClassExists`, `FindWindowA` |
+| `0x00455F40` | `LsShowCursorWrap`, `ShowCursor` | `LsActivateWindow`, `SetForegroundWindow` |
+| `0x00435F60` | `SpStrChrWrap`, `strchr` | `SpFindLastChar`, `strrchr` |
+| `0x00452DD0` | `char_traits<char>::copy`, `memcpy` | `char_traits<char>::move`, `memmove` |
+| `enemy-get-float-var` +1694 | a field of the player | `g_EgfGameplayState->replay` (`0x004B8954`) |
+| `scene-reset-background-objects` +7 | `g_SceneFlashOwner` | `g_CurrentScene` (`0x004B8928`) |
+
+Seven Win32 calls went through invented function-pointer globals; they are
+`__declspec(dllimport)` calls now. Three units used `new`/`delete` for
+`new[]`/`delete[]`, and two loop bounds named the next global instead of the
+end of the array.
+
+- When you write `linkages`, look up `call [0x0049Axxx]` with
+  `import-slots.py`, and check library calls against these addresses:
+  `0x00473D60` `_memmove`, `0x00486FA0` `_memcpy`, `0x0047BB30` `_memset`,
+  `0x00473400` `_strrchr`, `0x00473090` `_strchr`, `0x0047296C` `new`,
+  `0x004725A4` `new[]`, `0x004729EC` `delete`, `0x00473A61` `delete[]`.
+- `scripts/repo-python scripts/wip/auditlinks.py` repeats the audit. Two hits
+  are known: `csound-manager-initialize` imports `DirectSoundCreate8` by ordinal
+  11, and `??1AsciiStartup` in `startup-loader-thread` is an EH handler field.
+- VC10 calls `??2`/`??3` for `new T[n]`/`delete[]` unless the array overloads
+  are declared. Including `<new>` in `DirectSoundStream.cpp` and
+  `Win32SysWave.cpp` restored the array bindings and passed all 20 exact
+  consumers of those two TUs. `WswResolveShortcut` then matches the target's
+  distinct allocation and deallocation call identities: `new[]` at +150 and
+  scalar `operator delete` at +244. Do not change the latter to `delete[]`
+  in the exact source.
+
+Smaller traps from the same days:
+
+- A global whose type is declared in an anonymous namespace gets a symbol with
+  a path hash (`?A0x...`). Put the type in a named namespace.
+- Units that share an `output_dir` must have the same main `source`.

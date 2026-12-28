@@ -1196,7 +1196,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00435EE0,0x00435EF2,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00435EE0..0x00435EF2 (19 bytes) ends with ret; then padding-then-start 0x00435F00; WEAK: no call, jump, pointer or vtable reference found"
 0x00435F00,0x00435F24,reviewed,high,SpSupervisor_UnlockCritSec-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00435F30,0x00435F54,reviewed,high,SpSupervisor_LockCritSec-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
-0x00435F60,0x00435F6A,reviewed,high,SpStrChrWrap-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
+0x00435F60,0x00435F6A,reviewed,high,SpFindLastChar-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00435F70,0x00435F7C,reviewed,high,SpSupervisor_GetFlag200Bit6-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00435F80,0x00435F8C,reviewed,high,SpSupervisor_GetFlag200Bit5-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
 0x00435F90,0x00435F9C,reviewed,high,SpSupervisor_GetFlag200Bit3-boundary,Exact VC10 LTCG match via SupervisorPauseHelpersProbe
@@ -1670,7 +1670,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00452D80,0x00452DAF,reviewed,high,stl-string-inside-boundary,0x00452D80..0x00452DB0
 0x00452DB0,0x00452DB3,reviewed,high,LsStdString_GetLen-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00452DC0,0x00452DC9,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00452DC0..0x00452DC9 (10 bytes) ends with noreturn-call; then padding-then-start 0x00452DD0; WEAK: no call, jump, pointer or vtable reference found"
-0x00452DD0,0x00452DDB,reviewed,high,stl-char-traits-copy-boundary,0x00452DD0..0x00452DDC
+0x00452DD0,0x00452DDB,reviewed,high,stl-char-traits-move-boundary,0x00452DD0..0x00452DDC
 0x00452DE0,0x00452E4F,reviewed,high,cbm-string-erase-boundary,0x00452DE0..0x00452E50
 0x00452E50,0x00452EE7,reviewed,high,bdesc-exact,start after-terminator; refs callx2; descent body 0x00452E50..0x00452EE7 (152 bytes) ends with ret; then padding-then-start 0x00452EF0
 0x00452EF0,0x00452EF9,reviewed,medium,bnew-unreferenced-delimited,"found by padded-aligned; start padding; refs none; descent body 0x00452EF0..0x00452EF9 (10 bytes) ends with noreturn-call; then padding-then-start 0x00452F00; WEAK: no call, jump, pointer or vtable reference found"
@@ -1752,7 +1752,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00455A70,0x00455D91,reviewed,high,supervisor-initialize-render-state-boundary,"Complete 802-byte contiguous owner; five direct callers, no interior references or owned tables; all 37 absolute fields declared. Initial PUSH ECX reserves a local float slot with no live incoming argument."
 0x00455DA0,0x00455DC3,reviewed,high,LsDisableImeDll-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00455DD0,0x00455F32,reviewed,high,startup-shortcut-check-boundary,"Attested 355B owner with following padding, one WinMain caller and no interior references."
-0x00455F40,0x00455F47,reviewed,high,LsShowCursorWrap-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
+0x00455F40,0x00455F47,reviewed,high,LsActivateWindow-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00455F50,0x0045604F,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00455F50..0x0045604F (256 bytes) ends with ret; then adjacent-start 0x00456050
 0x00456050,0x00456181,reviewed,high,wsw_resolve_shortcut-boundary,Direct target extent
 0x00456190,0x0045632F,reviewed,high,zc2-config-dialog-proc-boundary,target-exact

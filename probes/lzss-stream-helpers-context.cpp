@@ -21,13 +21,9 @@ LsD3dDev *g_LsD3dDev;
 int g_LsPresentParams;
 int g_Ls4D599C, g_Ls4D59A0, g_Ls4D59A4;
 
-int (__stdcall *g_LsDeleteObject)(void *);
 void *(__stdcall *g_LsCreateFontA)(int, int, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const char *);
 int (__stdcall *g_LsSystemParametersInfoA)(unsigned int, unsigned int, void *, unsigned int);
 int (__stdcall *g_LsImmDisableIME)(unsigned int);
-void *(__stdcall *g_LsLoadLibraryA)(const char *);
-void *(__stdcall *g_LsGetProcAddress)(void *, const char *);
-int (__stdcall *g_LsShowCursor)(int);
 
 typedef bool (__stdcall LsMemStream::*SeekFn)(int, int);
 typedef LsMemStream *(LsMemStream::*ScalarDelFn)(unsigned int);
@@ -98,7 +94,7 @@ extern "C" int __stdcall LzssStreamHelpersProbe(
     acc += (int)LsDelete464240(vp) + (int)LsDeleteRaw(vp);
     LsRestoreAccessibilityKeys();
     LsDisableImeDll();
-    acc += LsShowCursorWrap(a);
+    acc += LsActivateWindow((void *)a);
     acc += o0c->Get0C() + (int)o0c->GetAddr0C();
     o0c->Zero0C();
     new (f44) LsFade44();

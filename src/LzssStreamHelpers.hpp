@@ -189,13 +189,9 @@ extern LsD3dDev *g_LsD3dDev;                    // 0x004D2E70
 extern int g_LsPresentParams;                   // 0x004D2F5C
 extern int g_Ls4D599C, g_Ls4D59A0, g_Ls4D59A4;  // 0x004D599C..0x004D59A4
 
-extern int (__stdcall *g_LsDeleteObject)(void *);                               // 0x0049A030
 extern void *(__stdcall *g_LsCreateFontA)(int, int, int, int, int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const char *); // 0x0049A034
 extern int (__stdcall *g_LsSystemParametersInfoA)(unsigned int, unsigned int, void *, unsigned int); // 0x0049A268
 extern int (__stdcall *g_LsImmDisableIME)(unsigned int);                        // 0x0049A278
-extern void *(__stdcall *g_LsLoadLibraryA)(const char *);                       // 0x0049A0F0
-extern void *(__stdcall *g_LsGetProcAddress)(void *, const char *);             // 0x0049A0EC
-extern int (__stdcall *g_LsShowCursor)(int);                                    // 0x0049A228
 extern void __stdcall Ls464240(void *p);                                        // 0x00464240
 
 void LsLzssResetVars();
@@ -228,5 +224,5 @@ void *LsDelete464240(void *p);
 void *LsDeleteRaw(void *p);
 void LsRestoreAccessibilityKeys();
 void LsDisableImeDll();
-int LsShowCursorWrap(int show);
+int LsActivateWindow(void *window);
 void LsClearAndPresentTwice();

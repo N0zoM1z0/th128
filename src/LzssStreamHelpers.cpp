@@ -3,6 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Win32 imports called directly by this unit.
+extern "C" {
+__declspec(dllimport) int __stdcall DeleteObject(void *object);                      // import 0x0049A030
+__declspec(dllimport) void *__stdcall LoadLibraryA(const char *name);                // import 0x0049A0F0
+__declspec(dllimport) void *__stdcall GetProcAddress(void *module, const char *name); // import 0x0049A0EC
+__declspec(dllimport) int __stdcall SetForegroundWindow(void *window);               // import 0x0049A228
+}
+
 int LsObj08::Get08() { return f08; }
 
 void LsLzssResetVars()
@@ -164,7 +172,7 @@ LsGdiFont::~LsGdiFont()
 {
     if (hFont00 != NULL)
     {
-        g_LsDeleteObject(hFont00);
+        DeleteObject(hFont00);
         hFont00 = NULL;
     }
     if (cap20 >= 16)
@@ -180,7 +188,7 @@ void LsGdiFont::CreateFontObj()
 {
     if (hFont00 != NULL)
     {
-        g_LsDeleteObject(hFont00);
+        DeleteObject(hFont00);
         hFont00 = NULL;
     }
     const char *face = cap20 >= 16 ? str0C.ptr : str0C.buf;
@@ -191,7 +199,7 @@ void LsGdiFont::ReleaseFont()
 {
     if (hFont00 != NULL)
     {
-        g_LsDeleteObject(hFont00);
+        DeleteObject(hFont00);
         hFont00 = NULL;
     }
 }
@@ -413,10 +421,10 @@ void LsRestoreAccessibilityKeys()
 
 void LsDisableImeDll()
 {
-    void *mod = g_LsLoadLibraryA("imm32.dll");
+    void *mod = LoadLibraryA("imm32.dll");
     if (mod != NULL)
     {
-        void (__stdcall *fn)(int) = (void (__stdcall *)(int))g_LsGetProcAddress(mod, "ImmDisableIME");
+        void (__stdcall *fn)(int) = (void (__stdcall *)(int))GetProcAddress(mod, "ImmDisableIME");
         if (fn != NULL)
         {
             fn(0);
@@ -424,7 +432,7 @@ void LsDisableImeDll()
     }
 }
 
-int LsShowCursorWrap(int show) { return g_LsShowCursor(show); }
+int LsActivateWindow(void *window) { return SetForegroundWindow(window); }
 int LsObj0C::Get0C() { return f0C; }
 void LsObj0C::Zero0C() { f0C = 0; }
 int *LsObj0C::GetAddr0C() { return &f0C; }

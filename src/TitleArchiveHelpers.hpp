@@ -259,7 +259,6 @@ extern void *g_TaVtbl850;                       // 0x004A4850
 extern int __stdcall TaStaffInit(TaStaffMgr *m);        // 0x00444240
 extern void __stdcall TaStaffDtor(TaStaffMgr *m);       // 0x00444300
 extern void __stdcall TaTitleDtor(TaTitleMgrExact *m);  // 0x00445450
-extern unsigned long (__stdcall *g_TaGetModuleFileNameA)(void *, char *, unsigned long); // 0x0049A0B4
 
 void TaNoOp444130();
 void TaNoOp444CB0();

@@ -3,12 +3,14 @@
 #include "ItemVmReset.hpp"
 
 namespace th128 {
+extern SceneFlashOwner *g_CurrentScene;        // 0x004B8928, the scene in play
+
 // 0x00406350: re-enable the scene's chain entries, mark every background
 // object live and give each object part a fresh VM bound to its script, then
 // rewind the command cursor (+0x4C) to the start of the stage commands.
 void ResetSceneBackgroundObjects()
 {
-    SceneFlashOwner *scene = g_SceneFlashOwner;
+    SceneFlashOwner *scene = g_CurrentScene;
     scene->calcElement->flags |= 2;
     scene->drawElement->flags |= 2;
     scene->secondaryElement->flags |= 2;

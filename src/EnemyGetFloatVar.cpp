@@ -144,7 +144,7 @@ float EgfEnemy::GetFloatVar(int varId) {
     case -9930:
         return (float)g_EgfSpellCard.GetSomething();
     case -9927:
-        return (float)((float)(g_EgfPlayer->field74 == 0) != 0.0f && g_EgfField4D33CC != 0);
+        return (float)((float)(g_EgfGameplayState->replay == 0) != 0.0f && g_EgfField4D33CC != 0);
     case -9909:
         return (float)field11C4;
     case -9926:

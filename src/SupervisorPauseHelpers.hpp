@@ -331,15 +331,13 @@ extern SpPlayer *g_SpPlayer;                    // 0x004B8A80
 
 extern void (__stdcall *g_SpInitCritSec)(SpCritSec *);   // 0x0049A090
 extern void (__stdcall *g_SpDelCritSec)(SpCritSec *);    // 0x0049A094
-extern void (__stdcall *g_SpEnterCritSec)(SpCritSec *);  // 0x0049A088
-extern void (__stdcall *g_SpLeaveCritSec)(SpCritSec *);  // 0x0049A08C
 extern void __stdcall SpPlayerDtor(SpPlayer *p);         // 0x0043ACD0
 
 int SpCheck4D304B();
 void SpReleaseAllSurfaces();
 void SpSyncStageInfoPtr();
 void SpVec3Cross(SpVec3 *out, const SpVec3 *a, const SpVec3 *b);
-const char *SpStrChrWrap(const char *s, int ch);
+const char *SpFindLastChar(const char *s, int ch);
 void SpReset4D33BC();
 void SpWriteWord(unsigned short val, unsigned short *dst);
 SpSupervisor *SpResetSupervisor();

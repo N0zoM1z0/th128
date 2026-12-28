@@ -1071,7 +1071,6 @@ InterpolateLinearScalar
 InterpolateScale
 InterpolateVector
 InvertTextImageAlpha
-IsWindowMinimized
 Laser::TickFade
 LaserA::MoveStep
 LaserB::MoveStep
@@ -1174,6 +1173,7 @@ LmVec3::ScaleTo
 LoadAnmAndFinish
 LoadStdStatus
 LsAbs0::Abs
+LsActivateWindow
 LsBuf20AC::GetCurSlot
 LsClearAndPresentTwice
 LsComPair::Get04
@@ -1214,7 +1214,6 @@ LsResStream::LsResStream
 LsResetBuf20AC
 LsResetLogBuf
 LsSet4D2E6C
-LsShowCursorWrap
 LsStdString::DataA
 LsStdString::DataB
 LsStdString::DataC
@@ -1463,6 +1462,7 @@ SpArrayD4::Push90
 SpCaptureMgr::AllocSlot
 SpCheck4D304B
 SpComHolder::Release0C
+SpFindLastChar
 SpFlag10::SpFlag10
 SpFlag5C::SpFlag5C
 SpFlagC8::SpFlagC8
@@ -1490,7 +1490,6 @@ SpRet0_436590
 SpRet0_43ACB0
 SpRet0_43ACC0
 SpSoundSlot::Resume
-SpStrChrWrap
 SpSupervisor::GetField114
 SpSupervisor::GetFlag200Bit0
 SpSupervisor::GetFlag200Bit1
@@ -1652,6 +1651,7 @@ WeighBulletsNear
 WfAnmManager::DrawSprite2D
 WfSoundManager::StopStreamingBgm
 WinMain
+WindowClassExists
 WindowProc
 WriteSupervisorScreenshot
 WswResolveShortcut
@@ -1684,7 +1684,7 @@ std::bad_alloc::~bad_alloc
 std::basic_string<char>::_Inside
 std::basic_string<char>::erase
 std::basic_string<char>::max_size
-std::char_traits<char>::copy
+std::char_traits<char>::move
 th128::AddTwoBombPieces
 th128::AdjustPlayerBombGauge
 th128::AdvanceEffectMotion

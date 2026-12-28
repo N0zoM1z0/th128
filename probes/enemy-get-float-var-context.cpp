@@ -6,6 +6,7 @@ namespace th128 {
 EgfRng g_EgfRng;
 EgfRng g_EgfRng2;
 EgfPlayer *g_EgfPlayer;
+EgfGameplayState *g_EgfGameplayState;
 EgfEnemyManager *g_EgfEnemyManager;
 EgfSpellCard g_EgfSpellCard;
 EgfSpellCard g_EgfSpellCard2;

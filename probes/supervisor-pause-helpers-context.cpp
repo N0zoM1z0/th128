@@ -26,8 +26,6 @@ SpPlayer *g_SpPlayer;
 
 void (__stdcall *g_SpInitCritSec)(SpCritSec *);
 void (__stdcall *g_SpDelCritSec)(SpCritSec *);
-void (__stdcall *g_SpEnterCritSec)(SpCritSec *);
-void (__stdcall *g_SpLeaveCritSec)(SpCritSec *);
 
 typedef int (SpCmp0::*CmpFn)(int);
 typedef void (SpSoundSlot::*ResumeFn)();
@@ -49,7 +47,7 @@ extern "C" int __stdcall SupervisorPauseHelpersProbe(
     SpVec3Cross(va, vb, vc);
     sup->UnlockCritSec(a);
     sup->LockCritSec(a);
-    acc += (int)SpStrChrWrap(str, a);
+    acc += (int)SpFindLastChar(str, a);
     acc += sup->GetFlag200Bit6() + sup->GetFlag200Bit5() + sup->GetFlag200Bit3()
         + sup->GetFlag200Bit1() + sup->GetField114() + sup->GetFlag200Bit0()
         + sup->GetFlag200Bit2();

@@ -1185,7 +1185,7 @@ th128::CrossProduct,0x00435E70,function
 AnmViewportTan,0x00435EC0,function
 SpSupervisor::UnlockCritSec,0x00435F00,function
 SpSupervisor::LockCritSec,0x00435F30,function
-SpStrChrWrap,0x00435F60,function
+SpFindLastChar,0x00435F60,function
 SpSupervisor::GetFlag200Bit6,0x00435F70,function
 SpSupervisor::GetFlag200Bit5,0x00435F80,function
 SpSupervisor::GetFlag200Bit3,0x00435F90,function
@@ -1651,7 +1651,7 @@ DrawTextToTexture,0x00452840,function
 DrawAlternateTextToTexture,0x00452B00,function
 std::basic_string<char>::_Inside,0x00452D80,function
 LsStdString::GetLen,0x00452DB0,function
-std::char_traits<char>::copy,0x00452DD0,function
+std::char_traits<char>::move,0x00452DD0,function
 std::basic_string<char>::erase,0x00452DE0,function
 std::allocator<char>::max_size,0x00452F00,function
 std::basic_string<char>::max_size,0x00452F10,function
@@ -1727,7 +1727,7 @@ th128::InitializeAppDevice,0x00455560,function
 InitializeSupervisorRenderState,0x00455A70,function
 LsDisableImeDll,0x00455DA0,function
 th128::CheckStartupShortcut,0x00455DD0,function
-LsShowCursorWrap,0x00455F40,function
+LsActivateWindow,0x00455F40,function
 th128::ReadAppImageChecksum,0x00455F50,function
 WswResolveShortcut,0x00456050,function
 th128::Zc2ConfigDialogProc,0x00456190,function
@@ -2126,7 +2126,7 @@ Rng::GetAngle,0x0046A630,function
 AddAngles,0x0046A660,function
 NormalizeAngle,0x0046A700,function
 Ew1bRotateVec2,0x0046A790,function
-IsWindowMinimized,0x0046A7F0,function
+WindowClassExists,0x0046A7F0,function
 GetWindowsVersionCode,0x0046A800,function
 MenuCursor::Push,0x0046A900,function
 MenuCursor::Pop,0x0046A940,function

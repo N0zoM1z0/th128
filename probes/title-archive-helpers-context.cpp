@@ -14,7 +14,6 @@ TaHelpMgr *g_TaHelpMgr;
 unsigned int g_Ta4B4D50;
 void *g_TaStreamBaseVtbl;
 void *g_TaVtbl850;
-unsigned long (__stdcall *g_TaGetModuleFileNameA)(void *, char *, unsigned long);
 
 typedef int (TaObj04::*IsPosFn)();
 typedef void (TaVtbl850A::*SetVtblAFn)();

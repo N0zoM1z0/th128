@@ -10,7 +10,7 @@ struct EngineVec2
 };
 
 void __stdcall RotateVec2(EngineVec2 *out, const EngineVec2 *in, float angle);
-int __stdcall IsWindowMinimized(HWND hwnd);
+int __stdcall WindowClassExists(const char *className);
 int __cdecl GetWindowsVersionCode();
 const char *__stdcall ReadShiftJisLine(char *dst, const char *src, int maxLen);
 unsigned char __stdcall ChecksumBytes(const unsigned char *data, unsigned int len);

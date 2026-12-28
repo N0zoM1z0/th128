@@ -19,10 +19,13 @@ struct EgfRng {
     float GetFloatSigned();
 };
 
+struct EgfGameplayState {
+    unsigned char unknown00[0x74];
+    int replay;
+};
+
 struct EgfPlayer {
-    unsigned char pad00[0x74];
-    int field74;
-    unsigned char pad78[0xECC - 0x78];
+    unsigned char pad00[0xECC];
     EgfVec3 pos; // +0xECC
 };
 
@@ -87,6 +90,7 @@ static_assert(offsetof(EgfEnemy, field1438) == 0x1438, "integer variable offset"
 
 extern EgfRng g_EgfRng;
 extern EgfPlayer *g_EgfPlayer;
+extern EgfGameplayState *g_EgfGameplayState; // 0x004B8954
 extern EgfEnemyManager *g_EgfEnemyManager;
 extern EgfSpellCard g_EgfSpellCard;
 extern int g_EgfDifficulty;

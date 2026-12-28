@@ -3,6 +3,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Win32 imports called directly by this unit.
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(SpCritSec *section);  // import 0x0049A088
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(SpCritSec *section);  // import 0x0049A08C
+
 SpAnmVmDel *SpAnmVmDel::DeleteSelf()
 {
     if (extraData != NULL)
@@ -82,7 +86,7 @@ void SpSupervisor::UnlockCritSec(int idx)
 {
     if ((flags590 & 0x8000U) != 0)
     {
-        g_SpLeaveCritSec(&critSecs810[idx]);
+        LeaveCriticalSection(&critSecs810[idx]);
         --lockDepth930[idx];
     }
 }
@@ -91,12 +95,12 @@ void SpSupervisor::LockCritSec(int idx)
 {
     if ((flags590 & 0x8000U) != 0)
     {
-        g_SpEnterCritSec(&critSecs810[idx]);
+        EnterCriticalSection(&critSecs810[idx]);
         ++lockDepth930[idx];
     }
 }
 
-const char *SpStrChrWrap(const char *s, int ch) { return strchr(s, ch); }
+const char *SpFindLastChar(const char *s, int ch) { return strrchr(s, ch); }
 int SpSupervisor::GetFlag200Bit6() { return (int)((flags200 >> 6) & 1U); }
 int SpSupervisor::GetFlag200Bit5() { return (int)((flags200 >> 5) & 1U); }
 int SpSupervisor::GetFlag200Bit3() { return (int)((flags200 >> 3) & 1U); }

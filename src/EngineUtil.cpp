@@ -12,9 +12,9 @@ void __stdcall RotateVec2(EngineVec2 *out, const EngineVec2 *in, float angle)
     out->x = rx;
 }
 
-int __stdcall IsWindowMinimized(HWND hwnd)
+int __stdcall WindowClassExists(const char *className)
 {
-    return ShowWindow(hwnd, SW_HIDE) != 0;
+    return FindWindowA(className, NULL) != NULL;
 }
 
 int __cdecl GetWindowsVersionCode()

@@ -6,12 +6,6 @@
 
 namespace th128 {
 
-struct EgfGameplayState {
-    unsigned char unknown00[0x74];
-    int replay;
-};
-
-extern EgfGameplayState *g_EgfGameplayState; // 0x004B8954
 extern Ow2Gauge g_EnemyVarGauge;             // 0x004B4CC0
 
 float EgfVec3::DistanceTo(const EgfVec3 *other) const {

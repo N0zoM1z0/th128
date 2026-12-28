@@ -49,7 +49,7 @@ extern "C" void __stdcall FsErrUtilProbe(
 
     RotateVec2(vout, vin, ang);
     RotateVec2(vout + 1, vin + 1, ang + 1.0f);
-    IsWindowMinimized(hwnd);
+    WindowClassExists(p1);
     GetWindowsVersionCode();
     ReadShiftJisLine(dst, p1, maxLen);
     ReadShiftJisLine(dst + 16, p2, maxLen - 1);
