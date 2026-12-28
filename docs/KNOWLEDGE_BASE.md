@@ -42509,6 +42509,38 @@ return records by pointer or value moves the checks and regresses layout.
 [Tagged controls](../.analysis/work/focus/ecl-tagged-operands.log) ·
 [Call-frame controls](../.analysis/work/focus/ecl-call-frame-word.log).
 
+**Split only integer-result publication (2026-12-28).** `Run` now uses a
+separate inline writer for its fixed `'i'` tag, leaving the float paths and
+untagged call-frame words on the generic `Push`. This keeps the generic
+**74 B** `Push` exact in its real caller context. In the pinned runner link
+it retains **7,453 B**, improves **1,793 to 1,829 of 1,840** paired
+instructions, and drops positional differences from **273 to 117**.
+
+All **114** external bindings are present, **112** at the target offsets.
+The not-equal result jumps to a shared publisher instead of owning the
+local writeback block before less-than. One dispatch entry points to the
+shifted case start, and two conversion fields move. The paired SIB
+differences are separate from that ten-instruction block move. Strict
+comparison rejects the field set; the runner is not exact. Splitting all published tags had lost the
+generic function's extent. A typed pointer/reference for the integer word
+instead of the encoded-word input duplicates more tails; explicit predicate
+joins also regress. Keep the generic entry and work on the comparison owner
+before globally changing `Pop`. All **41** existing exact consumers pass
+across **21** links, including the standalone `Push`.
+[Group controls](../.analysis/work/focus/ecl-run-publisher-groups.log) ·
+[Join controls](../.analysis/work/focus/ecl-run-predicate-join.log) ·
+[Cold fields](../.analysis/replay/ecl-run-int-publish-fields.log) ·
+[Scope replay](../.analysis/replay/ecl-run-int-publish.log).
+
+In the genuine EnemyActor link, the scheduler visit pair and zero-filled
+link pair reproduce the `0x0C` frame at **163 B**. An initialized `{NULL,
+NULL}` pair instead emits two zero registers and grows to 165 B. With the
+zero-filled pair the unlink code still exchanges EAX and ECX and the final
+ESI pop is early. Naming the links or moving the same logic into a helper is
+neutral. No scheduler source or recipe change is retained.
+[Scheduler controls](../.analysis/work/focus/ecl-scheduler-detach.log) ·
+[Register trace](../.analysis/work/focus/ecl-scheduler-reg.trace).
+
 ### Loads through a member address: the value id modulo 4 (2026-12-26)
 
 This is the usual cause of a lone wrong `fld`/`fadd` or `fld`/`fmul` pair where

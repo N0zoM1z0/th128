@@ -320,6 +320,21 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
     return 0;
 }
 
+// Integer results publish their encoded word after the 'i' tag.
+static __forceinline int PublishEclInteger(EclRunStack &stack, const void *payload)
+{
+    if (stack.sp + 4 >= 0x1000)
+        return -1;
+    stack.data[stack.sp] = 'i';
+    stack.sp += 4;
+    const int *source = static_cast<const int *>(payload);
+    const int word = *source;
+    int *dest = reinterpret_cast<int *>(&stack.data[stack.sp]);
+    *dest = word;
+    stack.sp += 4;
+    return 0;
+}
+
 int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
@@ -421,7 +436,7 @@ int EclRunContext::Run(float deltaTime) {
                 break;
             case 42: {
                 int v = GetIntArg(0);
-                stack.Push(&v, 'i');
+                PublishEclInteger(stack, &v);
                 break;
             }
             case 43: {
@@ -444,7 +459,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 a += b;
-                stack.Push(&a, 'i');
+                PublishEclInteger(stack, &a);
                 break;
             }
             case 52: {
@@ -452,7 +467,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 a -= b;
-                stack.Push(&a, 'i');
+                PublishEclInteger(stack, &a);
                 break;
             }
             case 54: {
@@ -460,7 +475,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 a *= b;
-                stack.Push(&a, 'i');
+                PublishEclInteger(stack, &a);
                 break;
             }
             case 56: {
@@ -468,7 +483,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 a /= b;
-                stack.Push(&a, 'i');
+                PublishEclInteger(stack, &a);
                 break;
             }
             case 58: {
@@ -476,7 +491,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 a %= b;
-                stack.Push(&a, 'i');
+                PublishEclInteger(stack, &a);
                 break;
             }
             case 51: {
@@ -516,7 +531,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = (a == b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 61: {
@@ -524,7 +539,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = (a != b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 63: {
@@ -532,7 +547,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = (a < b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 65: {
@@ -540,7 +555,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = (a <= b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 67: {
@@ -548,7 +563,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = (a > b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 69: {
@@ -556,14 +571,14 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = (a >= b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 71: {
                 int a;
                 stack.Pop(&a, 'i');
                 int r = (a == 0) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 60: {
@@ -571,7 +586,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 int r = (a == b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 62: {
@@ -579,7 +594,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 int r = (a != b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 64: {
@@ -587,7 +602,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 int r = (a < b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 66: {
@@ -595,7 +610,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 int r = (a <= b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 68: {
@@ -603,7 +618,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 int r = (a > b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 70: {
@@ -611,14 +626,14 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 int r = (a >= b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 72: {
                 float a;
                 stack.Pop(&a, 'f');
                 int r = (a == 0.0f) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 73: {
@@ -626,7 +641,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = (a || b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 74: {
@@ -634,7 +649,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = (a && b) ? 1 : 0;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 75: {
@@ -642,7 +657,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = a ^ b;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 76: {
@@ -650,7 +665,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = a | b;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 77: {
@@ -658,14 +673,14 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'i');
                 stack.Pop(&a, 'i');
                 int r = a & b;
-                stack.Push(&r, 'i');
+                PublishEclInteger(stack, &r);
                 break;
             }
             case 84: {
                 int a;
                 stack.Pop(&a, 'i');
                 a = -a;
-                stack.Push(&a, 'i');
+                PublishEclInteger(stack, &a);
                 break;
             }
             case 85: {
@@ -678,7 +693,7 @@ int EclRunContext::Run(float deltaTime) {
             case 78: {
                 int v = GetIntArg(0);
                 *GetIntArg0Ptr() = v - 1;
-                stack.Push(&v, 'i');
+                PublishEclInteger(stack, &v);
                 break;
             }
             case 79: {
