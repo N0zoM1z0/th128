@@ -18465,6 +18465,16 @@ consumers of the item TU pass.
 [Scoped replay](../.analysis/replay/item-pickup-finalizer.log) ·
 [Exit controls](../.analysis/work/focus/item-pickup-score-exit.log).
 
+Making the upper clamp return through its own copy of `FinishPickup`
+expands the item body; making the lower clamp jump back to the pickup
+exit also loses field positions. An inline displacement helper exchanges
+one correct x87 pair for one incorrect pair without improving the count,
+and scalar lane assignments change the vector spill layout. Keep the
+current finalizer and diagnose the x87 operand choices by state rather
+than repeating these whole-body rewrites.
+[Rank controls](../.analysis/work/focus/item-rank-rejoin.log) ·
+[Motion controls](../.analysis/work/focus/item-motion-after-finalizer.log).
+
 ### Player initialization roots the real shot and chain providers
 
 JP v1.00a / VC10 RTM `/GL`, `player-initialize`: the complete source
@@ -43088,6 +43098,18 @@ stores and still puts the hit branch on the wrong side of the HUD code.
 [Grid controls](../.analysis/work/focus/card-grid-walk.log) ·
 [Lifetime controls](../.analysis/work/focus/card-lifetime.log) ·
 [Sweep and rank controls](../.analysis/work/focus/card-sweep-rank.log).
+
+Further controls distinguish the slot exchange from block layout. A forced
+inline grid helper, returning the count by value or reference, leaves both
+slots unchanged. Initializing the survivor count before the laser sweep
+moves other slots and does not restore the target. Duplicating the HUD
+return for rank hits and misses expands the owner by at least 156 B;
+returning an explicit null from the resolver is neutral. No source change
+from these trials.
+[Grid helper](../.analysis/work/focus/card-grid-inline-owner.log) ·
+[Lifetime](../.analysis/work/focus/card-grid-slot-lifetime.log) ·
+[HUD exit](../.analysis/work/focus/card-rank-hud-owner.log) ·
+[Resolver](../.analysis/work/focus/card-rank-resolve-path.log).
 
 Reproduce the diagnostic on the canonical `CardEffectUpdate` link with
 `whole.py --dir build/match-linked/CardEffectUpdate --diff
