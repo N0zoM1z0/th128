@@ -18738,6 +18738,23 @@ still differ. No existing exact recipe uses an edited input.
 [Field census](../.analysis/replay/player-init-resource-phases-fields.log) ·
 [Setup controls](../.analysis/work/focus/player-init-phase-order.log).
 
+**Publish the shot costs through the shared run state.** Copy the initial
+power word into the shot header, then reread it for each publication.
+`rankThreshold74` and `powerDivisor78` are the two destinations on the
+same owner used for the character selector; the rebinding preserves the
+original `0x004B4D34` and `0x004B4D38` addresses. That restores the entire
+41-byte publication window, including both bindings. A compound gate on
+the ANM resource and saved/loaded shot data also brings the shared error
+back before registration, though it still follows the shot load rather
+than preceding the saved-data check.
+
+This cold build is **1483/1485 B**, **282/323** paired, and **59** positional
+differences. All 43 field identities resolve, three remain at the target
+offsets, and there are no extras. This is still a frontier.
+[Cost window](../.analysis/replay/player-init-shared-cost-window.log) ·
+[Cold listing](../.analysis/work/focus/player-init-shared-cost-owner-cold.list) ·
+[Gate controls](../.analysis/work/focus/player-init-load-gates.log).
+
 ### Player movement keeps the eight-option loop and its post-return tail
 
 JP v1.00a / VC10 RTM `/GL`, `player-move-from-input`: the actual

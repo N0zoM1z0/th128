@@ -3,7 +3,6 @@
 #include "CleanBatchB.hpp"
 #include "Chain.hpp"
 #include "GameErrorContext.hpp"
-#include "ItemLaserHelpers.hpp"
 #include "PlayerDraw.hpp"
 #include "PlayerMovement.hpp"
 
@@ -78,6 +77,13 @@ inline void SetPlayerProtection(ZunTimer &timer, int duration) {
     timer.currentF = (float)duration;
     timer.previous = duration - 1;
 }
+
+inline int ReadPlayerShotWord(const th128::PlayerUpdateState *player, size_t field) {
+    const unsigned char *const shot = reinterpret_cast<const unsigned char *>(player->optionData);
+    int value;
+    memcpy(&value, shot + field, sizeof(value));
+    return value;
+}
 }
 
 int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
@@ -85,20 +91,18 @@ int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
     PlayerUpdateState *player = reinterpret_cast<PlayerUpdateState *>(object);
     player->resource = static_cast<PlayerOptionResource *>(
         AnmManager::PreloadAnm(7, g_PlayerAnmPaths[PlayerCharacter()]));
-    if (player->resource != 0) {
-        if (g_EbfSavedBuf != 0) {
-            player->optionData = static_cast<PlayerOptionPositionData *>(g_EbfSavedBuf);
-            g_EbfSavedBuf = 0;
-            goto Loaded;
-        }
-        const char *const path = g_PlayerShotPaths[g_PlayerOptionGame.shotType + 2 * PlayerCharacter()];
-        if (reinterpret_cast<CbbStageLoader *>(object)->Load(path) == 0)
-            goto Loaded;
+    void *saved;
+    if (player->resource == 0 ||
+        ((saved = g_EbfSavedBuf) == 0 && reinterpret_cast<CbbStageLoader *>(object)->Load(
+            g_PlayerShotPaths[g_PlayerOptionGame.shotType + 2 * PlayerCharacter()]) != 0)) {
+        g_GameErrorContext.Log(g_PlayerInitError);
+        return -1;
     }
-    g_GameErrorContext.Log(g_PlayerInitError);
-    return -1;
+    if (saved != 0) {
+        player->optionData = static_cast<PlayerOptionPositionData *>(saved);
+        g_EbfSavedBuf = 0;
+    }
 
-Loaded:
     player->calcElement = g_Chain->CreateAndRegisterCalc(PlayerUpdateCallback, player, 0x11);
     player->drawElement = g_Chain->CreateAndRegisterDraw(PlayerDrawCallback, player, 0x19);
     InitializePlayerIdleVm(player->resource, &player->vms[0]);
@@ -114,9 +118,13 @@ Loaded:
     movement.focusedSpeed = (int)(shot->movementSpeeds[1] * 128.0);
     movement.diagonalSpeed = (int)(shot->movementSpeeds[2] * 128.0);
     movement.focusedDiagonalSpeed = (int)(shot->movementSpeeds[3] * 128.0);
-    shot->powerPerLevel = 100;
-    g_Il4B4D34 = ShotSettings(player)->powerPerLevel * ShotSettings(player)->powerLevelCount;
-    g_Il4B4D38 = ShotSettings(player)->powerPerLevel;
+    const int initialPower = 100;
+    unsigned char *const shotBytes = reinterpret_cast<unsigned char *>(shot);
+    memcpy(shotBytes + offsetof(PlayerShotSettings, powerPerLevel), &initialPower, sizeof(initialPower));
+    const int powerPerLevel = ReadPlayerShotWord(player, offsetof(PlayerShotSettings, powerPerLevel));
+    g_PlayerOptionGame.rankThreshold74 =
+        powerPerLevel * ReadPlayerShotWord(player, offsetof(PlayerShotSettings, powerLevelCount));
+    g_PlayerOptionGame.powerDivisor78 = ReadPlayerShotWord(player, offsetof(PlayerShotSettings, powerPerLevel));
 
     player->chargeTimer.Initialize();
     player->chargeTimer.currentF = -1.0f;
