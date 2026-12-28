@@ -7,11 +7,11 @@ and affected scopes describe their checkpoint. Use the current
 [handoff](RE_HANDOFF.md), [progress](PROGRESS.md) and canonical ledgers for
 present status; later findings supersede earlier hypotheses.
 
-This file is long; search it by owner name, target address or opcode rather
-than reading it through. The practical lessons from the latest work are at the
-end. Use [historical checkpoints](RE_CHECKPOINT_NOTES.md) for older phase
-summaries. Links into `.analysis/` record provenance only: those files are not
-in Git and most were deleted (see
+This file is long and organized by owner as well as by date. Search by owner,
+target address or opcode; newer follow-ups may be inside older sections. Use
+[historical checkpoints](RE_CHECKPOINT_NOTES.md) for older phase summaries.
+Links into `.analysis/` are not carried by Git. Some refer to retained local
+evidence, others to pruned experiments (see
 [storage and recovery](RE_HANDOFF.md#storage-and-recovery)).
 
 **Entry points:** [codegen profile and subsystem map](#vc10-whole-binary-codegen-profile-and-subsystem-map-2026-11-25),
@@ -42970,7 +42970,9 @@ The standalone `Push` stayed exact in all these shadow controls.
 
 In the maintained link, the target's integer publishers differ in both
 store encodings: `+0x5E2` uses `EBX+EAX`, and `+0xB6F` uses `EAX+EBX`.
-The latter serves 61 and all subsequent numeric predicates through 72.
+The `+0xB6F` publisher belongs to 61 and serves 60 and 62–71. Opcode
+72's true result instead enters `+0x5E2`; its false edge is separate from
+the shared numeric comparison false block at `+0xED8`.
 Using generic `Push` for 61 and the float predicates restores the head at
 `+0xB6F`, but the integer ordering cases still enter a duplicate checked
 tag head after 63; the 7477 B result is not a match. Using generic `Push`
