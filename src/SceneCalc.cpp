@@ -6,6 +6,7 @@
 #include "AngleMath.hpp"
 #include "CleanWaveA.hpp"
 #include <math.h>
+#include <string.h>
 
 extern "C" __declspec(dllimport) th128::Zc2Vec3 *__stdcall D3DXVec3Normalize(
     th128::Zc2Vec3 *out, const th128::Zc2Vec3 *source);
@@ -68,6 +69,12 @@ int SceneFlashOwner::UpdateBackgroundObjects() {
     return 0;
 }
 
+static inline void ReadScenePhases(const ScenePhase &phase, float &y, float &x)
+{
+    memcpy(&x, &phase.x, sizeof(x));
+    memcpy(&y, &phase.y, sizeof(y));
+}
+
 int SceneFlashOwner::Calc() {
     if ((flags & 8u) != 0)
         return 1;
@@ -95,7 +102,7 @@ int SceneFlashOwner::Calc() {
         }
     }
     overlayUpdated = 0;
-    g_SceneCamera = camera;
+    memcpy(&g_SceneCamera, &camera, sizeof(camera));
     if (background == NULL)
         goto Finish;
     if (g_CardInf != NULL && (g_CardInf->flags & 1u) != 0) {
@@ -106,8 +113,9 @@ int SceneFlashOwner::Calc() {
         SceneMesh *mesh = reinterpret_cast<SceneMesh *>(background);
         for (int i = 0; i < mesh->cols - 1; ++i)
             mesh->vms[i]->flags4B0 |= 2u;
-        ScenePhase angles = phase;
+        float phaseY, phaseX;
         EndVec3 *p = reinterpret_cast<SceneMesh *>(background)->positions;
+        ReadScenePhases(phase, phaseY, phaseX);
         if (distortionMode == 1) {
             reinterpret_cast<SceneMesh *>(background)->SetRectangle(-192.0f, 0.0f, 384.0f, 128.0f);
             EndMeshVert *v = reinterpret_cast<SceneMesh *>(background)->verts;
@@ -116,27 +124,27 @@ int SceneFlashOwner::Calc() {
                     unsigned char *color = reinterpret_cast<unsigned char *>(&v->color);
                     color[3] = 0xC0;
                     float radius = (float)(24.0 - (j * 24.0) / (reinterpret_cast<SceneMesh *>(background)->rows - 1));
-                    displacement[0] = radius * sinf(angles.x);
-                    displacement[1] = radius * sinf(angles.y);
+                    displacement[0] = radius * sinf(phaseX);
+                    displacement[1] = radius * sinf(phaseY);
                     if (i != 0 && j != 0 &&
                         i != reinterpret_cast<SceneMesh *>(background)->cols - 1 &&
                         j != reinterpret_cast<SceneMesh *>(background)->rows - 1) {
                         v->pos.x += displacement[0];
-                        v->pos.y += displacement[1];
+                        v->pos.y = (v->pos.y + displacement[1]);
                         v->pos.z = 0.0f;
                         p->z = 0.0f;
                     }
-                    angles.x = NormalizeAngle((float)(angles.x + 0.6684240102767944));
+                    phaseX = NormalizeAngle((float)(phaseX + 0.6684240102767944));
                     ++p;
                     ++v;
                 }
-                angles.y = NormalizeAngle((float)(angles.y - 1.4959965944290161));
+                phaseY = NormalizeAngle((float)(phaseY - 1.4959965944290161));
             }
             phase.x = NormalizeAngle((float)(phase.x + 0.04908738657832146));
             phase.y = NormalizeAngle((float)(phase.y + 0.039269909262657166));
         } else if (distortionMode == 2) {
             float radius = currentRadius;
-            if (minimumRadius < currentRadius)
+            if (currentRadius > minimumRadius)
                 currentRadius = (float)(currentRadius - 2.0);
             reinterpret_cast<SceneMesh *>(background)->SetRectangle(
                 -radius, (float)(224.0 - radius), (float)(radius * 2.0), (float)(radius * 2.0));
@@ -148,35 +156,35 @@ int SceneFlashOwner::Calc() {
                     relative.y = (float)(p->y - 240.0);
                     // Retain the observed carried Z value of the planar grid.
                     relative.z = p->z - relative.z;
-                    displacement[0] = relative.x;
-                    displacement[1] = relative.y;
-                    displacement[2] = relative.z;
+                    memcpy(displacement, &relative, sizeof(displacement));
                     float distanceSquared = relative.x * relative.x + relative.y * relative.y;
                     float weight = (float)(radiusSquared - distanceSquared);
-                    unsigned char *color = reinterpret_cast<unsigned char *>(&v->color);
                     if (weight >= 0.0f) {
                         weight = (float)(weight / radiusSquared);
                         v->color = 0xFFFFFFFFu;
-                        color[3] = 0x60;
-                        color[2] = (unsigned char)(int)(255.0 - weight * (255 - color[2]));
-                        color[1] = (unsigned char)(int)(255.0 - (255 - color[1]) * weight);
-                        color[0] = (unsigned char)(int)(255.0 - (255 - color[0]) * weight);
+                        reinterpret_cast<unsigned char *>(&v->color)[3] = 0x60;
+                        reinterpret_cast<unsigned char *>(&v->color)[2] = (unsigned char)(int)(
+                            255.0 - weight * (255 - reinterpret_cast<unsigned char *>(&v->color)[2]));
+                        reinterpret_cast<unsigned char *>(&v->color)[1] = (unsigned char)(int)(
+                            255.0 - (255 - reinterpret_cast<unsigned char *>(&v->color)[1]) * weight);
+                        reinterpret_cast<unsigned char *>(&v->color)[0] = (unsigned char)(int)(
+                            255.0 - (255 - reinterpret_cast<unsigned char *>(&v->color)[0]) * weight);
                         float scale = (float)(weight * 32.0);
                         D3DXVec3Normalize(reinterpret_cast<Zc2Vec3 *>(displacement), reinterpret_cast<const Zc2Vec3 *>(displacement));
                         displacement[0] *= scale;
                         displacement[1] *= scale;
                         displacement[2] *= scale;
-                        displacement[0] = (float)(sinf(angles.x) * weight * 8.0 + displacement[0]);
-                        displacement[1] = (float)(sinf(angles.y) * weight * 8.0 + displacement[1]);
+                        displacement[0] = (float)(sinf(phaseX) * weight * 8.0 + displacement[0]);
+                        displacement[1] = (float)(sinf(phaseY) * weight * 8.0 + displacement[1]);
                         v->pos.x += displacement[0];
-                        v->pos.y += displacement[1];
+                        v->pos.y = (v->pos.y + displacement[1]);
                         v->pos.z = 0.0f;
                         p->z = 0.0f;
                     } else {
-                        color[3] = 0;
+                        reinterpret_cast<unsigned char *>(&v->color)[3] = 0;
                     }
-                    angles.x = NormalizeAngle((float)(angles.x + 1.5707963705062866));
-                    angles.y = NormalizeAngle((float)(angles.x - 0.6981317400932312));
+                    phaseX = NormalizeAngle((float)(phaseX + 1.5707963705062866));
+                    phaseY = NormalizeAngle((float)(phaseY - 0.6981317400932312));
                     ++p;
                     ++v;
                 }
@@ -184,7 +192,7 @@ int SceneFlashOwner::Calc() {
             phase.x = NormalizeAngle((float)(phase.x + 0.04908738657832146));
             float randomFraction = (float)((float)g_SceneCalcRng.GetU32() * (1.0 / 4294967296.0));
             float step = (float)(randomFraction * 3.1415927410125732 / 40.0 + 0.039269909262657166);
-            phase.y = NormalizeAngle(phase.y + step);
+            phase.y = NormalizeAngle((phase.y + step));
         }
     }
 Finish:

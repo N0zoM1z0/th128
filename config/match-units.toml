@@ -34381,7 +34381,6 @@ linkages = [
 ]
 
 [units.scene-calc]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/SceneCalc.cpp"
 inputs = ["src/SceneFlash.hpp"]

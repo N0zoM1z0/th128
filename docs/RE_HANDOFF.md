@@ -118,7 +118,6 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `app-win-main` | 2396/2444 | 87 (655), 12-28 | Unified window flags and clocks and the byte flag reload improve reset/teardown. Chain zero lane, ANM null path and frame/teardown flow remain. |
 | `create-game-window` | 566/566 | 12 (166), 12-28 | In WinMain's link: only the ESI/EDI swap between width and the cached metrics import remains. |
 | `laser-curve-run-ex` | 1976/1976 | 84 (514), 12-28 | Opcode, bounce and volley lanes improved. Split the two interval-successor tails to recover a polar call and the end literal. The remap bytes agree; dispatch targets still differ. |
-| `scene-calc` | 1834/1831 | 48 (484) | |
 | `bullet-frame-update` | 1832/1804 | 21 (493), 12-28 | The exact path-return leaf fixed the receiver. Remaining: the two effect-ID slots, active position reference and hitbox multiply order. |
 | `laser-line-cancel-box` | 1781/1773 | 2 (525), 12-28 | Inline sample setup fixes the leading-cut X addition. Initial X order, loop alignment and the slot pair remain. |
 | `gui-overlay-draw` | 1741/1750 | 59 (423) | |
@@ -140,6 +139,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 
 | Unit | Bytes | Unpaired (of) | Note |
 | --- | --- | --- | --- |
+| `scene-mesh-set-rectangle` | 303/303 | 4 (107), 12-28 | All six fields replay; only the two x87 step-add pairs differ (12 bytes). The parent `scene-calc` is exact. |
 | `anm-vm-view-corners-mode0-linked` | 1209/1209 | 8 (302) | x87 operand order. 18,000 spellings stay at 7 or more. |
 | `anm-vm-view-corners-mode23-linked` | 1020/1020 | 10 (275) | Same block; see "Id conditions for three x87 order frontiers". |
 | `popup-show` | 1072/1072 | 3 (328) | |

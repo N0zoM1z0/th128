@@ -93,6 +93,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00403990,EbaCreateStage,155,exact,100.00,eba-create-stage,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x00403A30,th128::DeleteSceneFlashOwner,18,exact,100.00,scene-delete-flash-owner,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00403A50,th128::DestroySceneFlashOwner,18,exact,100.00,scene-destroy-flash-owner,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x00403A70,th128::SceneFlashOwner::Calc,1831,exact,100.00,scene-calc,"Pinned VC10 RTM LTCG cold replay: 1831 B and all 57 linked fields, zero differences; .analysis/replay/scene-calc-phase-order.json."
 0x004041A0,th128::SceneFlashOwner::Draw,1411,exact,100.00,scene-main-draw,"Cold pinned VC10 RTM /GL comparison; complete 1411B primary-TU PDB contribution, all 93 reviewed address fields and call identities replayed; zero byte differences. Five-byte registration entry is independently credited."
 0x00404730,th128::DrawSceneSecondary,865,exact,100.00,scene-secondary-draw,Cold pinned VC10 RTM /GL comparison; complete 865B primary-TU PDB contribution and all 69 reviewed address fields replayed; zero byte differences.
 0x00404AA0,th128::SceneCalcCallback,5,exact,100.00,scene-owner-calc-callback,Cold pinned VC10 RTM /GL comparison; complete 5B primary-TU PDB contribution and sole REL32 jump; zero differences. Calc body is not credited.

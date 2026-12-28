@@ -17612,10 +17612,10 @@ and displaces only interior vertices by the two sine waves. Mode two uses
 the radius captured before its two-unit decrement, clears alpha outside
 the circle, and otherwise combines a normalized radial displacement with
 sine displacement. Preserve the target center (224,240), carried Z
-subtraction, white/byte-color operations, and phase-Y update from the newly
-updated local phase X. Do not substitute an assumed screen center or an
-independent Y increment. SetRectangle produces a planar grid; both modes
-write the vertex and backing-position Z values to zero.
+subtraction, and white/byte-color operations. SetRectangle produces a
+planar grid; both modes write the vertex and backing-position Z values to
+zero. The earlier claim that radial Y used newly updated X was a stack-offset
+error; see the exact phase replay below.
 
 A real three-element float displacement buffer is a useful compiler finding.
 A non-POD vector candidate had no GS cookie, chose an EAX Calc receiver and
@@ -17765,6 +17765,32 @@ Evidence: `.analysis/scene-calc-{guarded-loops,pod-displacement,scoped-relative,
 color-union}.{cpp,log}`. These private drivers verify the current canonical
 receipt and reuse all three support objects (real probe, Rng.cpp and
 AnmVmScript.cpp); the generic-consumer diagnostic recompiles its changed probe.
+
+### Scene Calc is exact with independent radial phases
+
+JP v1.00a / VC10 RTM `/GL`, `SceneFlashOwner::Calc` (`0x00403A70`):
+radial Y uses the previous Y, not the new X. The first normalization stores
+new X at `ESP+0x24` after `RET 4`. The next `PUSH ECX` makes its
+`FLD [ESP+0x24]` read the other slot (Y at `ESP+0x20` before the push).
+The second result is stored back to Y. This is visible in the original
+instructions at `0x00404096..0x004040B9`, independently of decompilation.
+
+Copy the relative vector into the live displacement buffer as a unit;
+address the color lanes from the vertex rather than carrying an interior
+color pointer through the radial loop. Together these changes restore the
+`0x44` frame and the original vertex/backing-position registers. Separate
+scalar phases recover both slots; copying X before Y in the inline
+`ReadScenePhases` restores the actual load order. The ordered radius compare
+and camera copy recover their own instruction scheduling. Keep the ordered
+weight test so unordered input still takes the alpha-zero path.
+
+The cold comparison covers **1,831 B**, the physical gap, all **57** fields
+and zero differences. All 13 existing exact consumers pass across eight
+links. The rectangle helper remains **303 B**, with all six fields replayed
+and 12 bytes differing at four x87 instructions; that helper is not exact.
+[Target phase tail](../.analysis/work/focus/scene-radial-phase-target.txt) ·
+[Exact evidence](../.analysis/replay/scene-calc-phase-order.json) ·
+[Scope replay](../.analysis/replay/scene-calc-phase-order.log).
 Only the ordered predicate and scalar float rectangle steps are maintained.
 No shared header, support source, tool or exact ledger changed; the affected
 replay was limited to this four-TU family and its two full owners. Totals remain
