@@ -72,10 +72,14 @@ squared-distance test. The ray/circle helper still needs its ordered rejection
 branches and rounded squared-distance comparison.
 [Cold comparisons and controls](KNOWLEDGE_BASE.md#the-two-beam-blocker-calls-inherit-the-wrong-frame-alignment).
 
-Other leads: `item-manager-calc` still differs at the kind-8 lower clamp,
-kind-3 panning receiver and x87 pairs. The title main menu
-matches with a private value-first timer ABI, but that breaks exact ANM, pause
-and dialogue contexts. Borrowing both step coordinates in the 303 B scene mesh
+Other leads: `item-manager-calc` has all 113 field identities at 2,824 B;
+the kind-8 lower clamp accounts for four misplaced fields. The kind-3 pan
+and movement x87 pairs remain. `title-main-menu` independently replays all
+118 fields at 2,816 B; the eight ordinary differences are the swapped
+address setup and argument push at the entrance timer call. The private
+value-first signature matches the menu but breaks exact ANM, pause and
+dialogue contexts. [Strict title result](../.analysis/replay/title-main-pointer-first.json).
+Borrowing both step coordinates in the 303 B scene mesh
 rectangle changes exact `scene-calc`. Consult the
 [knowledge base](KNOWLEDGE_BASE.md) by owner or address for those controls and
 for movement, Ending, GUI overlay and the curve lasers.

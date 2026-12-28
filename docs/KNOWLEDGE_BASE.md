@@ -3840,6 +3840,20 @@ still gave 22 stage-clear differences. The signature experiment would affect
 replaying the whole set against an already failing candidate. Do not promote
 this result or infer the original source declaration from the isolated match.
 
+The maintained pointer-first recipe independently cold-replays all **118**
+fields of the **2,816 B** menu. The only ordinary differences are the eight
+bytes at `+0x126..+0x12D` (the exchanged `PUSH 60` and `LEA EAX,[EDI+0x2B4]`);
+the real setter call still starts at `+0x12E`. Splitting the entrance VM
+lookup, or giving the lookup and clock update one inline owner, leaves those
+bytes unchanged. A timer reference shared across both entrance steps holds
+the clock address before switch dispatch, changing the frame and unrelated
+timer accesses. Neither a pointer nor a reference in a local clock request
+restores just the two instructions. Keep the pointer-first ABI unless a
+candidate also preserves the affected exact caller families.
+[Strict maintained result](../.analysis/replay/title-main-pointer-first.json) ·
+[Owner controls](../.analysis/work/focus/title-entrance-clock-owner.log) ·
+[Clock request controls](../.analysis/work/focus/title-entrance-timer-request.log).
+
 ## Title label refreshes need both slot 1 and slot 2 callers
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `title-option-labels` (`0x00446CB0`,
@@ -42974,6 +42988,19 @@ Do not change the popup ABI on that evidence. Explicit component additions
 without the vector operator eliminated the binary32 step spills and were
 further away.
 
+In the current 2,824 B item-manager link, the four displaced fields are all
+explained by one kind-8 block move: the lower rank clamp precedes the retire
+calls rather than sitting after them. All 113 identities remain present,
+109 positioned. Splitting the displacement per axis grows the unit or
+regresses nearby x87 scheduling. Borrowing rank before the award calls is
+neutral, as is spelling the clamp as two early returns. Sending only the
+lower-clamp path through the shared pickup exit changes the extent to
+2,828 B and displaces later fields. No candidate was retained.
+[Maintained listing](../.analysis/work/focus/item-manager-current-canonical.list) ·
+[Field census](../.analysis/replay/item-pickup-finalizer-bindings.log) ·
+[Movement controls](../.analysis/work/focus/item-manager-component-rounding.log) ·
+[Clamp controls](../.analysis/work/focus/item-clamp-shared-publication.log).
+
 `.analysis/tools/order.gdb.py` prints a function's block order at each late
 pass and `merge.gdb.py` prints every merge attempt; both run under
 `cgtrace.py`.
@@ -43275,6 +43302,16 @@ of unaffected exact consumers was needed for these controls.
 [Route summaries](../.analysis/work/focus/ecl-late-flow-route-summary.log) ·
 [Probe](../.analysis/tools/ecl-late-flow.gdb.py) ·
 [Reader controls](../.analysis/work/focus/ecl-numeric-float-tagged-reader.log).
+
+Two further controls separate source sharing from late merging. Pairing
+both operands in a typed local (with or without an inline reader) moves
+the dispatch suffix; the float-comparison-only control becomes **7,441 B**.
+Keeping both the true and false paths shared explicitly across opcodes
+72–74 grows Run to **7,549 B**. A typed logical publisher also grows it
+(**7,485–7,505 B**). The maintained residual is still 68 bytes; `Push`
+and `GetIntArg` remain diagnostically unchanged in the trial links.
+[Operand pairs](../.analysis/work/focus/ecl-run-operand-pairs.log) ·
+[Logical publication](../.analysis/work/focus/ecl-run-logical-result-pair.log).
 
 In the canonical `CallSub` caller link, all three conversion calls are
 positioned; `FindSub` and the error log are each one byte late (**678/677 B**).
@@ -43580,6 +43617,14 @@ ordinary return in the maintained link regresses, so neither edit is retained.
 [Strict private comparison](../.analysis/player-stop-current/player-borrowed-bounds-strict.json) ·
 [Exit controls](../.analysis/player-stop-current/player-blocked-tail-layout.log) ·
 [Bounds controls](../.analysis/player-stop-current/player-bounds-and-clock-lifetimes.log).
+
+Keeping the unconditional active return and inlining a separate rank-clock
+predicate recovers the 2,896 B extent in the singleton control, but by
+inserting `SETE AL; TEST AL,AL` after the `%60` check. The active exit
+still uses `LEA EAX,[EBX+1]` and the blocked tail moves. The explicit
+failure-path form and an inline input predicate leave that short success
+return unchanged. Do not treat the equal extent as recovery of the exit.
+[Rank/exit controls](../.analysis/player-stop-current/player-rank-active-exit.log).
 
 The negative-ID score teardown and variable-ID sound menu are genuine callers,
 but linking either or both into the Player Update diagnostic context leaves
