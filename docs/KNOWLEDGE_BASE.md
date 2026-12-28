@@ -43451,6 +43451,18 @@ bytes. The maintained source was not changed.
 [Cursor controls](../.analysis/work/focus/card-cursor-reuse.log) ·
 [Rank controls](../.analysis/work/focus/card-rank-result-split.log).
 
+Expanding the sweep directly in `Update` recovers the target `JS` for a
+negative row, but keeps the 13-byte loop-entry jump and alignment gap. It
+also moves the zero constant from EDX to ECX and disturbs the pulse-VM
+lookup, reducing the aligned count from 1207 to 1187 of 1221 at the same
+4548 B. A `break` on the negative row inside the helper is neutral. Moving
+the rank hit block below the HUD return or returning a placement flag is
+neutral; two independent tests grow the owner to 4564 B. An XY record
+moves the existing frame homes rather than just exchanging the two grid
+slots. Keep the maintained body. [Sweep](../.analysis/work/focus/card-local-sweep-branches.log) ·
+[Rank](../.analysis/work/focus/card-bounds-and-rank-placement.log) ·
+[Coordinate record](../.analysis/work/focus/card-coordinate-record.log).
+
 Reproduce the diagnostic on the canonical `CardEffectUpdate` link with
 `whole.py --dir build/match-linked/CardEffectUpdate --diff
 card-effect-manager-update --full`; `align.py --listing` exposes the changed
