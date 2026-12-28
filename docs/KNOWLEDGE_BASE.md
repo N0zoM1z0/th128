@@ -42981,8 +42981,15 @@ Open:
   the ids count as escaped in the original. Named ids, a pointer variable, a
   by-value wrapper and a reference inside `ResolveVmIdPtr` do not do it.
 - `hitbox * scale` loads the factor first; the target loads `hitbox.x` first.
-- `StepExFlag20000` (`0x0040B7D0`) takes `this` in `EAX`. The candidate has a
-  security cookie because `InterpolateVector` has no source in this link.
+- **The path-return step is exact in its own link (2026-12-28).**
+  `StepExFlag20000` (`0x0040B7D0`, 409 B) takes `this` in `EAX`. Returning the
+  subtraction as a constructed `IbVec3` removes the spurious security cookie;
+  changing only the interpolation output's type did not. With a thin direct
+  entry and the real interpolation, polar and timer objects,
+  `bullet-return-step` also aligns its own frame, matching all 409 bytes and
+  five linked fields. The parent link already enters through the aligned
+  bullet pool, so this helper does not align itself in that context. The
+  parent remains a frontier; it now passes this helper's receiver in `EAX`.
 
 ## `CullSceneObject` is exact: caller shape and a predicted id shift (2026-12-26)
 

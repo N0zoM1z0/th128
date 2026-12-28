@@ -184,7 +184,6 @@ column gives their gaps. The larger ones:
 | `0x004327F0` | [LaserStripDraw.cpp](../src/LaserStripDraw.cpp) | 636/636 B; 2 instructions besides registers. |
 | `0x0043FFC0`–`0x00440690` | [PlayerShotUpdate.cpp](../src/PlayerShotUpdate.cpp) | Five shot callbacks; only `0x00440580` has a unit. The beam one inlines `StopSfx` (give it more callers). |
 | `0x0046BB20`, `0x0046BD20`, `0x0046B950` | [GeometryHits.cpp](../src/GeometryHits.cpp), [CoreInputCollision.cpp](../src/CoreInputCollision.cpp) | 505/504 B, 487/480 B, 460/460 B with 4 instructions differing from reused parameter slots. |
-| `0x0040B7D0` | [BulletReturnStep.cpp](../src/BulletReturnStep.cpp) | `/GS` cookie for a 12-byte result that the target does not emit. |
 | `0x004154B0` | [EclResourceIncludes.cpp](../src/EclResourceIncludes.cpp) | 340/341 B. The original reloads `includes` from the stack after the animation loop. |
 | `0x00438030` | [GuiDialogResult.cpp](../src/GuiDialogResult.cpp) | 309/310 B; `EBX` is saved late. |
 | `0x00466440` | [AnmDrawChainWave.cpp](../src/AnmDrawChainWave.cpp) | 327/328 B; frame 4 bytes short. |

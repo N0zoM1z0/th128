@@ -1,6 +1,7 @@
 #include "BulletFrame.hpp"
 #include "BulletLaunchViews.hpp"
 #include "AnmVectorInterpolation.hpp"
+#include "InterpBatch1.hpp"
 #include <math.h>
 
 namespace th128 {
@@ -16,9 +17,8 @@ struct BulletReturnState {
     AnmVmVectorTransition path;             // +1108
 };
 
-inline ZunVec3 Subtract(const ZunVec3 &a, const ZunVec3 &b) {
-    ZunVec3 result = {a.x - b.x, a.y - b.y, a.z - b.z};
-    return result;
+inline IbVec3 Subtract(const ZunVec3 &a, const ZunVec3 &b) {
+    return IbVec3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 }
 
@@ -40,8 +40,9 @@ int BulletFrameOwner::StepExFlag20000()
         *reinterpret_cast<ZunVec3 *>(state.path.values) = position;
     const ZunVec3 previous = position;
     ZunVec3 next;
-    velocity = Subtract(*reinterpret_cast<const ZunVec3 *>(InterpolateVector(&state.path, &next.x)),
+    const IbVec3 delta = Subtract(*reinterpret_cast<const ZunVec3 *>(InterpolateVector(&state.path, &next.x)),
         previous);
+    velocity = reinterpret_cast<const ZunVec3 &>(delta);
     if (fabsf(velocity.x) > 0.0001f || fabsf(velocity.y) > 0.0001f)
         heading = atan2f(velocity.y, velocity.x);
     velocity.z = 0.0f;

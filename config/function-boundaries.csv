@@ -263,7 +263,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0040B550,0x0040B6AA,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B550..0x0040B6AA (347 bytes) ends with ret; then padding-then-start 0x0040B6B0
 0x0040B6B0,0x0040B7B7,reviewed,high,ow9-bullet-wrap-around-boundary,target-exact
 0x0040B7C0,0x0040B7C2,reviewed,high,tiny-return-zero-40b7c0-boundary,Complete 3B owner; no remaining caller (kept by /OPT:NOREF)
-0x0040B7D0,0x0040B968,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040B7D0..0x0040B968 (409 bytes) ends with ret; then padding-then-start 0x0040B970
+0x0040B7D0,0x0040B968,reviewed,high,bullet-return-step-boundary,"One direct call from 0x00408640; complete 0x0040B7D0..0x0040B968 owner, followed by padding before 0x0040B970."
 0x0040B970,0x0040BA3D,reviewed,high,bullet-move-reset-timer-boundary,target-exact
 0x0040BA40,0x0040BE4D,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x0040BA40..0x0040BE4D (1038 bytes) ends with ret; then padding-then-start 0x0040BE50
 0x0040BE50,0x0040BFBD,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x0040BE50..0x0040BFBD (366 bytes) ends with ret; then padding-then-start 0x0040BFC0
