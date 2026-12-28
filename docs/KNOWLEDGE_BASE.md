@@ -14789,6 +14789,29 @@ and addends.
 [Field diagnostic](../.analysis/replay/app-supervisor-pointer-cold-fields.log) ·
 [Scoped replay](../.analysis/replay/app-supervisor-pointer-scope.log).
 
+**The real configuration I/O restores `LoadConfig`'s ECX receiver (2026-12-28).**
+Use `FileSystem::OpenPath`, `FileSystem::WriteDataToFile`, `GameErrorContext`,
+and `GlwConfig::ResetDefaults` in `MpwSupervisor::LoadConfig`. The 25 rebound
+selectors retain every target offset, address and addend. Replacing the file
+providers is what restores the ECX receiver in WinMain; replacing only the
+logger or defaults leaves EBX. In the WinMain link, `LoadConfig` is 669/671 B:
+`OpenPath` specializes to disk mode and loses `push 1`. Linking the real
+registered-supervisor callback supplies the archive mode but specializes
+the pathname into EAX and changes the registration body, so it is not kept.
+
+The focused probe keeps `OpenPath` callable through its real three-argument
+function pointer with variable mode. That preserves the 671 B `LoadConfig`
+and all 69 fields; the 742 B chain registration and all 40 fields also
+remain exact. Both use pinned VC10 RTM `/GL`. All four other affected exact
+units passed across two more links. Cold WinMain stays **2396/2444 B**
+with **161** positional differences and **579/655** aligned instructions.
+All **223** declared external identities resolve, 47 at their target offsets;
+the extra metrics import remains. [Cold WinMain listing](../.analysis/work/focus/app-config-provider-cold.list).
+[Provider controls](../.analysis/work/focus/app-load-config-providers.log) ·
+[Archive control](../.analysis/work/focus/app-load-config-real-archive.log) ·
+[Cold configuration result](../.analysis/replay/app-config-provider-primary-mpw_load_config.json) ·
+[Scoped replay](../.analysis/replay/app-config-provider-scope.log).
+
 In that same render-owner context, linking the real COFF `WindowProc` is
 neutral for both `WinMain` and `CreateGameWindow`. Adding the real frame
 provider as well increases the caller differences without changing the

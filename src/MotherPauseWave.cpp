@@ -1,5 +1,9 @@
 #include "MotherPauseWave.hpp"
 
+#include "FileSystem.hpp"
+#include "GameErrorContext.hpp"
+#include "GuiLaserWave.hpp"
+
 #include <process.h>
 #include <stdlib.h>
 #include <string.h>
@@ -146,23 +150,23 @@ int MpwRegisterSupervisorChains() {
 }
 
 int MpwSupervisor::LoadConfig() {
-    g_MpwConfig.ResetDefaults();
+    reinterpret_cast<GlwConfig &>(g_MpwConfig).ResetDefaults();
     char path[0x1000];
     strcpy(path, g_MpwAppDataDir);
     strcat(path, "th128.cfg");
-    DWORD sz;
-    MpwConfig *loaded = (MpwConfig *)MpwLoadFile(path, &sz, 1);
+    int sz;
+    MpwConfig *loaded = reinterpret_cast<MpwConfig *>(FileSystem::OpenPath(path, &sz, 1));
     if (loaded == NULL) {
-        g_MpwErrorCtx.Log("cfg not found\n");
-        g_MpwConfig.ResetDefaults();
+        g_GameErrorContext.Log("cfg not found\n");
+        reinterpret_cast<GlwConfig &>(g_MpwConfig).ResetDefaults();
     } else {
         g_MpwConfig = *loaded;
         free(loaded);
         if (g_MpwConfig.f1a >= 2 || g_MpwConfig.f1b >= 3 || g_MpwConfig.f1c >= 2 ||
             g_MpwConfig.f1d >= 4 || g_MpwConfig.f1e >= 3 || g_MpwConfig.f1f >= 3 ||
             g_MpwConfig.version0 != 0x128001u || sz != sizeof(MpwConfig)) {
-            g_MpwErrorCtx.Log("cfg invalid\n");
-            g_MpwConfig.ResetDefaults();
+            g_GameErrorContext.Log("cfg invalid\n");
+            reinterpret_cast<GlwConfig &>(g_MpwConfig).ResetDefaults();
         } else {
             g_MpwInputKeys[0] = g_MpwConfig.keys4[0];
             g_MpwInputKeys[1] = g_MpwConfig.keys4[1];
@@ -172,21 +176,21 @@ int MpwSupervisor::LoadConfig() {
         }
     }
     flag57c = 0;
-    if (flags200 & 4) g_MpwErrorCtx.Log("f4\n");
-    if (flags200 & 1) g_MpwErrorCtx.Log("f1\n");
-    if (flag114 != 0) g_MpwErrorCtx.Log("f114\n");
-    if (flags200 & 2) g_MpwErrorCtx.Log("f2\n");
-    if (flags200 & 8) g_MpwErrorCtx.Log("f8\n");
-    if (flags200 & 0x10) g_MpwErrorCtx.Log("f10\n");
+    if (flags200 & 4) g_GameErrorContext.Log("f4\n");
+    if (flags200 & 1) g_GameErrorContext.Log("f1\n");
+    if (flag114 != 0) g_GameErrorContext.Log("f114\n");
+    if (flags200 & 2) g_GameErrorContext.Log("f2\n");
+    if (flags200 & 8) g_GameErrorContext.Log("f8\n");
+    if (flags200 & 0x10) g_GameErrorContext.Log("f10\n");
     if (flags200 & 0x20) {
-        g_MpwErrorCtx.Log("f20\n");
+        g_GameErrorContext.Log("f20\n");
         g_MpwSupFlag3e4 = 1;
     }
-    if (flags200 & 0x40) g_MpwErrorCtx.Log("f40\n");
+    if (flags200 & 0x40) g_GameErrorContext.Log("f40\n");
 
-    if (MpwWriteDataToFile(path, &g_MpwConfig, sizeof(MpwConfig)) != 0) {
-        g_MpwErrorCtx.Fatal("write fail %s\n", "th128.cfg");
-        g_MpwErrorCtx.Fatal("write fail2\n");
+    if (FileSystem::WriteDataToFile(path, &g_MpwConfig, sizeof(MpwConfig)) != 0) {
+        g_GameErrorContext.Fatal("write fail %s\n", "th128.cfg");
+        g_GameErrorContext.Fatal("write fail2\n");
         return -1;
     }
     return 0;

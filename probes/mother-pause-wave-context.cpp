@@ -1,3 +1,4 @@
+#include "../src/FileSystem.hpp"
 #include "../src/MotherPauseWave.hpp"
 #include <stdarg.h>
 #include <stdio.h>
@@ -286,6 +287,10 @@ __declspec(noinline) int __stdcall MpwWriteDataToFile(const char *path, const vo
 typedef int (th128::MpwSupervisor::*MpwLoadConfigFn)();
 volatile MpwLoadConfigFn g_MpwLoadConfigPtr = &th128::MpwSupervisor::LoadConfig;
 
+// Keep both file-loading modes and the original stack argument boundary.
+typedef unsigned char *(__stdcall *MpwOpenPathFn)(const char *, int *, int);
+static MpwOpenPathFn volatile g_MpwOpenPath = FileSystem::OpenPath;
+
 extern "C" int __stdcall MotherPauseWaveProbe(int selector, int arg) {
     using namespace th128;
     if (selector == 1) return ((MpwMother *)arg)->Init();
@@ -298,9 +303,13 @@ extern "C" int __stdcall MotherPauseWaveProbe(int selector, int arg) {
     if (selector == 8) { ((MpwPauseMenu *)arg)->InitScoreNameEntry(); return g_Sink; }
     if (selector == 9) {
         MpwAnmId id = ((MpwAnmResource *)arg)->CreateVm((const void *)arg, arg, arg + 1, (unsigned int)(arg + 2));
-        MpwWriteDataToFile((const char *)arg, (const void *)(arg + 4), (unsigned int)arg);
+        FileSystem::WriteDataToFile((const char *)arg, (const void *)(arg + 4), (unsigned int)arg);
         return (int)id.id + g_MpwChain->RegisterCalc((MpwChainElem *)arg, arg) + g_MpwChain->RegisterDraw((MpwChainElem *)arg, arg);
     }
     if (selector == 10) return g_MpwSupervisor.LoadConfig();
+    if (selector == 11) {
+        int size;
+        return g_MpwOpenPath((const char *)arg, &size, (arg & 1)) != NULL;
+    }
     return 0;
 }
