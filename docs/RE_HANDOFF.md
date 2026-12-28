@@ -55,6 +55,13 @@ logs cited below are available only on the originating machine.
 | `laser-reflect` | 1484/1469 | Making `NormalizeAngle` visible to LTCG recovers the side-wall manager use and final `-192.0f` reload. Next: move the bottom-wall manager reload ahead of the two x87 loads. The capacity-reject edge currently duplicates those loads and jumps back from the left allocator. [Cold diff](../.analysis/laser-reflect-current/angle-visible-cold.diff). |
 | `laser-beam-frame` | 1410/1410 | All 39 fields replay. The inline velocity writer and shared origin leave just six bytes in the first Z addition. Preserve the ray-distance slots and variable-ID pan caller. [Strict result](../.analysis/laser-beam-current/borrow-origin-strict.json). |
 
+The beam's three ray helpers (`laser-beam-object-limit`,
+`laser-beam-enemy-limit`, `laser-ray-circle-intersect`) have frontier
+recipes with the same caller. All three still inherit its stack alignment,
+where the target realigns in the helpers. The ray/circle helper also needs
+its ordered rejection branches and rounded squared-distance comparison.
+[Cold comparisons and controls](KNOWLEDGE_BASE.md#the-two-beam-blocker-calls-inherit-the-wrong-frame-alignment).
+
 Other leads: `item-manager-calc` still differs at the kind-8 lower clamp,
 kind-3 panning receiver and x87 pairs; `player-update-state` still needs a
 solution for `StopSfx` that preserves its exact consumers. The title main menu

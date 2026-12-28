@@ -184,6 +184,20 @@ EDI origin argument or two direct calls.
 [Enemy listing](../.analysis/laser-beam-current/laser-beam-enemy-limit-blockers-cold.list) ·
 [Compiler graph](../.analysis/laser-beam-current/blocker-aligngraph.trace).
 
+The third ray helper, `Ew1bRayCircleIntersect` (`0x0046BF70`), is now
+measured with the same real beam caller. It is **299/324 B**, with **105/117**
+instructions paired and three identified CRT calls. Like both blocker
+scans, it inherits the caller's alignment; the target realigns locally. The
+target rejects a ray when `fabsf(ry) > radius` and compares a rounded squared
+distance against the squared radius. The first early-return rewrite restores
+the first branch's x87 status mask but moves the next reject and shared miss
+path. Keep the current source until those paths agree. Wrapping beam motion
+and translation in separate inline helpers did not move its Z add.
+[Target span](../.analysis/laser-beam-current/ray-circle-target.txt) ·
+[Cold listing](../.analysis/laser-beam-current/ray-circle-cold.list) ·
+[Rejection controls](../.analysis/laser-beam-current/ray-circle-shape.log) ·
+[Motion controls](../.analysis/laser-beam-current/beam-motion-owner-context.log).
+
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold
