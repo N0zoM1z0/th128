@@ -42745,6 +42745,20 @@ The standalone `Push` stayed exact in all these shadow controls.
 [Writers](../.analysis/work/focus/ecl-predicate-writer-overloads.log) ·
 [Accessors](../.analysis/work/focus/ecl-pop-accessors.log).
 
+In the maintained link, the target's integer publishers differ in both
+store encodings: `+0x5E2` uses `EBX+EAX`, and `+0xB6F` uses `EAX+EBX`.
+The latter serves 61 and all subsequent numeric predicates through 72.
+Using generic `Push` for 61 and the float predicates restores the head at
+`+0xB6F`, but the integer ordering cases still enter a duplicate checked
+tag head after 63; the 7477 B result is not a match. Using generic `Push`
+for all numeric predicates except 59 still leaves the extra head and
+rearranges the lower switch suffix (7457 B). An explicit join for the full
+13-arm group and direct comparison-specific readers also regress this
+context. No source change; the generic `Push` and `GetIntArg` listings stay
+unchanged. [Reader controls](../.analysis/work/focus/ecl-comparison-readers.log) ·
+[Writebacks](../.analysis/work/focus/ecl-comparison-writebacks.log) ·
+[Complete predicate group](../.analysis/work/focus/ecl-comparison-complete-groups.log).
+
 In the genuine EnemyActor link, the scheduler visit pair and zero-filled
 link pair reproduce the `0x0C` frame at **163 B**. An initialized `{NULL,
 NULL}` pair instead emits two zero registers and grows to 165 B. With the
