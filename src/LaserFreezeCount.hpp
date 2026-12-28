@@ -5,6 +5,7 @@
 #include "ZunTimer.hpp"
 
 namespace th128 {
+
 // Virtual slot 10 of the line, curve and infinite lasers: count the sample
 // points inside a rotated box, add them to the laser manager's count and report
 // whether one of them also touches the boss.
@@ -79,6 +80,9 @@ struct LaserInfiniteCancel : LaserFreezeView {
     int color;                                  // +0x614
     unsigned int spawnFlags;                    // +0x618
 
+    void FillRemainder(EnemyLaserLinePacket &shot, const ZunVec3 &origin,
+        const ZunVec3 &step, float skipped);
+
     virtual int CancelInBox(const ZunVec3 *center, const ZunVec3 *extent, float angle,
         int unused, int skipProtected);                         // 0x0042DBA0
     virtual int CancelInCircle(const ZunVec3 *center, float radius, int unused,
@@ -86,9 +90,14 @@ struct LaserInfiniteCancel : LaserFreezeView {
 };
 
 struct LaserLineCancel : LaserFreezeView {
-    unsigned char unknown5B8[0x5C0 - 0x5B8];
+    int shape;                                  // +0x5B8, picks the cancel effect
+    unsigned char unknown5BC[0x5C0 - 0x5BC];
     EnemyLaserLinePacket shot;                  // +0x5C0
 
+    bool CutLeading(const ZunVec3 &step, float leading);
+
+    virtual int CancelInBox(const ZunVec3 *center, const ZunVec3 *extent, float angle,
+        int unused, int skipProtected);                         // 0x0042C180
     virtual int CancelInCircle(const ZunVec3 *center, float radius, int unused,
         int skipProtected);                                     // 0x0042CD90
 };

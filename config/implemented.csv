@@ -1116,6 +1116,7 @@ LaserInfiniteFreeze::CountInBox
 LaserInfiniteInf::Erase
 LaserInfiniteInf::Slot00
 LaserInfiniteInf::Slot01
+LaserLineCancel::CancelInBox
 LaserLineCancel::CancelInCircle
 LaserLineFreeze::CountInBox
 LaserLineInf::Draw
@@ -1996,7 +1997,6 @@ th128::Ow20CurveInterval::Sample
 th128::Ow20CurveInterval::SampleAt
 th128::Ow20CurveInterval::SampleFromPrevious
 th128::Ow20LaserInfinite::Slot03
-th128::Ow20LaserThreeVm::CancelInBox
 th128::Ow20LaserThreeVm::Slot03
 th128::Ow20LaserThreeVm::Slot04
 th128::Ow20LaserTwoVm::Slot01

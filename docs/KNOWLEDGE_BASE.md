@@ -43164,3 +43164,61 @@ Open point for `0x00431800` (63 of 226 differ): the original keeps
 `g_FreezeEnemyMgr` in `EBX` and reloads `g_AnmManager` at each list walk; ours
 does the opposite. One more use of `g_FreezeEnemyMgr` in the loop flips it. About
 700 other spellings do not.
+
+## The laser cancels, and an inline helper that fixes operand order (2026-12-27)
+
+VC10 RTM, `/GL`. Closed `LaserInfiniteCancel::CancelInBox` (`0x0042DBA0`,
+1,632 B), its `CancelInCircle` (`0x0042E670`, 1,414 B) and
+`LaserLineCancel::CancelInCircle` (`0x0042CD90`, 1,401 B), all in
+[LaserCancel.cpp](../src/LaserCancel.cpp). The canonical
+`laser-infinite-cancel-box`, `laser-infinite-cancel-circle` and
+`laser-line-cancel-circle` comparisons replayed 32, 30 and 19 fields
+respectively with zero differences. The moved line frame and both exact box
+counts were also replayed.
+
+- **Link the callee's whole context first.** With seven support sources the box
+  cancel had 292 of 460 instructions different; with the source list of the
+  exact unit `laser-line-erase`, which calls the same
+  `EnemyWorldAnimationResource::Create`, it had 2. LTCG chose other registers
+  for `Create` in the small link, and that moved the frame alignment and every
+  saved register. When a callee has an exact unit or an exact caller, copy that
+  unit's `support_sources` before editing the source.
+- **A named `const float` used twice** (`skipped = (float)first`, for the offset
+  and for the remaining length) is one variable and not a common
+  subexpression. This closed both circle cancels.
+- **An inline helper changes symbol ids, not code.** In the infinite box cancel
+  one pair, `offset.y = step.y * skipped`, stayed in the other order. The order
+  needs the id of `skipped` above `step.x` and below `step.y`. A local of the
+  method is numbered too early, a compiler temporary too late. A parameter of
+  an inlined member (`FillRemainder`) is numbered in between. `/Ob1` does not
+  inline a helper of that size, so it is `__forceinline`.
+- `return hits;` written in an early branch keeps its own copy of the epilogue.
+  `finished = 1;` that falls through to the common return jumps to the shared
+  one. The line box cancel has the first form.
+- `!(distance > radius)` is the original compare of the circle cancels.
+
+**Open: `LaserLineCancel::CancelInBox`** (`0x0042C180`): 1,781/1,773 B, 521 of
+525 paired. Left: `position.x + step.x` loads the position first (the original
+loads `step.x`), and `samples` shares its stack weight with one temporary and
+lands in the other slot (`+0x2C` instead of `+0x30`). Swapping the declarations
+of `hits` and `samples`, helper functions for each part, and about 4,000 other
+spellings do not reach it. The same head is exact in the infinite version, so
+look for what differs after the sampling loop.
+
+### Sort keys of x87 operands
+
+C2 orders the two operands of a float add or multiply by a key. For a member
+load it is `0x10008 + (value id mod 4) * 0x4000`; for a local it is
+`0x10000 + (symbol id * 32 mod 0x10000)`. In the trace 392 gives `0x13100` and
+643 gives `0x15060`; one common-subexpression temporary (1002) had `0x1FA80`,
+twice the expected offset, so temporaries may follow another rule. A local with
+a small id can fall below a member. Two consequences: parentheses such as
+`NormalizeAngle((angle + boxAngle))` change value ids and so the order, and in a
+large function the number of symbols (inline parameters and locals included)
+can decide one pair far away. `cgtrace.py` with `valueids.gdb.py` prints the
+ids.
+
+### Frame alignment of a virtual method in a probe
+
+Taking the address of the hit tests in the probe (`void *g_HitTests[2]`) keeps
+`and esp,-8` in those callees and out of their caller.

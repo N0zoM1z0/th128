@@ -950,10 +950,13 @@ address,name,size,status,match_percent,unit,evidence
 0x0042BB10,th128::Ow20LaserThreeVm::Slot04,1330,exact,100.00,laser-line-frame,"compare-linked-function.py --unit laser-line-frame: complete 1330 B, zero differences."
 0x0042C170,LmRet0_42C170,3,exact,100.00,LmRet0_42C170,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042C870,LaserLineFreeze::CountInBox,1303,exact,100.00,laser-line-count-in-box,"compare-linked-function.py --unit laser-line-count-in-box: complete 1303 B, zero differences."
+0x0042CD90,LaserLineCancel::CancelInCircle,1401,exact,100.00,laser-line-cancel-circle,Cold pinned VC10 RTM /GL linked-PE replay in LaserCancel; the complete 1401-byte primary PDB contribution and all 19 linked fields match with zero differences.
 0x0042D310,th128::LaserLineErase::Erase,280,exact,100.00,laser-line-erase,linked-pe cold replay exact match (280B)
 0x0042D430,th128::LaserLineTouch::Touches,278,exact,100.00,laser-line-touch,linked-pe cold replay exact match (278B)
 0x0042DB90,LmRet0_42DB90,3,exact,100.00,LmRet0_42DB90,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x0042DBA0,LaserInfiniteCancel::CancelInBox,1632,exact,100.00,laser-infinite-cancel-box,Cold pinned VC10 RTM /GL linked-PE replay in LaserCancel; the complete 1632-byte primary PDB contribution and all 32 linked fields match with zero differences.
 0x0042E200,LaserInfiniteFreeze::CountInBox,1135,exact,100.00,laser-infinite-count-in-box,"compare-linked-function.py --unit laser-infinite-count-in-box: complete 1135 B, zero differences."
+0x0042E670,LaserInfiniteCancel::CancelInCircle,1414,exact,100.00,laser-infinite-cancel-circle,Cold pinned VC10 RTM /GL linked-PE replay in LaserCancel; the complete 1414-byte primary PDB contribution and all 30 linked fields match with zero differences.
 0x0042ED90,th128::LaserInfiniteTouch::Touches,278,exact,100.00,laser-infinite-touch,linked-pe cold replay exact match (278B)
 0x0042F730,LmCopyCurveNode,89,exact,100.00,LmCopyCurveNode,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F790,LmLaserCurve::Cleanup,96,exact,100.00,LmLaserCurve_Cleanup,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
