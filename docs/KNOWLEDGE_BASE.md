@@ -152,6 +152,17 @@ switching the visible addition operands did not restore the early pairs.
 [Compiler operand trace](../.analysis/laser-beam-current/beam-keys-step-helper.trace) ·
 [Motion controls](../.analysis/laser-beam-current/beam-motion-source-context.log).
 
+Borrow the beam's `position` as the live origin across boss following,
+translation, and center initialization. That also restores the early Y
+addition. The full **1,410 B / 39-field** comparison now has only six
+ordinary differing bytes at `+0xA8..+0xAD`: the early Z-add pair. Changing
+where the origin is borrowed is neutral. Isolating the Z update or its
+scale loses other x87 orders, and using normal-COFF angle math does not
+change the prior motion residual.
+[Strict result](../.analysis/laser-beam-current/borrow-origin-strict.json) ·
+[Origin controls](../.analysis/laser-beam-current/beam-origin-lifetime.log) ·
+[Depth controls](../.analysis/laser-beam-current/beam-motion-depth-ownership.log).
+
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold

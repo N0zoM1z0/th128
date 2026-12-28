@@ -54,15 +54,16 @@ __forceinline void ScaleBeamVelocity(ZunVec3 &step, const ZunVec3 &velocity)
 int LaserBeamFrame::Update()
 {
     angle = AddAngles(angle, spin * g_LfbTimeScale);
+    ZunVec3 &origin = position;
     if (followBoss) {
         LaserBeamBoss *const boss = g_LaserBeamEnemyMgr->boss;
         if (boss != 0)
-            position = boss->position;
+            origin = boss->position;
     }
     // The polar updates below reuse this vector and replace only X/Y.
     ZunVec3 step;
     ScaleBeamVelocity(step, velocity);
-    position += step;
+    origin += step;
 
     const int &frame = timer.current;
     if (frame == shrinkTime)
@@ -90,7 +91,7 @@ int LaserBeamFrame::Update()
         }
     }
 
-    ZunVec3 center = position;
+    ZunVec3 center = origin;
     step.SetPolarXY(NormalizeAngle((float)(angle + 1.5707963705062866)),
         (float)(width * 0.5 - 0.5));
     center.x = center.x + step.x;
