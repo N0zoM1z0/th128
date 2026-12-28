@@ -14789,6 +14789,14 @@ and addends.
 [Field diagnostic](../.analysis/replay/app-supervisor-pointer-cold-fields.log) ·
 [Scoped replay](../.analysis/replay/app-supervisor-pointer-scope.log).
 
+In that same render-owner context, linking the real COFF `WindowProc` is
+neutral for both `WinMain` and `CreateGameWindow`. Adding the real frame
+provider as well increases the caller differences without changing the
+window helper. In the helper, packed `SIZE` results and output references
+also leave the ESI/EDI swap; switching on mode breaks the matching extent.
+[Caller controls](../.analysis/work/focus/app-window-caller-context.log) ·
+[Dimension controls](../.analysis/work/focus/create-window-dimension-pair.log).
+
 Linking the maintained `ThreadInf::Stop` restores the caller's ESI receiver
 where a boundary declaration emitted ECX. Stop's complete 105 B and three
 fields agree in this link too. The device helpers and 12 of the 13 checked
@@ -22592,6 +22600,12 @@ frame. The EX listing is unchanged and all five consumers pass again.
 [Control listings](../.analysis/work/focus/curve-init-linear-owner.log) ·
 [Cold listing](../.analysis/work/focus/curve-init-field-order-cold.list) ·
 [Scoped replay](../.analysis/replay/curve-init-field-order.log).
+
+Comparing the offset before copying the start grows the VC10 `/GL` owner
+to 1,580 B; snapshotting the start and distance together grows it to 1,578 B.
+Inlining the default interval from a `const LfbLaserSub &` is neutral, while
+assigning the origin without its snapshot makes the interval schedule worse. Keep the maintained raw copies and timer
+ordering. [Copy and interval controls](../.analysis/work/focus/curve-init-copy-lifetime-rest.log).
 
 ### Real shoot-one path and prepared ANM binding
 
@@ -42639,6 +42653,18 @@ across **21** links, including the standalone `Push`.
 [Join controls](../.analysis/work/focus/ecl-run-predicate-join.log) ·
 [Cold fields](../.analysis/replay/ecl-run-int-publish-fields.log) ·
 [Scope replay](../.analysis/replay/ecl-run-int-publish.log).
+
+Sorting the comparison arms by opcode shrinks the runner and displaces
+both integer and float paths. Swapping only cases 61 and 63 keeps the
+7,453 B extent but does not restore the publisher location. A dedicated
+bool or int-value publisher for case 61 duplicates the tail and grows the
+runner to 7,501 B. Using the older `EclStack::Pop` source shape in
+`EclRunStack::Pop` shrinks it to 7,373 B. A single inline address accessor
+for either tag or word is neutral; using one for both also regresses.
+The standalone `Push` stayed exact in all these shadow controls.
+[Case order](../.analysis/work/focus/ecl-comparison-block-order.log) ·
+[Writers](../.analysis/work/focus/ecl-predicate-writer-overloads.log) ·
+[Accessors](../.analysis/work/focus/ecl-pop-accessors.log).
 
 In the genuine EnemyActor link, the scheduler visit pair and zero-filled
 link pair reproduce the `0x0C` frame at **163 B**. An initialized `{NULL,
