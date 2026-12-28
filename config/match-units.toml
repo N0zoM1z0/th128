@@ -39049,7 +39049,7 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerActiveSystem.cpp"
-support_sources = ["probes/player-active-system-context.cpp", "src/PlayerUpdate.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerMovement.cpp", "src/PlayerShotUpdate.cpp", "src/PlayerOptions.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/FreezePulseStart.cpp", "src/AsciiInf.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp"]
+support_sources = ["src/PlayerShotEmit.cpp", "probes/player-active-system-context.cpp", "src/PlayerUpdate.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerMovement.cpp", "src/PlayerShotUpdate.cpp", "src/PlayerOptions.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/FreezePulseStart.cpp", "src/AsciiInf.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp"]
 support_profiles = { "src/SoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/PlayerActiveSystem"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]

@@ -18918,6 +18918,27 @@ Neither beats the maintained candidate's field coverage. Separating the
 negative fire-timer entry restores its second time-scale address but
 shrinks the owner to `1,322 B`. Keep these controls private.
 
+**Link the shot cadence before shaping the fire timer (2026-12-28).**
+`PlayerShotEmit.cpp` restores EDI for the player and EBX for the tick on
+`FirePlayerChargeShots`. That alone moves the current baseline from
+**184/344 to 221/344** paired. Gate only the negative fire timer, let
+non-firing frames go directly to charge, and keep the negative charge
+increment out of the main charge path. With those changes the cold owner
+is **1,377/1,454 B**, **249/344** paired and **171** positional differences
+(was 250). Both scale-address initializations are present. The remaining
+fire splice reuses EAX for the tick instead of reloading it into EBX.
+
+**60/64** external identities resolve, **five** positioned. The four
+missing fields are gauge reloads; the four extra fields are sound
+receivers. Next, check gauge reads and scale stores around the percent
+label without changing the shared sound or timer ABI. The size gate still
+rejects the full owner. The only affected exact unit, `player-shot-burst-polar`,
+passed cold replay.
+[Scoped replay](../.analysis/replay/player-active-fire-cadence-scope.log) ·
+[Cold listing](../.analysis/work/focus/player-active-fire-cadence-cold.list) ·
+[Field census](../.analysis/replay/player-active-fire-cadence-fields.log) ·
+[Timer controls](../.analysis/work/focus/player-active-timer-phases.log).
+
 Reversing the chained text assignments restores the target order of
 **five store pairs**: four X/Y scale publications and one alignment reset.
 Only ten displacement bytes change; all 64 candidate fields and the

@@ -38,29 +38,31 @@ inline void InitializeFireTimer(ZunTimer &timer, int tick) {
 
 int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
     if (player->state == 1) {
-        ZunTimer &fire = player->chargeTimer;
-        if (fire.current >= 0 || ((g_GdInput21C & 1u) != 0 || RepeatingShot())) {
-            if (fire.current < 0)
-                InitializeFireTimer(fire, 0);
-            if (fire.current != fire.previous)
-                FirePlayerChargeShots(player, fire.current);
-            if (fire.current >= 6 && (g_GdInput21C & 1u) != 0)
+        if (player->chargeTimer.current < 0) {
+            if ((g_GdInput21C & 1u) == 0 && !RepeatingShot())
+                goto UpdateCharge;
+            InitializeFireTimer(player->chargeTimer, 0);
+        }
+        {
+            if (player->chargeTimer.current != player->chargeTimer.previous)
+                FirePlayerChargeShots(player, player->chargeTimer.current);
+            ZunTimer &fire = player->chargeTimer;
+            if (player->chargeTimer.current >= 6 && (g_GdInput21C & 1u) != 0)
                 SetUpdateTimerCurrent(&fire, -1);
-            if (fire.current < 14) {
-                fire.Increment();
-            } else {
+            if (player->chargeTimer.current >= 14) {
                 InitializeFireTimer(fire, -1);
                 if (RepeatingShot())
                     SetUpdateTimerCurrent(&fire, 0);
+            } else {
+                fire.Increment();
             }
         }
 
+    UpdateCharge:
         ZunTimer &charge = player->cooldown;
         int &lastIceGauge = reinterpret_cast<int &>(player->unknown438F0[1]);
         const int chargeTick = charge.current;
-        if (chargeTick < 0) {
-            charge.Increment();
-        } else {
+        if (chargeTick >= 0) {
             player->speed = 1.0f;
             BombState *bomb = g_BombState;
             if ((g_PlayerUpdateButtons & 1u) != 0 && !g_EnemyMgrMini->field6B218 && !bomb->active) {
@@ -104,6 +106,8 @@ int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
                 }
                 Ow9AddIceGauge(5);
             }
+        } else {
+            charge.Increment();
         }
     } else {
         player->volumeGate = 0;
