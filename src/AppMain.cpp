@@ -253,10 +253,10 @@ restart:
                     w = 2 * GetSystemMetrics(SM_CXFIXEDFRAME) + 640;
                     h = 2 * GetSystemMetrics(SM_CYFIXEDFRAME) + 480;
                 }
-                h += GetSystemMetrics(SM_CYCAPTION);
+                const int outerHeight = h + GetSystemMetrics(SM_CYCAPTION);
                 SetWindowLongA(g_Supervisor.mainWindow, GWL_STYLE, 0x10CB0000);
                 SetWindowPos(g_Supervisor.mainWindow, 0, g_Supervisor.mainWindowRect.left,
-                             g_Supervisor.mainWindowRect.top, w, h, SWP_SHOWWINDOW | SWP_FRAMECHANGED);
+                             g_Supervisor.mainWindowRect.top, w, outerHeight, SWP_SHOWWINDOW | SWP_FRAMECHANGED);
                 ShowWindow(g_Supervisor.mainWindow, SW_SHOWNORMAL);
                 WINNLSEnableIME(0, TRUE);
                 while (ShowCursor(TRUE) < 0) {}

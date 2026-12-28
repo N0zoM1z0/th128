@@ -14812,6 +14812,27 @@ the extra metrics import remains. [Cold WinMain listing](../.analysis/work/focus
 [Cold configuration result](../.analysis/replay/app-config-provider-primary-mpw_load_config.json) ·
 [Scoped replay](../.analysis/replay/app-config-provider-scope.log).
 
+**Use a separate outer height during a windowed reset.** In the pinned
+VC10 RTM `/GL` WinMain link, retaining the base height until the caption
+call puts it in EBX; the outer height is formed in ESI, leaving EDI for
+the width. The **82-byte** dimensions block and **69-byte** window
+publication agree after rebasing, with **nine** bindings. An explicit
+metrics pointer or an inlined measurement helper does not retain the
+import across the last call: `SM_CYCAPTION` still reloads the IAT slot
+instead of calling through ESI.
+
+Cold **2,444/2,444 B**, **615/655** paired, **99** positional differences
+(was 161). All **223** field identities resolve, **62** positioned; the
+extra caption import is at candidate `+0x55B`, so the exhaustive field
+check rejects the owner. The `CreateGameWindow` peer stays at its prior
+ESI/EDI difference. No change to the windowed modes or API argument
+values is needed. All six affected exact units passed in three links.
+[Windows](../.analysis/replay/app-reset-outer-height-windows.log) ·
+[Scoped replay](../.analysis/replay/app-reset-outer-height-scope.log) ·
+[Field census](../.analysis/replay/app-reset-outer-height-fields.log) ·
+[Lifetime controls](../.analysis/work/focus/app-reset-metrics-lifetime.log) ·
+[Helper controls](../.analysis/work/focus/app-reset-metrics-helper.log).
+
 In that same render-owner context, linking the real COFF `WindowProc` is
 neutral for both `WinMain` and `CreateGameWindow`. Adding the real frame
 provider as well increases the caller differences without changing the
