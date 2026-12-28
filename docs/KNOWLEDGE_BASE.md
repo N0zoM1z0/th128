@@ -22400,6 +22400,28 @@ exact ledger changed. [Constructor comparison](../.analysis/enemy-extension-opco
 Earlier private evidence: `.analysis/enemy-extension-opcodes/laser-factory/curve-owner/`
 `live-update/{ex-target.txt,ex-command-trial.log,lookahead-canonical/,split-target.txt,split-direct.log}`.
 
+**Curve EX bounce and volley lanes (2026-12-28).** The original selects
+`command.r` when it is nonnegative, including signed zero. At `0x00430C21`
+it compares zero against `r`; `TEST AH,0x41` and the parity branch choose
+the base speed for negative or unordered input. The former `> 0` test
+incorrectly inherited speed at zero. Sample the bounce mask before advancing
+the command index. A reference to the opcode retains the target EDX value
+through the dispatch, and byte loads recover the volley type/color lanes
+without shifting the packed word. The case-`0x200` VM reference also keeps
+the intended receiver for reset and script binding.
+
+The pinned cold `Slot01` owner is **1,976/1,976 B**, **430/514** paired
+instructions and **165** positional differences (formerly 214). It decodes
+completely but still has 29 of 31 external fields: the shared interval tail
+loses a `SetPolarXY` call and the second terminal-time literal. Explicitly
+naming only case 8's successor splits the tail but expands the owner; doing
+so in both cases merges more of the setup. Do not promote on extent alone.
+All five existing exact consumers passed across two builds.
+[Target bounce slice](../.analysis/work/focus/curve-ex-bounce-target.txt) ·
+[Cold listing](../.analysis/work/focus/curve-ex-command-lanes-cold.list) ·
+[Field census](../.analysis/replay/curve-ex-command-lanes-fields.log) ·
+[Scoped replay](../.analysis/replay/curve-ex-command-lanes.log).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

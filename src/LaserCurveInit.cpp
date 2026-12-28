@@ -648,7 +648,7 @@ void Ow20LaserTwoVm::Slot01()
     {
         const int index = commandIndex594;
         EnemyShooterCommand &command = state.commands[index];
-        const unsigned int type = command.type;
+        const unsigned int &type = command.type;
         if (type == 0 || (command.asyncFlag == 0 && active != 0) || (type & active))
             break;
         switch (type)
@@ -730,12 +730,17 @@ void Ow20LaserTwoVm::Slot01()
             if (command.operand[0] > 0)
             {
                 active |= type;
-                subs[5].position.x = command.r > 0.0f ? command.r : subs[0].speed;
+                // Zero is an explicit bounce speed, not the inherited-speed sentinel.
+                if (command.r >= 0.0f)
+                    subs[5].position.x = command.r;
+                else
+                    subs[5].position.x = subs[0].speed;
                 --command.operand[0];
                 StoreCurveWord(subs[5].speed, command.operand[0]);
                 StoreCurveWord(subs[5].width, 0);
+                const int mask = command.operand[1];
                 ++commandIndex594;
-                *reinterpret_cast<int *>(&subs[5].unknown28[0]) = command.operand[1];
+                *reinterpret_cast<int *>(&subs[5].unknown28[0]) = mask;
             }
             else
             {
@@ -754,11 +759,14 @@ void Ow20LaserTwoVm::Slot01()
             break;
         case 0x200:
         {
+            const int bulletType = command.operand[0];
             AnmResource *resource = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager)->resource;
-            const int script = g_BulletLaunchTypes[command.operand[0]].mainScript + command.operand[1];
-            vm0.ResetForReuse();
-            *reinterpret_cast<unsigned short *>(vm0.unknown4CC + 4) = 0x1010;
-            resource->BindVmScript(&vm0, script);
+            const int script = g_BulletLaunchTypes[bulletType].mainScript + command.operand[1];
+            AnmVm &vm = vm0;
+            vm.ResetForReuse();
+            vm.unknown4CC[4] = 16;
+            vm.unknown4CC[5] = 16;
+            resource->BindVmScript(&vm, script);
             ++commandIndex594;
             break;
         }
@@ -782,12 +790,15 @@ void Ow20LaserTwoVm::Slot01()
             shooter.field374 = -1;
             reinterpret_cast<ZunVec3 *>(&shooter.position)->SetPolarXY(subs[0].angle, subs[0].length);
             const unsigned int packed = command.operand[0];
-            const unsigned int cancel = packed & 0x80000000U;
+            const unsigned int cancelBits = packed & 0x80000000U;
+            int cancel;
+            memcpy(&cancel, &cancelBits, sizeof(cancel));
+            const unsigned char *lanes = reinterpret_cast<const unsigned char *>(&command.operand[0]);
             shooter.position.x += subs[0].position.x;
-            shooter.type = (packed >> 16) & 0xFF;
+            shooter.type = lanes[2];
             shooter.position.y += subs[0].position.y;
             shooter.aimMode = (unsigned short)((packed >> 24) & 0x7F);
-            shooter.color = (packed >> 8) & 0xFF;
+            shooter.color = lanes[1];
             shooter.position.z = 0.0f;
             shooter.speed1 = command.r;
             shooter.ways = (short)command.operand[1];

@@ -117,7 +117,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `title-main-menu` | 2816/2816 | 1 (864) | The value-first timer setter reproduces the whole main menu in isolation, but regresses exact ANM, pause and GUI callers. Keep the maintained setter unchanged. |
 | `app-win-main` | 2396/2444 | 87 (655), 12-28 | Unified window flags and clocks and the byte flag reload improve reset/teardown. Chain zero lane, ANM null path and frame/teardown flow remain. |
 | `create-game-window` | 566/566 | 12 (166), 12-28 | In WinMain's link: only the ESI/EDI swap between width and the cached metrics import remains. |
-| `laser-curve-run-ex` | 1980/1976 | 108 (514) | |
+| `laser-curve-run-ex` | 1976/1976 | 84 (514), 12-28 | Opcode, bounce and volley lanes improved. Split the two interval-successor tails to recover a polar call and the end literal. The remap bytes agree; dispatch targets still differ. |
 | `scene-calc` | 1834/1831 | 48 (484) | |
 | `bullet-frame-update` | 1832/1804 | 21 (493), 12-28 | The exact path-return leaf fixed the receiver. Remaining: the two effect-ID slots, active position reference and hitbox multiply order. |
 | `laser-line-cancel-box` | 1781/1773 | 2 (525), 12-28 | Inline sample setup fixes the leading-cut X addition. Initial X order, loop alignment and the slot pair remain. |
