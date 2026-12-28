@@ -18674,6 +18674,17 @@ than repeating these whole-body rewrites.
 [Rank controls](../.analysis/work/focus/item-rank-rejoin.log) ·
 [Motion controls](../.analysis/work/focus/item-motion-after-finalizer.log).
 
+A dedicated kind-8 clamp with early returns or a single-pass break leaves
+its lower-bound block unchanged. Borrowing only the kind-3 popup position
+still uses ECX for the panning sample and trades two pairs elsewhere.
+Meaningfully separating the item's planar and vertical displacement fixes
+some x87 pairs, but shifts the established vector homes (55 rather than 41
+positional differences when used only for homing). Accumulating into the
+step before copying it back instead grows the full owner to 2920 B. Neither
+motion rewrite is retained.
+[Clamp and panning controls](../.analysis/work/focus/item-motion-and-rank-owner.log) ·
+[Motion phase controls](../.analysis/work/focus/item-displacement-phases.log).
+
 ### Player initialization roots the real shot and chain providers
 
 JP v1.00a / VC10 RTM `/GL`, `player-initialize`: the complete source
