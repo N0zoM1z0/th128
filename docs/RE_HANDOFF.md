@@ -173,7 +173,7 @@ column gives their gaps. The larger ones:
 
 | Address | Owner | Remaining gap (measured 2026-12-23) |
 | --- | --- | --- |
-| `0x004203C0` | [GuiStageReset.cpp](../src/GuiStageReset.cpp) | 1691/1708 B. |
+| `0x004203C0` | [GuiStageReset.cpp](../src/GuiStageReset.cpp) | 1691/1708 B, reproduced 12-28 via [private Gsr recipe](../.analysis/recipes/gsr.py). Callers use `RebuildFrameGui`; the maintained body still goes by `ResetStageGui`. |
 | `0x00458620` | `SubSoundManager::Update` | 1356 B, not measured. |
 | `0x00436A10` | [PauseReplayDraw.cpp](../src/PauseReplayDraw.cpp) | 1143/1159 B. |
 | `0x00443CB0` | [NumericPopupDraw.cpp](../src/NumericPopupDraw.cpp) | 870/827 B. |

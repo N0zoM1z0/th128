@@ -18760,6 +18760,12 @@ passed again; no other exact units were rebuilt.
 [Cold fields](../.analysis/replay/player-movement-display-reference-fields.log) ·
 [Scoped replay](../.analysis/replay/player-movement-display-reference.log).
 
+Splitting both deltas and their weighted pair before the divides improves
+four positional differences, but not the extent or the number of paired
+instructions. The independent collapse-state reference is neutral. Keep
+these as [interpolation controls](../.analysis/work/focus/player-option-interpolation-order.log)
+rather than replaying a new source variant for those four instructions alone.
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
