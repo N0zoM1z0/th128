@@ -2,31 +2,21 @@
 #include "AnmResource.hpp"
 #include "AsciiInf.hpp"
 #include "CleanBatchD.hpp"
+#include "GameThreadFrame.hpp"
+#include "GuiStageCleanup.hpp"
 #include "OpusWave02.hpp"
+#include "PlayerStageReset.hpp"
 #include "ReplayInitBatch.hpp"
 #include "Supervisor.hpp"
 #include "ZeroCallMedium.hpp"
 
 namespace th128 {
 namespace {
-struct GuiChainFlags
-{
-    void *vtable;
-    unsigned int flags;                          // +0x04
-};
-
-// Three of these digit counters restart together at +0x5914 and +0x5954.
-struct GuiResetCounter
-{
-    int value;                                   // +0x00
-    unsigned char unknown04[0x50];
-};
-
-struct StageGui
+struct StageGuiResetView
 {
     unsigned int unknown000[2];
-    GuiChainFlags *calc;                         // +0x0008
-    GuiChainFlags *draw;                         // +0x000C
+    ChainElem *calc;                         // +0x0008
+    ChainElem *draw;                         // +0x000C
     AnmVm lifeVms[8];                            // +0x0010
     AnmVm bombVms[8];                            // +0x2750
     AnmVm frameVm;                               // +0x4E90
@@ -36,7 +26,7 @@ struct StageGui
     unsigned char unknown58C8[0x58DC - 0x58C8];
     AnmId meterId;                               // +0x58DC
     unsigned char unknown58E0[0x58F4 - 0x58E0];
-    GuiChainFlags *extra;                        // +0x58F4
+    ChainElem *extra;                        // +0x58F4
     unsigned char unknown58F8[0x5904 - 0x58F8];
     AnmResource *frontResource;                  // +0x5904
     unsigned char unknown5908[0x5914 - 0x5908];
@@ -55,23 +45,18 @@ struct StageGui
     AnmId rankId;                                // +0x5A30
     AnmResource *resource;                       // +0x5A34
 };
-typedef char StageGuiBombs[(offsetof(StageGui, bombVms) == 0x2750) ? 1 : -1];
-typedef char StageGuiAsciiVm[(offsetof(StageGui, asciiVm) == 0x5378) ? 1 : -1];
-typedef char StageGuiResource[(offsetof(StageGui, resource) == 0x5A34) ? 1 : -1];
+typedef char StageGuiBombs[(offsetof(StageGuiResetView, bombVms) == 0x2750) ? 1 : -1];
+typedef char StageGuiAsciiVm[(offsetof(StageGuiResetView, asciiVm) == 0x5378) ? 1 : -1];
+typedef char StageGuiResource[(offsetof(StageGuiResetView, resource) == 0x5A34) ? 1 : -1];
+typedef char StageResetPlayerResource[(offsetof(PlayerStageResetState, resource) == 0x10) ? 1 : -1];
 
-struct GuiResetPlayer
-{
-    unsigned char unknown000[0x10];
-    AnmResource *resource;                       // +0x10
-};
-
-__forceinline void EnableChain(GuiChainFlags *elem)
+__forceinline void EnableChain(ChainElem *elem)
 {
     if (elem != 0)
         elem->flags |= 2;
 }
 
-__forceinline AnmId SpawnGuiVm(AnmResource *resource, int script)
+__forceinline unsigned int SpawnGuiVm(AnmResource *resource, int script)
 {
     g_Supervisor.EnterCriticalSection(9);
     ++resource->activeVmCount;
@@ -81,7 +66,7 @@ __forceinline AnmId SpawnGuiVm(AnmResource *resource, int script)
     vm->scriptState = 23;
     vm->position = zero;
     resource->BindVmScript(vm, script);
-    const AnmId id = vm->RegisterWorldVmAtTail();
+    const unsigned int id = vm->RegisterWorldVmAtTail().id;
     g_Supervisor.LeaveCriticalSection(9);
     return id;
 }
@@ -130,19 +115,18 @@ __forceinline void HideTree(AnmId id)
 }
 }
 
-extern StageGui *g_StageResetGui;                // 0x004B8950
-extern GuiResetPlayer *g_GuiResetPlayer;         // 0x004B8A80
-extern int g_GuiResetScene;                      // 0x004D33C0
-
 // 0x004203C0: restart the in-game HUD for a new stage.
-void ResetStageGui()
+void RebuildFrameGui()
 {
-    StageGui *const gui = g_StageResetGui;
+    StageGuiResetView *const gui = reinterpret_cast<StageGuiResetView *>(g_GuiStageState);
     EnableChain(gui->calc);
     EnableChain(gui->draw);
     EnableChain(gui->extra);
     if (gui->meterId.id == 0)
-        gui->meterId = gui->resource->CreateVmByScript(0, 0, 23, 0);
+    {
+        const AnmId meter = gui->resource->CreateVmByScript(0, 0, 23, 0);
+        gui->meterId = meter;
+    }
 
     if ((gui->lifeVms[0].flags & 1) == 0)
     {
@@ -159,7 +143,7 @@ void ResetStageGui()
         *reinterpret_cast<int *>(&g_RibGameState.pad3c[8]),
         *reinterpret_cast<int *>(&g_RibGameState.pad3c[12]));
 
-    if (g_GuiResetScene != 8 && (g_RibGameState.flags & 0x20) == 0)
+    if (g_FrameNextScene != 8 && (g_RibGameState.flags & 0x20) == 0)
     {
         SpawnGuiVm(gui->frontResource, 0);
         SpawnGuiVm(gui->frontResource, 3);
@@ -172,12 +156,11 @@ void ResetStageGui()
 
     if (g_RibFlag4d33cc != 0)
     {
-        gui->bannerId = SpawnGuiVm(gui->resource, g_RibGameState.rank + 66);
-        if (gui->bannerId.id != 0)
-        {
-            InterruptTree(gui->bannerId, 3);
-            InterruptTree(gui->bannerId, 3);
-        }
+        AnmId banner;
+        banner.id = SpawnGuiVm(gui->resource, g_RibGameState.rank + 66);
+        gui->bannerId = banner;
+        InterruptTree(banner, 3);
+        InterruptTree(gui->bannerId, 3);
     }
 
     gui->counter5914 = 0;
@@ -187,10 +170,11 @@ void ResetStageGui()
     gui->counter59A8 = 0;
     gui->counter59FC = 0;
     const int rank = reinterpret_cast<Ow2Gauge &>(g_RibGameState).GetRank();
-    if (gui->rankId.id != 0)
-        HideTree(gui->rankId);
+    HideTree(gui->rankId);
+    PlayerStageResetState *const player = g_PlayerStageReset;
     gui->rankId.id = 0;
-    gui->rankId = SpawnGuiVm(g_GuiResetPlayer->resource, rank * 3 + 26);
+    const int script = rank * 3 + 26;
+    gui->rankId.id = SpawnGuiVm(player->resource, script);
     ZcGuiUpdateMeterAnms(reinterpret_cast<ZcGui *>(gui));
 }
 }

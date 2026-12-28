@@ -1373,7 +1373,7 @@ ReplayManager::PlaybackFrame
 ResetBombTrackedObjects
 ResetDebugLog
 ResetScalarTransitionTimer
-ResetStageGui
+th128::RebuildFrameGui
 ResetTransitionTimer
 ResetViewTransitionTimer
 ResolveAnmVmId

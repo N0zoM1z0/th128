@@ -16138,6 +16138,29 @@ The overlay review also corrects an earlier interpretation: VM +0x3F3 is
 color alpha, not font. AsciiInf receives it at color +0x1C84F; its independent
 font field is +0x1C854. Preserve those distinct fields in the overlay source.
 
+## Stage HUD reset borrows the published banner ID only for the second interrupt (2026-12-28)
+
+In `th128::RebuildFrameGui` (`0x004203C0`, 1708 B), the world-VM
+registration result becomes a scalar before section 9 is released. The
+first interrupt looks up that scalar; the second reads `gui+0x58C4` again
+and performs an independent lookup, after the first VM's callbacks can
+have changed the slot. The rank label follows the same scalar return path.
+The player owner at `0x004B8A80` is sampled before clearing the old rank ID,
+and the new rank script is `GetRank() * 3 + 26`.
+
+The [canonical VC10 RTM `/GL` frontier](../src/GuiStageReset.cpp) implements
+the symbol already used by the game-thread and debug-menu callers and uses
+the existing GUI, player and scene owners. Saving the meter factory result
+in an `AnmId` local recovers the return-slot load. The scalar return by
+itself regresses register allocation; combining it with the independent
+banner reads and rank retirement moves the isolated build from 1691 B
+and 288 aligned instructions to 1707 B and 410/448. The [cold listing](../.analysis/work/focus/gui-stage-reset-publication-cold.list)
+and [field trace](../.analysis/replay/gui-stage-reset-publication-fields.log)
+resolve all 80 external identities, with 44 positioned. The strict checker
+still rejects the contribution size. The third world spawn, frame saves,
+and inlined interrupt-loop tails remain open; the context does not prove
+original TU membership. See the [shadow controls](../.analysis/work/focus/gui-stage-reset-publication.log).
+
 ## GUI overlay: real 1750B source frontier and callback context (2026-11-30)
 
 For original Japanese TH128 v1.00a and pinned VC10 RTM `/GL /Ob1 /Oy-`,

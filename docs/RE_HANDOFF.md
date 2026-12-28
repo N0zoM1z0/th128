@@ -123,6 +123,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `gui-overlay-draw` | 1739/1750 | 51 (423), 12-28 | Copy the VM ID value before lookup; keep its address for the miss path. Next: preserve the world-VM alpha write before the inline full-color store, then recover vector copies and Boss argument registers. |
 | `laser-line-commands` | 1739/1734 | 25 (386) | |
 | `ending-script-run` | 1696/1696 | 50 (514), 12-28 | Borrow the wait-6 timer before its first test: 16/19 local fields now agree. Next: line-3 slot lifetime and wait-6 sound exit; keep both live line-ID samples and signed `IDIV`. |
+| `gui-stage-reset` | 1707/1708 | 38 (448), 12-28 | All 80 external identities, 44 positioned. First banner interrupt consumes the new ID; the second reloads the published slot. Next: third spawn's VM and result homes, interrupt-loop alignment, and frame saves. |
 | `player-move-from-input` | 1649/1682 | 74 (432), 12-28 | Focus-byte reload and display interpolation restore all 38 field identities and the EDI option cursor. Next: direction branch/table scale, stack homes, and the interpolation divide and clamp schedule. |
 | `laser-curve-initialize` | 1570/1570 | 13 (416), 12-28 | Scope the time publication and keep the default interval's timing together. Next: distance-copy and default-origin scheduling; the end literal is six bytes late. |
 | `player-initialize` | 1468/1485 | 72 (323) | |
@@ -173,7 +174,6 @@ column gives their gaps. The larger ones:
 
 | Address | Owner | Remaining gap (measured 2026-12-23) |
 | --- | --- | --- |
-| `0x004203C0` | [GuiStageReset.cpp](../src/GuiStageReset.cpp) | 1691/1708 B, reproduced 12-28 via [private Gsr recipe](../.analysis/recipes/gsr.py). Callers use `RebuildFrameGui`; the maintained body still goes by `ResetStageGui`. |
 | `0x00458620` | `SubSoundManager::Update` | 1356 B, not measured. |
 | `0x00436A10` | [PauseReplayDraw.cpp](../src/PauseReplayDraw.cpp) | 1143/1159 B. |
 | `0x00443CB0` | [NumericPopupDraw.cpp](../src/NumericPopupDraw.cpp) | 870/827 B. |
