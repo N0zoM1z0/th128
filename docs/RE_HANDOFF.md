@@ -52,7 +52,10 @@ logs cited below are available only on the originating machine.
 | `laser-line-commands` | 1736/1734 | `0x400` advances the live cursor and `0x800` reuses the zero latch. Next: `0x200` resource/script order, the immediate VM word, and the volley fields. [Windows](../.analysis/replay/line-ex-cursor-latches-windows.log). |
 | `laser-line-cancel-box` | 1781/1773 | The sample loop loses four provisional padding bytes, causing C2 to overestimate both later branch displacements by four. Fix the initial X schedule and loop entry together; the short-branch controls regress x87 order. The sample-count and rotation slots still exchange. [Trace](../.analysis/work/focus/line-box-branch-relaxation.trace). |
 | `laser-reflect` | 1484/1469 | Making `NormalizeAngle` visible to LTCG recovers the side-wall manager use and final `-192.0f` reload. Next: move the bottom-wall manager reload ahead of the two x87 loads. The capacity-reject edge currently duplicates those loads and jumps back from the left allocator. [Cold diff](../.analysis/laser-reflect-current/angle-visible-cold.diff). |
-| `laser-beam-frame` | 1410/1410 | All 39 fields replay. The inline velocity writer and shared origin leave just six bytes in the first Z addition. Preserve the ray-distance slots and variable-ID pan caller. [Strict result](../.analysis/laser-beam-current/borrow-origin-strict.json). |
+
+`laser-beam-frame` is now **exact: 1,410 B, 39 fields, zero differences**.
+The inline origin move restores the early Z add without reversing the nine
+sweep sums. [Strict result](../.analysis/laser-beam-current/move-origin-strict.json).
 
 The beam's three ray helpers (`laser-beam-object-limit`,
 `laser-beam-enemy-limit`, `laser-ray-circle-intersect`) have frontier

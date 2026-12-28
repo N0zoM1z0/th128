@@ -1093,7 +1093,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00431EF0,0x00432005,reviewed,high,laser-curve-touch-boundary,target-exact
 0x00432010,0x00432021,reviewed,high,LmLaserLine_GetSubPlus234-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00432030,0x00432259,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00432030..0x00432259 (554 bytes) ends with ret; then padding-then-start 0x00432260
-0x00432260,0x004327E1,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x00432260..0x004327E1 (1410 bytes) ends with ret; then padding-then-start 0x004327F0
+0x00432260,0x004327E1,reviewed,high,laser-beam-frame-boundary,"Hash-attested span 0x00432260..0x004327E1, slot-4 vtable reference at 0x004A2D64, no external interior references, final RET and distinct next start at 0x004327F0."
 0x004327F0,0x00432A6B,reviewed,high,bdesc-exact,start padding; refs datax1; descent body 0x004327F0..0x00432A6B (636 bytes) ends with ret; then padding-then-start 0x00432A70; 1 filler hole(s)
 0x00432A70,0x00432A72,reviewed,high,LmRet0_432A70-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe
 0x00432A80,0x00432A84,reviewed,high,LmRet0_S5-boundary,Exact VC10 LTCG match via LaserMotherHelpersProbe

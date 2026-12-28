@@ -2013,7 +2013,6 @@ size = 170
 linkages = []
 
 [units.laser-beam-frame]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserBeamFrame.cpp"
 support_sources = ["probes/laser-beam-frame-context.cpp", "src/LaserPoint.cpp", "src/AngleMath.cpp", "src/LaserBeamBlock.cpp", "src/EngineWave1B.cpp", "src/SoundManager.cpp", "src/EnemyDeath.cpp"]

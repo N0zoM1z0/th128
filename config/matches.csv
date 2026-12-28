@@ -976,6 +976,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00431DA0,th128::LaserCurveErase::Erase,325,exact,100.00,laser-curve-erase,linked-pe cold replay exact match (325B)
 0x00431EF0,th128::LaserCurveTouch::Touches,278,exact,100.00,laser-curve-touch,linked-pe cold replay exact match (278B)
 0x00432010,LmLaserLine::GetSubPlus234,18,exact,100.00,LmLaserLine_GetSubPlus234,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
+0x00432260,LaserBeamFrame::Update,1410,exact,100.00,laser-beam-frame,"Cold VC10 RTM /GL linked-PE replay of the complete 1,410-byte primary contribution: all 39 linked fields, zero byte differences."
 0x00432A70,LmRet0_432A70,3,exact,100.00,LmRet0_432A70,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432A80,LmRet0_S5,5,exact,100.00,LmRet0_S5,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x00432A90,LmRet0_S6,5,exact,100.00,LmRet0_S6,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe

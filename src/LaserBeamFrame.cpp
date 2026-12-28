@@ -42,6 +42,13 @@ extern th128::LaserBeamCard *g_LaserBeamCard;           // 0x004B8934
 
 namespace th128 {
 namespace {
+inline void MoveBeamOrigin(ZunVec3 &origin, const ZunVec3 &step)
+{
+    origin.x += step.x;
+    origin.y = (float)(origin.y + step.y);
+    origin.z += step.z;
+}
+
 __forceinline void ScaleBeamVelocity(ZunVec3 &step, const ZunVec3 &velocity)
 {
     step.x = velocity.x * g_LfbTimeScale;
@@ -63,7 +70,7 @@ int LaserBeamFrame::Update()
     // The polar updates below reuse this vector and replace only X/Y.
     ZunVec3 step;
     ScaleBeamVelocity(step, velocity);
-    origin += step;
+    MoveBeamOrigin(origin, step);
 
     const int &frame = timer.current;
     if (frame == shrinkTime)

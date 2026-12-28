@@ -111,11 +111,22 @@ rejects the caller.
 [Bottom controls](../.analysis/laser-reflect-current/reflect-bottom-latch.log) ·
 [Left controls](../.analysis/laser-reflect-current/reflect-left-exit.log).
 
-## Beam laser update reuses the motion vector and ray distances
+## Beam laser update is exact with a separate inline origin move
 
-JP 1.00a / VC10 RTM `/GL`: `LaserBeamFrame::Update` (`0x00432260`) is a
-**1,410 B** slot-4 owner, with a vtable reference at `0x004A2D64` and no
-external interior references. The three side/stride polar calls reuse the
+JP 1.00a / VC10 RTM `/GL`: `LaserBeamFrame::Update` (`0x00432260`) is
+**exact: 1,410 B, 39 linked fields, zero differences**. `MoveBeamOrigin`
+rounds the initial Y sum to `float` and leaves X/Z as compound additions.
+Spelling those same three operations directly in `Update` fixes the Z pair
+but reverses all nine later sweep additions. Putting the move in its own
+inline function preserves the later order as well. No existing exact unit
+consumes `LaserBeamFrame.cpp`; the ray helpers below are still frontiers.
+[Cold proof](../.analysis/laser-beam-current/move-origin-strict.json) ·
+[Inline controls](../.analysis/laser-beam-current/beam-motion-rounded-y-center.log).
+
+### Earlier beam caller and stack recovery
+
+Slot 4 has a vtable reference at `0x004A2D64` and no external interior
+references. The three side/stride polar calls reuse the
 initial velocity-step vector's stack slot and retain its Z. The ray's two
 blocker distances become the player intersection's entry/exit outputs. The
 far slot also holds the initial ray offset before the blockers. Keeping
