@@ -15048,6 +15048,26 @@ sources remain unchanged; the canonical comparison still has 223 replayed
 fields and 26 ordinary differing bytes.
 [Member initialization controls](../.analysis/work/focus/app-chain-member-initializers.log).
 
+### A detached-node initializer restores WinMain's Chain schedule
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `WinMain` at `0x004539D0`. In the
+callback constructor, use an inline initializer that takes `ChainNode &`
+and sets its owner, next and previous links. Construct the calc sentinel
+with a null callback; the draw sentinel keeps its default constructor.
+That moves the draw address and calc flags clear to their target positions
+without changing the Chain layout or header. Using the new constructor only
+for the draw sentinel does not fix the calc sequence.
+
+The canonical `app-win-main` comparison passes **2,444 B and all 223
+linked fields, zero differences**. All **230** existing exact consumers of
+`src/Chain.cpp` pass in **85** scoped build groups, including both standalone
+27 B element constructors. This proves WinMain, not native product closure
+or the separate `CreateGameWindow` owner.
+[Strict comparison](../.analysis/replay/app-win-main-link-detached.json) ·
+[Constructor controls](../.analysis/work/focus/app-chain-source-only-link.log) ·
+[Chain core replay](../.analysis/replay/app-chain-link-detached-core.log) ·
+[Consumer replay](../.analysis/replay/winmain-chain-consumers.log).
+
 In that same render-owner context, linking the real COFF `WindowProc` is
 neutral for both `WinMain` and `CreateGameWindow`. Adding the real frame
 provider as well increases the caller differences without changing the

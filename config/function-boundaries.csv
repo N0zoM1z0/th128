@@ -1729,7 +1729,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00453980,0x00453983,reviewed,high,LsComPair_GetAddr08-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00453990,0x004539A6,reviewed,high,LsComPair_Release04-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x004539B0,0x004539C6,reviewed,high,LsComPair_Release08-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
-0x004539D0,0x0045435B,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004539D0..0x0045435B (2444 bytes) ends with ret; then padding-then-start 0x00454360; 1 filler hole(s)
+0x004539D0,0x0045435B,reviewed,high,app-win-main-boundary,Complete 2444-byte owner at 0x004539D0..0x0045435B; one CRT caller at 0x004745B6; one internal alignment gap and next owner at 0x00454360.
 0x00454360,0x004543E6,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00454360..0x004543E6 (135 bytes) ends with ret; then padding-then-start 0x004543F0
 0x004543F0,0x00454401,reviewed,high,LsDelete464240-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe
 0x00454410,0x0045441B,reviewed,high,LsDeleteRaw-boundary,Exact VC10 LTCG match via LzssStreamHelpersProbe

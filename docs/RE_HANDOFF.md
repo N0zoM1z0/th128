@@ -27,13 +27,13 @@ If resuming WinMain on this machine, start with the existing receipt:
 scripts/repo-python scripts/compare-linked-function.py --unit app-win-main
 ```
 
-The expected result is a **mismatch**: all **223 fields** replay in place,
-with **26 ordinary differing bytes** in the half-open interval
-`[+0x177, +0x196)`. For a missing or stale receipt, run
-`scripts/repo-python scripts/build-match-unit.py --unit app-win-main` and
-compare again. Treat `CreateGameWindow` as a separate
-owner: its 566 B comparison in the WinMain link is diagnostic, not its own
-normal-COFF comparison.
+The expected result is **exact**: **2,444 B**, **223 linked fields**, zero
+differences. For a missing or stale receipt, build `app-win-main` before
+comparing. The detached Chain node initializer closes the startup schedule;
+all [230 affected exact consumers](../.analysis/replay/winmain-chain-consumers.log)
+passed in 85 build groups, including the [core Chain group](../.analysis/replay/app-chain-link-detached-core.log).
+`CreateGameWindow` remains separate: its 566 B comparison in the WinMain
+link is diagnostic, not its own normal-COFF comparison.
 
 ## Open functions
 
@@ -44,7 +44,6 @@ logs cited below are available only on the originating machine.
 
 | Unit | Bytes | Next useful gap |
 | --- | --- | --- |
-| `app-win-main` | 2444/2444 | Only the order of the inlined Chain stores remains. The target stores the calc callbacks/priority, takes the draw address, clears calc flags, then publishes calc links. The candidate takes the draw address first and clears flags after the links. Explicit null arguments, moving the constructor inline, and setter order were neutral; record copies regressed. Keep shared Chain trials private until a promising change warrants consumer replay. [Strict result](../.analysis/replay/app-main-startup-reset-teardown.json) · [Six exact consumers](../.analysis/replay/app-main-startup-reset-teardown-scope.log). |
 | `ecl-run-main` | 7453/7453 | Opcode 61's writeback belongs before 63, not after it. Track the `+0x5E2` and `+0xB6F` SIB orders separately. Generic comparison pushes duplicate a checked head or move the switch suffix. Preserve the exact standalone `Push` and `GetIntArg`. [Fields](../.analysis/replay/ecl-run-int-publish-fields.log) · [Writeback controls](../.analysis/work/focus/ecl-comparison-writebacks.log). |
 | `card-effect-manager-update` | 4548/4540 | Sweep entry/sign branch, exchanged stack slots, rank VM layout, and the physical table. Inlining the sweep alone restores `JS` but still leaves a gap and regresses the pulse lookup. [Controls](../.analysis/work/focus/card-local-sweep-branches.log). |
 | `player-active-system` | 1449/1454 | HUD, indicator creation and positioning agree only as rebased windows. Next: fire tick reload, charge timer and sound receiver/stop ABI; four extra sound receiver fields remain. [Windows](../.analysis/replay/player-active-indicator-scale-windows.log) · [Fields](../.analysis/replay/player-active-indicator-scale-fields.log). |

@@ -6,6 +6,15 @@ void __cdecl ChainDebugLog(...)
 {
 }
 
+namespace {
+inline void LinkDetachedNode(ChainNode &node, ChainElem *element)
+{
+    node.owner = element;
+    node.next = 0;
+    node.prev = 0;
+}
+}
+
 ChainElem::ChainElem(ChainCallback fn)
 {
     flags &= ~1u;
@@ -13,9 +22,7 @@ ChainElem::ChainElem(ChainCallback fn)
     onRegistration = 0;
     onDeletion = 0;
     priority = 0;
-    node.owner = this;
-    node.next = 0;
-    node.prev = 0;
+    LinkDetachedNode(node, this);
 }
 
 ChainElem::~ChainElem()
@@ -25,7 +32,7 @@ ChainElem::~ChainElem()
     onDeletion = 0;
 }
 
-Chain::Chain()
+Chain::Chain() : calcChain(0)
 {
     isShutdown = 0;
 }

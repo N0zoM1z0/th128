@@ -47111,7 +47111,6 @@ linkages = [
 ]
 
 [units.app-win-main]
-frontier = true # aligned 0x112C and frame-clock slice match; startup and shutdown layout still differ
 artifact_kind = "linked-pe"
 source = "src/AppMain.cpp"
 support_sources = ["src/AppDevice.cpp", "src/AnmViewport.cpp", "src/AnmManager.cpp", "src/LzssStreamHelpers.cpp", "src/AppImageChecksum.cpp", "src/Chain.cpp", "src/SupervisorTime.cpp", "src/GameWindow.cpp", "src/GameErrorContext.cpp", "src/SupervisorDevice.cpp", "src/SupervisorRenderState.cpp", "src/AnmManagerCtor.cpp", "src/EhBatchF.cpp", "src/MotherPauseWave.cpp", "src/StartupShortcut.cpp", "src/Win32SysWave.cpp", "src/FlushGameErrorLog.cpp", "src/FileSystem.cpp", "src/SupervisorChainShutdown.cpp", "src/SoundMgrWave.cpp", "src/SoundAnmHelpers.cpp", "src/ThreadInf.cpp", "src/GuiLaserWave.cpp"]
