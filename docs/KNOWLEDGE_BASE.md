@@ -24446,6 +24446,18 @@ the X operand order. None of these controls is retained.
 [Rebind controls](../.analysis/work/focus/line-ex-rebind-lifetimes.log) ·
 [Volley controls](../.analysis/work/focus/line-ex-volley-snapshots.log).
 
+The existing `FontVmView` makes the real merged byte store and recovers the
+**1,734 B** extent, but still positions only **12/23** fields: the resource
+load is two bytes late and the script table and all later fields are one
+byte early. The shared out-of-line `RebindFontVm` provider does not inline
+in this context (**1,691 B**); preparing the script and resource together
+also does not fix their schedule. Borrowing the volley origin is neutral.
+Changing its cancellation snapshot from the copied signed word to an
+unsigned mask loses the two-lane schedule. Keep the current candidate.
+[Font view and fields](../.analysis/work/focus/line-ex-known-font-view.log) ·
+[Rebind plan](../.analysis/work/focus/line-ex-rebind-plan.log) ·
+[Volley lifetimes](../.analysis/work/focus/line-ex-volley-placement.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -43161,6 +43173,28 @@ context. No source change; the generic `Push` and `GetIntArg` listings stay
 unchanged. [Reader controls](../.analysis/work/focus/ecl-comparison-readers.log) ·
 [Writebacks](../.analysis/work/focus/ecl-comparison-writebacks.log) ·
 [Complete predicate group](../.analysis/work/focus/ecl-comparison-complete-groups.log).
+
+Changing both numeric write addresses to use the context base is neutral;
+changing only one leaves an extra checked publication. Moving integer
+predicates into inline operation templates keeps the full extent but moves
+the surviving late publisher from opcode 63 to opcode 67, displacing three
+jump-table destinations instead of one. Sharing an inline tag prelude between
+61 and 63 is neutral. Keep the maintained `Run` source.
+[Owner address](../.analysis/work/focus/ecl-comp-owner-address.log) ·
+[Operation templates](../.analysis/work/focus/ecl-predicate-operation-owner.log) ·
+[Word writers](../.analysis/work/focus/ecl-private-word-writer.log).
+
+In the canonical `CallSub` caller link, all three conversion calls are
+positioned; `FindSub` and the error log are each one byte late (**678/677 B**).
+Using the general stack `Push` for the first root word is neutral for the
+owner but regresses the exact async allocator (**147/145 B**). The local
+reference writer leaves both unchanged. Sharing the return-word store
+**after** the two capacity checks, rather than sharing the check, grows the
+owner to **683 B** and shifts all five calls. Separate literal/result locals in the integer arm also
+regress. No source or exact credit changed.
+[Canonical listing](../.analysis/work/focus/ecl-call-sub-canonical.list) ·
+[Root and operand controls](../.analysis/work/focus/ecl-call-sub-operand-ownership.log) ·
+[Checked return join](../.analysis/work/focus/ecl-return-cursor-join.log).
 
 In the genuine EnemyActor link, the scheduler visit pair and zero-filled
 link pair reproduce the `0x0C` frame at **163 B**. An initialized `{NULL,
