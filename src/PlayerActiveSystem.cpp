@@ -8,6 +8,8 @@
 #include "OpusWave09.hpp"
 #include "UpdateTimer.hpp"
 
+#include <string.h>
+
 extern unsigned int g_GdInput21C;
 
 namespace th128 {
@@ -26,6 +28,13 @@ inline bool RepeatingShot() {
 
 inline const ZunVec3 &CurrentPlayerPosition() {
     return reinterpret_cast<PlayerUpdateState *>(g_PlayerStageReset)->position;
+}
+
+inline int ReadActiveIceGauge() {
+    const unsigned char *const game = reinterpret_cast<const unsigned char *>(&g_Ow9Game);
+    int value;
+    memcpy(&value, game + offsetof(Ow9GameGlobals, iceGauge), sizeof(value));
+    return value;
 }
 
 inline void InitializeFireTimer(ZunTimer &timer, int tick) {
@@ -121,21 +130,23 @@ int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
     text->unknown1C878 = 0;
     text->unknown1C87C = 2;
     label.y = (float)(label.y - 24.0);
-    text->scaleX = text->scaleY = 1.0f;
+    text->scaleY = text->scaleX = 1.0f;
+    unsigned int labelColor;
     if (g_Ow9Game.iceGauge < 3000)
-        text->color.value = 0x80808080u;
+        labelColor = 0x80808080u;
     else
-        text->color.value = g_Ow9Game.iceGauge >= 10000 ? 0xA080F0F0u : 0xA080D0E0u;
-    if (g_Ow9Game.iceGauge >= 3000) {
-        text->scaleX = text->scaleY = 1.5f;
-        if (g_Ow9Game.iceGauge >= 3000 && player->cooldown.current >= 45)
-            text->scaleX = text->scaleY = 2.0f;
+        labelColor = g_Ow9Game.iceGauge < 10000 ? 0xA080D0E0u : 0xA080F0F0u;
+    text->color.value = labelColor;
+    if (ReadActiveIceGauge() >= 3000) {
+        text->scaleY = text->scaleX = 1.5f;
+        if (ReadActiveIceGauge() >= 3000 && player->cooldown.current >= 45)
+            text->scaleY = text->scaleX = 2.0f;
     }
-    text->CreateTextF(&label, "%d%%", g_Ow9Game.iceGauge / 100);
+    text->CreateTextF(&label, "%d%%", ReadActiveIceGauge() / 100);
     text = g_AsciiInf;
-    text->scaleX = text->scaleY = 1.0f;
+    text->scaleY = text->scaleX = 1.0f;
     text->alignmentX = 0;
-    text->unknown1C878 = text->unknown1C87C = 1;
+    text->unknown1C87C = text->unknown1C878 = 1;
     text->color.value = 0xFFFFFFFFu;
 
     if (player->cooldown.current > 0) {

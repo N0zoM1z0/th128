@@ -127,7 +127,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `laser-curve-initialize` | 1570/1570 | 13 (416), 12-28 | Scope the time publication and keep the default interval's timing together. Next: distance-copy and default-origin scheduling; the end literal is six bytes late. |
 | `player-initialize` | 1483/1485 | 41 (323), 12-28 | All 43 field identities and the 41-byte power-cost publication agree in a rebased window. Next: error/cache block order and timer/config register lifetimes. |
 | `laser-reflect` | 1387/1469 | 182 (386), 12-27 | The playfield test is inline with `0.0f` margins; `SpawnLaser(g_GlwLaserMgr, &shot)` has its own copy of the manager. |
-| `player-active-system` | 1377/1454 | 95 (344), 12-28 | Real cadence restores EDI player and EBX tick. Negative fire startup and cold charge increment are in place; next: gauge reloads, text scale stores and indicator retirement. |
+| `player-active-system` | 1385/1454 | 65 (344), 12-28 | Real cadence restores EDI/EBX, and the 213-byte gauge-label window matches after rebasing. Next: charge/sound receiver, indicator retirement and VM presentation tail. |
 | `laser-beam-frame` | 1454/1410 | 58 (416), 12-27 | One `offset` vector serves as side and as second step; the ray loop is `for (ray = 0; ray < width; ray += 1.0)`; the player position pointer is a local. |
 | `game-thread-shutdown` | 1237/1233 | 52 (332) | |
 | `title-frame-update` | 1180/1180 | 142 (305) | |

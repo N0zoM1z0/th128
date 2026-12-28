@@ -18939,6 +18939,25 @@ passed cold replay.
 [Field census](../.analysis/replay/player-active-fire-cadence-fields.log) ·
 [Timer controls](../.analysis/work/focus/player-active-timer-phases.log).
 
+**Publish one label color, then resample the gauge for each scale test.**
+In the same VC10 RTM `/GL` link, the byte-view gauge load keeps both tests
+and the signed percentage computation independent of the earlier color
+selection. Assign scale X before scale Y and reset the text modes in the
+observed order. Choosing a color first and publishing it once then recovers
+both color arms. Moving the stores alone improves pairing but leaves the
+register-held gauge and the two separate publications.
+
+The complete **213 B / nine-field** window (`+0x347..+0x41C`, candidate
+`+0x342..+0x417`) agrees after rebasing. Cold **1,385/1,454 B**, **279/344**
+paired, **143** positional differences. All **64** identities resolve,
+three positioned; four extra sound receiver fields and the extent still
+prevent acceptance. The charge paths and indicator/VM blocks remain
+open. `player-shot-burst-polar` passed the scoped cold replay.
+[Window proof](../.analysis/replay/player-active-hud-publication-window.log) ·
+[Scoped replay](../.analysis/replay/player-active-hud-publication-scope.log) ·
+[Field census](../.analysis/replay/player-active-hud-publication-fields.log) ·
+[Color controls](../.analysis/work/focus/player-active-hud-color-publish.log).
+
 Reversing the chained text assignments restores the target order of
 **five store pairs**: four X/Y scale publications and one alignment reset.
 Only ten displacement bytes change; all 64 candidate fields and the
