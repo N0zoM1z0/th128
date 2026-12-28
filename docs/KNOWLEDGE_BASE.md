@@ -60,6 +60,18 @@ the changed geometry source.
 [Manager lifetime controls](../.analysis/laser-reflect-current/manager-with-geometry.log) ·
 [Intersection exit controls](../.analysis/laser-reflect-current/intersect-three-tests.log).
 
+**The intersection callee is exact.** Let the both-sloped and the two
+single-vertical paths publish X/Y and reach one source `return 1`. The
+collinear path keeps its own success and failure exits. VC10 then emits
+both original local `mov eax,1` instructions and the correct x87 cleanup.
+Adding only `else if` to the old early-return structure was neutral; storing
+the slope and intercept differences in two extra float locals grew the body.
+The cold primary contribution matches **480 B / three fields / zero
+ordinary differences**. Rebuilding the sole wall-bounce consumer leaves
+its complete diagnostic listing unchanged at **1,405/1,469 B**.
+[Strict exact result](../.analysis/laser-reflect-current/intersection-success-accept.json) ·
+[Exit controls](../.analysis/laser-reflect-current/intersect-success-paths.log).
+
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold

@@ -1942,6 +1942,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0046B470,Ew1bPointInRotatedRect,218,exact,100.00,engine-wave-1b-point-in-rotated-rect,linked-pe cold replay exact match (218B)
 0x0046B550,th128::SaHitTestQuad,233,exact,100.00,SaHitTestQuad,Cold-replayed VC10 LTCG match via SoundAnmHelpersProbe
 0x0046B860,Ew1bCircleInsideRotatedRect,228,exact,100.00,engine-wave-1b-circle-inside-rotated-rect,linked-pe cold replay exact match (228B)
+0x0046BD20,th128::IntersectSegments,480,exact,100.00,segment-intersect-point,"Cold VC10 RTM /GL linked-PE replay of the complete 480-byte primary contribution: all three linked fields, zero byte differences."
 0x0046BF00,LineEquationFromPoints,105,exact,100.00,geo-line-equation-from-points,Cold pinned VC10 /GL linked-PE replay; complete 105-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046C0C0,Vec2LengthSq,27,exact,100.00,core-math-vec2-length-sq,Cold pinned VC10 /GL linked-PE replay; complete 27-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046C0E0,ShortestAngleDifference2,99,exact,100.00,core-math-shortest-angle-diff2,Cold VC10 /GL full owner and exhaustive fields match; widened pi/two-pi payloads checked; 19-owner affected replay passed.

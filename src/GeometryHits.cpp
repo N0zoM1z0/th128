@@ -88,23 +88,20 @@ int __stdcall IntersectSegments(float ax, float ay, float bx, float by,
         if (!vertical1 && !vertical2) {
             *outX = (offset2 - offset1) / (slope1 - slope2);
             *outY = (offset2 - offset1) * slope1 / (slope1 - slope2) + offset1;
-            return 1;
-        }
-        if (vertical1 && vertical2) {
+        } else if (vertical1 && vertical2) {
             if (fabsf(ax - cx) < 0.001f) {
                 *outX = ax;
                 *outY = ay;
                 return 1;
             }
             return 0;
-        }
-        if (vertical1) {
+        } else if (vertical1) {
             *outX = ax;
             *outY = slope2 * ax + offset2;
-            return 1;
+        } else {
+            *outX = cx;
+            *outY = slope1 * cx + offset1;
         }
-        *outX = cx;
-        *outY = slope1 * cx + offset1;
         return 1;
     }
     return 0;
