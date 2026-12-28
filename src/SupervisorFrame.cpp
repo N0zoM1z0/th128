@@ -1,3 +1,5 @@
+#include "GameWindowState.hpp"
+
 #include "SupervisorFrame.hpp"
 #include "Supervisor.hpp"
 #include "AnmManager.hpp"
@@ -5,7 +7,6 @@
 #include "AnmViewport.hpp"
 #include "Chain.hpp"
 
-extern unsigned int g_WindowFlags; // 0x004D59A8
 double __cdecl GetElapsedSeconds();
 
 namespace
@@ -31,7 +32,7 @@ namespace
 
 int __stdcall RunAdaptiveFrame(SupervisorFrame *frame)
 {
-    if ((g_WindowFlags & 0x10) != 0)
+    if ((g_GameWindow.flags & 0x10) != 0)
     {
         while (frame->nextTickTime < frame->currentTime)
             frame->nextTickTime += 1.0 / 60.0;

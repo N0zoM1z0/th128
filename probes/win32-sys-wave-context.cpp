@@ -1,3 +1,4 @@
+#include "../src/GameWindowState.hpp"
 #include "../src/Win32SysWave.hpp"
 
 #include <objbase.h>
@@ -6,17 +7,13 @@ extern "C" HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD dwVersion
                                                 const IID &riidltf, LPVOID *ppvOut,
                                                 void *punkOuter);
 
+GameWindowState g_GameWindow;
+
 namespace th128 {
 
 volatile int g_WswSink = 0;
 
 WswSoundView *g_WswBgmView = NULL;
-int g_WswSavedScreenSave = 0;
-int g_WswSavedLowPower = 0;
-int g_WswSavedPowerOff = 0;
-LARGE_INTEGER g_WswPerfFreq = { 0 };
-LARGE_INTEGER g_WswPerfCounter = { 0 };
-WswSupervisor g_WswSupervisor;
 unsigned int g_WswFlags = 0;
 CRITICAL_SECTION g_WswCritSec;
 unsigned char g_WswCritDepth = 0;
@@ -118,7 +115,7 @@ extern "C" int __stdcall Win32SysWaveProbe(int a, int b) {
     g_WswSink += img->DrawOutlinedText(k, k + 1, k + 2, k + 3, f, s);
     g_WswSink += (img + 1)->DrawOutlinedText(k + 1, k + 2, k + 3, k + 4, (HFONT)(int)(a + 1), (const char *)(int)(b + 1));
 
-    WswSupervisor *sup = (WswSupervisor *)(int)k;
+    GameWindowState *sup = (GameWindowState *)(int)k;
     sup->InitSystemPathsAndDwm();
     (sup + 1)->InitSystemPathsAndDwm();
 

@@ -1,3 +1,4 @@
+#include "GameWindowState.hpp"
 // The SDK prototype omits dllimport. Suppress that declaration here so
 // WinMain calls the import slot, as the target does.
 #define Direct3DCreate9 Direct3DCreate9SdkPrototype
@@ -31,9 +32,7 @@ extern "C" __declspec(dllimport) IDirect3D9 *WINAPI Direct3DCreate9(UINT sdkVers
 #include <new>
 #include <string.h>
 
-extern unsigned int g_WindowFlags;     // 0x004D59A8
 extern IDirect3D9 *g_SupervisorD3D9;    // 0x004D2E6C
-extern double g_TimeOrigin;             // 0x004D59C8
 
 double __cdecl GetElapsedSeconds();
 int __stdcall CreateGameWindow(HINSTANCE instance);
@@ -50,16 +49,8 @@ void SoundStartupThread();              // 0x004576E0; plain RET
 
 extern ThreadInf g_AppStartupThread;    // 0x004B4EF4
 extern LsZero0Twice *g_AppStartupAllocation; // 0x004D2E10
-extern HINSTANCE g_AppInstance;         // 0x004D3978
 extern HINSTANCE g_RenderInstance;      // 0x004D2E68
-extern int g_AppQuit;                   // 0x004D3974
-extern int g_WindowModeCooldown;        // 0x004D59AC
 extern unsigned int g_ViewportDirty;    // 0x004D33DC
-extern double g_AppFrameTime;           // 0x004D59B0
-extern double g_AppPreviousFrameTime;   // 0x004D59B8
-extern double g_AppNextFrameTime;       // 0x004D59C0
-extern double g_AppLastPresentTime;     // 0x004D59D0
-extern double g_AppLastRasterTime;      // 0x004D59D8
 }
 
 namespace {
@@ -90,7 +81,7 @@ extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     BYTE keys[256];
     char path[0x1000];
 
-    g_AppInstance = instance;
+    g_GameWindow.instance = instance;
     timeBeginPeriod(1);
     LsZero0Twice *startup = new LsZero0Twice;
     if (startup != 0) {
@@ -118,16 +109,16 @@ extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
         if (CheckStartupShortcut() == -1)
             break;
         g_RenderInstance = instance;
-        g_WswSupervisor.InitSystemPathsAndDwm();
+        g_GameWindow.InitSystemPathsAndDwm();
         if (g_MpwSupervisor.LoadConfig() != 0)
             break;
         GetKeyboardState(keys);
         if ((g_Zc2CfgFlags & 0x100) || (keys[VK_SHIFT] & 0x80)) {
             DialogBoxParamA(instance, MAKEINTRESOURCEA(203), 0, Zc2ConfigDialogProc, 0);
         }
-        if (g_WindowFlags & 0x60)
+        if (g_GameWindow.flags & 0x60)
             break;
-        g_WindowFlags = (g_WindowFlags & ~0xCu) | ((g_MpwConfig.f1d << 2) & 0xCu);
+        g_GameWindow.flags = (g_GameWindow.flags & ~0xCu) | ((g_MpwConfig.f1d << 2) & 0xCu);
         ReadAppImageChecksum();
         configured = true;
     } while (false);
@@ -169,9 +160,9 @@ restart:
         while (ShowCursor(FALSE) >= 0) {}
         SetCursor(0);
     }
-    g_TimeOrigin = 0.0;
-    g_AppPreviousFrameTime = g_AppFrameTime = g_AppNextFrameTime = GetElapsedSeconds();
-    g_AppLastPresentTime = g_AppLastRasterTime = GetElapsedSeconds();
+    g_GameWindow.timeOrigin = 0.0;
+    g_GameWindow.previousFrameTime = g_GameWindow.frameTime = g_GameWindow.nextFrameTime = GetElapsedSeconds();
+    g_GameWindow.lastPresentTime = g_GameWindow.lastRasterTime = GetElapsedSeconds();
     SetForegroundWindow(g_Supervisor.mainWindow);
     result = MpwRegisterSupervisorChains();
     if (result != 0) {
@@ -180,10 +171,10 @@ restart:
         goto shutdownFrame;
     }
 
-    g_WindowFlags |= 1;
+    g_GameWindow.flags |= 1;
     result = 0;
     reinterpret_cast<SupervisorFrame *>(&g_Supervisor.mainWindow)->framesSinceDraw = -4;
-    while (!g_AppQuit) {
+    while (!g_GameWindow.quit) {
         if (PeekMessageA(&msg, 0, 0, 0, PM_REMOVE)) {
             TranslateMessage(&msg);
             DispatchMessageA(&msg);
@@ -191,9 +182,9 @@ restart:
         }
 
         HRESULT status = g_Supervisor.d3dDevice->TestCooperativeLevel();
-        if (status == D3D_OK && !(g_WindowFlags & 2)) {
+        if (status == D3D_OK && !(g_GameWindow.flags & 2)) {
             SupervisorFrame *frame = reinterpret_cast<SupervisorFrame *>(&g_Supervisor.mainWindow);
-            if (g_WindowFlags & 0x10)
+            if (g_GameWindow.flags & 0x10)
                 result = RunAdaptiveFrame(frame);
             else if (Presentation().active.PresentationInterval == D3DPRESENT_INTERVAL_ONE && !g_Supervisor.configFlag304E)
                 result = RunVsyncFrame(frame);
@@ -207,19 +198,19 @@ restart:
         if (status != D3D_OK && status != D3DERR_DEVICENOTRESET)
             continue;
 
-        g_WindowModeCooldown = 10;
-        if (g_WindowFlags & 2) {
-            if (!(g_WindowFlags & 0xC)) {
+        g_GameWindow.modeCooldown = 10;
+        if (g_GameWindow.flags & 2) {
+            if (!(g_GameWindow.flags & 0xC)) {
                 GetWindowRect(g_Supervisor.mainWindow, &g_Supervisor.mainWindowRect);
                 Presentation().windowed = Presentation().active;
                 Presentation().active.FullScreen_RefreshRateInHz = 60;
-                Presentation().active.PresentationInterval = g_WindowFlags & 0x10 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+                Presentation().active.PresentationInterval = g_GameWindow.flags & 0x10 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
                 Presentation().active.Windowed = FALSE;
                 Presentation().active.BackBufferFormat = g_MpwConfig.f1a != 0 ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
             } else {
                 Presentation().active.BackBufferFormat = g_AppDesktopMode.Format;
                 Presentation().active.FullScreen_RefreshRateInHz = 0;
-                if (g_WindowFlags & 0x10)
+                if (g_GameWindow.flags & 0x10)
                     Presentation().active.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
                 else
                     Presentation().active.PresentationInterval = g_AppDesktopMode.RefreshRate != 60 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
@@ -249,8 +240,8 @@ restart:
         RecreateAnmRenderTargets();
         g_Supervisor.flags |= 0x10;
         g_ViewportDirty = 3;
-        if (g_WindowFlags & 2) {
-            const unsigned int mode = (g_WindowFlags >> 2) & 3;
+        if (g_GameWindow.flags & 2) {
+            const unsigned int mode = (g_GameWindow.flags >> 2) & 3;
             if (mode) {
                 int w, h;
                 if (mode == 3) {
@@ -280,11 +271,11 @@ restart:
             }
         }
         RestoreSupervisorSurfaces(&Surfaces());
-        g_WindowFlags &= ~2u;
+        g_GameWindow.flags &= ~2u;
     }
 
 shutdownFrame:
-    g_MpwConfig.f1d = (g_WindowFlags >> 2) & 3;
+    g_MpwConfig.f1d = (g_GameWindow.flags >> 2) & 3;
     if (g_MpwConfig.f1d != 0) {
         GetWindowRect(g_Supervisor.mainWindow, &g_Supervisor.mainWindowRect);
         g_Supervisor.configWindowX = g_Supervisor.mainWindowRect.left;
@@ -348,11 +339,11 @@ shutdown:
         goto restart;
     }
 
-    strcpy(path, g_WswSupervisor.appDataPath);
+    strcpy(path, g_GameWindow.appDataPath);
     strcat(path, "th128.cfg");
     FileSystem::WriteDataToFile(path, &g_MpwConfig, sizeof(g_MpwConfig));
     timeEndPeriod(1);
-    strcpy(path, g_WswSupervisor.appDataPath);
+    strcpy(path, g_GameWindow.appDataPath);
     strcat(path, "log.txt");
     FlushGameErrorLog(path);
     g_Supervisor.flags &= ~0x8000u;
@@ -363,9 +354,9 @@ shutdown:
             DeleteCriticalSection(section++);
         } while (--remaining != 0);
     }
-    SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, g_WswSavedScreenSave, 0, SPIF_SENDCHANGE);
-    SystemParametersInfoA(SPI_SETLOWPOWERACTIVE, g_WswSavedLowPower, 0, SPIF_SENDCHANGE);
-    SystemParametersInfoA(SPI_SETPOWEROFFACTIVE, g_WswSavedPowerOff, 0, SPIF_SENDCHANGE);
+    SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, g_GameWindow.savedScreenSave, 0, SPIF_SENDCHANGE);
+    SystemParametersInfoA(SPI_SETLOWPOWERACTIVE, g_GameWindow.savedLowPower, 0, SPIF_SENDCHANGE);
+    SystemParametersInfoA(SPI_SETPOWEROFFACTIVE, g_GameWindow.savedPowerOff, 0, SPIF_SENDCHANGE);
     WINNLSEnableIME(0, TRUE);
     if (g_AppStartupAllocation != NULL)
         delete g_AppStartupAllocation;

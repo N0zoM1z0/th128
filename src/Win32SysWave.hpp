@@ -83,21 +83,6 @@ struct WswDirectInput {
     HRESULT EnumDevices(DWORD devType, void *cb, void *ref, DWORD flags);
 };
 
-struct WswSupervisor {
-    unsigned char pad00[0x0c];
-    WswDirectInput *dinput;
-    unsigned char pad10[0x10];
-    WswDirectInputDevice *keyboard;
-    WswDirectInputDevice *pad;
-    unsigned char pad28[0x01];
-    char appDataPath[0x1000];
-    char modulePath[0x1000];
-    unsigned char pad2029[0x03];
-
-    void ReleaseDirectInput();
-    void InitSystemPathsAndDwm();
-};
-
 struct WswInputSupervisor {
     unsigned char pad00[0x0c];
     WswDirectInput *dinput;
@@ -144,12 +129,6 @@ struct WswPersistFile {
 };
 
 extern WswSoundView *g_WswBgmView;
-extern int g_WswSavedScreenSave;
-extern int g_WswSavedLowPower;
-extern int g_WswSavedPowerOff;
-extern LARGE_INTEGER g_WswPerfFreq;
-extern LARGE_INTEGER g_WswPerfCounter;
-extern WswSupervisor g_WswSupervisor;
 extern unsigned int g_WswFlags;
 extern CRITICAL_SECTION g_WswCritSec;
 extern unsigned char g_WswCritDepth;

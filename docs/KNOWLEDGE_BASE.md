@@ -14699,6 +14699,28 @@ the Chain store order or the ANM post-construction test.
 [Frame providers](../.analysis/app-main-g59/frame-context.log) ·
 [Allocation controls](../.analysis/app-main-g59/allocate.log).
 
+**Use one window object for the clocks as well as the flags (2026-12-28).**
+The target's `0x004D3970` object owns the window and instance, the QPC pair,
+saved power settings, mode bits and frame timestamps. `InitSystemPathsAndDwm`
+passes member addresses to Win32 and `GetElapsedSeconds` uses the same
+frequency, counter and origin. Separate globals in the old source hid those
+alias relationships from VC10. Grouping only the flags, or only the clock
+fields, did not change `WinMain`. Grouping both with the real providers moves
+it from **2,380 to 2,396 B** (target **2,444 B**) and from 223 to 180
+positional instruction differences. The complete linked extent still rejects.
+The chain constructor's zero register and order of stores, the ANM null
+path, and the frame/teardown branches remain open. Retrying separate caption
+height with the unified owner increased the size to 2,428 B but made register
+allocation worse; do not choose it by size. In this linked context,
+`CreateGameWindow` is **566/566 B** and gets the `0x30` frame and `WNDCLASSA`
+slot right; its 30 instruction differences are mainly register allocation
+around `GetSystemMetrics`. `LoadConfig` loses the caller's ECX setup in spite
+of being exact in its separate context. The ANM constructor likewise matches
+in its own recipe but grows to **3,113/2,763 B** in the `WinMain` link; the
+normal `new` expression alone does not establish a matching callee context.
+[Cold listing](../.analysis/work/focus/app-unified-cold.list) ·
+[Callee comparison](../.analysis/work/focus/app-main-neighbor-callees.list).
+
 Linking the maintained `ThreadInf::Stop` restores the caller's ESI receiver
 where a boundary declaration emitted ECX. Stop's complete 105 B and three
 fields agree in this link too. The device helpers and 12 of the 13 checked

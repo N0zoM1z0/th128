@@ -1,3 +1,5 @@
+#include "GameWindowState.hpp"
+
 #include "AppDevice.hpp"
 #include "AnmManager.hpp"
 #include "AnmViewport.hpp"
@@ -12,7 +14,6 @@
 #include <string.h>
 
 extern IDirect3D9 *g_SupervisorD3D9;   // 0x004D2E6C
-extern unsigned int g_WindowFlags;    // 0x004D59A8
 
 extern "C" {
 __declspec(dllimport) D3DMATRIX *WINAPI D3DXMatrixLookAtLH(
@@ -23,7 +24,6 @@ __declspec(dllimport) D3DMATRIX *WINAPI D3DXMatrixPerspectiveFovLH(
 
 namespace th128 {
 
-extern int g_AppQuit;                 // 0x004D3974
 extern int g_RefreshChangeActive;      // 0x004D33E8
 extern int g_AppDeviceField58C;        // 0x004D33EC
 extern D3DCAPS9 g_AppDeviceCaps;        // 0x004D3404
@@ -60,7 +60,7 @@ int InitializeAppDevice()
     if (g_MpwConfig.f1d != 0) {
         if (desktop.RefreshRate != 60) {
             g_GameErrorContext.Log("\x83\x8a\x83\x74\x83\x8c\x83\x62\x83\x56\x83\x85\x83\x8c\x81\x5b\x83\x67\x82\xaa" "60Hz" "\x82\xc5\x82\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1\r\n");
-            g_WindowFlags &= ~0x10u;
+            g_GameWindow.flags &= ~0x10u;
         }
     }
 
@@ -81,7 +81,7 @@ int InitializeAppDevice()
         }
         if (g_MpwSupFlag3e4 == 0) {
             pp.FullScreen_RefreshRateInHz = 60;
-            if (g_WindowFlags & 0x10)
+            if (g_GameWindow.flags & 0x10)
                 pp.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
             else
                 pp.PresentationInterval = g_Supervisor.configFrameSkip == 3 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
@@ -96,7 +96,7 @@ int InitializeAppDevice()
     } else {
         pp.BackBufferFormat = desktop.Format;
         pp.SwapEffect = D3DSWAPEFFECT_DISCARD;
-        pp.PresentationInterval = (g_WindowFlags & 0x10) || g_Supervisor.configFrameSkip == 3 || desktop.RefreshRate != 60
+        pp.PresentationInterval = (g_GameWindow.flags & 0x10) || g_Supervisor.configFrameSkip == 3 || desktop.RefreshRate != 60
             ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
         pp.Windowed = TRUE;
     }
@@ -198,7 +198,7 @@ int InitializeAppDevice()
     }
     InitializeSupervisorRenderState();
     InitializeAppViewport();
-    g_AppQuit = 0;
+    g_GameWindow.quit = 0;
     g_AppDeviceField58C = 0;
     return 0;
 }

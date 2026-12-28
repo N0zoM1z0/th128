@@ -1,12 +1,11 @@
 // Non-runnable VC10 /GL context for the real frame-entry and viewport code.
 #include "../src/SupervisorFrame.hpp"
 #include "../src/AnmViewport.hpp"
+#include "../src/GameWindowState.hpp"
 
 float (__stdcall *g_ProbeViewportTan)(float) = AnmViewportTan;
 
-LARGE_INTEGER g_QpcFrequency;
-LARGE_INTEGER g_QpcStart;
-double g_TimeOrigin = 0.0;
+GameWindowState g_GameWindow;
 double __cdecl GetElapsedSeconds();
 double (__cdecl *g_ProbeFrameElapsed)() = GetElapsedSeconds;
 

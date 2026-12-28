@@ -1,3 +1,5 @@
+#include "GameWindowState.hpp"
+
 // Small functions that no code in the game calls. Each is an out-of-line copy
 // the original kept; every one is written here in plain form.
 #include "AnmManager.hpp"
@@ -13,9 +15,6 @@
 #include <stddef.h>
 #include <windows.h>
 
-extern LARGE_INTEGER g_ClockFrequency;          // 0x004D3988
-extern LARGE_INTEGER g_ClockStart;              // 0x004D3990
-extern double g_ClockMark;                      // 0x004D59C8
 extern void *g_PostPresentTiming;               // 0x004B894C
 extern void *g_PostPresentReplay;               // 0x004B8934
 
@@ -126,17 +125,17 @@ void __stdcall ResetPlayerAuxiliaryVm(void *object)
 double ReadSecondsSinceMark()
 {
     double seconds;
-    if (g_ClockFrequency.QuadPart != 0) {
+    if (g_GameWindow.clockFrequency.QuadPart != 0) {
         LARGE_INTEGER now;
         QueryPerformanceCounter(&now);
-        now.QuadPart -= g_ClockStart.QuadPart;
-        seconds = (double)now.QuadPart / (double)g_ClockFrequency.QuadPart;
+        now.QuadPart -= g_GameWindow.clockStart.QuadPart;
+        seconds = (double)now.QuadPart / (double)g_GameWindow.clockFrequency.QuadPart;
     } else {
         seconds = timeGetTime() / 1000.0;
     }
-    if (g_ClockMark > seconds)
-        g_ClockMark = seconds;
-    return seconds - g_ClockMark;
+    if (g_GameWindow.timeOrigin > seconds)
+        g_GameWindow.timeOrigin = seconds;
+    return seconds - g_GameWindow.timeOrigin;
 }
 
 // 0x004653A0: load an animation file and finish every entry before returning.

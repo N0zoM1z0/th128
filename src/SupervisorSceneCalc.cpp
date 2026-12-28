@@ -1,3 +1,5 @@
+#include "GameWindowState.hpp"
+
 #include "AnmManager.hpp"
 #include "BgmFadeDispatch.hpp"
 #include "Chain.hpp"
@@ -158,15 +160,6 @@ int SupervisorSceneTransition::Apply()
 }
 
 namespace th128 {
-struct SupervisorWindowFlags
-{
-    unsigned int unusedBit0 : 1;
-    unsigned int pendingModeChange : 1;
-    unsigned int mode : 2;
-};
-
-extern SupervisorWindowFlags g_SupervisorWindowFlags;
-extern int g_WindowModeCooldown;
 
 int __fastcall SupervisorSceneCalc(void *arg)
 {
@@ -180,12 +173,12 @@ int __fastcall SupervisorSceneCalc(void *arg)
     if (AnmManager::ProcessPendingAnms() != 0)
         return 4;
 
-    if (g_WindowModeCooldown == 0 || --g_WindowModeCooldown <= 0)
+    if (g_GameWindow.modeCooldown == 0 || --g_GameWindow.modeCooldown <= 0)
     {
         if (g_EndingPressedInput & 0x800000u)
         {
-            g_SupervisorWindowFlags.pendingModeChange = 1;
-            ++g_SupervisorWindowFlags.mode;
+            g_GameWindow.modeBits.pendingModeChange = 1;
+            ++g_GameWindow.modeBits.mode;
         }
     }
 

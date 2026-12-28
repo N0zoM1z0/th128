@@ -1,3 +1,4 @@
+#include "GameWindowState.hpp"
 #include "Win32SysWave.hpp"
 #include "CleanBatchJ.hpp"
 #include "CleanSmallWaveD.hpp"
@@ -23,7 +24,6 @@ extern "C" __declspec(dllimport) HRESULT __stdcall DirectInput8Create(
 
 namespace th128 {
 
-extern HINSTANCE g_AppInstance; // 0x004D3978
 
 typedef HRESULT (WINAPI *WswDwmEnableCompositionFn)(UINT);
 
@@ -186,21 +186,24 @@ bool WswTextImage::DrawOutlinedText(int x, int y, COLORREF color, COLORREF outli
     return true;
 }
 
-void WswSupervisor::InitSystemPathsAndDwm() {
-    SystemParametersInfoA(SPI_GETSCREENSAVEACTIVE, 0, &g_WswSavedScreenSave, 0);
-    SystemParametersInfoA(SPI_GETLOWPOWERACTIVE, 0, &g_WswSavedLowPower, 0);
-    SystemParametersInfoA(SPI_GETPOWEROFFACTIVE, 0, &g_WswSavedPowerOff, 0);
+} // namespace th128
+
+void GameWindowState::InitSystemPathsAndDwm() {
+    using namespace th128;
+    SystemParametersInfoA(SPI_GETSCREENSAVEACTIVE, 0, &g_GameWindow.savedScreenSave, 0);
+    SystemParametersInfoA(SPI_GETLOWPOWERACTIVE, 0, &g_GameWindow.savedLowPower, 0);
+    SystemParametersInfoA(SPI_GETPOWEROFFACTIVE, 0, &g_GameWindow.savedPowerOff, 0);
     SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, 0, NULL, SPIF_SENDCHANGE);
     SystemParametersInfoA(SPI_SETLOWPOWERACTIVE, 0, NULL, SPIF_SENDCHANGE);
     SystemParametersInfoA(SPI_SETPOWEROFFACTIVE, 0, NULL, SPIF_SENDCHANGE);
-    QueryPerformanceFrequency(&g_WswPerfFreq);
-    QueryPerformanceCounter(&g_WswPerfCounter);
+    QueryPerformanceFrequency(&g_GameWindow.clockFrequency);
+    QueryPerformanceCounter(&g_GameWindow.clockStart);
     GetEnvironmentVariableA("APPDATA", this->appDataPath, 0x1000);
     if (this->appDataPath[0] != '\0') {
         strcat(this->appDataPath, "\\ShanghaiAlice");
-        _mkdir(g_WswSupervisor.appDataPath);
+        _mkdir(g_GameWindow.appDataPath);
         strcat(this->appDataPath, "\\th128");
-        _mkdir(g_WswSupervisor.appDataPath);
+        _mkdir(g_GameWindow.appDataPath);
         strcat(this->appDataPath, "\\");
         WswLog("%d\n", this->appDataPath);
     }
@@ -223,6 +226,8 @@ void WswSupervisor::InitSystemPathsAndDwm() {
         }
     }
 }
+
+namespace th128 {
 
 int WswResolveShortcut(const char *lnkPath, char *outPath, int maxLen) {
     if (outPath == NULL) {
@@ -317,7 +322,7 @@ WswReplayManager::~WswReplayManager() {
 }
 
 int WswInputSupervisor::InitDirectInput() {
-    const HINSTANCE instance = g_AppInstance;
+    const HINSTANCE instance = g_GameWindow.instance;
     if (this->flags200 & 8) {
         return -1;
     }
