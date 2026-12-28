@@ -211,9 +211,8 @@ __forceinline bool BulletOverlapsFreezeArea(FreezeTrackedAreaManager *manager,
 } // namespace
 
 __forceinline FreezeTrackedArea *FindAreaAlongLaser(FreezeTrackedAreaManager *manager, const FreezeLaser *laser,
-    FreezeSweepPoint &sample)
+    FreezeSweepPoint &sample, int &x, int &y)
 {
-    int x, y;
     FreezeSweepPoint delta;
     sample.SetPolar(laser->angle, laser->length);
     sample.z = 0.0f;
@@ -323,7 +322,7 @@ scanLasers:
         FreezeLaser *laser = reinterpret_cast<FreezeLaser *>(cursor);
         if (laser->freezeExclusion == 0) {
             FreezeSweepPoint sample;
-            FreezeTrackedArea *const area = FindAreaAlongLaser(manager, laser, sample);
+            FreezeTrackedArea *const area = FindAreaAlongLaser(manager, laser, sample, x, y);
             if (area != 0) {
                 g_SoundManager.PlaySfxWithPan(28, sample.x);
                 if (area->kind == 0) {

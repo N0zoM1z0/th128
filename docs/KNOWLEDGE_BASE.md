@@ -42885,6 +42885,25 @@ function that returns the hit area (`FindAreaAlongLaser`), and the branch runs
 after it, not inside the loop. In the target the branch lies behind the loop's
 closing `jmp`, which is the sign to look for.
 
+**The bullet scan and laser sweep reuse the same grid coordinates (2026-12-28).**
+Pass `Update`'s `x` and `y` by reference into the inlined sweep instead of
+allocating another pair. This changes the stack coloring throughout the owner:
+the cold pinned VC10 RTM `/GL` listing falls from **238 to 156 positional
+instruction differences**, with **1,207 of 1,221** target instructions still
+aligning. Only five paired non-branch operands remain different; they exchange
+the rows-remaining and surviving-area slots (`ESP+0x18` / `ESP+0x1C`). The sweep
+entry and `jl`/`js`, rank VM block order, and five-entry physical jump table
+remain open. The owner is still 4,548/4,540 B, so the strict comparator rejects
+the extent and no exact credit was recorded. All ten exact consumers of
+`CardEffectUpdate.cpp` still pass complete linked replay. Explicit sign-mask
+and shift forms emitted a longer TEST, not the target sign branch.
+
+Reproduce the diagnostic on the canonical `CardEffectUpdate` link with
+`whole.py --dir build/match-linked/CardEffectUpdate --diff
+card-effect-manager-update --full`; `align.py --listing` exposes the changed
+blocks, but masks stack displacements. Compare those separately before choosing
+between source variants.
+
 ## Motion position update: vector size read from the frame (2026-12-26)
 
 `CoreMotionState::StepPosition`, `ApplyPosition` and `QuantizePosition`
