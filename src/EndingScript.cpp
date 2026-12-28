@@ -127,21 +127,23 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
                 SetUpdateTimerCurrent(&state->waitTimer, 0);
             }
             break;
-        case 6:
-            if (state->waitTimer.current <= 0)
-                SetUpdateTimerCurrent(&state->waitTimer, Argument(state->instruction, 0));
-            state->waitTimer.Add(-1.0f);
-            if ((g_EndingPressedInput & 0x80201) || state->waitTimer.current <= 0) {
+        case 6: {
+            ZunTimer &timer = state->waitTimer;
+            if (timer.current <= 0)
+                SetUpdateTimerCurrent(&timer, Argument(state->instruction, 0));
+            timer.Add(-1.0f);
+            if ((g_EndingPressedInput & 0x80201) || timer.current <= 0) {
                 g_SoundManager.PlaySfx(0);
             } else {
                 if ((g_EndMgr->flags20 & 1) || !(state->flags & 8) ||
                     (EclGetKeyHoldFrames(9) < 20U && EclGetKeyHoldFrames(0) < 20U) ||
-                    state->waitTimer.current % 6 != 0) return 0;
+                    timer.current % 6 != 0) return 0;
             }
-            SetUpdateTimerCurrent(&state->waitTimer, 0);
+            SetUpdateTimerCurrent(&timer, 0);
             state->line = 0;
             g_End4D2AD4 = 0;
             break;
+        }
         case 7: {
             EnsurePauseVm(480.0f, 392.0f);
             const int slot = Argument(state->instruction, 0) + 32;

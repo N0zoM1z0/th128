@@ -7410,6 +7410,30 @@ signed divide for the right register.
 [Hold-provider attestation](../.analysis/ending-current/c20-hold-provider-attested.txt) ·
 [Complete normalized comparisons](../.analysis/ending-current/c20-whole-proof.log).
 
+### Borrowing the wait-6 timer restores the image and BGM destinations (2026-12-28)
+
+JP TH128 v1.00a, VC10 RTM `/GL`: bind `state->waitTimer` by reference before
+its **first** test in `AdvanceEndingScript` case 6, then use it for the
+initializer, decrement, modulo and reset. The owner remains **1,696 B**;
+position differences fall from **120 to 70** and 464 of 514 instructions
+pair. The candidate emits all 69 external bindings, 41 in their original
+positions. **16 of 19** local fields, including the table base, now agree;
+only opcode 4/5/6 destinations differ. This preserves both live line-ID
+samples and signed `IDIV`. The strict exhaustive-field comparison still
+rejects the function. All eight affected exact units passed in six link
+contexts, including the enemy extension dispatcher.
+
+Borrowing only after initialization is neutral. Borrowing in both cases
+or testing the tick through the owner instead of the reference regresses
+the layout. Duplicating the wait reset in the input and fast-forward
+arms produces the same candidate: VC10 still lays out the SFX call before
+reset, while the target places it out of line after the case-6 cleanup.
+The first-line slot is also spilled across `DrawTextAt` rather than kept
+in EBX; the extra reload displaces fields before the wait cases.
+[Controls](../.analysis/work/focus/ending-wait-timer-reference.log) ·
+[Cold fields](../.analysis/replay/ending-wait-timer-reference-fields.log) ·
+[Scoped replay](../.analysis/replay/ending-wait-timer-reference.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector

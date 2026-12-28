@@ -122,7 +122,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `laser-line-cancel-box` | 1781/1773 | 2 (525), 12-28 | Inline sample setup fixes the leading-cut X addition. Initial X order, loop alignment and the slot pair remain. |
 | `gui-overlay-draw` | 1739/1750 | 51 (423), 12-28 | Copy the VM ID value before lookup; keep its address for the miss path. Next: preserve the world-VM alpha write before the inline full-color store, then recover vector copies and Boss argument registers. |
 | `laser-line-commands` | 1739/1734 | 25 (386) | |
-| `ending-script-run` | 1696/1696 | 64 (514) | Wait-5 manager lane; keep `IDIV` and the two live line-ID samples. |
+| `ending-script-run` | 1696/1696 | 50 (514), 12-28 | Borrow the wait-6 timer before its first test: 16/19 local fields now agree. Next: line-3 slot lifetime and wait-6 sound exit; keep both live line-ID samples and signed `IDIV`. |
 | `player-move-from-input` | 1614/1682 | 147 (432) | |
 | `laser-curve-initialize` | 1570/1570 | 13 (416), 12-28 | Scope the time publication and keep the default interval's timing together. Next: distance-copy and default-origin scheduling; the end literal is six bytes late. |
 | `player-initialize` | 1468/1485 | 72 (323) | |
