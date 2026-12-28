@@ -18720,6 +18720,24 @@ speeds, not position limits.
 [Root/inline control](../.analysis/item-g40/player-init-chain.log) ·
 [Source controls](../.analysis/item-g40/player-init-forms-proof.log).
 
+**Load the real ANM provider and preserve the character samples (2026-12-28).**
+In the same VC10 RTM `/GL` player-factory context, linking `AnmLoading.cpp`
+restores the ECX preload slot and the entire 124 B preload listing. The
+character word read through the run-state byte view recovers all four lost
+samples. A shared idle-VM setup keeps the player in ESI and defers saving
+EDI until resources are ready; pairing the lower/upper bounds and seeding
+protection through its timer improves the bound-copy and return schedules.
+
+Cold `EbaInitPlayer` reaches **1486/1485 B**, **272/323** aligned and
+**75** positional differences (was 113), with **all 43** field identities,
+three positioned and no extras. Strict comparison still rejects the size.
+The error block remains late, the two power-cost publications reuse a
+value the target reloads, and timer/config registers and two X-add pairs
+still differ. No existing exact recipe uses an edited input.
+[Cold listing](../.analysis/work/focus/player-init-resource-phases-cold.list) ·
+[Field census](../.analysis/replay/player-init-resource-phases-fields.log) ·
+[Setup controls](../.analysis/work/focus/player-init-phase-order.log).
+
 ### Player movement keeps the eight-option loop and its post-return tail
 
 JP v1.00a / VC10 RTM `/GL`, `player-move-from-input`: the actual

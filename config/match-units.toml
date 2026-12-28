@@ -39332,7 +39332,7 @@ linkages = [
 frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerInitialization.cpp"
-support_sources = ["probes/player-initialization-context.cpp", "src/EhBatchA.cpp", "src/CleanBatchB.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerUpdate.cpp", "src/PlayerDraw.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmResource.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/OpusWave22.cpp", "src/BulletPoolFrame.cpp", "src/BulletPoolDraw.cpp"]
+support_sources = ["probes/player-initialization-context.cpp", "src/EhBatchA.cpp", "src/CleanBatchB.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerUpdate.cpp", "src/PlayerDraw.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AnmVm.cpp", "src/AnmVmScript.cpp", "src/AnmResource.cpp", "src/Chain.cpp", "src/ThreadInf.cpp", "src/GameErrorContext.cpp", "src/OpusWave22.cpp", "src/BulletPoolFrame.cpp", "src/BulletPoolDraw.cpp", "src/AnmLoading.cpp"]
 support_profiles = { "src/EhBatchA.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/CleanBatchB.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/PlayerInitialization"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]

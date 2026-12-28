@@ -125,7 +125,7 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `ending-script-run` | 1696/1696 | 50 (514), 12-28 | Borrow the wait-6 timer before its first test: 16/19 local fields now agree. Next: line-3 slot lifetime and wait-6 sound exit; keep both live line-ID samples and signed `IDIV`. |
 | `player-move-from-input` | 1649/1682 | 74 (432), 12-28 | Focus-byte reload and display interpolation restore all 38 field identities and the EDI option cursor. Next: direction branch/table scale, stack homes, and the interpolation divide and clamp schedule. |
 | `laser-curve-initialize` | 1570/1570 | 13 (416), 12-28 | Scope the time publication and keep the default interval's timing together. Next: distance-copy and default-origin scheduling; the end literal is six bytes late. |
-| `player-initialize` | 1468/1485 | 72 (323) | |
+| `player-initialize` | 1486/1485 | 51 (323), 12-28 | Real ANM loading restores the preload ABI, and the character samples restore all 43 identities. Next: early error exit, power-cost reloads, and timer/config register lifetimes. |
 | `laser-reflect` | 1387/1469 | 182 (386), 12-27 | The playfield test is inline with `0.0f` margins; `SpawnLaser(g_GlwLaserMgr, &shot)` has its own copy of the manager. |
 | `player-active-system` | 1332/1454 | 181 (344) | |
 | `laser-beam-frame` | 1454/1410 | 58 (416), 12-27 | One `offset` vector serves as side and as second step; the ray loop is `for (ray = 0; ray < width; ray += 1.0)`; the player position pointer is a local. |

@@ -7,6 +7,8 @@
 #include "PlayerDraw.hpp"
 #include "PlayerMovement.hpp"
 
+#include <string.h>
+
 const char *g_PlayerAnmPaths[] = {"pl00.anm", "pl01.anm", "pl02.anm"};
 const char *g_PlayerShotPaths[] = {
     "pl00a.sht", "pl00b.sht", "pl01a.sht", "pl01b.sht", "pl02a.sht", "pl02b.sht"
@@ -49,38 +51,58 @@ inline ZunVec3 UpperBound(const ZunVec3 &center, const ZunVec3 &extent) {
     const ZunVec3 bound = {extent.x + center.x, center.y + extent.y, center.z + extent.z};
     return bound;
 }
+
+inline int PlayerCharacter() {
+    int character;
+    const unsigned char *const state = reinterpret_cast<const unsigned char *>(&th128::g_PlayerOptionGame);
+    memcpy(&character, state + offsetof(th128::PlayerOptionGameState, character), sizeof(character));
+    return character;
+}
+
+inline void SetPlayerBounds(ZunVec3 &minimum, ZunVec3 &maximum,
+    const ZunVec3 &center, const ZunVec3 &extent) {
+    minimum = LowerBound(center, extent);
+    maximum = UpperBound(center, extent);
+}
+
+inline void InitializePlayerIdleVm(AnmResource *resource, AnmVm *vm) {
+    vm->ResetForReuse();
+    vm->unknown4CC[4] = 16;
+    vm->unknown4CC[5] = 16;
+    resource->BindVmScript(vm, 0);
+}
+
+inline void SetPlayerProtection(ZunTimer &timer, int duration) {
+    timer.Initialize();
+    timer.current = duration;
+    timer.currentF = (float)duration;
+    timer.previous = duration - 1;
+}
 }
 
 int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
     using namespace th128;
     PlayerUpdateState *player = reinterpret_cast<PlayerUpdateState *>(object);
     player->resource = static_cast<PlayerOptionResource *>(
-        AnmManager::PreloadAnm(7, g_PlayerAnmPaths[g_PlayerOptionGame.character]));
-    if (player->resource == 0) {
-    LoadFailed:
-        g_GameErrorContext.Log(g_PlayerInitError);
-        return -1;
+        AnmManager::PreloadAnm(7, g_PlayerAnmPaths[PlayerCharacter()]));
+    if (player->resource != 0) {
+        if (g_EbfSavedBuf != 0) {
+            player->optionData = static_cast<PlayerOptionPositionData *>(g_EbfSavedBuf);
+            g_EbfSavedBuf = 0;
+            goto Loaded;
+        }
+        const char *const path = g_PlayerShotPaths[g_PlayerOptionGame.shotType + 2 * PlayerCharacter()];
+        if (reinterpret_cast<CbbStageLoader *>(object)->Load(path) == 0)
+            goto Loaded;
     }
-    if (g_EbfSavedBuf != 0) {
-        player->optionData = static_cast<PlayerOptionPositionData *>(g_EbfSavedBuf);
-        g_EbfSavedBuf = 0;
-    } else if (reinterpret_cast<CbbStageLoader *>(player)->Load(
-        g_PlayerShotPaths[2 * g_PlayerOptionGame.character + g_PlayerOptionGame.shotType]) != 0) {
-        goto LoadFailed;
-    }
+    g_GameErrorContext.Log(g_PlayerInitError);
+    return -1;
 
+Loaded:
     player->calcElement = g_Chain->CreateAndRegisterCalc(PlayerUpdateCallback, player, 0x11);
     player->drawElement = g_Chain->CreateAndRegisterDraw(PlayerDrawCallback, player, 0x19);
-    AnmResource *resource = player->resource;
-    player->vms[0].ResetForReuse();
-    player->vms[0].unknown4CC[4] = 16;
-    player->vms[0].unknown4CC[5] = 16;
-    resource->BindVmScript(&player->vms[0], 0);
-    resource = player->resource;
-    player->vms[1].ResetForReuse();
-    player->vms[1].unknown4CC[4] = 16;
-    player->vms[1].unknown4CC[5] = 16;
-    resource->BindVmScript(&player->vms[1], 0);
+    InitializePlayerIdleVm(player->resource, &player->vms[0]);
+    InitializePlayerIdleVm(player->resource, &player->vms[1]);
 
     player->position.x = 0.0f;
     player->position.y = 400.0f;
@@ -105,35 +127,28 @@ int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
     player->cooldown.current = 0;
     player->cooldown.previous = -1;
 
-    ShotSettings(player)->moveSpeed = g_PlayerMoveSpeed[g_PlayerOptionGame.character];
-    ShotSettings(player)->collectionSize = g_PlayerCollectionSize[g_PlayerOptionGame.character];
-    ShotSettings(player)->focusSpeed = g_PlayerFocusSpeed[g_PlayerOptionGame.character];
+    ShotSettings(player)->moveSpeed = g_PlayerMoveSpeed[PlayerCharacter()];
+    ShotSettings(player)->collectionSize = g_PlayerCollectionSize[PlayerCharacter()];
+    ShotSettings(player)->focusSpeed = g_PlayerFocusSpeed[PlayerCharacter()];
     player->primaryExtent.x = player->primaryExtent.y = (float)(ShotSettings(player)->moveSpeed * 0.5);
     player->primaryExtent.z = 5.0f;
     player->secondaryExtent.x = player->secondaryExtent.y =
-        (float)(g_PlayerCollectionSize[g_PlayerOptionGame.character] * 0.5);
+        (float)(g_PlayerCollectionSize[PlayerCharacter()] * 0.5);
     player->secondaryExtent.z = 5.0f;
     player->tertiaryExtent.x = player->tertiaryExtent.y =
-        (float)(g_PlayerAttractionSize[g_PlayerOptionGame.character] * 0.5);
+        (float)(g_PlayerAttractionSize[PlayerCharacter()] * 0.5);
     player->tertiaryExtent.z = 5.0f;
 
-    player->primaryMin = LowerBound(player->position, player->primaryExtent);
-    player->primaryMax = UpperBound(player->position, player->primaryExtent);
-    player->halfSecondaryMin = LowerBound(player->position, player->secondaryExtent);
-    player->halfSecondaryMax = UpperBound(player->position, player->secondaryExtent);
-    player->tertiaryMin = LowerBound(player->position, player->tertiaryExtent);
-    player->tertiaryMax = UpperBound(player->position, player->tertiaryExtent);
-    player->secondaryMin = LowerBound(player->position, player->tertiaryExtent);
-    player->secondaryMax = UpperBound(player->position, player->tertiaryExtent);
+    SetPlayerBounds(player->primaryMin, player->primaryMax, player->position, player->primaryExtent);
+    SetPlayerBounds(player->halfSecondaryMin, player->halfSecondaryMax, player->position, player->secondaryExtent);
+    SetPlayerBounds(player->tertiaryMin, player->tertiaryMax, player->position, player->tertiaryExtent);
+    SetPlayerBounds(player->secondaryMin, player->secondaryMax, player->position, player->tertiaryExtent);
 
     player->stateTimer.Initialize();
     player->stateTimer.currentF = 0.0f;
     player->stateTimer.current = 0;
     player->stateTimer.previous = -1;
-    player->protection.Initialize();
-    player->protection.current = 120;
-    player->protection.currentF = 120.0f;
-    player->protection.previous = 119;
+    SetPlayerProtection(player->protection, 120);
     player->previousOptionCount = 0;
     player->speed = 1.0f;
     PlayerOptionBlendPercent(*player) = 30;
