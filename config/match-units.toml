@@ -30248,7 +30248,6 @@ linkages = [
 ]
 
 [units.pause-result-stage-clear]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PauseResultMenu.cpp"
 support_sources = ["src/ReplayManagerLifetime.cpp", "src/PauseMenuUpdate.cpp", "src/AnmHelpers.cpp", "src/AnmManager.cpp", "src/EffectBitmapHelpers.cpp", "src/HelpInf.cpp", "src/MenuCursor.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/ReplayFile.cpp", "src/ReplayLoad.cpp", "src/FileSystem.cpp", "src/BlockCipher.cpp", "src/Lzss.cpp", "src/ReplayScoreWave.cpp", "src/ScoreCompression.cpp", "src/ScoreCipher.cpp", "src/CleanBatchB.cpp", "src/PlayerReplayHelpers.cpp", "probes/pause-result-menu-context.cpp", "src/SupervisorPauseHelpers.cpp", "src/ScoreNameEntry.cpp", "src/OpusWave08.cpp", "src/OpusWave21.cpp", "src/MenuAnmResource.cpp", "src/OneCallBatch1.cpp", "src/PauseMenuFrame.cpp", "src/AnmVmScript.cpp", "src/TitleMainMenu.cpp", "probes/pause-result-title-clamp-context.cpp"]

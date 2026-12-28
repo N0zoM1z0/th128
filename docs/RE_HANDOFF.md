@@ -112,7 +112,6 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | --- | --- | --- | --- |
 | `ecl-run-main` | 7453/7453 | 47 (1840) | A different `Push` leaves 39 operand orders but breaks the exact standalone `Push`; see "`ecl-run-main` stack helpers" in the knowledge base. |
 | `card-effect-manager-update` | 4548/4540 | 14 (1221), 12-28 | Sharing `x`/`y` fixed the sweep slots. Next: rows-remaining/surviving-area slot pair, sweep entry/`js`, rank VM block order, and the physical table. |
-| `pause-result-stage-clear` | 2976/2976 | 4 (815) | The replay-list counter is in `EBX`; the candidate uses `ESI`. |
 | `player-update-state` | 2896/2896 | 11 (725) | Two x87 orders, and `SoundManager::StopSfx`: called without a receiver register at the first two sites, inlined at the last two. Then `mov eax,1` at the first `return 1`. |
 | `item-manager-calc` | 2820/2824 | 44 (722) | One merge of the two score arms and the x87 order of four position steps; see "When VC10 merges two equal block ends". |
 | `title-main-menu` | 2816/2816 | 1 (864) | The original computes `lea eax,[edi+0x2b4]` before `push 0x3c` at the `SetUpdateTimerCurrent` call. References, wrappers and timer helpers do not move it. |

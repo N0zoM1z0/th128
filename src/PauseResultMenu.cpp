@@ -485,7 +485,6 @@ void PauseResultMenu::TickStageClear()
             SpGuiMgr::SyncScore();
             switch (choice.value) {
             case 0:
-            case 2:
                 state = 0x1C;
                 SetUpdateTimerCurrent(&stateTimer, 0);
                 g_SoundManager.PlaySfx(7);
@@ -506,6 +505,11 @@ void PauseResultMenu::TickStageClear()
                 }
                 break;
             }
+            case 2:
+                state = 0x1C;
+                SetUpdateTimerCurrent(&stateTimer, 0);
+                g_SoundManager.PlaySfx(7);
+                break;
             }
         }
         if (g_PauseInputPressed & kCancel) {

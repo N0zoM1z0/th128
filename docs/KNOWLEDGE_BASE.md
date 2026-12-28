@@ -42396,8 +42396,15 @@ JP TH128 v1.00a / VC10 RTM `/GL`; diagnostic measurements, not exact yet.
   counter (`ESI` in the candidate, `EBX` in the target). The exact game-over
   loop uses `ESI` and reloads the cursor reference immediately after the loop;
   stage-clear reloads it only at the shared cancel check. Swapping local
-  declarations, a `do` loop, postincrement, or a filename/load helper leaves
-  the counter in `ESI`; indexing the slot array adds other differences.
+  declarations, a `do` loop, postincrement, or a filename/load helper left
+  the counter in `ESI`; indexing the slot array added other differences.
+- **Stage-clear is exact (2026-12-28).** Write the proceed and exit cases of
+  the confirm switch as separate arms, each doing its own state/timer/sound
+  transition. VC10 folds the identical bodies after register allocation, so
+  the emitted switch still shares their destination. Grouping the labels in
+  source changed the replay loop's counter even though all other bytes were
+  equal. Separate arms leave `EBX` in the loop and reproduce all 2,976 B and
+  144 linked fields in `pause-result-stage-clear`.
 
 `PauseMenuUpdate::Tick` is exact (3,572 B). Its last two `strcpy` stores were
 fixed by two inline readers: `bool ReadMenuDirections(MenuCursor &)`, which
