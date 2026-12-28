@@ -60,6 +60,12 @@ struct AppPresentationState {
 typedef char AppPresentationStrideCheck[sizeof(D3DPRESENT_PARAMETERS) == 0x38 ? 1 : -1];
 typedef char AppSoundManagerSizeCheck[sizeof(th128::SaSoundMgr) == 0x5460 ? 1 : -1];
 
+inline int MeasureResetOuterHeight(int clientHeight)
+{
+    const int height = 2 * GetSystemMetrics(SM_CYFIXEDFRAME) + clientHeight;
+    return height + GetSystemMetrics(SM_CYCAPTION);
+}
+
 inline AppPresentationState &Presentation()
 {
     return *reinterpret_cast<AppPresentationState *>(&g_Supervisor.backBufferWidth);
@@ -75,7 +81,6 @@ extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
 {
     using namespace th128;
     int result = 0;
-    bool configured = false;
     MSG msg;
     BYTE keys[256];
     char path[0x1000];
@@ -100,29 +105,24 @@ extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     }
     g_GameErrorContext.Log("\x93\x8c\x95\xfb\x93\xae\x8d\xec\x8bL\x98^ --------------------------------------------- \r\n");
     g_WswGlobal4db7e8 = reinterpret_cast<int>(CreateMutexA(0, TRUE, "Touhou 12 App"));
-    do {
-        if (GetLastError() == ERROR_ALREADY_EXISTS) {
-            g_GameErrorContext.Fatal("\x93\xf1\x82\xc2\x82\xcd\x8bN\x93\xae\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
-            break;
-        }
-        if (CheckStartupShortcut() == -1)
-            break;
-        g_MpwSupervisor.renderInstance = instance;
-        g_GameWindow.InitSystemPathsAndDwm();
-        if (g_MpwSupervisor.LoadConfig() != 0)
-            break;
-        GetKeyboardState(keys);
-        if ((g_Zc2CfgFlags & 0x100) || (keys[VK_SHIFT] & 0x80)) {
-            DialogBoxParamA(instance, MAKEINTRESOURCEA(203), 0, Zc2ConfigDialogProc, 0);
-        }
-        if (g_GameWindow.flags & 0x60)
-            break;
-        g_GameWindow.flags = (g_GameWindow.flags & ~0xCu) | ((g_MpwConfig.f1d << 2) & 0xCu);
-        ReadAppImageChecksum();
-        configured = true;
-    } while (false);
-    if (!configured)
+    if (GetLastError() == ERROR_ALREADY_EXISTS) {
+        g_GameErrorContext.Fatal("\x93\xf1\x82\xc2\x82\xcd\x8bN\x93\xae\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1\r\n");
         goto shutdown;
+    }
+    if (CheckStartupShortcut() == -1)
+        goto shutdown;
+    g_MpwSupervisor.renderInstance = instance;
+    g_GameWindow.InitSystemPathsAndDwm();
+    if (g_MpwSupervisor.LoadConfig() != 0)
+        goto shutdown;
+    GetKeyboardState(keys);
+    if ((g_Zc2CfgFlags & 0x100) || (keys[VK_SHIFT] & 0x80)) {
+        DialogBoxParamA(instance, MAKEINTRESOURCEA(203), 0, Zc2ConfigDialogProc, 0);
+    }
+    if (g_GameWindow.flags & 0x60)
+        goto shutdown;
+    g_GameWindow.flags = (g_GameWindow.flags & ~0xCu) | ((g_MpwConfig.f1d << 2) & 0xCu);
+    ReadAppImageChecksum();
 
 restart:
     {
@@ -241,19 +241,18 @@ restart:
         g_ViewportDirty = 3;
         if (g_GameWindow.flags & 2) {
             const unsigned int mode = (g_GameWindow.flags >> 2) & 3;
-            if (mode) {
-                int w, h;
+            if (mode > 0) {
+                int w, outerHeight;
                 if (mode == 3) {
                     w = 2 * GetSystemMetrics(SM_CXFIXEDFRAME) + 1280;
-                    h = 2 * GetSystemMetrics(SM_CYFIXEDFRAME) + 960;
+                    outerHeight = MeasureResetOuterHeight(960);
                 } else if (mode == 2) {
                     w = 2 * GetSystemMetrics(SM_CXFIXEDFRAME) + 960;
-                    h = 2 * GetSystemMetrics(SM_CYFIXEDFRAME) + 720;
+                    outerHeight = MeasureResetOuterHeight(720);
                 } else {
                     w = 2 * GetSystemMetrics(SM_CXFIXEDFRAME) + 640;
-                    h = 2 * GetSystemMetrics(SM_CYFIXEDFRAME) + 480;
+                    outerHeight = MeasureResetOuterHeight(480);
                 }
-                const int outerHeight = h + GetSystemMetrics(SM_CYCAPTION);
                 SetWindowLongA(g_Supervisor.mainWindow, GWL_STYLE, 0x10CB0000);
                 SetWindowPos(g_Supervisor.mainWindow, 0, g_Supervisor.mainWindowRect.left,
                              g_Supervisor.mainWindowRect.top, w, outerHeight, SWP_SHOWWINDOW | SWP_FRAMECHANGED);
@@ -292,14 +291,8 @@ shutdown:
     g_SaSoundState = 2;
     SaShutdownSoundThreads();
     g_SmwSoundMgr.Shutdown();
-    {
-        EbfAnmMgr *anm = reinterpret_cast<EbfAnmMgr *>(g_AnmManager);
-        if (anm != NULL) {
-            anm->~EbfAnmMgr();
-            ::operator delete(anm);
-        }
-        g_AnmManager = NULL;
-    }
+    delete reinterpret_cast<EbfAnmMgr *>(g_AnmManager);
+    g_AnmManager = NULL;
     if (Surfaces().firstTextureSurface) {
         Surfaces().firstTextureSurface->Release();
         Surfaces().firstTextureSurface = 0;

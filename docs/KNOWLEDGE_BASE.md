@@ -14833,6 +14833,30 @@ values is needed. All six affected exact units passed in three links.
 [Lifetime controls](../.analysis/work/focus/app-reset-metrics-lifetime.log) ·
 [Helper controls](../.analysis/work/focus/app-reset-metrics-helper.log).
 
+**All fields now replay; only the Chain constructor's schedule remains.**
+In the cold JP 1.00a / VC10 RTM `/GL` WinMain link, make configuration
+failure go straight to shutdown. Removing the separate success flag also
+restores the early zero and the cached `InitializeCriticalSection` loop.
+Measure the outer height inside each mode arm, keeping the frame and
+caption queries together; VC10 merges the caption tails and retains ESI
+for the single `GetSystemMetrics` import. The unsigned positive mode test
+recovers `JBE`. A normal `delete` for the saved ANM owner restores the
+EAX-to-EDI handoff, direct destructor/delete calls, and late loop alignment.
+
+The complete owner is **2,444 B** with all **223** linked fields replayed
+in place. The strict Oracle reports **26** differing ordinary bytes, all
+in the **31-byte** region `+0x177..+0x196`: the first Chain element's stores,
+the draw-element address, and the first flags clear have the same encodings
+but occur in a different order. The other bytes agree; no exact credit yet.
+Direct Chain publication changed the null-join layout; separating allocation
+from placement construction was neutral. All six affected exact units passed
+across three links.
+[Strict comparison](../.analysis/replay/app-main-startup-reset-teardown.json) ·
+[Scoped replay](../.analysis/replay/app-main-startup-reset-teardown-scope.log) ·
+[Residual proof](../.analysis/replay/app-main-startup-reset-teardown-residual.log) ·
+[Caption controls](../.analysis/work/focus/app-caption-join.log) ·
+[Allocation controls](../.analysis/work/focus/app-chain-allocation-context.log).
+
 In that same render-owner context, linking the real COFF `WindowProc` is
 neutral for both `WinMain` and `CreateGameWindow`. Adding the real frame
 provider as well increases the caller differences without changing the
