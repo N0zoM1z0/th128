@@ -2012,6 +2012,60 @@ target_address = 0x0042EEB0
 size = 170
 linkages = []
 
+[units.laser-beam-frame]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserBeamFrame.cpp"
+support_sources = ["probes/laser-beam-frame-context.cpp", "src/LaserPoint.cpp", "src/AngleMath.cpp", "src/LaserBeamBlock.cpp", "src/EngineWave1B.cpp", "src/SoundManager.cpp", "src/EnemyDeath.cpp"]
+output_dir = "build/match-linked/LaserBeamFrame"
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "LaserBeamFrameProbe@4"
+functions = ["LaserBeamFrame::Update"]
+symbol = "?Update@LaserBeamFrame@th128@@UAEHXZ"
+target_address = 0x00432260
+size = 1410
+linkages = [
+  { offset = 0x16, type = "DIR32", symbol = "?g_LfbTimeScale@th128@@3MA", target = 0x004B6F58 },
+  { offset = 0x30, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x0046A660 },
+  { offset = 0x41, type = "DIR32", symbol = "?g_LaserBeamEnemyMgr@@3PAULaserBeamEnemyMgr@th128@@A", target = 0x004B8948 },
+  { offset = 0x6f, type = "DIR32", symbol = "?g_LfbTimeScale@th128@@3MA", target = 0x004B6F58 },
+  { offset = 0xdd, type = "DIR32", symbol = "__real@4010000000000000", target = 0x004A6680 },
+  { offset = 0x11d, type = "DIR32", symbol = "__real@4010000000000000", target = 0x004A6680 },
+  { offset = 0x16f, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 0x18b, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 0x1ad, type = "REL32", symbol = "__CIacos", target = 0x0048FF60 },
+  { offset = 0x1ba, type = "REL32", symbol = "__CIsin", target = 0x00490190 },
+  { offset = 0x1d7, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 0x1e6, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
+  { offset = 0x21e, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
+  { offset = 0x22e, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 0x23b, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0x277, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 0x284, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0x2ba, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
+  { offset = 0x2ca, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 0x2d7, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0x2f9, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 0x306, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0x30f, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A65A0 },
+  { offset = 0x320, type = "DIR32", symbol = "?g_EnemyFramePlayer@th128@@3PAUEnemyFramePlayer@1@A", target = 0x004B8A80 },
+  { offset = 0x3aa, type = "REL32", symbol = "?LaserBeamObjectLimit@th128@@YGMPBUZunVec3@@M@Z", target = 0x0040FD00 },
+  { offset = 0x3ba, type = "REL32", symbol = "?LaserBeamEnemyLimit@th128@@YGMPBUZunVec3@@M@Z", target = 0x0041E290 },
+  { offset = 0x3e3, type = "DIR32", symbol = "__real@461c3c00", target = 0x004A6824 },
+  { offset = 0x404, type = "DIR32", symbol = "__real@4074000000000000", target = 0x004A6BD0 },
+  { offset = 0x423, type = "DIR32", symbol = "__real@40c00000", target = 0x004A6AB8 },
+  { offset = 0x447, type = "REL32", symbol = "?Ew1bRayCircleIntersect@th128@@YGHPBUEw1bVec2@1@0PAM1MM@Z", target = 0x0046BF70 },
+  { offset = 0x4b1, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
+  { offset = 0x4dc, type = "DIR32", symbol = "?g_EnemyFramePlayer@th128@@3PAUEnemyFramePlayer@1@A", target = 0x004B8A80 },
+  { offset = 0x507, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x004584A0 },
+  { offset = 0x517, type = "REL32", symbol = "?CbmAddPower@th128@@YGXH@Z", target = 0x00427260 },
+  { offset = 0x51d, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 164 },
+  { offset = 0x525, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 164 },
+  { offset = 0x52b, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 168 },
+  { offset = 0x531, type = "DIR32", symbol = "?g_LaserBeamCard@@3PAULaserBeamCard@th128@@A", target = 0x004B8934 },
+  { offset = 0x568, type = "DIR32", symbol = "?g_EnemyFramePlayer@th128@@3PAUEnemyFramePlayer@1@A", target = 0x004B8A80 },
+]
+
 [units.laser-reflect]
 frontier = true
 artifact_kind = "linked-pe"

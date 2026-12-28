@@ -111,6 +111,33 @@ rejects the caller.
 [Bottom controls](../.analysis/laser-reflect-current/reflect-bottom-latch.log) ·
 [Left controls](../.analysis/laser-reflect-current/reflect-left-exit.log).
 
+## Beam laser update reuses the motion vector and ray distances
+
+JP 1.00a / VC10 RTM `/GL`: `LaserBeamFrame::Update` (`0x00432260`) is a
+**1,410 B** slot-4 owner, with a vtable reference at `0x004A2D64` and no
+external interior references. The three side/stride polar calls reuse the
+initial velocity-step vector's stack slot and retain its Z. The ray's two
+blocker distances become the player intersection's entry/exit outputs. The
+far slot also holds the initial ray offset before the blockers. Keeping
+these actual lifetimes restores `sub esp,0x5C` (was `0x74`) and the target
+stack homes. Ordered shrink clamps preserve the target's unordered
+behavior and put the shrink arm back immediately after growth. The timer
+read stays after the movement when borrowed by reference.
+
+The real `EnemyDeath` caller prevents the pan provider from specializing the
+sound ID to `0x4B`. The declared stack call to `CbmAddPower` restores the
+push that the beam-only real provider had moved into EAX. The complete
+cold Oracle now replays **all 39 fields**. Its only mismatch is **18 bytes**:
+in nine center-translation adds, candidate `FLD` reads the center and
+`FADD` reads the step; the target reverses those operands. No exact credit.
+Swapping the spelling, adding through float references, or declaring the
+center earlier is neutral. Grouping the vectors into a record and returning
+an aggregate position disturb the stack and neighboring code. No existing
+exact unit consumes the changed beam source.
+[Strict result](../.analysis/laser-beam-current/strict-initial.json) ·
+[Frame and lifetime controls](../.analysis/laser-beam-current/beam-ray-distances.log) ·
+[Center controls](../.analysis/laser-beam-current/beam-center-structure.log).
+
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold

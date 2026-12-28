@@ -11,7 +11,6 @@
 #include <math.h>
 
 namespace th128 {
-namespace {
 struct LaserBeamBoss {
     unsigned char unknown0000[0x11FC];
     ZunVec3 position;                           // +0x11FC
@@ -36,8 +35,7 @@ struct LaserBeamCard {
             flags |= 0x100;
     }
 };
-}
-}
+} // namespace th128
 
 extern th128::LaserBeamEnemyMgr *g_LaserBeamEnemyMgr;   // 0x004B8948
 extern th128::LaserBeamCard *g_LaserBeamCard;           // 0x004B8934
@@ -52,30 +50,30 @@ int LaserBeamFrame::Update()
         if (boss != 0)
             position = boss->position;
     }
-    const ZunVec3 step = {velocity.x * g_LfbTimeScale, velocity.y * g_LfbTimeScale,
+    // The polar updates below reuse this vector and replace only X/Y.
+    ZunVec3 step = {velocity.x * g_LfbTimeScale, velocity.y * g_LfbTimeScale,
         velocity.z * g_LfbTimeScale};
-    position.x = position.x + step.x;
-    position.y = position.y + step.y;
-    position.z = position.z + step.z;
+    position += step;
 
-    if (timer.current == shrinkTime)
+    const int &frame = timer.current;
+    if (frame == shrinkTime)
         targetWidth = 0.0f;
-    if (targetWidth > width) {
+    if (width < targetWidth) {
         width = (float)(width + 4.0);
         if (targetWidth <= width)
             width = targetWidth;
-    } else if (targetWidth < width) {
+    } else if (width > targetWidth) {
         width = (float)(width - 4.0);
-        if (!(targetWidth < width)) {
+        if (width <= targetWidth) {
             width = targetWidth;
-            if (!(0.0f < targetWidth)) {
+            if (targetWidth <= 0.0f) {
                 finished = 1;
                 return 0;
             }
         }
     }
 
-    if (width != cachedWidth) {
+    if (cachedWidth != width) {
         cachedWidth = width;
         for (int i = 0; i < (int)width; ++i) {
             const double half = width * 0.5;
@@ -84,61 +82,59 @@ int LaserBeamFrame::Update()
     }
 
     ZunVec3 center = position;
-    ZunVec3 side;
-    side.SetPolarXY(NormalizeAngle((float)(angle + 1.5707963705062866)),
+    step.SetPolarXY(NormalizeAngle((float)(angle + 1.5707963705062866)),
         (float)(width * 0.5 - 0.5));
-    center.x = center.x + side.x;
-    center.y = center.y + side.y;
-    center.z = center.z + side.z;
-    side.SetPolarXY(NormalizeAngle(angle), startDistance);
-    center.x = center.x + side.x;
-    center.y = center.y + side.y;
-    center.z = center.z + side.z;
-    ZunVec3 step2;
-    step2.SetPolarXY(NormalizeAngle((float)(angle - 1.5707963705062866)), 1.0f);
+    center.x = center.x + step.x;
+    center.y = center.y + step.y;
+    center.z = center.z + step.z;
+    step.SetPolarXY(NormalizeAngle(angle), startDistance);
+    center.x = center.x + step.x;
+    center.y = center.y + step.y;
+    center.z = center.z + step.z;
+    step.SetPolarXY(NormalizeAngle((float)(angle - 1.5707963705062866)), 1.0f);
 
     int hits = 0;
     float ray = 0.0f;
     ZunVec3 direction;
     direction.SetPolarXY(NormalizeAngle(angle), 1.0f);
-    if (width > 0.0f) {
+    if (0.0 < width) {
         EnemyFramePlayer *const player = g_EnemyFramePlayer;
         const Ew1bVec2 *const target = reinterpret_cast<const Ew1bVec2 *>(&player->position);
         int i = 0;
         do {
-            const float offset = offsets[i];
-            const ZunVec3 along = {direction.x * offset, direction.y * offset,
-                direction.z * offset};
+            // Reuse the blocker distances for the player intersection outputs.
+            float farDistance = offsets[i];
+            const ZunVec3 along = {direction.x * farDistance, direction.y * farDistance,
+                direction.z * farDistance};
             const ZunVec3 moved = {along.x + center.x, along.y + center.y, along.z + center.z};
             const ZunVec3 start = moved;
-            float limit = LaserBeamObjectLimit(&start, angle);
-            const float enemyLimit = LaserBeamEnemyLimit(&start, angle);
-            if (limit > enemyLimit)
-                limit = enemyLimit;
-            if (limit >= 9999.0f) {
-                if (length > lengths[i])
+            float nearDistance = LaserBeamObjectLimit(&start, angle);
+            farDistance = LaserBeamEnemyLimit(&start, angle);
+            if (farDistance < nearDistance)
+                nearDistance = farDistance;
+            if (nearDistance >= 9999.0f) {
+                if (lengths[i] < length)
                     lengths[i] = (float)(lengths[i] + 320.0);
             } else {
-                lengths[i] = limit;
-                if (limit < 0.0f)
+                lengths[i] = nearDistance;
+                if (nearDistance < 0.0f)
                     lengths[i] = 0.0f;
             }
-            float entry, exit;
             if (Ew1bRayCircleIntersect(reinterpret_cast<const Ew1bVec2 *>(&start), target,
-                    &entry, &exit, angle, 6.0f) != 0) {
-                if (lengths[i] > entry && exit >= 0.0f) {
+                    &nearDistance, &farDistance, angle, 6.0f) != 0) {
+                if (nearDistance < lengths[i] && farDistance >= 0.0f) {
                     ++hits;
-                    lengths[i] = entry;
-                    if (entry < 0.0f)
+                    lengths[i] = nearDistance;
+                    if (nearDistance < 0.0f)
                         lengths[i] = 0.0f;
                 }
             }
-            center.x = center.x + step2.x;
-            center.y = center.y + step2.y;
-            center.z = center.z + step2.z;
+            center.x = center.x + step.x;
+            center.y = center.y + step.y;
+            center.z = center.z + step.z;
             ++i;
             ray = (float)(ray + 1.0);
-        } while (width > ray);
+        } while (ray < width);
 
         if (hits != 0) {
             EnemyFramePlayer *const current = g_EnemyFramePlayer;
@@ -158,4 +154,4 @@ int LaserBeamFrame::Update()
     }
     return 0;
 }
-}
+} // namespace th128
