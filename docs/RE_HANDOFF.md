@@ -52,7 +52,7 @@ logs cited below are available only on the originating machine.
 | `player-initialize` | 1483/1485 | All 43 field identities and the rebased 41 B shot-cost publication agree. Error/cache block order, timer/config lifetimes and X-add order remain. [Fields](../.analysis/replay/player-init-shared-cost-owner-fields.log). |
 | `laser-line-commands` | 1736/1734 | `0x400` advances the live cursor and `0x800` reuses the zero latch. Next: `0x200` resource/script order, the immediate VM word, and the volley fields. [Windows](../.analysis/replay/line-ex-cursor-latches-windows.log). |
 | `laser-line-cancel-box` | 1781/1773 | Two near branches account for the eight extra bytes even though their final displacements match. The positive-count scan shortens them but regresses x87 order. Initial X and slot assignments also differ. [Displacements](../.analysis/replay/line-box-final-branch-displacements.log). |
-| `laser-reflect` | 1454/1469 | Shared line spawning and the common unchanged exit align the first 200 instructions. Next: the side-wall manager reloads and left-edge x87 rejoin (`-192.0f` is the sole missing field). The intersection callee remains exact. [Cold diff](../.analysis/laser-reflect-current/shared-spawn-laser-reflect-cold.diff). |
+| `laser-reflect` | 1484/1469 | Making `NormalizeAngle` visible to LTCG recovers the side-wall manager use and final `-192.0f` reload. Next: move the bottom-wall manager reload ahead of the two x87 loads. The capacity-reject edge currently duplicates those loads and jumps back from the left allocator. [Cold diff](../.analysis/laser-reflect-current/angle-visible-cold.diff). |
 
 Other leads: `item-manager-calc` still differs at the kind-8 lower clamp,
 kind-3 panning receiver and x87 pairs; `player-update-state` still needs a

@@ -89,6 +89,28 @@ consumer, `segment-intersect-point`, still replays all 480 B and three fields.
 [Field census](../.analysis/laser-reflect-current/shared-spawn-field-census.log) ·
 [Side-wall controls](../.analysis/laser-reflect-current/reflect-side-manager.log).
 
+**Make `NormalizeAngle` visible to LTCG before changing manager lifetimes.**
+The real `/GL /Ob1` callee still takes a stack float, makes no global writes,
+and has the same 144-byte diagnostic listing as the target. The wall-bounce
+caller now keeps its manager through both angle calls and emits the final
+`-192.0f` reload. The cold **1,484/1,469 B** caller has **385/386** paired
+instructions and all **39** reviewed field identities. Both pi references
+bind the real `_kPi` at the target's address. The standalone normal-COFF
+angle recipe and exact segment-intersection recipe are unchanged; this
+caller context does not establish the original angle owner's object format.
+
+The extra two `FLD`s and jump in the middle of the left allocator belong to
+**the bottom-wall capacity reject**. It branches there because the candidate
+puts the successful bottom-wall manager reload after the two coordinate
+loads, so the no-spawn path cannot share those loads directly. Inverting the
+left-wall handler moved that reject island but lost the target's left-wall
+float rejoin; explicit bottom-wall capacity checks regressed. Including the
+real initializer slot in the link was neutral. The exact extent gate still
+rejects the caller.
+[Cold diff](../.analysis/laser-reflect-current/angle-visible-cold.diff) ·
+[Bottom controls](../.analysis/laser-reflect-current/reflect-bottom-latch.log) ·
+[Left controls](../.analysis/laser-reflect-current/reflect-left-exit.log).
+
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold
