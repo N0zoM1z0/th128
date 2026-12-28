@@ -43959,6 +43959,27 @@ not fix the slots. Keep the shared `SumVectors` unchanged.
 [Slot and operand traces](../.analysis/work/focus/line-box-slots.trace),
 [operand keys](../.analysis/work/focus/line-box-keys.trace).
 
+**The two branch encodings account for the eight-byte surplus.** The extra
+four bytes in the initial X addition are canceled by a four-byte loop
+alignment instruction present only in the target. The candidate's `JLE`
+at `+0x440` and `JGE` at `+0x661` are both six bytes even though their final
+displacements, **+125** and **+127**, equal those of the target's two-byte
+branches. The pinned candidate still has all **34** external identities,
+**25** positioned. A guarded positive-count scan before `CutLeading`
+shortens both branches, but it changes Y in the initial point and Y/Z in
+the cut: **1,777/1,773 B**, **517/525** paired (was 523). Guarding the
+spawn limit at its caller can reach the target extent while leaving both
+branches long and losing the spawn tail. None of these shapes is retained.
+
+Passing the half-step coordinates preserves neither the initial X order
+nor later operand scheduling; passing the vector by value grows the
+frame. Moving the rotation or grouping the scan index and distance also
+moves unrelated slots. Keep the independent initialization helper.
+[Raw branches](../.analysis/replay/line-box-final-branch-displacements.log) ·
+[Branch controls](../.analysis/work/focus/line-box-short-branches.log) ·
+[Combined controls](../.analysis/work/focus/line-box-cut-and-step.log) ·
+[Sample controls](../.analysis/work/focus/line-box-sample-lifetimes.log).
+
 ### Sort keys of x87 operands
 
 C2 orders the two operands of a float add or multiply by a key. For a member
