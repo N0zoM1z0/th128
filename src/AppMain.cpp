@@ -204,7 +204,8 @@ restart:
                 GetWindowRect(g_Supervisor.mainWindow, &g_Supervisor.mainWindowRect);
                 Presentation().windowed = Presentation().active;
                 Presentation().active.FullScreen_RefreshRateInHz = 60;
-                Presentation().active.PresentationInterval = g_GameWindow.flags & 0x10 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
+                const unsigned char flags = (unsigned char)g_GameWindow.flags;
+                Presentation().active.PresentationInterval = flags & 0x10 ? D3DPRESENT_INTERVAL_IMMEDIATE : D3DPRESENT_INTERVAL_ONE;
                 Presentation().active.Windowed = FALSE;
                 Presentation().active.BackBufferFormat = g_MpwConfig.f1a != 0 ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
             } else {

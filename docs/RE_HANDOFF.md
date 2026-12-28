@@ -115,7 +115,8 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `player-update-state` | 2896/2896 | 11 (725) | Two x87 orders, and `SoundManager::StopSfx`: called without a receiver register at the first two sites, inlined at the last two. Then `mov eax,1` at the first `return 1`. |
 | `item-manager-calc` | 2820/2824 | 44 (722), 12-28 | The score-arm merge includes the late load of the popup position into `EDI`; argument reordering did not move it. Four step adds still have x87 operand-order differences. |
 | `title-main-menu` | 2816/2816 | 1 (864) | The value-first timer setter reproduces the whole main menu in isolation, but regresses exact ANM, pause and GUI callers. Keep the maintained setter unchanged. |
-| `app-win-main` | 2396/2444 | 88 (655), 12-28 | Unified window flags and clocks recover part of the reset/teardown flow. Next: chain constructor's zero lane, ANM null path, frame-entry loop and teardown register pair. |
+| `app-win-main` | 2396/2444 | 87 (655), 12-28 | Unified window flags and clocks and the byte flag reload improve reset/teardown. Chain zero lane, ANM null path and frame/teardown flow remain. |
+| `create-game-window` | 566/566 | 12 (166), 12-28 | In WinMain's link: only the ESI/EDI swap between width and the cached metrics import remains. |
 | `bullet-shoot-single` | 2196/2196 | 4 (578) | Set aside. |
 | `laser-curve-run-ex` | 1980/1976 | 108 (514) | |
 | `scene-calc` | 1834/1831 | 48 (484) | |

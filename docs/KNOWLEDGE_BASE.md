@@ -14721,6 +14721,19 @@ normal `new` expression alone does not establish a matching callee context.
 [Cold listing](../.analysis/work/focus/app-unified-cold.list) ·
 [Callee comparison](../.analysis/work/focus/app-main-neighbor-callees.list).
 
+Keep the client-derived height and the final outer height separate in
+`CreateGameWindow`. In the real `WinMain` link this reduces the helper to
+**12 instruction differences at 566/566 B**. All twelve are the same
+ESI/EDI swap: the width and the cached `GetSystemMetrics` import in the
+windowed branch. Declaration order, spelling the caption metric separately,
+and grouping the Supervisor members did not change it. In `WinMain` itself,
+snapshotting the flags as a byte after copying the presentation parameters
+recovers the `mov cl,[flags]` instruction. The extent stays 2,396/2,444 B;
+explicit bottom testing hurts branch placement, and placement construction
+does not fix ANM's null path. Neither owner is exact.
+[Scoped cold listing](../.analysis/work/focus/window-metrics-cold.list) ·
+[Probe results](../.analysis/work/focus/create-window-size.log).
+
 Linking the maintained `ThreadInf::Stop` restores the caller's ESI receiver
 where a boundary declaration emitted ECX. Stop's complete 105 B and three
 fields agree in this link too. The device helpers and 12 of the 13 checked

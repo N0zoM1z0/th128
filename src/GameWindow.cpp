@@ -76,10 +76,10 @@ int __stdcall CreateGameWindow(HINSTANCE instance)
             width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + 640;
             height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + 480;
         }
-        height += GetSystemMetrics(SM_CYCAPTION);
+        const int outerHeight = height + GetSystemMetrics(SM_CYCAPTION);
         window = CreateWindowExA(0, "BASE", "\x97" "d\x90\xb8\x91\xe5\x90\xed\x91\x88\x81@\x81` \x93\x8c\x95\xfb\x8eO\x8c\x8e\x90\xb8. ver 1.00a",
                                  WS_VISIBLE | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX,
-                                 g_ConfigWindowX, g_ConfigWindowY, width, height,
+                                 g_ConfigWindowX, g_ConfigWindowY, width, outerHeight,
                                  NULL, NULL, instance, NULL);
     }
     g_GameWindow.window = window;
