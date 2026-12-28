@@ -1,5 +1,6 @@
 #include "DirectSoundStream.hpp"
 
+#include <new>
 #include <stdlib.h>
 #include <string.h>
 

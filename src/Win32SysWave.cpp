@@ -13,6 +13,7 @@
 #undef DirectInput8Create
 
 #include <direct.h>
+#include <new>
 #include <objbase.h>
 #include <stdlib.h>
 #include <string.h>
