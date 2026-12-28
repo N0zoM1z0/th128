@@ -62,6 +62,19 @@ inline void MarkAnimationStopped(AnmVm *vm)
     vm->flags = (vm->flags & ~0xC0U) | 0x20U;
 }
 
+// These interval coordinates are copied as raw float words.
+inline unsigned int ReadCurveCoordinate(const float &coordinate)
+{
+    unsigned int bits;
+    memcpy(&bits, &coordinate, sizeof(bits));
+    return bits;
+}
+
+inline void WriteCurveCoordinate(float &coordinate, unsigned int bits)
+{
+    memcpy(&coordinate, &bits, sizeof(bits));
+}
+
 struct CurveVector : ZunVec3 {
     CurveVector() {}
     CurveVector(const ZunVec3 &other) { x = other.x; y = other.y; z = other.z; }
@@ -212,12 +225,16 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
         intervals.next = 0;
         intervals.angle = NormalizeAngle(motion.angle);
         intervals.direction.SetPolarXY(motion.angle, 1.0f);
-        const ZunVec3 origin = motion.position;
+        const unsigned int x = ReadCurveCoordinate(motion.position.x);
         intervals.direction.z = 0.0f;
+        const unsigned int y = ReadCurveCoordinate(motion.position.y);
         intervals.start = 0.0f;
+        const unsigned int z = ReadCurveCoordinate(motion.position.z);
         intervals.end = 999999.0f;
+        WriteCurveCoordinate(intervals.origin.x, x);
+        WriteCurveCoordinate(intervals.origin.y, y);
         intervals.motion = 0;
-        intervals.origin = origin;
+        WriteCurveCoordinate(intervals.origin.z, z);
     }
     samples[0].velocity = motion.velocity;
     for (int i = 0; i < state.curveParameter; ++i)

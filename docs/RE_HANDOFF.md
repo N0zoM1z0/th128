@@ -45,7 +45,7 @@ logs cited below are available only on the originating machine.
 | Unit | Bytes | Next useful gap |
 | --- | --- | --- |
 | `ecl-run-main` | 7453/7453 | Opcode 61's writeback and both dispatch tables are now positioned; all 180 fields replay. The 68 ordinary differences are in 34 SIB encodings and 12 branches. A cursor reference only in 60 restores 62's two late-flow exits but moves 73's true edges to 64. Use the paired trace to recover the remaining float routes without disturbing exact `Push` or `GetIntArg`. [Strict result](../.analysis/work/focus/ecl-positioned-left-strict.json) · [Routes](../.analysis/work/focus/ecl-late-flow-route-summary.log). |
-| `card-effect-manager-update` | 4548/4540 | Sweep entry/sign branch, exchanged stack slots, rank VM layout, and the physical table. Inlining the sweep alone restores `JS` but still leaves a gap and regresses the pulse lookup. [Controls](../.analysis/work/focus/card-local-sweep-branches.log). |
+| `card-effect-manager-update` | 4548/4540 | Sweep entry/sign branch, exchanged stack slots, rank VM layout, and the physical table. An explicit sweep-hit boolean reaches 4,532 B and cuts positional differences from 156 to 80, but loses the separate signed row test. Loop-top checks and shared rank VM lookup regress. [Sweep controls](../.analysis/work/focus/card-sweep-result-lifetime.log) · [Rank controls](../.analysis/work/focus/card-sweep-guard-and-rank-list.log). |
 | `player-update-state` | 2896/2896 | Private singleton-sound and borrowed-bounds control replays all 102 fields, with 28 ordinary bytes left. A five-byte success result positions the blocked tail but is not yet the target `MOV EAX,1`. The real negative-ID teardown fixes that caller's sound binding, not Player Update's ECX loads. [Private proof](../.analysis/player-stop-current/player-borrowed-bounds-strict.json). |
 | `player-active-system` | 1449/1454 | HUD, indicator creation and positioning agree only as rebased windows. Next: fire tick reload, charge timer and sound receiver/stop ABI; four extra sound receiver fields remain. [Windows](../.analysis/replay/player-active-indicator-scale-windows.log) · [Fields](../.analysis/replay/player-active-indicator-scale-fields.log). |
 | `bullet-frame-update` | 1840/1804 | Both 36 B x87 rectangle windows agree. The active rectangle still uses an EBX-relative center instead of EDI and is late; track its position lifetime, two effect-ID slots and drift vector. Preserve the exact `StepExFlag20000` helper. [Fields and windows](../.analysis/replay/bullet-frame-scaled-hitbox-fields.log). |
@@ -53,6 +53,11 @@ logs cited below are available only on the originating machine.
 | `laser-line-commands` | 1736/1734 | `0x400` advances the live cursor and `0x800` reuses the zero latch. Next: `0x200` resource/script order, the immediate VM word, and the volley fields. [Windows](../.analysis/replay/line-ex-cursor-latches-windows.log). |
 | `laser-line-cancel-box` | 1781/1773 | The sample loop loses four provisional padding bytes, causing C2 to overestimate both later branch displacements by four. Fix the initial X schedule and loop entry together; the short-branch controls regress x87 order. The sample-count and rotation slots still exchange. [Trace](../.analysis/work/focus/line-box-branch-relaxation.trace). |
 | `laser-reflect` | 1484/1469 | Making `NormalizeAngle` visible to LTCG recovers the side-wall manager use and final `-192.0f` reload. Next: move the bottom-wall manager reload ahead of the two x87 loads. The capacity-reject edge currently duplicates those loads and jumps back from the left allocator. [Cold diff](../.analysis/laser-reflect-current/angle-visible-cold.diff). |
+
+`laser-curve-initialize` now replays all **28** fields at 1,570 B, with **69**
+ordinary byte differences. Both position copies still straddle the distance
+test/reset differently, and the interval X and end stores are reversed.
+[Strict result](../.analysis/replay/curve-init-origin-coordinate-words-strict.json).
 
 `laser-beam-frame` is now **exact: 1,410 B, 39 fields, zero differences**.
 The inline origin move restores the early Z add without reversing the nine

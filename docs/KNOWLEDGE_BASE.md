@@ -23093,6 +23093,22 @@ Inlining the default interval from a `const LfbLaserSub &` is neutral, while
 assigning the origin without its snapshot makes the interval schedule worse. Keep the maintained raw copies and timer
 ordering. [Copy and interval controls](../.analysis/work/focus/curve-init-copy-lifetime-rest.log).
 
+**Default curve origin word lanes (2026-12-29).** Read the three coordinates
+as raw float words across the zero direction/start stores, then publish them
+with the default interval's end and motion. In the VC10 RTM `/GL` factory
+link, this moves the `999999.0f` reference to `+0x483` without changing the
+1,570 B extent. The strict comparator now replays all **28** fields and
+reports **69 ordinary byte differences**; the diagnostic listing has **17**
+positioned differences. The remaining windows are the start copy across
+the offset comparison, the adjusted-start copy across the distance reset,
+and the interval's X store on the wrong side of the end store. Per-word
+copies at either packet boundary add six bytes each; floating-point coordinate
+snapshots in the interval add x87 spills. All five exact consumers passed
+in two scoped builds. The initializer remains a frontier.
+[Strict result](../.analysis/replay/curve-init-origin-coordinate-words-strict.json) ·
+[Listing](../.analysis/work/focus/curve-init-origin-coordinate-words-cold.list) ·
+[Consumer replay](../.analysis/replay/curve-init-origin-words-consumers.log).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`
