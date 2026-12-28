@@ -72,6 +72,23 @@ its complete diagnostic listing unchanged at **1,405/1,469 B**.
 [Strict exact result](../.analysis/laser-reflect-current/intersection-success-accept.json) ·
 [Exit controls](../.analysis/laser-reflect-current/intersect-success-paths.log).
 
+**Use the shared line spawner and the common unchanged exit in `Reflect`.**
+The inline `SpawnLaser<Ow20LaserThreeVm>` from `LaserSampling.hpp` recovers
+much of the ID and tail-insertion schedule. Nesting the work in the
+out-of-bounds arm recovers the shared zero return and register saves. Together
+they give **1,454/1,469 B**, **365/386** paired, and 57 positional instruction
+differences (previously 136). The first 200 instructions pair; 19 fields
+are positioned. All 38 emitted identities are expected against 39 target
+fields: the second `-192.0f` reload after the left-wall test is still missing.
+The manager reloads after bottom/left creation still sit inside the next
+wall's spawn. Reusing `GlwLaserMgr::Spawn` as an out-of-line call drops the
+four inlined allocation paths, and explicitly keeping the manager across
+the side-wall calls regresses the instruction pairing. The one exact
+consumer, `segment-intersect-point`, still replays all 480 B and three fields.
+[Cold diff](../.analysis/laser-reflect-current/shared-spawn-laser-reflect-cold.diff) ·
+[Field census](../.analysis/laser-reflect-current/shared-spawn-field-census.log) ·
+[Side-wall controls](../.analysis/laser-reflect-current/reflect-side-manager.log).
+
 ## A binary32 publisher restores the real ECL math exits, but displaces addition
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` (`0x0046E100`). A new cold
