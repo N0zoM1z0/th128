@@ -42045,8 +42045,23 @@ launch type, `unknownA34` and flag word published by one inline helper that
 reads the flags first; and the real `BulletPolarVelocity::SetPolar` provider
 in the link, which keeps the zero in `EDX`. The four left are the two
 `angle2 + random` additions of aim modes 6 and 8, where the target loads
-`angle2` first. No spelling tried moved them. The recipe now includes
-`BulletPolarVelocity.cpp`.
+`angle2` first. The recipe includes `BulletPolarVelocity.cpp`.
+
+**Closed on 2026-12-28: 2,196 B, 73 linked fields, zero differences.** In
+mode 6, name the lower bound as a reference before forming the span and
+name the rounded random offset. In mode 8, use the shooter-reference range
+helper. Applying either form symmetrically to both modes moves a residual
+pair instead of closing it. Fixing both angle sums exposes the X launch
+addition; references to both the displacement and the destination give
+the target's `fld`/`fadd` order without changing Y or the rewind.
+
+Instruction alignment alone missed four anonymous widened π/two-π literals.
+Use the existing `_kPi` and `_kTwoPi` from normal-COFF `AngleMath.cpp`
+(the payloads agree at target `0x004A6580` and `0x004A6578`). Direct named
+uses retain the full owner and tables; copying into double locals instead
+widens the candidate. The normal providers did not need editing.
+[Strict cold result](../.analysis/replay/bullet-shoot-single-named.json) ·
+[Scoped replay](../.analysis/replay/bullet-shoot-single-named.log).
 
 ### A whole-program diagnostic link (2026-12-23)
 

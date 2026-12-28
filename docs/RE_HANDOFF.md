@@ -117,7 +117,6 @@ open unit again (hours under load); its last output is `.analysis/frontier.tsv`.
 | `title-main-menu` | 2816/2816 | 1 (864) | The value-first timer setter reproduces the whole main menu in isolation, but regresses exact ANM, pause and GUI callers. Keep the maintained setter unchanged. |
 | `app-win-main` | 2396/2444 | 87 (655), 12-28 | Unified window flags and clocks and the byte flag reload improve reset/teardown. Chain zero lane, ANM null path and frame/teardown flow remain. |
 | `create-game-window` | 566/566 | 12 (166), 12-28 | In WinMain's link: only the ESI/EDI swap between width and the cached metrics import remains. |
-| `bullet-shoot-single` | 2196/2196 | 4 (578) | Set aside. |
 | `laser-curve-run-ex` | 1980/1976 | 108 (514) | |
 | `scene-calc` | 1834/1831 | 48 (484) | |
 | `bullet-frame-update` | 1832/1804 | 21 (493), 12-28 | The exact path-return leaf fixed the receiver. Remaining: the two effect-ID slots, active position reference and hitbox multiply order. |

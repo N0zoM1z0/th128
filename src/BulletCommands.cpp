@@ -1,6 +1,7 @@
 #include "BulletLaunchViews.hpp"
 #include "AnmManager.hpp"
 #include "AngleMath.hpp"
+#include "AngleConstants.hpp"
 #include "CardIceHelpers.hpp"
 #include "EclVmRun.hpp"
 #include "EnemyDeath.hpp"
@@ -479,6 +480,14 @@ static __forceinline float LaunchRandomUnit()
     return (float)((float)g_BulletLaunchRng.GetU32() * (1.0 / 4294967296.0));
 }
 
+static __forceinline float RandomLaunchAngle(const EnemyShooter &params)
+{
+    const float &lower = params.angle2;
+    const float spread = (params.angle1 - lower);
+    const float offset = (float)(LaunchRandomUnit() * spread);
+    return lower + offset;
+}
+
 int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShooter *shooter,
     int way, int layer, float aim)
 {
@@ -503,8 +512,6 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     else
         speed = shooter->speed1;
 
-    const double halfTurn = (double)3.1415927410125732f;
-    const double fullTurn = (double)6.2831854820251465f;
     switch (shooter->aimMode)
     {
     case 0:
@@ -523,32 +530,33 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
         angle = (float)(aim + 0.0);
         // Fall through: the centered ring uses the supplied aim only in mode 2.
     case 3:
-        angle = (float)((way * fullTurn) / shooter->ways + angle);
+        angle = (float)((way * kTwoPi) / shooter->ways + angle);
         angle += shooter->angle2 * layer + shooter->angle1;
         break;
     case 4:
         angle = (float)(aim + 0.0);
         // Fall through: modes 4 and 5 add a half-step offset to the ring.
     case 5:
-        angle = (float)(halfTurn / shooter->ways + angle);
-        angle = (float)((way * fullTurn) / shooter->ways + angle);
+        angle = (float)(kPi / shooter->ways + angle);
+        angle = (float)((way * kTwoPi) / shooter->ways + angle);
         angle += shooter->angle2 * layer + shooter->angle1;
         break;
     case 6:
     {
-        const float spread = (shooter->angle1 - shooter->angle2);
-        angle = shooter->angle2 + (float)(LaunchRandomUnit() * spread);
+        const float &lower = shooter->angle2;
+        const float spread = (shooter->angle1 - lower);
+        const float offset = (float)(LaunchRandomUnit() * spread);
+        angle = lower + offset;
         break;
     }
     case 7:
         speed = LaunchRandomOffset(shooter->speed1 - shooter->speed2) + shooter->speed2;
-        angle = (float)((way * fullTurn) / shooter->ways + 0.0);
+        angle = (float)((way * kTwoPi) / shooter->ways + 0.0);
         angle += shooter->angle2 * layer + shooter->angle1;
         break;
     case 8:
     {
-        const float spread = (shooter->angle1 - shooter->angle2);
-        angle = shooter->angle2 + (float)(LaunchRandomUnit() * spread);
+        angle = RandomLaunchAngle(*shooter);
     }
         speed = LaunchRandomOffset(shooter->speed1 - shooter->speed2) + shooter->speed2;
         break;
@@ -563,7 +571,9 @@ int __stdcall ShootSingleEnemyBullet(EnemyExtensionBullets *manager, EnemyShoote
     if (shooter->distance != 0.0f)
     {
         shift.SetPolar(bullet->heading, shooter->distance);
-        bullet->position.x = shift.x + bullet->position.x;
+        const float &shiftX = shift.x;
+        float &x = bullet->position.x;
+        x = shiftX + x;
         bullet->position.y += shift.y;
     }
     bullet->position.z = 0.1f;
