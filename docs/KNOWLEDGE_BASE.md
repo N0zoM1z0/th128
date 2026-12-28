@@ -43243,6 +43243,23 @@ contexts** pass cold, including the generic `Push` and argument reader.
 [Float publication](../.analysis/work/focus/ecl-positioned-float-publication.log) ·
 [Exact consumers](../.analysis/replay/ecl-positioned-left-consumers.log).
 
+**The remaining float routes are one late-flow problem, not independent
+source branches.** Read-only VC10 traces reproduce both the maintained
+link and a cursor-reference publisher used **only in 60**. Before late
+flow, 62's true exit still points to its own checked publisher in both.
+During stage 2, the maintained link folds it into `+0x5E2`; the cursor
+control folds it into the target `+0xB6F` and also recovers 62's false edge
+at `+0xED8`. With that pair restored, 73's true exits move on to the next
+logical true body (64 at `+0x1003` instead of 62 at `+0xF78`), not yet to
+72 at `+0x11F7`. The control still emits 7,453 B, with 44 rather than 46
+positional differences. Changing the tag or payload view in 64–70 did
+not recover their routes. A standalone tagged float reader shrinks the
+predicate bodies and displaces the tables. No source change or replay
+of unaffected exact consumers was needed for these controls.
+[Route summaries](../.analysis/work/focus/ecl-late-flow-route-summary.log) ·
+[Probe](../.analysis/tools/ecl-late-flow.gdb.py) ·
+[Reader controls](../.analysis/work/focus/ecl-numeric-float-tagged-reader.log).
+
 In the canonical `CallSub` caller link, all three conversion calls are
 positioned; `FindSub` and the error log are each one byte late (**678/677 B**).
 Using the general stack `Push` for the first root word is neutral for the
@@ -44412,10 +44429,18 @@ both stay short. That control is 1,777 B but regresses to 515/525 paired;
 explicit float rounding and larger sampler helpers also regress. Fix the
 initial X schedule and sample-loop alignment together before touching the
 two downstream branches. The target's provisional offsets are not observed.
+Rounding just the first coordinate or the relative box angle shortens both
+branches but reverses the initial Y addition without fixing X. Setting the
+step depth before the polar call hits the target extent, but moves vector
+slots and loses six aligned instructions. Doubling the stride in place is
+neutral; scaling by two instead of adding loses the x87 pairs. Keep the
+maintained initializer.
 [Baseline trace](../.analysis/work/focus/line-box-branch-relaxation.trace) ·
 [Control trace](../.analysis/work/focus/line-box-branch-relaxation-control.trace) ·
 [Probe](../.analysis/tools/line-box-branches.gdb.py) ·
 [Origin controls](../.analysis/work/focus/line-box-origin-owner.log) ·
+[Entry controls](../.analysis/work/focus/line-box-rounded-world-entry.log) ·
+[Stride controls](../.analysis/work/focus/line-box-half-step-result.log) ·
 [Raw branches](../.analysis/replay/line-box-final-branch-displacements.log) ·
 [Branch controls](../.analysis/work/focus/line-box-short-branches.log) ·
 [Combined controls](../.analysis/work/focus/line-box-cut-and-step.log) ·
