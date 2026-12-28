@@ -43214,10 +43214,34 @@ changing only one leaves an extra checked publication. Moving integer
 predicates into inline operation templates keeps the full extent but moves
 the surviving late publisher from opcode 63 to opcode 67, displacing three
 jump-table destinations instead of one. Sharing an inline tag prelude between
-61 and 63 is neutral. Keep the maintained `Run` source.
+61 and 63 is neutral.
 [Owner address](../.analysis/work/focus/ecl-comp-owner-address.log) ·
 [Operation templates](../.analysis/work/focus/ecl-predicate-operation-owner.log) ·
 [Word writers](../.analysis/work/focus/ecl-private-word-writer.log).
+
+**Borrow the stack at the left-operand read (2026-12-28).** In the pinned
+7,453 B VC10 RTM `/GL` link, a local `EclRunStack &` used only for the left
+pop in opcodes 60–71 places the publication back after opcode 61 and
+positions opcode 63, both conversion calls and the two dispatch tables.
+The strict Oracle replays **all 180 fields** (114 external, 66 local) and
+reports **68 ordinary bytes** differing. Every one of the 1,840 target
+instructions pairs diagnostically; 34 scale-one SIB encodings and 12
+branch displacements remain. Float predicates 62–70 still branch to
+`+0x128F`/`+0x5E2` instead of `+0xED8`/`+0xB6F`; opcode 73's two
+nonzero edges still go to `+0xF78` instead of `+0x11F7`. This is not an
+exact match and does not establish the original caller's stack alignment.
+
+Using only a right reference, or borrowing the left only for integers or
+only for floats, does not position the writer. Keeping one reference in
+switch scope grows the owner to 7,705 B. Once placed, reusing the left
+reference for the float result publisher makes it 7,473 B; explicit false
+joins and `bool` result lifetimes also displace the tables. Keep the read
+and the publication separate. All **41 affected exact units in 21
+contexts** pass cold, including the generic `Push` and argument reader.
+[Strict comparison](../.analysis/work/focus/ecl-positioned-left-strict.json) ·
+[Operand groups](../.analysis/work/focus/ecl-predicate-left-owner-groups.log) ·
+[Float publication](../.analysis/work/focus/ecl-positioned-float-publication.log) ·
+[Exact consumers](../.analysis/replay/ecl-positioned-left-consumers.log).
 
 In the canonical `CallSub` caller link, all three conversion calls are
 positioned; `FindSub` and the error log are each one byte late (**678/677 B**).
