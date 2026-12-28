@@ -44480,6 +44480,20 @@ source was not:
 | `0x00452DD0` | `char_traits<char>::copy`, `memcpy` | `char_traits<char>::move`, `memmove` |
 | `enemy-get-float-var` +1694 | a field of the player | `g_EgfGameplayState->replay` (`0x004B8954`) |
 | `scene-reset-background-objects` +7 | `g_SceneFlashOwner` | `g_CurrentScene` (`0x004B8928`) |
+| `ebc-score-mgr-dtor` +221 | `EbcStopBgm` fixture | `SoundManager::StopSfx(-1)` (`0x00458590`) |
+
+The score-manager destructor is a confirmed **negative-ID direct caller**
+of `StopSfx`. The target puts `-1` in EAX at `0x004435BF` and clears the
+score-manager singleton before the call at `0x004435CC`. Binding the real
+`SoundManager.cpp` in this diagnostic context with VC10 RTM `/GL /Ob1`
+keeps the 259 B / 26-field destructor exact. The other four exact consumers
+replay, and the unmodified `StopSfx` passes independently at 137 B / six fields.
+Without `/Ob1`, the negative-ID path inlines into the destructor and grows it
+to 323 B. The correct source calls `StopSfx`; it does not stop BGM or invoke a
+fixture. This gives a real negative-ID call site for further player-link work.
+[Target callers](../.analysis/player-stop-current/stop-caller-spans.txt) ·
+[Strict destructor proof](../.analysis/player-stop-current/ebc-score-mgr-dtor-real-stop.json) ·
+[Provider control](../.analysis/player-stop-current/score-shutdown-stop-binding.log).
 
 Seven Win32 calls went through invented function-pointer globals; they are
 `__declspec(dllimport)` calls now. Three units used `new`/`delete` for

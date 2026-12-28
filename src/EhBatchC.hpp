@@ -119,5 +119,3 @@ extern EbcAnmMgr *g_EbcAnmMgr;
 extern EbcMainMgr *g_EbcMainMgr;
 extern EbcScoreMgr *g_EbcScoreMgr;
 extern EbcTitleObj *g_EbcTitleObj;
-
-void EbcStopBgm(int arg);

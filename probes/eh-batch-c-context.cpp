@@ -1,5 +1,7 @@
 #include "EhBatchC.hpp"
+#include "SoundManager.hpp"
 
+SoundManager g_SoundManager;
 volatile int g_EbcSink = 0;
 
 __declspec(noinline) void __fastcall EbcChainCutInternal(EbcChain *chain, EbcChainElem *elem) {
@@ -30,12 +32,6 @@ __declspec(noinline) EbcReplayItem::~EbcReplayItem() {
     g_EbcSink += (int)GetTickCount();
 }
 
-__declspec(noinline) void EbcStopBgm(int arg) {
-    g_EbcSink += arg * 3;
-    void *p = ::operator new(4);
-    g_EbcSink += (int)p;
-}
-
 extern "C" int __stdcall EhBatchCProbe(void **args, int mode) {
     int r = 0;
     if (mode & 1) delete (EbcMainMgr *)args[0];
@@ -46,7 +42,7 @@ extern "C" int __stdcall EhBatchCProbe(void **args, int mode) {
     if (mode & 32) ((EbcTitleObj *)args[2])->~EbcTitleObj();
     if (mode & 64) {
         g_EbcCutPtr((EbcChain *)args[3], (EbcChainElem *)args[4]);
-        EbcStopBgm(mode);
+        g_SoundManager.StopSfx(mode);
     }
     return r + g_EbcSink;
 }

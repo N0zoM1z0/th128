@@ -1,4 +1,5 @@
 #include "EhBatchC.hpp"
+#include "SoundManager.hpp"
 
 EbcChain *g_EbcChain;
 unsigned int g_EbcSupFlags;
@@ -63,7 +64,7 @@ EbcScoreMgr::~EbcScoreMgr() {
     g_EbcChain->Cut(calcElem);
     g_EbcChain->Cut(drawElem);
     g_EbcScoreMgr = 0;
-    EbcStopBgm(-1);
+    g_SoundManager.StopSfx(-1);
 }
 
 // 3. 0x00445450 (609B)
