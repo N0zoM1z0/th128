@@ -170,7 +170,8 @@ struct MpwAnmManager {
 };
 
 struct MpwSupervisor {
-    unsigned char pad0[0xc];
+    HINSTANCE renderInstance;  // +0x00 (0x004D2E68)
+    unsigned char pad04[8];
     IMpwCom *dinputC;          // +0x0C
     unsigned char pad10[0x10];
     IMpwCom *kbDev20;          // +0x20

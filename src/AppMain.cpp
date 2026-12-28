@@ -49,7 +49,6 @@ void SoundStartupThread();              // 0x004576E0; plain RET
 
 extern ThreadInf g_AppStartupThread;    // 0x004B4EF4
 extern LsZero0Twice *g_AppStartupAllocation; // 0x004D2E10
-extern HINSTANCE g_RenderInstance;      // 0x004D2E68
 extern unsigned int g_ViewportDirty;    // 0x004D33DC
 }
 
@@ -68,7 +67,7 @@ inline AppPresentationState &Presentation()
 
 inline SupervisorSurfaceState &Surfaces()
 {
-    return *reinterpret_cast<SupervisorSurfaceState *>(&th128::g_RenderInstance);
+    return *reinterpret_cast<SupervisorSurfaceState *>(&th128::g_MpwSupervisor);
 }
 }
 
@@ -108,7 +107,7 @@ extern "C" int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
         }
         if (CheckStartupShortcut() == -1)
             break;
-        g_RenderInstance = instance;
+        g_MpwSupervisor.renderInstance = instance;
         g_GameWindow.InitSystemPathsAndDwm();
         if (g_MpwSupervisor.LoadConfig() != 0)
             break;
@@ -151,14 +150,13 @@ restart:
         goto shutdown;
     {
         AmcAnmManager *manager = new AmcAnmManager;
-        if (manager == NULL)
-            manager = NULL;
+        const bool showCursor = g_Supervisor.cursorAlwaysVisible != 0;
         g_AnmManager = reinterpret_cast<AnmManager *>(manager);
-    }
-    if (!g_Supervisor.cursorAlwaysVisible) {
-        WINNLSEnableIME(0, FALSE);
-        while (ShowCursor(FALSE) >= 0) {}
-        SetCursor(0);
+        if (!showCursor) {
+            WINNLSEnableIME(0, FALSE);
+            while (ShowCursor(FALSE) >= 0) {}
+            SetCursor(0);
+        }
     }
     g_GameWindow.timeOrigin = 0.0;
     g_GameWindow.previousFrameTime = g_GameWindow.frameTime = g_GameWindow.nextFrameTime = GetElapsedSeconds();
@@ -283,20 +281,25 @@ shutdownFrame:
         g_Supervisor.configWindowY = g_Supervisor.mainWindowRect.top;
     }
     g_MpwSupervisor.Shutdown();
-    if (g_Chain)
-        DeleteChain(reinterpret_cast<ChainShutdownView *>(g_Chain));
-    g_Chain = 0;
+    {
+        ChainShutdownView *chain = reinterpret_cast<ChainShutdownView *>(g_Chain);
+        if (chain != NULL)
+            DeleteChain(chain);
+        g_Chain = NULL;
+    }
 
 shutdown:
     g_SaSoundState = 2;
     SaShutdownSoundThreads();
     g_SmwSoundMgr.Shutdown();
-    if (g_AnmManager) {
+    {
         EbfAnmMgr *anm = reinterpret_cast<EbfAnmMgr *>(g_AnmManager);
-        anm->~EbfAnmMgr();
-        ::operator delete(anm);
+        if (anm != NULL) {
+            anm->~EbfAnmMgr();
+            ::operator delete(anm);
+        }
+        g_AnmManager = NULL;
     }
-    g_AnmManager = 0;
     if (Surfaces().firstTextureSurface) {
         Surfaces().firstTextureSurface->Release();
         Surfaces().firstTextureSurface = 0;

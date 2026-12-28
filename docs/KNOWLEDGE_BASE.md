@@ -14768,6 +14768,27 @@ does not fix ANM's null path. Neither owner is exact.
 [Scoped cold listing](../.analysis/work/focus/window-metrics-cold.list) ·
 [Probe results](../.analysis/work/focus/create-window-size.log).
 
+**The instance and surface view share the render supervisor (2026-12-28).**
+Use `MpwSupervisor` at `0x004D2E68` for both, instead of an independent
+`g_RenderInstance` at the same VA. This restores the receiver loads for
+`LoadConfig` and `Shutdown` in `WinMain`. `Shutdown` uses the target EAX
+receiver; `LoadConfig` still uses EBX instead of ECX. Sample the Chain and
+ANM pointers once at teardown. The Chain argument is now pushed, and the
+sound shutdown status uses ESI as in the target. Direct ANM construction
+with a cursor-visibility sample restores the jump over the allocation
+failure arm; it does not fix the preceding zero-register test.
+
+The pinned VC10 RTM cold owner is **2,396/2,444 B**, with **162** positional
+differences (was 179) and **578/655** paired instructions. All **223**
+declared external field identities are present, **47** at their target
+positions (was 23); the extra metrics import remains. The strict size
+gate still rejects the function. All **11** affected exact units passed
+across six builds. The selector changes preserve all effective target VAs
+and addends.
+[Cold listing](../.analysis/work/focus/app-supervisor-pointer-cold.list) ·
+[Field diagnostic](../.analysis/replay/app-supervisor-pointer-cold-fields.log) ·
+[Scoped replay](../.analysis/replay/app-supervisor-pointer-scope.log).
+
 Linking the maintained `ThreadInf::Stop` restores the caller's ESI receiver
 where a boundary declaration emitted ECX. Stop's complete 105 B and three
 fields agree in this link too. The device helpers and 12 of the 13 checked
