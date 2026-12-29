@@ -54,11 +54,11 @@ logs cited below are available only on the originating machine.
 | `laser-line-cancel-box` | 1781/1773 | The sample loop loses four provisional padding bytes, causing C2 to overestimate both later branch displacements by four. Fix the initial X schedule and loop entry together; the short-branch controls regress x87 order. The sample-count and rotation slots still exchange. [Trace](../.analysis/work/focus/line-box-branch-relaxation.trace). |
 | `laser-reflect` | 1484/1469 | Making `NormalizeAngle` visible to LTCG recovers the side-wall manager use and final `-192.0f` reload. Next: move the bottom-wall manager reload ahead of the two x87 loads. The capacity-reject edge currently duplicates those loads and jumps back from the left allocator. [Cold diff](../.analysis/laser-reflect-current/angle-visible-cold.diff). |
 
-`laser-curve-initialize` replays all **28** fields at 1,570 B, with **43**
-ordinary byte differences (down from 69). The distance compare is early and
-the adjusted Y/reset order now agrees. Next: the initial Y load across
-`FUCOMPP`, the adjusted X reload across the Y addition, and the interval X/end
-store order. [Strict result](../.analysis/replay/curve-init-launch-schedule-strict.json).
+`laser-curve-initialize` replays all **28** fields at 1,570 B, with **30**
+ordinary byte differences (down from 69). The adjusted-start block now
+agrees. Two windows remain: the initial Y load across `FUCOMPP` and the
+interval X/end store order. The latter is already reversed at C2 `Schedule`
+entry. [Strict result](../.analysis/replay/curve-init-offset-axes-strict.json).
 
 `laser-beam-frame` is now **exact: 1,410 B, 39 fields, zero differences**.
 The inline origin move restores the early Z add without reversing the nine

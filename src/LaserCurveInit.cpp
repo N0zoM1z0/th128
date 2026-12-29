@@ -132,6 +132,11 @@ inline void CopyCurveInterval(Ow20CurveInterval *out, const Ow20CurveInterval *i
     out->accelerationAngle = in->accelerationAngle;
 }
 
+inline void ApplyCurveOffsetAxis(float &coordinate, double offset)
+{
+    coordinate = (float)(coordinate + offset);
+}
+
 static inline void PublishAdjustedCurveStart(EnemyShooterPosition &start, float &distance,
     const ZunVec3 &origin)
 {
@@ -186,8 +191,8 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     {
         ZunVec3 offset;
         offset.SetPolarXY(state.angle, state.distance);
-        motion.position.x += offset.x;
-        motion.position.y += offset.y;
+        ApplyCurveOffsetAxis(motion.position.x, offset.x);
+        ApplyCurveOffsetAxis(motion.position.y, offset.y);
         PublishAdjustedCurveStart(state.start, state.distance, motion.position);
     }
     motion.width = state.value340;

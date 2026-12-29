@@ -23140,6 +23140,23 @@ neutral in the second. No new exact credit.
 [Listing](../.analysis/work/focus/curve-init-launch-schedule-cold.list) ·
 [Exact consumers](../.analysis/replay/curve-init-launch-schedule-consumers.log).
 
+**Both adjusted axes now agree.** Read-only C2 `Schedule` snapshots of
+that 43-byte residual show the X reload starting after the Y add/store,
+then moving ahead of it. The interval's end store already precedes the
+integer X store before `Schedule`; this pass is not what reverses that
+pair. In `ApplyCurveOffsetAxis`, pass the displacement as `double` and
+round the resulting coordinate on assignment. This restores the adjusted
+X reload after Y on a new canonical cold comparison. All **28** fields
+still replay in **1,570 B**, and **30** ordinary byte differences remain,
+confined to offsets `+0x191..+0x1A6` and `+0x487..+0x490`. The code still
+has the initial Y-load/compare window and the interval X/end store pair.
+Splitting the initial position copy or delaying buffer publication after
+a Y snapshot regresses those windows. All five existing exact consumers
+pass. [Schedule trace](../.analysis/work/focus/curve-init-schedule.trace) ·
+[Traced listing](../.analysis/work/focus/curve-init-schedule-relink.list) ·
+[New strict result](../.analysis/replay/curve-init-offset-axes-strict.json) ·
+[Exact consumers](../.analysis/replay/curve-init-offset-axes-consumers.log).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`
