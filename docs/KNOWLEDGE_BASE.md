@@ -45254,25 +45254,29 @@ changes. [Live transform controls](../.analysis/work/focus/line-box-live-transfo
 ### ECL binary float comparisons: keep the popped tag offset separate
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` at `0x0046E100`:
-using a typed float reader with its own tag offset for the left operand of
-62–70, and also the right operand of 66–70, restores the two result edges
-of 62, 64, and 66. The private cold comparison covers the complete **7,453 B**
-owner, replays all **180** fields, and cuts ordinary byte differences from
-**68 to 49**. The remaining **39** instruction positions are **33** scale-one
-SIB encodings and **six** branches. Opcodes 68 and 70 still jump to
-`+0x128F`/`+0x5E2` rather than `+0xED8`/`+0xB6F`. Opcode 73's true edges
-move to 66's `+0x1119` rather than 72's `+0x11F7`.
+a typed float reader with a shared byte view and a separate tag offset
+restores the two result edges in 62, 64 and 66. Use it for the left operand
+of 62–70 and the right operand of 66–70. The maintained **7,453 B** owner
+replays all **180** fields and has **47** ordinary differences, down from
+68 in the old source and 49 in the first typed-reader trial. The remaining
+37 positions are 31 scale-one SIB encodings and six branches. Opcodes 68
+and 70 still jump to `+0x128F`/`+0x5E2` rather than `+0xED8`/`+0xB6F`.
+Opcode 73's true edges still join 66 at `+0x1119`, not 72 at `+0x11F7`.
 
-Applying the offset split to shared `Pop` instead preserves the 7,453 B
-extent but scatters 359 diagnostic differences and changes the `GetIntArg`
-listing. The scoped reader preserves the `Push` and `GetIntArg` listings.
-Using the general `Push` for the comparison results expands the owner to
-7,473 B. Keep the private recipe and source as a lead; no production changes
-or 41-consumer replay for this partial result.
-[Cold comparison](../.analysis/replay/ecl-tagged-float-split-cold-strict.json) ·
-[Residuals](../.analysis/replay/ecl-tagged-float-split-cold-residuals.log) ·
-[Reader controls](../.analysis/work/focus/ecl-typed-float-stack-owner.log) ·
-[Candidate source](../.analysis/work/focus/ecl-float-stack-owner-typed-left-and-final-right.candidate.cpp).
+All **41** prior affected exact units passed in **21** scoped builds,
+including `Push` and `GetIntArg`. Do not change shared `Pop`: moving the
+cursor split there changes `GetIntArg` and yields 359 diagnostic positions.
+The general `Push` in 68/70 creates a third writer tail (7,473 B), and
+explicit comparison/OR result labels move both tables. Splitting byte
+view and cursor into separate operands loses two SIB fixes. A private
+record reader used only in 68/70 reaches 34 diagnostic positions, but
+leaves the same six branch mismatches and needs a second reader; keep one.
+[Cold comparison](../.analysis/replay/ecl-float-operand-byte-view-strict.json) ·
+[Cold listing](../.analysis/replay/ecl-float-operand-byte-view-canonical.list) ·
+[Consumers](../.analysis/replay/ecl-float-operand-byte-view-consumers.log) ·
+[Writer controls](../.analysis/work/focus/ecl-late-predicate-writer-context.log) ·
+[Junction controls](../.analysis/work/focus/ecl-late-predicate-junctions.log) ·
+[Record controls](../.analysis/work/focus/ecl-ordered-float-result-owner.log).
 
 ### Item calc: the four displaced fields belong to one swapped block
 

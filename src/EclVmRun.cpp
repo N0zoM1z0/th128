@@ -335,6 +335,25 @@ static __forceinline int PublishEclInteger(EclRunStack &stack, const void *paylo
     return 0;
 }
 
+// Float comparisons consume the encoded word and its tag before converting
+// an integer operand. Leave the generic stack reader unchanged for other uses.
+static __forceinline int PopEclFloatOperand(EclRunStack &stack, float *out)
+{
+    if (stack.sp - 4 < 0)
+        return -1;
+    stack.sp -= 4;
+    float &value = *out;
+    int &word = reinterpret_cast<int &>(value);
+    const unsigned char *const bytes = stack.data;
+    word = *reinterpret_cast<const int *>(bytes + stack.sp);
+    const int tagOffset = stack.sp - 4;
+    stack.sp = tagOffset;
+    const char tag = bytes[tagOffset];
+    if (tag != 'f' && tag == 'i')
+        value = (float)word;
+    return 0;
+}
+
 int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
@@ -600,7 +619,7 @@ int EclRunContext::Run(float deltaTime) {
                 float b, a;
                 stack.Pop(&b, 'f');
                 EclRunStack &operands = stack;
-                operands.Pop(&a, 'f');
+                PopEclFloatOperand(operands, &a);
                 int r = (a != b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
@@ -609,34 +628,34 @@ int EclRunContext::Run(float deltaTime) {
                 float b, a;
                 stack.Pop(&b, 'f');
                 EclRunStack &operands = stack;
-                operands.Pop(&a, 'f');
+                PopEclFloatOperand(operands, &a);
                 int r = (a < b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
             }
             case 66: {
                 float b, a;
-                stack.Pop(&b, 'f');
+                PopEclFloatOperand(stack, &b);
                 EclRunStack &operands = stack;
-                operands.Pop(&a, 'f');
+                PopEclFloatOperand(operands, &a);
                 int r = (a <= b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
             }
             case 68: {
                 float b, a;
-                stack.Pop(&b, 'f');
+                PopEclFloatOperand(stack, &b);
                 EclRunStack &operands = stack;
-                operands.Pop(&a, 'f');
+                PopEclFloatOperand(operands, &a);
                 int r = (a > b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
             }
             case 70: {
                 float b, a;
-                stack.Pop(&b, 'f');
+                PopEclFloatOperand(stack, &b);
                 EclRunStack &operands = stack;
-                operands.Pop(&a, 'f');
+                PopEclFloatOperand(operands, &a);
                 int r = (a >= b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
