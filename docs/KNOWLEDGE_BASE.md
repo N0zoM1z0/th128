@@ -45290,3 +45290,26 @@ only `+0x191..+0x1A6` differs. No executable inputs changed.
 [Allocation and bool controls](../.analysis/work/focus/curve-init-allocation-publication-owner.log) ·
 [Raw packet control](../.analysis/work/focus/curve-init-distance-result-owner.log) ·
 [Pending pointer controls](../.analysis/work/focus/curve-init-pending-sample-pointer.log).
+
+### Player init keeps the shared failure block before the shot-cache check
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EbaInitPlayer` at `0x0043A550`: separate
+preload and shot-load failure exits use one inlined report helper. C2 merges
+both exits into the single target log block immediately after preload.
+The cache hit publishes the saved shot pointer and clears the cache before
+skipping the loader. Read the neighboring character and shot-type words as
+one byte copy in the cache-miss path; that also restores the first idle VM's
+ECX resource load before publication of the draw callback element.
+
+The cold candidate advances from **1,483/1,485 B / 59 positions** to
+**1,485/1,485 B / 35 positions**. All **43** field identities resolve, with
+**9** positioned (previously three). The loader setup is one byte short:
+it loads the character with a five-byte EAX `MOV`, whereas the target loads
+it into ECX and has shot type in EDX. Preset publication and timer seed
+registers, plus the first bounds X sum, remain open. The strict field gate
+still rejects the owner. Both provider listings (124 B ANM preload and
+162 B shot loader) are unchanged; no prior exact unit compiles this TU.
+[Cold listing](../.analysis/replay/player-init-raw-profile-selection-canonical.list) ·
+[Fields](../.analysis/replay/player-init-raw-profile-selection-fields.log) ·
+[Failure-block controls](../.analysis/work/focus/player-init-shot-profile-indexing.log) ·
+[Selector controls](../.analysis/work/focus/player-init-raw-profile-selection.log).

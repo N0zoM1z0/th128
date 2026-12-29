@@ -36,6 +36,8 @@ static_assert(offsetof(PlayerShotSettings, powerLevelCount) == 0x20 &&
 static_assert(offsetof(th128::PlayerUpdateState, optionData) == 0xF7C &&
     offsetof(th128::PlayerUpdateState, halfSecondaryMin) == 0x43934,
     "player initialization view");
+static_assert(offsetof(th128::PlayerOptionGameState, shotType) ==
+    offsetof(th128::PlayerOptionGameState, character) + sizeof(int), "shot selection words");
 
 inline PlayerShotSettings *ShotSettings(th128::PlayerUpdateState *player) {
     return reinterpret_cast<PlayerShotSettings *>(player->optionData);
@@ -84,6 +86,11 @@ inline int ReadPlayerShotWord(const th128::PlayerUpdateState *player, size_t fie
     memcpy(&value, shot + field, sizeof(value));
     return value;
 }
+
+__forceinline int ReportResourcesUnavailable() {
+    g_GameErrorContext.Log(g_PlayerInitError);
+    return -1;
+}
 }
 
 int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
@@ -91,16 +98,20 @@ int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
     PlayerUpdateState *player = reinterpret_cast<PlayerUpdateState *>(object);
     player->resource = static_cast<PlayerOptionResource *>(
         AnmManager::PreloadAnm(7, g_PlayerAnmPaths[PlayerCharacter()]));
-    void *saved;
-    if (player->resource == 0 ||
-        ((saved = g_EbfSavedBuf) == 0 && reinterpret_cast<CbbStageLoader *>(object)->Load(
-            g_PlayerShotPaths[g_PlayerOptionGame.shotType + 2 * PlayerCharacter()]) != 0)) {
-        g_GameErrorContext.Log(g_PlayerInitError);
-        return -1;
+    if (player->resource == 0) {
+        return ReportResourcesUnavailable();
     }
-    if (saved != 0) {
+    if (void *const saved = g_EbfSavedBuf) {
         player->optionData = static_cast<PlayerOptionPositionData *>(saved);
         g_EbfSavedBuf = 0;
+    } else {
+        // Read the neighboring character and shot type words from the run state.
+        int selection[2];
+        const unsigned char *const settings = reinterpret_cast<const unsigned char *>(&g_PlayerOptionGame);
+        memcpy(selection, settings + offsetof(PlayerOptionGameState, character), sizeof(selection));
+        const char *const path = g_PlayerShotPaths[selection[0] * 2 + selection[1]];
+        if (reinterpret_cast<CbbStageLoader *>(object)->Load(path) != 0)
+            return ReportResourcesUnavailable();
     }
 
     player->calcElement = g_Chain->CreateAndRegisterCalc(PlayerUpdateCallback, player, 0x11);
