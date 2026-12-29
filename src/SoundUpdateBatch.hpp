@@ -3,27 +3,14 @@
 
 #include <windows.h>
 
-struct SubTrackInfo {
-    unsigned char pad00[0x1c];
-    int field1c;                    // +0x1c
-};
-
-struct SubTrackEntry {
-    unsigned char data[0x34];
-};
-
-struct SubStream {
-    unsigned char pad00[0x90];
-    SubTrackInfo *info;             // +0x90
-
-    void Open(SubTrackEntry *entry, int flag); // 0x46dad0
-};
+struct CWaveFileStream;
+namespace th128 { struct SmwTrackInfo; }
 
 struct SubBgmPlayer {
     virtual ~SubBgmPlayer();        // vtable[0]
     int pad04;                      // +0x04
     int pad08;                      // +0x08
-    SubStream *stream;              // +0x0c
+    CWaveFileStream *stream;        // +0x0c
     int pad10;                      // +0x10
     int fadeCur;                    // +0x14
     int fadeMax;                    // +0x18
@@ -31,7 +18,6 @@ struct SubBgmPlayer {
     unsigned char pad20[0x58];
     int field78;                    // +0x78
 
-    int Sub46d8b0();                // 0x46d8b0
     int Sub46d1a0();                // 0x46d1a0
     int Sub46ce90(int pos, int flag); // 0x46ce90
 };
@@ -66,13 +52,14 @@ struct SubSoundManager {
     DWORD threadId;                 // +0x0014 (0x4d5a7c)
     HANDLE threadHandle;            // +0x0018 (0x4d5a80)
     int pad1c;                      // +0x001c (0x4d5a84)
-    int sfxQueueId[12];             // +0x0020 (0x4d5a88..0x4d5ab7)
-    int sfxQueueCount[12];          // +0x0050 (0x4d5ab8..0x4d5ae7)
-    int sfxQueuePan[12][128];       // +0x0080 (0x4d5ae8..0x4d72e7)
+    enum { SfxQueueCapacity = 12 };
+    // Parallel banks: channel IDs first, then their pending request counts.
+    int sfxQueue[2 * SfxQueueCapacity]; // +0x0020 (0x4d5a88..0x4d5ae7)
+    int sfxQueuePan[SfxQueueCapacity][128]; // +0x0080 (0x4d5ae8..0x4d72e7)
     unsigned char pad1880[0x104];   // +0x1880..+0x1983
-    SubTrackEntry *trackTable;      // +0x1984 (0x4d73ec)
-    SubSfxSlot sfxSlots[86];        // +0x1988 (0x4d73f0..0x4d7bff, 86*24=0x810)
-    unsigned char pad2198[0x14];    // +0x2198..+0x21ab
+    th128::SmwTrackInfo *trackTable; // +0x1984 (0x4d73ec)
+    SubSfxSlot sfxSlots[0x4c];      // +0x1988 (0x4d73f0..0x4d7b0f)
+    void *wavBuffers[65];           // +0x20a8 (0x4d7b10..0x4d7c13)
     SubSoundCmd cmds[32];           // +0x21ac (0x4d7c14..0x4d9d93, 32*0x10c=0x2180)
     char bgmNames[16][256];         // +0x432c (0x4d9d94..0x4dad93)
     unsigned char pad532c[0x100];   // +0x532c..+0x542b
@@ -103,7 +90,6 @@ extern SubSoundManager g_SubSoundMgr;       // 0x4d5a68
 
 void __stdcall SubLoadBgm(const char *name, int p); // 0x457ec0
 int SubCheck4580c0();                               // 0x4580c0
-int __stdcall SubFindTrack(void *mgr, const char *name); // 0x457c40
 void __cdecl SubDebugLog(const char *fmt, ...);     // 0x4591a0
 
 #endif

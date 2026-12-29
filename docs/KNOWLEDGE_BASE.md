@@ -31074,6 +31074,23 @@ physical callsites when connecting the pointer-valued buffer argument.
 [Scope](../.analysis/replay/sound-queue-stream-controls-consumers.log) ·
 [Merge control](../.analysis/work/focus/sound-queue-buffer-fill-merged-fields.log).
 
+The track-reopen path calls `SmwSoundMgr::FindTrackIndex` at target
+`0x00457C40` and `CWaveFileStream::ReopenTrack` at `0x0046DAD0`. Both
+reset arms now bind `CStreamingSound::ResetStream` (`0x0046D8B0`). The
+linked candidates for lookup and reset are not themselves accepted exact.
+The SFX tail walks the count bank with IDs 0x30 bytes earlier and pans
+0x200 bytes apart. This emits the target's `[EDI-0x30]` ID accesses and
+four-byte count cursor without the subtraction and `SAR` from computing
+an array index from a pointer. The 76 channel records end at `+0x20a8`,
+where the 65 WAV buffer pointers start; the old 86-slot view overlapped
+that array. The support owner is still **1,320/1,356 B**; the sole affected
+exact owner (`supervisor-scene-calc`, **169 B / 11 fields**) is unchanged.
+The current SFX loop still differs in the count/ID registers, pan stack
+home, second division guard and epilogue.
+[Listing](../.analysis/work/focus/sound-queue-count-bank.list) ·
+[Fields](../.analysis/replay/sound-queue-count-bank-fields.log) ·
+[Consumer proof](../.analysis/replay/sound-queue-count-bank-supervisor-scene-calc.json).
+
 ## Supervisor first draw callback
 
 TH128 JP v1.00a, 0x00433700: the 329B fastcall owner and all fifteen
