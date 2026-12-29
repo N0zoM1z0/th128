@@ -10,6 +10,8 @@
 #include "ZunMath.hpp"
 #include "ZunTimer.hpp"
 
+#include <string.h>
+
 namespace th128 {
 struct LaserFrameBoss {
     unsigned char unknown0000[0x11FC];
@@ -80,8 +82,9 @@ int LaserInfiniteFrame::Update()
     angle = AddAngles(angle, spin * g_LfbTimeScale);
     if (followBoss) {
         LaserFrameBoss *const boss = g_LaserFrameEnemyMgr->boss;
+        // Copy the boss coordinate words without floating-point conversion.
         if (boss != 0)
-            position = boss->position;
+            memcpy(&position, &boss->position, sizeof(position));
     }
     const ZunVec3 step = {velocity.x * g_LfbTimeScale, velocity.y * g_LfbTimeScale,
         velocity.z * g_LfbTimeScale};

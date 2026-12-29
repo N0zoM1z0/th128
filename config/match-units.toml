@@ -45614,7 +45614,6 @@ linkages = [
 ]
 
 [units.laser-infinite-frame]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserInfiniteFrame.cpp"
 support_sources = ["probes/laser-infinite-frame-context.cpp", "src/LaserPoint.cpp", "src/LaserMotherHelpers.cpp", "src/ZunTimer.cpp", "src/EnemyCollision.cpp", "src/PlayerGraze.cpp", "src/AnmVmScript.cpp", "src/OpusWave20.cpp", "src/LowFpuWaveB.cpp", "src/AngleMath.cpp", "src/EnemyDeath.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmVmCtor.cpp", "src/AnmVmUpdateWrapper.cpp"]

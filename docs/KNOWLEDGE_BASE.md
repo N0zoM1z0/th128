@@ -45231,3 +45231,24 @@ not improve the x87 add schedule. No executable inputs were retained.
 [Clamp controls](../.analysis/work/focus/item-rank-retirement-owner.log) ·
 [Default placement](../.analysis/work/focus/item-pickup-default-placement.log) ·
 [Retirement lifetimes](../.analysis/work/focus/item-clamp-finish-lifetime.log).
+
+### Infinite beam update is exact with a raw boss-position copy
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserInfiniteFrame::Update` at
+`0x0042D770`: copying the boss position with `memcpy` resolves the last
+six ordinary differences. Both aggregate assignment and `memcpy` emit the
+same three integer load/store pairs at the boss copy, but only the raw copy
+makes the later X sum load the scaled step first and add the live origin.
+Individual float assignments restore that X sum too but turn the boss copy
+into six x87 instructions. Copying the entire object or each coordinate's
+bytes separately keeps the integer moves and the correct sum. No changes to
+the Y/Z adds, phase transitions, sprite reloads or call ABI are needed.
+
+The complete **852 B** primary contribution passes with **28 linked fields
+(18 DIR32, 10 REL32)** and **zero differences**, including the two alignment
+bytes and four DWORD phase destinations at `0x0042DAB4`. The vtable entry is
+`0x004A2CFC`; there is no external interior entry. The source TU had no
+previous exact consumers, so only this canonical unit needed a cold build.
+[Strict proof](../.analysis/replay/infinite-frame-boss-position-copy-strict.json) ·
+[Field listing](../.analysis/replay/infinite-frame-boss-position-copy-fields.txt) ·
+[Raw copy controls](../.analysis/work/focus/infinite-boss-coordinate-words.log).

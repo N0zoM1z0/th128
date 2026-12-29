@@ -1111,7 +1111,6 @@ LaserDataInf::Unlink
 LaserInfinite::LaserInfinite
 LaserInfiniteCancel::CancelInBox
 LaserInfiniteCancel::CancelInCircle
-LaserInfiniteFrame::Update
 LaserInfiniteFreeze::CountInBox
 LaserInfiniteInf::Erase
 LaserInfiniteInf::Slot00
@@ -1957,6 +1956,7 @@ th128::LaserCurveErase::Erase
 th128::LaserCurveMotion::AngularStep
 th128::LaserCurveTouch::Touches
 th128::LaserInfiniteDraw::Draw
+th128::LaserInfiniteFrame::Update
 th128::LaserInfiniteTouch::Touches
 th128::LaserLineBurst::BurstStep
 th128::LaserLineErase::Erase
