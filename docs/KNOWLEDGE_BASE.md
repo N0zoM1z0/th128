@@ -45680,6 +45680,26 @@ baseline, not the target. No executable inputs were retained.
 [Rotation and half-step controls](../.analysis/work/focus/line-box-half-step-and-basis-lifetimes.log) ·
 [Paired-axis controls](../.analysis/work/focus/line-box-live-paired-half-step.log).
 
+The animation return lifetime can also move the sample-count and rotation
+homes. Naming the third effect ID (a value, const reference, or rvalue
+reference) restores the early stack homes, but the resolver takes a fresh
+stack address instead of the factory's returned EAX. It reorders the other
+effect arms and emits **1,776 B**. Borrowing just the resource or resolving
+the returned object through an inline helper is neutral at **1,773 B / 14
+positions**. Keep the direct factory-to-resolver expression.
+[Effect ID controls](../.analysis/work/focus/line-box-effect-id-lifetime.log) ·
+[Reference controls](../.analysis/work/focus/line-box-effect-id-reference-bindings.log).
+
+A forced-inline box setup helper preserves the extent but reverses the
+first leading-cut sum, even though it does not edit the cut. Grouping the
+world points and stride in one record preserves the extent but moves their
+stack homes. An independent world-axis result holding the first coordinate
+and its promoted half-step leaves the same 14 positions; returning the two
+rounded results grows the owner to **1,811 B**. None restores the initial
+`FLD ST(0)` / memory `FADD` pairs.
+[Inline transform controls](../.analysis/work/focus/line-box-inline-transform-and-axis-results.log) ·
+[World record controls](../.analysis/work/focus/line-box-sampling-world-records.log).
+
 ### ECL binary float comparisons: keep the popped tag offset separate
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` at `0x0046E100`:
