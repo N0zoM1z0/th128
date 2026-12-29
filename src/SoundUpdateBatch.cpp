@@ -1,5 +1,18 @@
 #include "SoundUpdateBatch.hpp"
 
+#include "WaveFive.hpp"
+#include "ZeroCallMedium12.hpp"
+
+#include <stddef.h>
+
+static_assert(offsetof(SubSoundManager, threadId) == offsetof(th128::WfSoundManager, threadId) &&
+    offsetof(SubSoundManager, threadHandle) == offsetof(th128::WfSoundManager, threadHandle) &&
+    offsetof(SubSoundManager, bgm) == offsetof(th128::WfSoundManager, stream) &&
+    offsetof(SubSoundManager, bgmEvent) == offsetof(th128::WfSoundManager, notifyEvent),
+    "shared streaming sound state");
+static_assert(sizeof(SubSfxSlot) == 0x18 && sizeof(Zc12SfxChan) == 0x14,
+    "SFX channel prefix within the queue's slot stride");
+
 SubSupervisor g_SubSup;
 SubSoundManager g_SubSoundMgr;
 
@@ -32,7 +45,7 @@ int SubSoundManager::Update() {
                 if (cmd->state != 0) {
                     goto inc_state;
                 }
-                g_SubSoundMgr.StopBgm();
+                reinterpret_cast<th128::WfSoundManager &>(g_SubSoundMgr).StopStreamingBgm();
                 SubLoadBgm(cmd->name, cmd->param);
                 repeat = 1;
             } else {
@@ -229,7 +242,8 @@ int SubSoundManager::Update() {
                     }
                 }
                 g_SubSoundMgr.sfxQueueCount[i] = 0;
-                g_SubSoundMgr.sfxSlots[id].Play(sum);
+                Zc12PlaySfxChannel(
+                    reinterpret_cast<Zc12SfxChan *>(&g_SubSoundMgr.sfxSlots[id]), sum);
             }
         }
     }

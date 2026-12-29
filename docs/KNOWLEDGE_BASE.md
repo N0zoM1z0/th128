@@ -23040,6 +23040,20 @@ saved argument homes, head compaction loop, and manager/count lifetime.
 [Cold listing](../.analysis/work/focus/curve-cancel-box-real-segment-cold.list) ·
 [Fields](../.analysis/replay/curve-cancel-box-real-segment-fields.log).
 
+A direct pointer/countdown head shift restores the shape of the compacting
+loop but not its register and frame homes; that complete owner shrinks to
+**1,037 B**. Splitting the full-hit return duplicates cleanup and reaches
+**1,103 B**. Moving the split factory's manager load inside the later-run
+guard reaches **1,042 B** without recovering the manager spill. Separate
+binary32 trim-clock values, with or without a scale helper, are byte-neutral
+in the maintained context. These controls were not retained; investigate the
+scan's saved arguments and effect-result lifetime before tuning the trim
+clock in isolation.
+[Head](../.analysis/work/focus/curve-cancel-head-compaction.log) ·
+[Factory](../.analysis/work/focus/curve-cancel-split-factory-owner.log) ·
+[Clock](../.analysis/work/focus/curve-cancel-trim-clock.log) ·
+[Effect lifetime](../.analysis/work/focus/curve-cancel-box-sample-owner.log).
+
 The current factory at `0x0042A400` is **248/244B**. The target has no
 EBP frame; allowing omission and linking the real base and subclasses
 brings a private factory to **244/244B**, but only the initial manager
@@ -31023,6 +31037,28 @@ neither matches its own target. The older chain registration recipe
 still uses its historical interface and was not modified.
 [Target](../.analysis/mother-scene-frame/caller.txt),
 [cold replay](../.analysis/mother-scene-frame/calc-canonical.log).
+
+**Sound queue real providers (2026-12-29).** In `SubSoundManager::Update`
+(`0x00458620`, JP v1.00a, VC10 RTM `/GL`), command 1's stop calls
+`WfSoundManager::StopStreamingBgm` on the actual queue owner. Queued SFX
+playback calls `Zc12PlaySfxChannel` on the 0x14-byte channel prefix of each
+0x18-byte slot. Use both real definitions, not the old `StopBgm` and
+`SubSfxSlot::Play` anchors. The cold link emits the full 154 B and 195 B
+providers; the calls respectively pass the manager in ESI and the slot in
+ESI with pan in EAX, as in the target. The sound update itself is
+**1,320/1,356 B** with 92 decoded fields and is still not exact. The sole
+changed exact consumer, `supervisor-scene-calc`, passes **169 B / 11 fields**.
+
+Command 2's preload completion passes the queue slot in ESI at
+`0x00458718`; the current `SubCheck4580c0()` placeholder has no argument.
+The real preload implementation uses the `g_SmwSoundMgr` singleton, so
+its binding needs the same underlying queue storage, not a receiver-only
+cast between separate globals. This is not required for the two providers
+linked here, which use their passed state.
+[Attested target](../.analysis/work/focus/sound-queue-update-target.txt) ·
+[Provider calls](../.analysis/replay/sound-queue-real-provider-calls.log) ·
+[After link](../.analysis/replay/sound-queue-real-bindings-after.log) ·
+[Exact consumer](../.analysis/replay/sound-queue-real-bindings-supervisor-exact.json).
 
 ## Supervisor first draw callback
 

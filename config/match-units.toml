@@ -9771,7 +9771,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SupervisorSceneCalc.cpp"
 inputs = ["src/SoundUpdateBatch.hpp", "src/SupervisorPauseHelpers.hpp"]
-support_sources = ["src/SoundUpdateBatch.cpp", "src/SupervisorPauseHelpers.cpp", "probes/supervisor-scene-calc-context.cpp"]
+support_sources = ["src/SoundUpdateBatch.cpp", "src/SupervisorPauseHelpers.cpp", "probes/supervisor-scene-calc-context.cpp", "src/WaveFive.cpp", "src/ZeroCallMedium12.cpp"]
+support_profiles = { "src/WaveFive.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ZeroCallMedium12.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/SupervisorSceneCalc"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "SupervisorSceneCalcProbe@4"

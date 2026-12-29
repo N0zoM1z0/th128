@@ -57,8 +57,6 @@ struct SubSfxSlot {
     SubDsBuffer *buf;               // +0x00
     int pad04[4];                   // +0x04..+0x13
     DWORD playing;                  // +0x14 (total 0x18 = 24 bytes)
-
-    void Play(int pan);             // 0x458b70
 };
 
 struct SubSoundCmd {
@@ -89,7 +87,6 @@ struct SubSoundManager {
     unsigned char pad5434[0x20];    // +0x5434..+0x5453
     int bgmVol;                     // +0x5454 (0x4daebc)
 
-    void StopBgm();                 // 0x458210
     int Update();                   // 0x458620
 };
 
