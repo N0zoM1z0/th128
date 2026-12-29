@@ -65,12 +65,6 @@ __declspec(noinline) int __fastcall CbdCb429360(void *arg) { return (int)arg + 9
 __declspec(noinline) int __fastcall CbdCb4293a0(void *arg) { return (int)arg + 10; }
 #endif
 
-__declspec(noinline) void __stdcall CbdBgmFillBuffer(CbdBgmPlayer *bgm) {
-    CbdBgmPlayer *volatile *p = &bgm;
-    DWORD t = GetTickCount();
-    g_CbdSink += (int)*p + (int)t;
-}
-
 __declspec(noinline) int CbdTitleCheck() {
     DWORD t = GetTickCount();
     g_CbdSink += (int)t;
@@ -96,13 +90,11 @@ volatile CbdWaitFn g_CbdWaitPtr = &CbdTitleInitWait;
 
 extern "C" int __stdcall CleanBatchDProbe(void **args, int mode) {
     int r = 0;
-    OutputDebugStringA((const char *)&g_CbdBgm);
     if (mode & 1) r += g_CbdRegPtrs[mode & 3]((CbdChainOwner *)args[0]);
     if (mode & 2) r += g_CbdRegPtrs[4]((CbdChainOwner *)args[0]);
     if (mode & 4) g_CbdMeterPtrs[mode & 1]((CbdMeterOwner *)args[1], mode, mode + 1);
     if (mode & 8) r += (int)g_CbdThreadPtr(args[2]);
     if (mode & 16) r += g_CbdWaitPtr();
-    if (mode & 32) CbdBgmFillBuffer((CbdBgmPlayer *)args[2]);
     if (mode & 64) { CbdAnmSlot *s = (CbdAnmSlot *)args[3]; s->~CbdAnmSlot(); }
     return r + g_CbdSink;
 }

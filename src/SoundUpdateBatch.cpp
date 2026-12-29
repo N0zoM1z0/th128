@@ -1,6 +1,7 @@
 #include "SoundUpdateBatch.hpp"
 
 #include "CSoundManager.hpp"
+#include "DSoundWave.hpp"
 #include "DirectSoundStream.hpp"
 #include "SoundIoWave.hpp"
 #include "SoundManager.hpp"
@@ -25,6 +26,10 @@ static_assert(offsetof(SmwSoundMgr, bgmThreadId14) == offsetof(WfSoundManager, t
     "shared streaming sound state");
 static_assert(sizeof(SmwTrackInfo) == 0x34 && sizeof(BgmTrackInfoStream) == 0x34 &&
     offsetof(SmwSoundMgr, trackTable1984) == 0x1984, "shared BGM track table");
+static_assert(sizeof(DswStreamingSound) == sizeof(CStreamingSound) &&
+    offsetof(DswStreamingSound, waveFile) == offsetof(CStreamingSound, waveFile) &&
+    offsetof(DswStreamingSound, unused78) == offsetof(CStreamingSound, unused78),
+    "stream layout shared by creation and queue playback");
 static_assert(sizeof(SmwSfxSlot) == 0x18 && sizeof(Zc12SfxChan) == 0x14 &&
     sizeof(SmwBgmCommand) == 0x10c &&
     offsetof(SmwSoundMgr, sfxQueuePan) == 0x80 &&
@@ -82,7 +87,7 @@ int SmwSoundMgr::Update() {
         case 2:
             if ((g_SubSup.flags208 & 0x10) && cmd->param >= 0) {
                 if (cmd->state == 0) {
-                    if (SubCheck4580c0() != 0) {
+                    if (sound.LoadPreloadedBgm(cmd->param) != 0) {
                         goto dequeue;
                     }
                 } else if (cmd->state == 2) {
@@ -169,7 +174,7 @@ int SmwSoundMgr::Update() {
                 CloseHandle(sound.notifyEvent5430);
                 sound.bgmThread18 = 0;
                 if (sound.stream542c != 0) {
-                    delete ActiveStream(sound);
+                    delete sound.stream542c;
                 }
                 sound.stream542c = 0;
                 goto inc_state;

@@ -31152,6 +31152,33 @@ frontier still replays its four fields at **239 B** with ten byte differences.
 [Shutdown proof](../.analysis/replay/sound-queue-real-stop-callgraph-smw-sound-mgr-shutdown-strict.json) ·
 [Other consumers](../.analysis/replay/sound-queue-real-stop-callgraph-other-consumers.log).
 
+**Command 2 now enters the preloaded-stream loader.** `SmwSoundMgr::Update`
+passes the slot in ESI to `LoadPreloadedBgm` at `0x004580C0`. The loader
+uses the shared supervisor flag and window and the actual
+`DswSoundManager::CreateStreamingFromMemory` provider. The archive-start
+sibling uses `CreateStreamingFromFile`; both start `CbdBgmThreadProc` with
+the window at `0x004D2EC0` and publish the event and stream in the same
+manager that the worker reads. Removed the fake create and worker providers
+from the shutdown probe. The actual worker calls
+`CStreamingSound::HandleWaveStreamNotification` at `0x0046D6A0` and retains
+its **181 B / seven fields / zero differences** in the standalone `/Ob1`
+stream-provider context. In the queue context the stream provider partially
+inlines the null-buffer check, growing the worker to 186 B; that link is
+not the worker's exact proof.
+
+The queue still measures **1,368/1,356 B**, with 93 decoded fields and 138
+positional differences. The loader is **276/276 B** diagnostically, with
+its remaining differences concentrated in event and creation argument
+scheduling. The archive-start owner is **228/226 B**. None of those three
+owners gains exact credit. All **38** affected exact units passed in
+**21** builds, and the reset helper still replays four fields with ten
+ordinary byte differences.
+[Callers](../.analysis/work/focus/bgm-stream-start-target.txt) ·
+[Loader comparisons](../.analysis/work/focus/sound-queue-linked-loaders.list) ·
+[Queue fields](../.analysis/replay/sound-queue-preloaded-stream-fields.log) ·
+[Thread proof](../.analysis/replay/sound-queue-preloaded-stream-cbd-bgm-thread-proc-strict.json) ·
+[Other consumers](../.analysis/replay/sound-queue-preloaded-stream-consumers.log).
+
 ## Supervisor first draw callback
 
 TH128 JP v1.00a, 0x00433700: the 329B fastcall owner and all fifteen

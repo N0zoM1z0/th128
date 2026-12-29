@@ -1,8 +1,9 @@
 #include "CleanBatchD.hpp"
 
+#include "DirectSoundStream.hpp"
+#include "SoundMgrWave.hpp"
+
 CbdChain g_CbdChain;
-CbdBgmPlayer *g_CbdBgm;
-HANDLE g_CbdBgmEvent;
 unsigned int g_CbdSupFlags;
 int g_CbdFrameSkip;
 CbdLoadingObj *g_CbdLoading;
@@ -139,19 +140,21 @@ void __stdcall CbdUpdateMeterB(CbdMeterOwner *obj, int fullCount, int partial) {
 
 // 8. 0x00458f30 (181B)
 DWORD __stdcall CbdBgmThreadProc(void *param) {
+    th128::SmwSoundMgr &sound = th128::g_SmwSoundMgr;
     int done = 0;
     MSG msg;
     while (!done) {
-        DWORD res = MsgWaitForMultipleObjects(1, &g_CbdBgmEvent, FALSE, INFINITE, QS_ALLEVENTS);
-        if (g_CbdBgm == 0) {
+        DWORD res = MsgWaitForMultipleObjects(1, &sound.notifyEvent5430, FALSE, INFINITE, QS_ALLEVENTS);
+        CStreamingSound *stream = reinterpret_cast<CStreamingSound *>(sound.stream542c);
+        if (stream == 0) {
             done = 1;
         }
         switch (res) {
         case WAIT_OBJECT_0:
-            if (g_CbdBgm != 0 && g_CbdBgm->active30 != 0) {
-                g_CbdBgm->busy78 = 1;
-                CbdBgmFillBuffer(g_CbdBgm);
-                g_CbdBgm->busy78 = 0;
+            if (stream != 0 && stream->isPlayingFlag != 0) {
+                stream->unused78 = 1;
+                reinterpret_cast<CStreamingSound *>(sound.stream542c)->HandleWaveStreamNotification(FALSE);
+                reinterpret_cast<CStreamingSound *>(sound.stream542c)->unused78 = 0;
             }
             break;
         case WAIT_OBJECT_0 + 1:

@@ -57,9 +57,7 @@ struct SmwTrackInfo {
     unsigned short pad32;
 }; // total 0x34 bytes
 
-struct SmwStreamingSound {
-    virtual ~SmwStreamingSound() {}
-};
+struct DswStreamingSound;
 
 struct SmwCSoundManager {
     ISmwDirectSound8 *ds;
@@ -72,12 +70,6 @@ struct SmwCSoundManager {
         }
     }
     HRESULT SetPrimaryBufferFormat();
-    HRESULT CreateStreamingFromFile(
-        SmwStreamingSound **out, const char *path, DWORD flags, GUID alg,
-        DWORD notifyCount, DWORD notifySize, HANDLE ev, SmwTrackInfo *info);
-    HRESULT CreateStreamingFromMemory(
-        SmwStreamingSound **out, unsigned char *data, DWORD dataSize, SmwTrackInfo *info,
-        DWORD flags, GUID alg, DWORD notifyCount, DWORD notifySize, HANDLE ev);
 };
 
 struct SmwSfxTableEntry {
@@ -128,7 +120,7 @@ struct SmwSoundMgr {
     SmwBgmCommand cmds[32];             // +0x21AC..+0x432B
     char preloadNames432c[16][256];     // +0x432C (0x4D9D94)
     char bgmFileName532c[256];          // +0x532C (0x4DAD94)
-    SmwStreamingSound *stream542c;      // +0x542C (0x4DAE94)
+    DswStreamingSound *stream542c;      // +0x542C (0x4DAE94)
     HANDLE notifyEvent5430;             // +0x5430 (0x4DAE98)
     unsigned char pad5434[0x5454 - 0x5434];
     int bgmVol5454;                     // +0x5454
@@ -150,32 +142,13 @@ struct SmwErrorContext {
     void __cdecl Log(const char *fmt, ...);
 };
 
-struct SmwSupervisor {
-    unsigned char pad0[0x1e3];
-    unsigned char soundEnabled1e3; // 0x4D304B (0x4D2E68 + 0x1E3)
-    unsigned char pad1e4[0x200 - 0x1e4];
-    unsigned int flags200;         // 0x4D3068
-    unsigned char pad204[0x590 - 0x204];
-    unsigned int gameFlags590;     // 0x4D33F8
-    unsigned char pad594[0x810 - 0x594];
-    CRITICAL_SECTION critSecs810[4]; // +0x810 ([2] = 0x4D36A8)
-    unsigned char pad870[0x930 - 0x870];
-    unsigned char lockDepth930[4]; // +0x930 ([2] = 0x4D379A)
-
-    void UnlockCritSec(int idx);
-};
-
 extern SmwSoundMgr g_SmwSoundMgr;
 extern SmwSfxTableEntry g_SmwSfxTable[0x4c];
 extern const char *g_SmwWavNames[65];
 extern SmwErrorContext g_SmwErrorCtx;
-extern SmwSupervisor g_SmwSupervisor;
 extern int g_SmwAudioMode;
-extern void *g_SmwThreadParam;
 extern const GUID g_SmwGuidNull;
 
 extern HRESULT (__stdcall *g_SmwDirectSoundCreate8)(const GUID *, ISmwDirectSound8 **, void *);
-DWORD __stdcall SmwBgmThreadProc(LPVOID param);
-void __cdecl SmwSoundDebugLog(const char *fmt, ...);
 
 } // namespace th128

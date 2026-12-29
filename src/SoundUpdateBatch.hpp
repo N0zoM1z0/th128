@@ -4,7 +4,9 @@
 #include <windows.h>
 
 struct SubSupervisor {
-    unsigned char pad00[0x1eb];     // +0x000 (0x4d2e60)
+    unsigned char pad00[0x60];      // +0x000 (0x4d2e60)
+    HWND deviceWindow;              // +0x060 (0x4d2ec0)
+    unsigned char pad064[0x1eb - 0x64];
     unsigned char bgmEnabled;       // +0x1eb (0x4d304b)
     unsigned char sfxEnabled;       // +0x1ec (0x4d304c)
     unsigned char pad1ed[0x1b];
@@ -18,7 +20,5 @@ struct SubSupervisor {
 };
 
 extern SubSupervisor g_SubSup;              // 0x4d2e60
-
-int SubCheck4580c0();                               // 0x4580c0
 
 #endif

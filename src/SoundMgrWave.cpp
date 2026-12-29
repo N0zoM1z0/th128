@@ -2,6 +2,8 @@
 #include "SoundAnmHelpers.hpp"
 #include "CSoundManager.hpp"
 #include "CleanCoreWave.hpp"
+#include "CleanBatchD.hpp"
+#include "DSoundWave.hpp"
 #include "GameErrorContext.hpp"
 #include "SoundManager.hpp"
 #include "SoundUpdateBatch.hpp"
@@ -19,6 +21,10 @@ namespace th128 {
 
 extern int g_SaSoundExited; // 0x004DAEB8
 static_assert(sizeof(CcwSoundBuffer) == sizeof(SmwSfxSlot), "sound slot extent");
+static_assert(sizeof(SmwTrackInfo) == sizeof(DswTrackInfo) &&
+    offsetof(SmwTrackInfo, format) == offsetof(DswTrackInfo, format), "shared BGM track record");
+static_assert(offsetof(SmwCSoundManager, ds) == offsetof(DswSoundManager, ds), "shared DirectSound owner");
+static_assert(offsetof(SubSupervisor, deviceWindow) == 0x60, "BGM thread window binding");
 
 int SmwSoundMgr::Initialize(HWND hwnd) {
     for (int i = 0; i < 0x4c; ++i) {
@@ -200,10 +206,11 @@ int SmwSoundMgr::StartStreamingBgm(const char *archive) {
     DWORD blockAlign = info->format.nBlockAlign;
     DWORD notifySize = (info->format.nSamplesPerSec * blockAlign * 4) >> 4;
     notifyEvent5430 = CreateEventA(NULL, FALSE, FALSE, NULL);
-    bgmThread18 = CreateThread(NULL, 0, SmwBgmThreadProc, g_SmwThreadParam, 0, &bgmThreadId14);
+    bgmThread18 = CreateThread(NULL, 0, CbdBgmThreadProc, g_SubSup.deviceWindow, 0, &bgmThreadId14);
     notifySize -= notifySize % blockAlign;
-    if (FAILED(csoundMgr10->CreateStreamingFromFile(
-            &stream542c, bgmFileName532c, 0x10180, g_SmwGuidNull, 16, notifySize, notifyEvent5430, info))) {
+    if (FAILED(reinterpret_cast<DswSoundManager *>(csoundMgr10)->CreateStreamingFromFile(
+            &stream542c, bgmFileName532c, 0x10180, g_SmwGuidNull, 16, notifySize, notifyEvent5430,
+            reinterpret_cast<DswTrackInfo *>(info)))) {
         return -1;
     }
     return 0;
@@ -272,30 +279,32 @@ int SmwSoundMgr::LoadPreloadedBgm(int slot) {
     if (g_SmwSoundMgr.csoundMgr10 == NULL) {
         return -1;
     }
-    if (g_SmwSupervisor.soundEnabled1e3 == 0) {
+    if (g_SubSup.bgmEnabled == 0) {
         return -1;
     }
     if (g_SmwSoundMgr.ds0 == NULL) {
         return -1;
     }
-    if ((g_SmwSupervisor.flags200 & 0x10) == 0) {
+    if ((g_SubSup.flags208 & 0x10) == 0) {
         return g_SmwSoundMgr.OpenBgmByName(g_SmwSoundMgr.preloadNames432c[slot]);
     }
     if (g_SmwSoundMgr.preloadBuf18c0[slot] == NULL) {
         return -1;
     }
-    SmwSoundDebugLog("Streming BGM Load no %d\r\n", slot);
+    SoundDebugLog("Streming BGM Load no %d\r\n", slot);
     SmwTrackInfo *info = g_SmwSoundMgr.preloadTrack1880[slot];
     DWORD blockAlign = info->format.nBlockAlign;
     DWORD notifySize = (info->format.nSamplesPerSec * blockAlign * 4) >> 4;
     g_SmwSoundMgr.notifyEvent5430 = CreateEventA(NULL, FALSE, FALSE, NULL);
-    g_SmwSoundMgr.bgmThread18 = CreateThread(NULL, 0, SmwBgmThreadProc, g_SmwThreadParam, 0, &g_SmwSoundMgr.bgmThreadId14);
+    g_SmwSoundMgr.bgmThread18 = CreateThread(NULL, 0, CbdBgmThreadProc,
+        g_SubSup.deviceWindow, 0, &g_SmwSoundMgr.bgmThreadId14);
     notifySize -= notifySize % blockAlign;
-    if (FAILED(g_SmwSoundMgr.csoundMgr10->CreateStreamingFromMemory(
+    DswSoundManager *device = reinterpret_cast<DswSoundManager *>(g_SmwSoundMgr.csoundMgr10);
+    if (FAILED(device->CreateStreamingFromMemory(
             &g_SmwSoundMgr.stream542c,
             g_SmwSoundMgr.preloadData1900[slot],
             g_SmwSoundMgr.preloadSize1940[slot],
-            g_SmwSoundMgr.preloadTrack1880[slot],
+            reinterpret_cast<DswTrackInfo *>(g_SmwSoundMgr.preloadTrack1880[slot]),
             0x10180, g_SmwGuidNull, 16, notifySize, g_SmwSoundMgr.notifyEvent5430))) {
         return -1;
     }
