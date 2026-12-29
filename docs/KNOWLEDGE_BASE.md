@@ -24721,6 +24721,13 @@ rebind holds the extent in one form but displaces two more fields.
 [Trace parity](../.analysis/replay/line-ex-rebind-schedule-parity.log) ·
 [Load controls](../.analysis/work/focus/line-ex-rebind-remaining-load.log).
 
+A shared by-value first command operand displaces the EX dispatch and
+loses the current layout. A live operand reference and writing the
+volley's position directly through the shooter packet are neutral
+(**1,734 B / 32 differing instructions**). Keep the per-command reads;
+the rebind spill is not improved by widening the operand's lifetime.
+[Operand and volley controls](../.analysis/work/focus/line-ex-common-command-operand.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -45179,6 +45186,16 @@ until a full owner comparison warrants changing the shared API.
 [Score control](../.analysis/player-stop-current/static-stop-ebc-score-mgr-dtor-strict.json) ·
 [Specialization controls](../.analysis/player-stop-current/static-stop-player-and-bomb.log).
 
+The maintained cold recipe, without private return or ABI changes, also
+emits **2,896 B** but has **104 fields versus 102**. The two extra fields
+are singleton receiver loads immediately before the death-state `StopSfx`
+calls; they produce a +10-byte shift for 51 of the 96 reviewed external
+fields. All 96 expected external identities occur in order, but only 35
+are positioned. Later loop alignment absorbs the shift before the final
+return, so equal extent does not indicate a target layout.
+[Strict rejection](../.analysis/replay/player-state-authoritative-baseline.log) ·
+[Field census](../.analysis/replay/player-state-authoritative-fields.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now
@@ -45655,6 +45672,18 @@ from `607/638` to `606/637`. Naming and reusing the root test throughout
 `CallSub` adds 24 bytes. No ECL source changes were retained.
 [Call-frame controls](../.analysis/work/focus/ecl-call-frame-record-lifetimes.log).
 
+Reusing a popped operand's word for the comparison result does not
+recover the missing join: either operand of 68/70 grows Run to 7,469 B;
+reusing the left word in 73 alone gives 7,457 B. Explicit result junctions
+on the maintained tagged-reader source move the tables, even when the
+ordered cases are directed to the opcode-61 writer. Reading the tag via
+its raw representation or a const reference is neutral, and the scoped
+native integer readers leave all six wrong edges unchanged. The unchanged
+receipt still reports **7,453 B / 180 fields / 42 ordinary bytes**.
+[Payload controls](../.analysis/work/focus/ecl-predicate-payload-lifetime.log) ·
+[Junction controls](../.analysis/work/focus/ecl-result-junctions-current.log) ·
+[Integer reader controls](../.analysis/work/focus/ecl-predicate-native-integer-word.log).
+
 ### Item calc: the four displaced fields belong to one swapped block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` at `0x00428610`: the
@@ -45813,6 +45842,12 @@ only `+0x191..+0x1A6` differs. No executable inputs changed.
 [Allocation and bool controls](../.analysis/work/focus/curve-init-allocation-publication-owner.log) ·
 [Raw packet control](../.analysis/work/focus/curve-init-distance-result-owner.log) ·
 [Pending pointer controls](../.analysis/work/focus/curve-init-pending-sample-pointer.log).
+
+Changing the coordinate snapshot's lane order or passing separate axis
+outputs keeps 1,570 B but increases the instruction differences from five
+to at least nine. Publishing the allocation from the borrowed axis copy
+widens the owner to 1,588–1,596 B. Keep the single copy and fused test.
+[Coordinate producer controls](../.analysis/work/focus/curve-init-first-coordinate-owner.log).
 
 ### Player init keeps the shared failure block before the shot-cache check
 
