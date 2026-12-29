@@ -45309,6 +45309,47 @@ return, so equal extent does not indicate a target layout.
 [Strict rejection](../.analysis/replay/player-state-authoritative-baseline.log) ·
 [Field census](../.analysis/replay/player-state-authoritative-fields.log).
 
+### The option-beam callback isolates the extra StopSfx receiver
+
+JP TH128 v1.00a, VC10 RTM `/GL /Ob1`, `UpdateOptionBeamShot` (`0x00440210`):
+copy the option position even for a retired beam, then return before pan.
+Use channel 21's DirectSound buffer directly and reload the global player
+for the focus/option test after pan. This restores the late EBX/EDI pushes,
+virtual `SetPan` call, and shared return, pairing all **97 target
+instructions** (was 54 in the same player caller link). The cold
+`player-option-beam-update` owner emits **333/328 B**. All **16 expected
+external identities** resolve, 14 positioned. Complete instruction pairing
+finds only the added five-byte `MOV ECX, &g_SoundManager` at `+0x11A` and
+three changed branch displacements; all branch destinations still map to
+the same paired instructions. Strict replay rejects the extent. The only
+exact consumer, `player-shot-burst-polar`, replays at **32 B / zero
+differences**.
+[Cold listing](../.analysis/replay/player-option-beam-retired-path-cold.list) ·
+[Field and edge audit](../.analysis/replay/player-option-beam-retired-path-cold-fields.log) ·
+[Consumer replay](../.analysis/replay/player-option-beam-retired-path-cold-player-shot-burst-polar.json).
+
+In a private control, borrowing `g_SoundManager` inside the out-of-line
+`StopSfx` removes the beam's extra load: strict **328 B / 16 fields / zero
+differences**, with the callee's **137 B** listing also agreeing. The same
+control still shortens the unconditional Player Update owner to **2,880 B**;
+keep shared sound code unchanged. Adding the real beam callback and charge
+emitter alone leaves Player Update at **2,896 B / 90 positions**, and the
+standalone sound profile still inlines the fixed IDs. The beam now serves as
+a narrow witness for a sound ABI change before testing other callers.
+[Private strict result](../.analysis/player-stop-current/player-option-beam-singleton-contrast-strict.json) ·
+[Caller cohort](../.analysis/player-stop-current/player-option-beam-stop-cohort.log) ·
+[Cooldown owners](../.analysis/player-stop-current/player-state-cooldown-source-owner.log).
+
+On the maintained Player Update link, independent rank and active-frame
+helpers are neutral; scoped native clock updates and explicit bound lanes
+regress. In ActiveSystem, independent positive/release timer paths recover
+the instruction placement before `Increment` but change the later player
+register and exceed the extent (**1,470–1,479 B**). Rewriting the idle
+indicator mode is neutral. None of those controls was retained.
+[Rank and active owners](../.analysis/player-stop-current/player-state-rank-and-active-owners.log) ·
+[Bound/clock cohorts](../.analysis/player-stop-current/player-state-bound-and-clock-cohorts.log) ·
+[Charge paths](../.analysis/work/focus/player-active-independent-charge-late-borrows.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now

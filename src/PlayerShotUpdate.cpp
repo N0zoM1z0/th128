@@ -8,6 +8,7 @@
 #include "GuiDialogHelpers.hpp"
 #include "PlayerShotPool.hpp"
 #include "SoundManager.hpp"
+#include "DirectSoundStream.hpp"
 #include "UpdateTimer.hpp"
 
 #include <math.h>
@@ -136,13 +137,18 @@ int __fastcall UpdateOptionBeamShot(ShotUpdatePlayer *, ShotUpdateShot *shot)
     position.z = 0.0f;
     shot->position = position;
 
-    if (shot->state != 2) {
-        g_SoundManager.SetSfxPan(0x15, owner->x);
-        if (shot->length < 448.0)
-            shot->length += 28.0;
-    }
+    if (shot->state == 2)
+        return 0;
+
+    IDirectSoundBufferStreamView *buffer =
+        reinterpret_cast<IDirectSoundBufferStreamView *>(g_SoundManager.channels[0x15].buffer);
+    buffer->SetPan((LONG)(owner->x * 1000.0 / 192.0));
+    if (shot->length < 448.0)
+        shot->length += 28.0;
+
     if (shot->state == 1) {
-        if (owner->focusState < 0 || shot->definition->optionIndex - 1 >= owner->optionCount ||
+        const ShotOwnerState *const currentOwner = reinterpret_cast<const ShotOwnerState *>(g_PlayerMini);
+        if (currentOwner->focusState < 0 || shot->definition->optionIndex - 1 >= currentOwner->optionCount ||
             (g_GdGuiObj != 0 && reinterpret_cast<ShotGuiState *>(g_GdGuiObj)->hidden != 0) ||
             g_EmEnemyMgr == 0) {
             shot->state = 2;
