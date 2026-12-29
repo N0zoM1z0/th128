@@ -45509,6 +45509,26 @@ native-address Push/Pop experiment; no shared helper was changed.
 [Address controls](../.analysis/work/focus/ecl-comparison-join-native.log) ·
 [Writer controls](../.analysis/work/focus/ecl-comparison-record-writers.log).
 
+Capturing just the tag slot in 68/70 leaves all six edges unchanged;
+using that same slot for the payload grows Run to 7,501 B. Switching only
+one operand of 68 or 70 back to the independent word/tag reader adds a
+SIB mismatch without fixing the edges. A scoped integer reader for the
+remaining multiply/divide tag loads also regresses; changing all the
+integer readers with wrong SIBs displaces the tables (7,437 B). Keep the
+shared stack helpers and both current typed float readers.
+[Slot controls](../.analysis/work/focus/ecl-result-slot-ownership.log) ·
+[Mixed readers](../.analysis/work/focus/ecl-mixed-tag-and-integer-operand-owners.log).
+
+In the separate `CallSub` owner (`0x0046DE50`), the target tests for an
+outermost frame before forming the checked cursor. It branches the
+non-root instruction word into the root path's final store. The current
+678/677 B link hoists the cursor and duplicates that store. Representing
+the root as two typed zero words or passing the return time through
+`Push` does not recover the split or move the last two field offsets
+from `607/638` to `606/637`. Naming and reusing the root test throughout
+`CallSub` adds 24 bytes. No ECL source changes were retained.
+[Call-frame controls](../.analysis/work/focus/ecl-call-frame-record-lifetimes.log).
+
 ### Item calc: the four displaced fields belong to one swapped block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` at `0x00428610`: the
