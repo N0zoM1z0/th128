@@ -1,4 +1,5 @@
 #include "ReplayManagerLifetime.hpp"
+#include "ReplayFile.hpp"
 #include "ReplayInitBatch.hpp"
 #include "ReplayScoreWave.hpp"
 #include "Supervisor.hpp"
@@ -33,8 +34,6 @@ inline void CutReplayEntry(ChainElem *entry)
 }
 }
 
-// 0x00440E80: release the replay file, chunk lists and stage buffers, then
-// unregister the manager's three chain entries.
 // 0x00440960: constructs the 17 stage slots (EH vector constructor), then
 // clears the whole manager.
 ReplayManagerView::ReplayManagerView()
@@ -42,6 +41,22 @@ ReplayManagerView::ReplayManagerView()
     memset(this, 0, sizeof(*this));
 }
 
+// 0x004410F0: construct the temporary replay in this lifetime context so
+// VC10 can inline the manager constructor and its EH vector construction.
+ReplayManagerView *__stdcall LoadReplaySlot(const char *path)
+{
+    ReplayManagerView *replay = new ReplayManagerView();
+    RibReplayMgr *loaded = reinterpret_cast<RibReplayMgr *>(replay);
+    loaded->mode = 2;
+    if (loaded->LoadReplay(path) != 0) {
+        delete replay;
+        return NULL;
+    }
+    return replay;
+}
+
+// 0x00440E80: release the replay file, chunk lists and stage buffers, then
+// unregister the manager's three chain entries.
 ReplayManagerView::~ReplayManagerView()
 {
     delete fileData;

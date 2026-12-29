@@ -1233,6 +1233,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00440E80,th128::ReplayManagerView::~ReplayManagerView,373,exact,100.00,replay-manager-dtor,"Cold pinned VC10 RTM /GL /EHsc; full 373-byte public contribution and all 38 reviewed bindings replay with zero differences. DestroySelf, release, constructor and the reciprocal pause frame callback remain exact."
 0x00441000,EbaCreateReplayA,196,exact,100.00,eba-create-replay-a,Exact linked VC10 /GL /Ob1 /Oy- /EHsc match in EhBatchA
 0x004410D0,th128::ReplayManagerView::DestroySelf,19,exact,100.00,replay-manager-destroy-self,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
+0x004410F0,th128::LoadReplaySlot,177,exact,100.00,replay-load-slot,"Cold VC10 RTM /GL /EHsc linked-PE replay: complete 177-byte owner, all ten fields (4 DIR32, 6 REL32), zero byte differences."
 0x004411B0,th128::ReleaseReplayManager,19,exact,100.00,replay-manager-release,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00441310,ReplayManager::PlaybackFrame,395,exact,100.00,ow4-replay-playback-frame,linked-pe cold replay exact match (395B)
 0x004414A0,PrReplayMgr::GetFastForwardStepA,53,exact,100.00,PrReplayMgr_GetFastForwardStepA,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe

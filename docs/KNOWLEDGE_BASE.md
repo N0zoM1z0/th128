@@ -45127,15 +45127,40 @@ The full owner decodes **96/97 fields**. By symbol and offset, **23 of 79**
 external bindings are positioned instead of three; 71 identities resolve
 versus 72 before. This is a shape lead, not an exact match.
 
-The callback still lists its original **10 B**. The combined link gives the
-replay destructor an EH frame and a stack receiver (**434/373 B**); the
-slot loader is **154/177 B**. Fix that lifetime boundary and the remaining
-idle-demo remainder and cursor clamps before changing the 21 exact
-consumers of `TitleFrame.cpp`. Explicit signed quotient arithmetic still
-normalizes to the positive magic multiplier. Calling the shared clamp
-out of line shortens the wrong block. No executable inputs were retained.
+The callback still lists its original **10 B**. Adding `/EHsc` to the
+private title-frame caller restores the replay destructor to **373 B**
+with an EAX receiver, down from **434 B** with a stack receiver. Borrowing
+independent references for demo-stage publication gives **1,152/1,180 B**
+and **91** diagnostic differences. Explicit signed quotient arithmetic
+still becomes the positive magic multiplier; the integer-result clamp
+and alternate route returns are neutral. The source and recipes for
+`TitleFrame.cpp` were not changed; wire in the proven loader context
+before reopening the idle-demo, clamp and page receiver differences.
 [Nested entries](../.analysis/work/focus/title-frame-nested-mode-entries.log) ·
-[Live stage listing](../.analysis/work/focus/title-frame-nested-main-and-live-stage.list).
+[Unwind controls](../.analysis/work/focus/title-frame-replay-unwind-context.log) ·
+[Stage publication](../.analysis/work/focus/title-frame-route-and-stage-owners.log).
+
+### The replay slot loader inlines the manager constructor in the lifetime TU
+
+JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:
+put the existing `new ReplayManagerView()` code beside the constructor and
+use the inlining policy already used by the replay-list scan. The loader
+then expands the array constructor at `+0x138` (17 slots, stride `0x24`),
+followed by the whole-object clear. Its error path calls the real EAX
+receiver destructor and `operator delete`. Matching unwind flags alone
+still outlines the constructor in this recipe (154 B). Moving an inline
+constructor into the header leaves a 197-byte loader and an EH frame on
+the destructor; it is not equivalent to the lifetime TU arrangement.
+
+The primary PDB contribution matches **177 B / 10 fields (4 DIR32,
+6 REL32) / zero differences**. The owner includes `RET 4` through
+`0x004411A0`. All **15** prior affected exact units passed in ten builds.
+The replay-list scan's bytes and field positions were unchanged; its
+handler at `0x0049983C` is now bound to its own PDB EH symbol rather
+than an addend from an unrelated ECL loader symbol.
+[Strict proof](../.analysis/replay/replay-load-slot-shared-lifetime-strict.json) ·
+[Consumers](../.analysis/replay/replay-load-slot-shared-lifetime-consumers.log) ·
+[Constructor controls](../.analysis/work/focus/replay-slot-ctor-visibility.log).
 
 ### Curve EX: a shared delay latch shortens the split-successor control
 

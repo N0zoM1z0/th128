@@ -1390,7 +1390,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00440E80,0x00440FF4,reviewed,high,replay-manager-dtor-boundary,Hash-attested target span 0x00440E80..0x00440FF4 and 15 direct caller references; complete 373-byte primary PDB contribution.
 0x00441000,0x004410C3,reviewed,high,eba-create-replay-a-boundary,Exact linked VC10 /GL /Ob1 /Oy- /EHsc extent
 0x004410D0,0x004410E2,reviewed,high,replay-manager-destroy-self-boundary,Complete 19B owner; no remaining caller
-0x004410F0,0x004411A0,reviewed,high,bdesc-exact,start padding; refs callx9; descent body 0x004410F0..0x004411A0 (177 bytes) ends with ret; then padding-then-start 0x004411B0
+0x004410F0,0x004411A0,reviewed,high,replay-load-slot-boundary,"177-byte body, nine direct callers, RET 4 at 0x0044119E with its last immediate byte at 0x004411A0, then fifteen INT3 before 0x004411B0."
 0x004411B0,0x004411C2,reviewed,high,replay-manager-release-boundary,Complete 19B owner; six callers pass the manager in ESI
 0x004411D0,0x00441300,reviewed,high,replay-record-frame-registration,"Three RET exits; final RET 0x441300 precedes INT3. One incoming edge from 0x442012, no interior references."
 0x00441310,0x0044149A,reviewed,high,ow4-replay-playback-frame-boundary,target-exact

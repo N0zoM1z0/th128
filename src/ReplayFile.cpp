@@ -20,18 +20,6 @@ namespace th128 {
 extern ReplayManagerView *g_ReplayManager;              // 0x004B8A84
 extern const char *g_ReplayRouteNames[7];              // 0x004B1D08
 
-ReplayManagerView *__stdcall LoadReplaySlot(const char *path)
-{
-    ReplayManagerView *replay = new ReplayManagerView();
-    RibReplayMgr *loaded = reinterpret_cast<RibReplayMgr *>(replay);
-    loaded->mode = 2;
-    if (loaded->LoadReplay(path) != 0) {
-        delete replay;
-        return NULL;
-    }
-    return replay;
-}
-
 namespace {
 // Recording view. Playback uses the separate slots at +0x138.
 #pragma pack(push, 4)
