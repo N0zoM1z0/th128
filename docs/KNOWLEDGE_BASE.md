@@ -45176,3 +45176,33 @@ same cold build; this owner received no exact credit.
 [Consumer proofs](../.analysis/replay/line-box-world-x-stride-consumers.log) ·
 [Axis controls](../.analysis/work/focus/line-box-step-publication.log) ·
 [Stride placement](../.analysis/work/focus/line-box-x-stride-scope.log).
+
+Naming the inverse and relative box angles, or borrowing the initial
+position's X lane, is neutral in the paired-X version. Moving the counter
+initialization past the box transform instead changes the frame and regresses
+to 274 positions. Moving the X stride store later or using a direct component
+add for the leading cut brings both long branches back; no further source
+changes. [Live transform controls](../.analysis/work/focus/line-box-live-transform.log).
+
+### ECL binary float comparisons: keep the popped tag offset separate
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` at `0x0046E100`:
+using a typed float reader with its own tag offset for the left operand of
+62–70, and also the right operand of 66–70, restores the two result edges
+of 62, 64, and 66. The private cold comparison covers the complete **7,453 B**
+owner, replays all **180** fields, and cuts ordinary byte differences from
+**68 to 49**. The remaining **39** instruction positions are **33** scale-one
+SIB encodings and **six** branches. Opcodes 68 and 70 still jump to
+`+0x128F`/`+0x5E2` rather than `+0xED8`/`+0xB6F`. Opcode 73's true edges
+move to 66's `+0x1119` rather than 72's `+0x11F7`.
+
+Applying the offset split to shared `Pop` instead preserves the 7,453 B
+extent but scatters 359 diagnostic differences and changes the `GetIntArg`
+listing. The scoped reader preserves the `Push` and `GetIntArg` listings.
+Using the general `Push` for the comparison results expands the owner to
+7,473 B. Keep the private recipe and source as a lead; no production changes
+or 41-consumer replay for this partial result.
+[Cold comparison](../.analysis/replay/ecl-tagged-float-split-cold-strict.json) ·
+[Residuals](../.analysis/replay/ecl-tagged-float-split-cold-residuals.log) ·
+[Reader controls](../.analysis/work/focus/ecl-typed-float-stack-owner.log) ·
+[Candidate source](../.analysis/work/focus/ecl-float-stack-owner-typed-left-and-final-right.candidate.cpp).
