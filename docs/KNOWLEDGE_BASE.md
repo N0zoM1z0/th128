@@ -45575,6 +45575,20 @@ not the required literal positions.
 [Score operands](../.analysis/work/focus/gui-overlay-live-score-arguments.log) ·
 [Boss anchor](../.analysis/work/focus/gui-overlay-boss-anchor-and-color.log).
 
+The first percentage row now samples the value once and publishes its
+anchor as separate raw Y, X and Z words. This recovers the target X and Z
+registers and their stores, and moves the run-state reference from
+`+0x41E` to `+0x40F` (target `+0x415`). The cold **1,750 B** owner has
+**47 of 423 diagnostic differences**, down from 52, with all **86** field
+identities and **78** positioned. The remaining Y copy and depth-store
+schedule still prevent exactness. A whole-vector copy is neutral; the early
+VM lookup and best-time alpha helpers do not fix the displaced score or
+boss fields. All five affected exact units passed in four builds.
+[Cold listing](../.analysis/replay/gui-overlay-percent-coordinate-words-canonical.list) ·
+[Field census](../.analysis/replay/gui-overlay-percent-coordinate-words-fields.log) ·
+[Exact consumers](../.analysis/replay/gui-overlay-percent-coordinate-words-consumers.log) ·
+[Coordinate controls](../.analysis/work/focus/gui-overlay-percent-coordinate-copies.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:

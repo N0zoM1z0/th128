@@ -126,9 +126,13 @@ int __stdcall DrawGuiOverlay(GuiStageState *gui) {
     g_AsciiInf->alignmentY = 2;
     g_AsciiInf->unknown1C878 = 0;
     g_AsciiInf->unknown1C87C = 1;
-    position = OverlayPosition(576.0f, 70.0f, 0.0f);
-    if (g_RibGameState.fieldA4 > 0)
-        g_AsciiInf->CreateTextF(&position, "%d%%", g_RibGameState.fieldA4 / 100);
+    const OverlayPosition chanceAnchor(576.0f, 70.0f, 0.0f);
+    const int chance = g_RibGameState.fieldA4;
+    memcpy(&position.y, &chanceAnchor.y, sizeof(position.y));
+    memcpy(&position.x, &chanceAnchor.x, sizeof(position.x));
+    memcpy(&position.z, &chanceAnchor.z, sizeof(position.z));
+    if (chance > 0)
+        g_AsciiInf->CreateTextF(&position, "%d%%", chance / 100);
     else
         g_AsciiInf->CreateTextF(&position, "0%%");
 
