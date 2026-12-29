@@ -31191,6 +31191,31 @@ The queue remains **1,368/1,356 B**. All eight other exact consumers of
 [Argument controls](../.analysis/work/focus/bgm-loader-creation-arguments.log) ·
 [Exact consumers](../.analysis/replay/bgm-load-direct-receiver-consumers.log).
 
+**Archive startup is exact in the retail-path context.** The sole target
+caller is the startup loader at `0x00433090`; the startup body copies
+`thbgm.dat`, and the file creator uses the same literal with the descriptor
+flags `0x18188`. Pass the original pathname to the file creator, not the
+manager's copied buffer, and retain the literal in the diagnostic caller.
+This restores the creator's stack layout (track pointer on the stack,
+notification size in EDX) and the full **226 B / 11 fields** for
+`bgm-start-streaming`. The existing 276-byte preloaded-stream loader still
+passes in the same link; the scene caller and seven other affected exact
+owners also pass. This does not yet replace the startup loader's older
+archive-owner binding or exact the file creator. The queue is still 1,368 B.
+[Target](../.analysis/work/focus/bgm-stream-start-target.txt) ·
+[Archive startup proof](../.analysis/replay/sound-archive-start-actual-canonical.json) ·
+[Other consumers](../.analysis/replay/sound-archive-start-actual-other-consumers.log).
+
+Moving command-2 progress after both halves is neutral. Separating state
+7's progress makes the other state-advance edges share the correct join
+but merges state 7's own increment into the wrong tail (1,360 B). Moving
+the repeat reset to the shift latch shrinks to 1,352 B and changes the
+entry frame and dispatch layout. Indexed SFX traversal regenerates the
+existing pointer cursors, and a separate averaging guard still loses the
+second signed count test. No queue source change was retained.
+[Progress controls](../.analysis/work/focus/sound-queue-dispatch-joins.log) ·
+[Tail controls](../.analysis/work/focus/sound-queue-sfx-tail-ownership.log).
+
 ## Supervisor first draw callback
 
 TH128 JP v1.00a, 0x00433700: the 329B fastcall owner and all fifteen

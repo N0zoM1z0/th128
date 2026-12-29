@@ -209,7 +209,7 @@ int SmwSoundMgr::StartStreamingBgm(const char *archive) {
     bgmThread18 = CreateThread(NULL, 0, CbdBgmThreadProc, g_SubSup.deviceWindow, 0, &bgmThreadId14);
     notifySize -= notifySize % blockAlign;
     if (FAILED(reinterpret_cast<DswSoundManager *>(csoundMgr10)->CreateStreamingFromFile(
-            &stream542c, bgmFileName532c, 0x10180, g_SmwGuidNull, 16, notifySize, notifyEvent5430,
+            &stream542c, archive, 0x18188, g_SmwGuidNull, 16, notifySize, notifyEvent5430,
             reinterpret_cast<DswTrackInfo *>(info)))) {
         return -1;
     }

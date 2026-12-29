@@ -1803,7 +1803,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00457C40,0x00457D1E,reviewed,high,bgm-track-lookup-boundary,"Complete attested 223B owner, three incoming calls, no external interior references, followed by INT3."
 0x00457D20,0x00457D44,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x00457D20..0x00457D44 (37 bytes) ends with ret; then padding-then-start 0x00457D50; WEAK: no call, jump, pointer or vtable reference found"
 0x00457D50,0x00457D74,reviewed,high,SaLoadBgmTable-boundary,Exact VC10 LTCG match via SoundAnmHelpersProbe
-0x00457D80,0x00457E61,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00457D80..0x00457E61 (226 bytes) ends with ret; then padding-then-start 0x00457E70
+0x00457D80,0x00457E61,reviewed,high,bgm-start-streaming-boundary,"Complete hash-attested 226-byte extent, INT3 padding and one startup loader caller at 0x00433090."
 0x00457E70,0x00457EB4,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x00457E70..0x00457EB4 (69 bytes) ends with ret; then padding-then-start 0x00457EC0
 0x00457EC0,0x004580BB,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00457EC0..0x004580BB (508 bytes) ends with ret; then padding-then-start 0x004580C0
 0x004580C0,0x004581D3,reviewed,high,bgm-load-preloaded-stream-boundary,"Complete hash-attested 276-byte extent, following INT3 padding, and the sole incoming queue call at 0x00458718."
