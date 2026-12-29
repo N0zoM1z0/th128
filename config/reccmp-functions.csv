@@ -2210,7 +2210,7 @@ CSoundView::UpdateFadeIn,0x0046D5E0,function
 CSoundView::UpdateFadeLow,0x0046D620,function
 CSoundView::UpdateFadeHigh,0x0046D660,function
 th128::DswStreamingSound::HandleWaveStreamNotification,0x0046D6A0,function
-th128::DswStreamingSound::ResetStream,0x0046D8B0,function
+CStreamingSound::ResetStream,0x0046D8B0,function
 CWaveFileView::CWaveFileView,0x0046D9A0,function
 CWaveFileView::~CWaveFileView,0x0046D9C0,function
 CWaveFileStream::OpenFile,0x0046D9E0,function

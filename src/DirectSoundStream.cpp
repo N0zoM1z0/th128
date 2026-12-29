@@ -725,12 +725,8 @@ HRESULT CStreamingSound::ResetStream()
     nextWriteOffset = 0;
     fillNextNotificationWithSilence = FALSE;
     IDirectSoundBufferStreamView *buf = buffers[0];
-    if (buf == NULL)
-    {
-        return (HRESULT)0x800401F0;
-    }
     int wasRestored;
-    HRESULT hr = reinterpret_cast<CSoundView *>(this)->RestoreBuffer(
+    HRESULT hr = buf == NULL ? CO_E_NOTINITIALIZED : reinterpret_cast<CSoundView *>(this)->RestoreBuffer(
         reinterpret_cast<IDirectSoundBufferFullView *>(buf), &wasRestored);
     if (hr < 0)
     {
@@ -745,18 +741,21 @@ HRESULT CStreamingSound::ResetStream()
             return hr;
         }
     }
-    if (waveFile->fromMemory != 0)
+    CWaveFileStream &file = *waveFile;
+    if (file.fromMemory != 0)
     {
-        waveFile->memCur = waveFile->memBase;
-        if ((int)waveFile->trackInfo->dataSize > 0)
+        file.memCur = file.memBase;
+        const int size = file.trackInfo->dataSize;
+        if (size > 0)
         {
-            waveFile->memSize = waveFile->trackInfo->dataSize;
+            file.memSize = size;
+            return buffers[0]->SetCurrentPosition(0);
         }
     }
-    else if (waveFile->handle != INVALID_HANDLE_VALUE && waveFile->handle != NULL)
+    else if (file.handle != INVALID_HANDLE_VALUE && file.handle != NULL)
     {
-        SetFilePointer(waveFile->handle, waveFile->trackInfo->dataOffset + g_BgmBaseOffset, NULL, FILE_BEGIN);
-        waveFile->remainingBytes = waveFile->trackInfo->dataSize;
+        SetFilePointer(file.handle, file.trackInfo->dataOffset + g_BgmBaseOffset, NULL, FILE_BEGIN);
+        file.remainingBytes = file.trackInfo->dataSize;
     }
     return buffers[0]->SetCurrentPosition(0);
 }

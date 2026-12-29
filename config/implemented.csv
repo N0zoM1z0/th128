@@ -399,6 +399,7 @@ CSoundView::UpdateFadeHigh
 CSoundView::UpdateFadeIn
 CSoundView::UpdateFadeLow
 CSoundView::UpdateFadeOut
+CStreamingSound::ResetStream
 CStreamingSound::scalar_deleting_destructor
 CStreamingSound::~CStreamingSound
 CWaveFileStream::OpenFile
@@ -1830,7 +1831,6 @@ th128::DrawTitleMode11
 th128::DswSound::DswSound
 th128::DswSoundManager::CreateStreamingFromFile
 th128::DswStreamingSound::HandleWaveStreamNotification
-th128::DswStreamingSound::ResetStream
 th128::EciEnemy::CheckInterrupts
 th128::EclRunContext::CallSub
 th128::EclRunContext::EclRunContext

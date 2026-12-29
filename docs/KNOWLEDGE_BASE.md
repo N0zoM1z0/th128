@@ -31110,6 +31110,23 @@ affected exact units in **six** builds passed.
 [Reset listing](../.analysis/work/focus/sound-queue-reset-restored.list) ·
 [Exact consumers](../.analysis/replay/sound-queue-shared-restore-consumers.log).
 
+**Stream reset frontier.** Keep a live wave-file reference across the
+file seek, share the null-buffer failure with the restore HRESULT path,
+and return directly from the positive memory-length arm after rewinding.
+The queue callers still select EDI for `CStreamingSound::ResetStream`.
+The complete primary contribution now measures **239 B**, with all four
+fields replayed and **10 ordinary byte differences**, only in the first
+`SetCurrentPosition(0)` virtual call. The file-path call and both returns
+are positioned; the memory call picks a different vtable register and loads
+the slot after pushing arguments. Using the C COM interface or a buffer
+reference did not fix this; a common inline rewind helper changed the
+queue's private ABI and again merged its fill arms. `ds-streaming-sound-reset-stream`
+remains a frontier. The 15 affected exact consumers still pass.
+[Strict replay](../.analysis/replay/sound-reset-checked-restore-strict.json) ·
+[Cold listing](../.analysis/work/focus/sound-reset-checked-restore-cold.list) ·
+[Caller and helper controls](../.analysis/work/focus/sound-reset-rewind-return.log) ·
+[Exact consumers](../.analysis/replay/sound-reset-checked-restore-consumers.log).
+
 ## Supervisor first draw callback
 
 TH128 JP v1.00a, 0x00433700: the 329B fastcall owner and all fifteen
