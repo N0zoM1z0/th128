@@ -1992,6 +1992,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0046D5E0,CSoundView::UpdateFadeIn,51,exact,100.00,csound-update-fade-in,Cold pinned VC10 /GL linked-PE replay; complete 51-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046D620,CSoundView::UpdateFadeLow,51,exact,100.00,csound-update-fade-low,Cold pinned VC10 /GL linked-PE replay; complete 51-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046D660,CSoundView::UpdateFadeHigh,55,exact,100.00,csound-update-fade-high,Cold pinned VC10 /GL linked-PE replay; complete 55-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
+0x0046D8B0,CStreamingSound::ResetStream,239,exact,100.00,ds-streaming-sound-reset-stream,Cold pinned VC10 RTM /GL complete 239-byte primary contribution with the real wave file reset; all four linked fields replayed and zero ordinary byte differences.
 0x0046D9A0,CWaveFileView::CWaveFileView,17,exact,100.00,cwave-file-ctor,Cold pinned VC10 /GL linked-PE replay; complete 17-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046D9C0,CWaveFileView::~CWaveFileView,30,exact,100.00,cwave-file-dtor,Cold pinned VC10 /GL linked-PE replay; complete 30-byte primary-TU PDB contribution; all reviewed fields replay with zero byte differences.
 0x0046D9E0,CWaveFileStream::OpenFile,235,exact,100.00,ds-wave-file-open-file,"Cold VC10 /GL linked-PE replay (235B, 9 fields, 0 diffs)."

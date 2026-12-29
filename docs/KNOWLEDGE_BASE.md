@@ -31129,6 +31129,17 @@ remains a frontier. The 15 affected exact consumers still pass.
 [Caller and helper controls](../.analysis/work/focus/sound-reset-rewind-return.log) ·
 [Exact consumers](../.analysis/replay/sound-reset-checked-restore-consumers.log).
 
+**Stream reset is exact with the real wave-file reset.** In `src/DirectSoundStream.cpp`,
+`ResetStream` now calls `waveFile->ResetFile(false, 0)` and performs one
+`SetCurrentPosition(0)` in source. VC10 RTM specializes the file reset and
+emits two identical COM dispatch sequences, recovering the 10 ordinary
+bytes left by the manual paths. The strict unit at `0x0046D8B0` is
+**239 B / four fields exact**. Capturing the COM slot explicitly changed
+one instruction but did not match. All **20 other affected exact owners**
+passed in ten build contexts. The queue remains 1,368/1,356 B.
+[Strict replay](../.analysis/replay/sound-reset-real-wave-reset-canonical.json) ·
+[Caller replays](../.analysis/replay/sound-reset-real-wave-reset-consumers.log).
+
 **Shared sound queue and preload storage.** `SmwSoundMgr::Update` now uses
 `g_SmwSoundMgr` at `0x004D5A68`, the same singleton as initialization,
 preload and shutdown. The old queue-only object and COM slot overlays are

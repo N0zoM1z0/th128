@@ -741,22 +741,7 @@ HRESULT CStreamingSound::ResetStream()
             return hr;
         }
     }
-    CWaveFileStream &file = *waveFile;
-    if (file.fromMemory != 0)
-    {
-        file.memCur = file.memBase;
-        const int size = file.trackInfo->dataSize;
-        if (size > 0)
-        {
-            file.memSize = size;
-            return buffers[0]->SetCurrentPosition(0);
-        }
-    }
-    else if (file.handle != INVALID_HANDLE_VALUE && file.handle != NULL)
-    {
-        SetFilePointer(file.handle, file.trackInfo->dataOffset + g_BgmBaseOffset, NULL, FILE_BEGIN);
-        file.remainingBytes = file.trackInfo->dataSize;
-    }
+    waveFile->ResetFile(false, 0);
     return buffers[0]->SetCurrentPosition(0);
 }
 
