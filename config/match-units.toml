@@ -1612,17 +1612,64 @@ relocations = [
 ]
 
 [units.create-game-window]
-frontier = true # same 566 bytes and instructions; the original frame is 8 bytes larger (WNDCLASSA at ebp-0x2C) and swaps EBX/EDI
-artifact_kind = "coff"
+frontier = true
+artifact_kind = "linked-pe"
 source = "src/GameWindow.cpp"
-inputs = []
-object = "build/match/GameWindow.obj"
-profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc"]
+inputs = ["src/GameWindowState.hpp"]
+support_sources = ["src/AppDevice.cpp", "src/AnmViewport.cpp", "src/AnmManager.cpp", "src/LzssStreamHelpers.cpp", "src/AppImageChecksum.cpp", "src/Chain.cpp", "src/SupervisorTime.cpp", "src/AppMain.cpp", "src/GameErrorContext.cpp", "src/SupervisorDevice.cpp", "src/SupervisorRenderState.cpp", "src/AnmManagerCtor.cpp", "src/EhBatchF.cpp", "src/MotherPauseWave.cpp", "src/StartupShortcut.cpp", "src/Win32SysWave.cpp", "src/FlushGameErrorLog.cpp", "src/FileSystem.cpp", "src/SupervisorChainShutdown.cpp", "src/SoundMgrWave.cpp", "src/SoundAnmHelpers.cpp", "src/ThreadInf.cpp", "src/GuiLaserWave.cpp", "src/BgmTrackLookup.cpp"]
+support_profiles = { "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmViewport.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LzssStreamHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManagerCtor.cpp" = ["/TP", "/O2", "/EHsc", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppImageChecksum.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"], "src/Chain.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/EhBatchF.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-", "/EHsc"], "src/FileSystem.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/FlushGameErrorLog.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/GameErrorContext.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/MotherPauseWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundAnmHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundMgrWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/StartupShortcut.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorChainShutdown.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL", "/EHsc"], "src/SupervisorDevice.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorRenderState.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorTime.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/Win32SysWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ThreadInf.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/BgmTrackLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AppMain.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/GameWindow"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/GF", "/Isrc", "/GL"]
+entry = "WinMain@16"
 functions = ["CreateGameWindow"]
 symbol = "?CreateGameWindow@@YGHPAUHINSTANCE__@@@Z"
 target_address = 0x00455320
 size = 566
-relocations = []
+linkages = [
+  { offset = 0x002f, type = "DIR32", symbol = "__imp__GetStockObject@4", target = 0x0049A010 },
+  { offset = 0x003e, type = "DIR32", symbol = "__imp__LoadCursorA@8", target = 0x0049A270 },
+  { offset = 0x0052, type = "DIR32", symbol = "?WindowProc@@YGJPAUHWND__@@IIJ@Z", target = 0x00454420 },
+  { offset = 0x0058, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0xC },
+  { offset = 0x0062, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x10 },
+  { offset = 0x0069, type = "DIR32", symbol = "??_C@_04NLLCBHDK@BASE?$AA@", target = 0x004A4EA8 },
+  { offset = 0x006f, type = "DIR32", symbol = "__imp__RegisterClassA@4", target = 0x0049A204 },
+  { offset = 0x0076, type = "DIR32", symbol = "?g_ConfigWindowMode@@3EA", target = 0x004D304D },
+  { offset = 0x007b, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x2038 },
+  { offset = 0x0097, type = "DIR32", symbol = "?g_ConfigFlag304E@@3EA", target = 0x004D304E },
+  { offset = 0x009e, type = "DIR32", symbol = "?g_CursorAlwaysVisible@@3HA", target = 0x004D2F7C },
+  { offset = 0x00a6, type = "DIR32", symbol = "?g_ConfigFrameSkip@@3EA", target = 0x004D3053 },
+  { offset = 0x00bc, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x207C },
+  { offset = 0x00c2, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x2080 },
+  { offset = 0x00cc, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x2038 },
+  { offset = 0x00d2, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x2084 },
+  { offset = 0x00d8, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x2088 },
+  { offset = 0x00de, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x208C },
+  { offset = 0x00e4, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x2090 },
+  { offset = 0x00ea, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x2094 },
+  { offset = 0x00f0, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x2098 },
+  { offset = 0x00f6, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x209C },
+  { offset = 0x00fc, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x20A0 },
+  { offset = 0x0102, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x20A4 },
+  { offset = 0x0108, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x20A8 },
+  { offset = 0x010e, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970, addend = 0x2078 },
+  { offset = 0x012c, type = "DIR32", symbol = "??_C@_0CF@LIBNLDOM@?$JHd?$JA?$LI?$JB?e?$JA?m?$JB?$II?$IB?$EA?$IB?$GA?5?$JD?$IM?$JF?$PL?$IOO?$IM?$IO?$JA?$LI?4?5ver?51@", target = 0x004A4EB0 },
+  { offset = 0x0131, type = "DIR32", symbol = "??_C@_04NLLCBHDK@BASE?$AA@", target = 0x004A4EA8 },
+  { offset = 0x0138, type = "DIR32", symbol = "__imp__CreateWindowExA@48", target = 0x0049A244 },
+  { offset = 0x0143, type = "DIR32", symbol = "__imp__GetSystemMetrics@4", target = 0x0049A26C },
+  { offset = 0x019f, type = "DIR32", symbol = "?g_ConfigWindowX@@3HA", target = 0x004D3058 },
+  { offset = 0x01ae, type = "DIR32", symbol = "?g_ConfigWindowY@@3HA", target = 0x004D305C },
+  { offset = 0x01bb, type = "DIR32", symbol = "??_C@_0CF@LIBNLDOM@?$JHd?$JA?$LI?$JB?e?$JA?m?$JB?$II?$IB?$EA?$IB?$GA?5?$JD?$IM?$JF?$PL?$IOO?$IM?$IO?$JA?$LI?4?5ver?51@", target = 0x004A4EB0 },
+  { offset = 0x01c0, type = "DIR32", symbol = "??_C@_04NLLCBHDK@BASE?$AA@", target = 0x004A4EA8 },
+  { offset = 0x01c8, type = "DIR32", symbol = "__imp__CreateWindowExA@48", target = 0x0049A244 },
+  { offset = 0x01cf, type = "DIR32", symbol = "?g_MainWindowRect@@3UtagRECT@@A", target = 0x004D2E78 },
+  { offset = 0x01d5, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970 },
+  { offset = 0x01db, type = "DIR32", symbol = "__imp__GetWindowRect@8", target = 0x0049A274 },
+  { offset = 0x01e0, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970 },
+  { offset = 0x01e5, type = "DIR32", symbol = "?g_DeviceWindow@@3PAUHWND__@@A", target = 0x004D2EC0 },
+  { offset = 0x01fd, type = "DIR32", symbol = "__imp__SendMessageA@16", target = 0x0049A22C },
+  { offset = 0x0213, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0049A084 },
+  { offset = 0x0219, type = "DIR32", symbol = "?g_GameWindow@@3UGameWindowState@@A", target = 0x004D3970 },
+]
 
 # LaserDataInf base-class virtual defaults: normal-COFF codegen context.
 

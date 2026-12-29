@@ -14966,6 +14966,23 @@ does not fix ANM's null path. Neither owner is exact.
 [Scoped cold listing](../.analysis/work/focus/window-metrics-cold.list) ·
 [Probe results](../.analysis/work/focus/create-window-size.log).
 
+`CreateGameWindow` now has a primary **linked PE** recipe using the real
+`WinMain` caller and the same per-source VC10 `/GL` profiles. It replaces
+the earlier normal-COFF recipe, which did not account for the target's
+frame or linked fields. The complete **566 B** contribution replays all
+**43 DIR32 fields**, including imports, window class and caption strings,
+`WindowProc`, and the window state member addends. **12 ordinary bytes**
+remain: ESI holds the metrics import and EDI the width instead of the
+reverse. Capturing the metric by value or reference, moving both dimensions
+through a helper, and splitting the popup and framed call sites are
+neutral. Using the class's instance field for the framed call regresses
+both functions, so keep the original instance argument. The real caller's
+canonical **2,444 B / 223-field** comparison still passes; no exact ledger
+change or wider replay was needed for the new frontier recipe.
+[Strict result](../.analysis/replay/create-window-linked-owner-strict.json) ·
+[Metrics controls](../.analysis/work/focus/create-window-metrics-lifetime.log) ·
+[Instance controls](../.analysis/work/focus/create-window-client-and-instance-owner.log).
+
 **The instance and surface view share the render supervisor (2026-12-28).**
 Use `MpwSupervisor` at `0x004D2E68` for both, instead of an independent
 `g_RenderInstance` at the same VA. This restores the receiver loads for
@@ -19162,6 +19179,16 @@ four positional differences, but not the extent or the number of paired
 instructions. The independent collapse-state reference is neutral. Keep
 these as [interpolation controls](../.analysis/work/focus/player-option-interpolation-order.log)
 rather than replaying a new source variant for those four instructions alone.
+
+With the current 1,649 B caller, typing the direction and previous-axis
+record, separating the right-button store, or copying the direction pair
+as words leaves the original 194 diagnostic differences. Snapshotting
+both interpolation targets gets **1,662/1,682 B / 193** but still delays
+the weighted Y product until after the X divide; it also reloads the
+cached X target in the snap path. The extent gain does not close that
+window, and no variant was retained.
+[Direction controls](../.analysis/work/focus/player-movement-direction-and-focus-staging.log) ·
+[Interpolation controls](../.analysis/work/focus/player-movement-option-product-lifetimes.log).
 
 ### The player active system binds the freeze gauge, text and sound paths
 
@@ -45274,6 +45301,13 @@ leading-cut output view does not fix these differences.
 [Consumer proofs](../.analysis/replay/line-box-promoted-half-steps-consumers.log) ·
 [Axis and rotation controls](../.analysis/work/focus/line-box-basis-and-promoted-axes.log) ·
 [Leading-cut controls](../.analysis/work/focus/line-box-promoted-sample-and-leading-cut.log).
+
+Keeping binary32 first-point values while explicitly widening only the
+doubling is **1,777 B** with both short branches, not a way to preserve the
+complete first-point schedule. Promoting the live origin instead leaves
+both branches long (1,781 B), and an explicit double cast on either
+origin operand in the maintained source is neutral. No source change.
+[Half-step precision controls](../.analysis/work/focus/line-box-half-step-precision.log).
 
 ### ECL binary float comparisons: keep the popped tag offset separate
 

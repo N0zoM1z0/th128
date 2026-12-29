@@ -72,6 +72,11 @@ just the pool destructor provider. The two pool calls now pass `this` in
 EAX. The only affected exact consumer, `game-play-time-accumulate`, also passes.
 [Strict proof](../.analysis/replay/game-shutdown-ehsc-caller-strict.json).
 
+`create-game-window` now uses the real `WinMain` linked context instead of
+normal COFF. **566 B, 43 replayed fields, 12 ordinary differences**, all
+from the exchanged frame-width and `GetSystemMetrics` registers. The
+canonical `WinMain` proof still passes. [Strict window result](../.analysis/replay/create-window-linked-owner-strict.json).
+
 `laser-infinite-frame` (`th128::LaserInfiniteFrame::Update`) is now
 **exact: 852 B, 28 fields, zero differences**. Copying the boss position as
 coordinate words restores the X-motion operand order while keeping the raw
