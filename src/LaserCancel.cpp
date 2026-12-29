@@ -359,14 +359,17 @@ __forceinline bool LaserLineCancel::CutLeading(const ZunVec3 &step, float leadin
 
 inline void InitializeLineSamples(ZunVec3 &point, ZunVec3 &step, const ZunVec3 &position)
 {
+    // Both XY half-steps stay live until the first sample is published.
     ZunVec3 initial;
-    initial.x = step.x + position.x;
-    step.x += step.x;
-    initial.y = position.y + step.y;
-    initial.z = position.z + step.z;
+    const double dx = step.x;
+    initial.x = (float)(dx + position.x);
+    const double dy = step.y;
+    initial.y = (float)(dy + position.y);
+    initial.z = step.z + position.z;
     point = initial;
     point.z = 0.0f;
-    step.y += step.y;
+    step.x = (float)(dx + dx);
+    step.y = (float)(dy + dy);
     step.z += step.z;
 }
 

@@ -45251,6 +45251,30 @@ to 274 positions. Moving the X stride store later or using a direct component
 add for the leading cut brings both long branches back; no further source
 changes. [Live transform controls](../.analysis/work/focus/line-box-live-transform.log).
 
+### Line box cancel: live XY half-steps position the final literal
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineCancel::CancelInBox`
+(`0x0042C180`): compute the first X sample before loading the Y half-step,
+then keep both promoted XY steps live through publication. Double them
+only after the world sample and its zero depth are written. The zero
+literal moves from `+0x1E8` to `+0x1DE`, and the two branch encodings at
+`+0x440` and `+0x65D` stay short. The **1,773 B** owner now replays all
+**34 fields**; **30 ordinary bytes** at **18 instruction positions** remain.
+All three prior exact units in the same link still pass.
+
+Both initial sums still load the world coordinate and use `FADD ST(1)`
+where the target duplicates the half-step and adds the memory operand.
+The leading cut's Y/Z sums reverse the target operands; X remains fixed.
+The sample-count and rotation stack slots are still exchanged. Promoting
+only one axis brings back both long branches; narrowing the sum while
+retaining promoted stride values keeps the branches short but adds eight
+bytes elsewhere. Grouping the trig outputs as a basis or changing the
+leading-cut output view does not fix these differences.
+[Strict result](../.analysis/replay/line-box-promoted-half-steps-strict.json) ·
+[Consumer proofs](../.analysis/replay/line-box-promoted-half-steps-consumers.log) ·
+[Axis and rotation controls](../.analysis/work/focus/line-box-basis-and-promoted-axes.log) ·
+[Leading-cut controls](../.analysis/work/focus/line-box-promoted-sample-and-leading-cut.log).
+
 ### ECL binary float comparisons: keep the popped tag offset separate
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` at `0x0046E100`:
