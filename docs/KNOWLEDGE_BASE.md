@@ -44535,6 +44535,35 @@ walks instead grows it to 4,596 B. No source was retained.
 [Entry controls](../.analysis/work/focus/card-sweep-entry-alignment.log) ·
 [Pulse-list controls](../.analysis/work/focus/card-pulse-list-alignment.log).
 
+### CardEffect: the fade transitions restore the rank/HUD suffix
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `CardEffectCalcView::Update` at
+`0x0040EAA0`: reset the fade timer at each completed visibility transition,
+then join for the flag store. This places the cold ANM-manager reload and
+first rank-lookup hit after the HUD threshold branch. It preserves both
+ID clears on the first miss and bypasses them on a second miss. Publishing
+both stores separately also restores the rank layout but reverses the two
+stores; share only the flag publication.
+
+Retain the first hit across the laser walk's exits. Together the changes
+bring the cold owner from **4,548 to 4,540 B**, with **156 → 40** differing
+listing positions and **47 → 123** of 171 external fields at target offsets.
+All 171 external identities are now in target order. The **535 B** rank/HUD
+window at `+0xF91..+0x11A8` agrees with **12** replayed fields and zero
+ordinary differences. The complete owner still fails the strict field set:
+the sweep's 13-byte entry gap and folded row checks leave a +5 shift through
+the switch arms, and the pulse UI list walk lacks the target's five-byte
+entry transfer/alignment. All six local fields still have a displaced field
+or destination. Do not change the reviewed table bindings. All **10 exact
+consumers** passed across **six** affected build groups.
+[Cold listing](../.analysis/replay/card-sweep-hud-canonical.list) ·
+[Field audit](../.analysis/replay/card-sweep-hud-canonical-fields.log) ·
+[Rank/HUD window](../.analysis/replay/card-sweep-hud-rank-window.log) ·
+[Scoped replay](../.analysis/replay/card-sweep-hud-canonical-consumers.log) ·
+[Final circle proofs](../.analysis/replay/card-sweep-hud-laser-infinite-cancel-circle.json)
+([line](../.analysis/replay/card-sweep-hud-laser-line-cancel-circle.json)) ·
+[Fade controls](../.analysis/work/focus/card-rank-fade-branch-owned-clock.log).
+
 ## Motion position update: vector size read from the frame (2026-12-26)
 
 `CoreMotionState::StepPosition`, `ApplyPosition` and `QuantizePosition`

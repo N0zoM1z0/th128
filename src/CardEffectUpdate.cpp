@@ -222,14 +222,14 @@ __forceinline FreezeTrackedArea *FindAreaAlongLaser(FreezeTrackedAreaManager *ma
     delta.SetPolar(laser->angle, 32.0f);
     delta.z = 0.0f;
 
+    FreezeTrackedArea *area = 0;
     if (0.0 < laser->length) do {
         x = (int)((sample.x + 192.0) / 48.0);
         y = (int)(sample.y / (double)44.8f);
         if ((unsigned int)x > 7 || y < 0 || y >= 10)
-            return 0;
+            break;
 
-        FreezeTrackedArea *area;
-        if ((area = FindFreezeCellOverlap(manager, x, y, &sample, 12.0f)) != 0 ||
+        const bool hit = (area = FindFreezeCellOverlap(manager, x, y, &sample, 12.0f)) != 0 ||
             (area = FindFreezeCellOverlap(manager, x - 1, y - 1, &sample, 12.0f)) != 0 ||
             (area = FindFreezeCellOverlap(manager, x, y - 1, &sample, 12.0f)) != 0 ||
             (area = FindFreezeCellOverlap(manager, x + 1, y - 1, &sample, 12.0f)) != 0 ||
@@ -237,13 +237,13 @@ __forceinline FreezeTrackedArea *FindAreaAlongLaser(FreezeTrackedAreaManager *ma
             (area = FindFreezeCellOverlap(manager, x + 1, y, &sample, 12.0f)) != 0 ||
             (area = FindFreezeCellOverlap(manager, x - 1, y + 1, &sample, 12.0f)) != 0 ||
             (area = FindFreezeCellOverlap(manager, x, y + 1, &sample, 12.0f)) != 0 ||
-            (area = FindFreezeCellOverlap(manager, x + 1, y + 1, &sample, 12.0f)) != 0) {
-            return area;
-        }
+            (area = FindFreezeCellOverlap(manager, x + 1, y + 1, &sample, 12.0f)) != 0;
+        if (hit)
+            break;
         sample += delta;
         distance += 32.0f;
     } while (distance < laser->length);
-    return 0;
+    return area;
 }
 
 int CardEffectCalcView::Update()
@@ -537,12 +537,14 @@ placed:
             if (!(player->position.y < 224.0))
                 goto tickHudTimer;
             flags |= 8U;
-        } else {
-            if (!(player->position.y > 256.0f))
-                goto tickHudTimer;
-            flags &= ~8U;
+            manager->fadeTimer = 0;
+            goto publishFade;
         }
+        if (!(player->position.y > 256.0f))
+            goto tickHudTimer;
+        flags &= ~8U;
         manager->fadeTimer = 0;
+    publishFade:
         manager->flags = flags;
 
     tickHudTimer:
