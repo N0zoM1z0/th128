@@ -45323,6 +45323,26 @@ both branches long (1,781 B), and an explicit double cast on either
 origin operand in the maintained source is neutral. No source change.
 [Half-step precision controls](../.analysis/work/focus/line-box-half-step-precision.log).
 
+### Independent first-sample coordinates restore the leading-cut Y/Z sums
+
+JP TH128 v1.00a, VC10 RTM `/GL`: pass the live world X/Y/Z as separate
+references to `InitializeLineSamples`. This leaves the first sample and
+both branch widths unchanged, but the later `CutLeading` now loads the
+scaled Y/Z offsets before adding the live coordinates. The complete
+**1,773 B** owner replays the same **34 fields** and drops from **30 to 18
+ordinary bytes** (14 positions). Only `+0x488..+0x48D` and
+`+0x492..+0x497` changed; all three exact peers passed in the same build.
+Passing the coordinates by value undoes the improvement.
+
+Computing the relative point directly into the rotation destination
+positions the counter and cosine slots, but shifts the vector homes and
+grows the body to 1,781 B. The first-sample duplication (`FLD ST(0)` before
+adding the live origin) and the exchanged counter/rotation slots remain.
+[Strict comparison](../.analysis/replay/line-box-independent-world-axes-strict.json) ·
+[Exact consumers](../.analysis/replay/line-box-independent-world-axes-consumers.log) ·
+[Axis controls](../.analysis/work/focus/line-box-count-and-axis-owners.log) ·
+[Offset controls](../.analysis/work/focus/line-box-offset-and-count-layout.log).
+
 ### ECL binary float comparisons: keep the popped tag offset separate
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` at `0x0046E100`:
