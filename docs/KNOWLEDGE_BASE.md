@@ -45655,6 +45655,13 @@ one inline helper duplicates retirement and grows to 2,988 B. Preserve
 the existing join and isolate the layout of its lower-bound edge.
 [Shared rank controls](../.analysis/work/focus/item-shared-power-rank-continuation.log).
 
+Raw copies do not fix the movement operand order here. Copying the three
+translated words grows the owner to 2,944 B (2,872 B when restricted to
+one motion family); copying the original coordinates before adding the
+step grows it to 3,040 B. Accumulating into the step instead grows it to
+2,920 B. Keep the positioned displacement slots and live position update.
+[Movement copy controls](../.analysis/work/focus/item-motion-raw-position-publication.log).
+
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
