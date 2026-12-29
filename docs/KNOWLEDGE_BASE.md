@@ -46196,3 +46196,35 @@ shrinks the owner, or reorders more encodings at the same extent. The mixed
 readers and existing frame pops stay in place. [Typed reader controls](../.analysis/work/focus/ecl-routed-tagged-readers.log) ·
 [Frame controls](../.analysis/work/focus/ecl-return-frame-read-cohorts.log) ·
 [Generic read controls](../.analysis/work/focus/ecl-routed-checked-pop-addresses.log).
+
+### A borrowed top test shares the wrong CardEffect length comparison
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `CardEffectCalcView::Update`
+(`0x0040EAA0`): passing distance by reference with the live laser to the
+top-test helper removes the extra jump at the first sample. It does so by
+sharing the length test at entry and on the back edge. The first check now
+loads both operands rather than comparing against literal zero, and the
+latch jumps to that common test instead of retaining its own `FCOMPP`.
+Putting the point advance in the `for` update expression gives the same
+**4,524 B / 162 positions**. Moving the advance into the bottom test is
+neutral with a direct comparison or loses two more positions with the
+borrowed helper. Keep the existing separate checks and the **4,540 B / 40
+positions** baseline; none restores both the entry and the latch.
+[Advance owners](../.analysis/work/focus/card-sweep-advance-and-probe-owners.log) ·
+[Latch controls](../.analysis/work/focus/card-sweep-advance-owns-latch.log).
+
+### Moving the item rank floor in source does not move the compiled cold block
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): with one
+shared rank publication for kinds 8 and 3, placing the lower clamp before
+kind 1, before or after kind 3, at the end of the switch, or after the common
+retirement gives the same **2,836 B / 158-position** listing. Reading the
+published rank there instead of the captured result is also neutral. This
+control does not recreate the target's cold lower clamp just after
+retirement. Supplying the three displacements independently to the
+position update keeps **2,824 B / 41 positions**; splitting the destination
+updates loses this layout. A common power-popup/pan helper for kinds 8 and 3
+emits **2,844–2,864 B**. Keep the call sites and movement in place; no source
+retained. [Cold clamp controls](../.analysis/work/focus/item-power-clamp-cold-continuation.log) ·
+[Motion lanes](../.analysis/work/focus/item-motion-lane-interfaces.log) ·
+[Power notice controls](../.analysis/work/focus/item-power-award-position-owner.log).
