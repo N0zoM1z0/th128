@@ -8,7 +8,8 @@ labels are candidate observations, not canonical exact credit.
 `wip.py` and `bank.sh` also take their older `.analysis/wine-build.lock`.
 The compiler/Ghidra frontends serialize heavy tools with
 `.tools/heavy-tool.lock`; the older lock is not the shared runtime lock.
-Keep Wine and Ghidra serial, on one CPU at nice 10.
+Keep Wine and Ghidra serial. Use a bounded, low-priority command for the
+selected link when other workloads are active.
 
 | Script | Scope and limitations |
 | --- | --- |
@@ -18,10 +19,10 @@ Keep Wine and Ghidra serial, on one CPU at nice 10.
 | `align.py UNIT` | Rebuilds one unit with `whole.py` and prints the diff re-aligned by instruction, so one inserted instruction does not mark the whole tail different. Matching ignores stack offsets and branch targets. |
 | `variants.py SPEC.py UNIT` | Tries `(file, old, new)` source edits one variant at a time and prints aligned match counts; reports `BUILD FAILED` instead of diffing stale objects. Edits in place and restores (also on SIGTERM, not SIGKILL). |
 | `search.py SPEC.py [--seconds S]` | Searches spellings of one **virtual** method, about 14 per build: each variant is a derived class in its own namespace. Recombines the best ones. `--dump dim=i` shows one spelling's diff, `--apply dim=i` writes it into the source. The spec format is in its docstring. Run it in a work copy: it edits the source and the probe in place and restores them (not after SIGKILL). |
-| `auditlinks.py` | Checks the declared linkages of all exact units: import symbols against the target's import table, and symbols bound to two addresses. Run it before recording. |
+| `auditlinks.py` | Read-only cross-ledger audit of import names and symbols bound to multiple addresses. It does not prove that an individual binding is correct or replace the selected owner's strict comparison. |
 | `replay-consumers.py SRC...` | Rebuilds and strictly compares every exact unit that compiles the given `.cpp` files, including as a support source. `--list` only names them. |
-| `whole.py` | Links every `src/*.cpp` into one VC10 LTCG image and reports each unit against the target (`build/whole/report.tsv`); view-class aliases are joined by the units' linkage addresses. `--unit NAME [--with/--without SRC]` rebuilds one recipe from cached, batch-compiled objects in about a minute and matches the canonical code. `--diff UNIT` prints a side-by-side listing. Diagnostic only. |
-| `sourceless.py` | Lists functions with no source, mapping or match unit. |
+| `whole.py` | Prefer `--unit NAME [--with/--without SRC]` to relink one diagnostic context from cached objects. `--dir DIR --diff UNIT --full` inspects an existing image; it does not verify freshness or grant exact credit. With no unit selector the script can link the entire source tree, which is not a routine check. `build/objcache` is rebuildable. |
+| `sourceless.py` | Lists unclassified ledger rows with no source, implemented-name match, or match recipe. This subset is not an inventory-closure check. |
 | `scan-unmapped.py [MIN_RATIO]` | Compares built images with the sourceless targets to find source that already covers one. Only sees what has been built. |
 | `refs.py ADDR...` | Quick callers and data references (vtable slots). Not attested analysis. |
 | `mapsrc.py TSV` | Records source mappings without exact credit. Columns: address, name, module, source file, convention, signature, notes (tab-separated). |
