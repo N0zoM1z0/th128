@@ -46093,3 +46093,53 @@ separate exact recipes were not changed.
 [Strict proof](../.analysis/replay/game-shutdown-ehsc-caller-strict.json) ·
 [Play-time proof](../.analysis/replay/game-shutdown-ehsc-caller-play-time-strict.json) ·
 [Caller controls](../.analysis/work/focus/shutdown-pool-caller-unwind-context.log).
+
+### The curve launch's early Y load and late Z load need separate lifetimes
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot03` (`0x0042F100`):
+copying only the two planar words and reading Z from the live packet puts
+the depth load after the X store, as in the target. Unlike the complete
+word snapshot, it leaves the initial load of the packet pointer in place.
+It still puts Y after the X load, not before `FUCOMPP`, and postpones the Y
+store until after the Z store. That is **1,570 B / six differing positions**
+versus five maintained, with **413/416 paired** in both. Explicit Y-first
+reads lose three more positions; capturing Y across allocation publication
+widens the function to **1,575 B**. No source retained.
+[Planar/depth controls](../.analysis/work/focus/curve-init-live-depth-and-planar-snapshot.log) ·
+[Read-order controls](../.analysis/work/focus/curve-init-planar-record-order.log) ·
+[Maintained strict result](../.analysis/replay/curve-init-independent-end-strict.json).
+
+### Publishing line-box X directly removes the target's first-sample copy
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineCancel::CancelInBox`
+(`0x0042C180`): publishing the first X before computing Y collapses the
+temporary-to-point copy regardless of whether it uses a scalar assignment,
+word copy, or independent output helper. These controls emit **1,721 B**
+with the early X-stride write or **1,717 B** with the shared final stride
+update; neither recovers the complete sample/stride window. Naming only
+the X stride result is neutral. Keep the temporary point copy while
+investigating how to get `FLD ST(0); FADD [world lane]` on each axis. The
+maintained **1,773 B** replays all **34 fields** with **18 ordinary bytes**
+remaining. [Strict baseline](../.analysis/replay/line-box-axis-dependency-baseline.json) ·
+[Publication controls](../.analysis/work/focus/line-box-first-axis-publication.log).
+
+### Ending and GUI controls leave the live post-draw and row inputs in place
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
+refetching the first ID through the state, borrowing the slot array, or
+passing the instruction and color separately all keep the ID slot in EBX
+across `DrawTextAt` and yield the same **1,696 B / 62 positions** as the
+maintained owner. A value argument for the lookup ID or direct use of the
+slot in `StopVmById` raises this to 64 or 67 positions. Keep the borrow;
+none recovers the target's post-draw reload of the slot address.
+[Post-draw controls](../.analysis/work/focus/ending-first-line-post-draw-slot.log).
+
+In `DrawGuiOverlay` (`0x00422680`), moving current-score draw ownership into
+the row helper widens the function to **1,752 B**, and the prepared-position
+pointer to **1,777 B**. Preparing the high score inside its number call is
+neutral. Publishing the chance-row alternate coordinate before Y or
+sampling its input after Y loses two positions; capturing Y first and
+copying X/Z through their own helper are neutral at **1,750 B / 47
+positions**. No source retained.
+[Score controls](../.analysis/work/focus/gui-overlay-score-result-and-anchor.log) ·
+[Chance row controls](../.analysis/work/focus/gui-overlay-chance-source-lanes.log).
