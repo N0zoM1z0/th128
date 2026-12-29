@@ -46228,3 +46228,34 @@ emits **2,844–2,864 B**. Keep the call sites and movement in place; no source
 retained. [Cold clamp controls](../.analysis/work/focus/item-power-clamp-cold-continuation.log) ·
 [Motion lanes](../.analysis/work/focus/item-motion-lane-interfaces.log) ·
 [Power notice controls](../.analysis/work/focus/item-power-award-position-owner.log).
+
+### Curve EX volley separates type and color reads from their stores
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
+translate X before decoding the packed word, capture type and color before
+publishing them, and borrow the `ways` word until the packet counts are
+written. This positions type in EDX and aim in ECX and recovers the first
+**70 B** after the volley polar call, comparing the target and candidate at
+their own polar-return offsets. The complete **1,976 B** extent improves
+from **143 to 131 positions** (439 → 445 paired instructions). The later
+angle/count and flag stores still differ. The field gate still rejects the
+owner: **29 of 31** external identities resolve, only three positioned.
+The initializer listing and its **1,570 B / 28 fields / 22 ordinary bytes**
+strict result are unchanged. All **five affected exact units in two build
+groups** passed.
+[Cold listing](../.analysis/replay/curve-ex-live-volley-cold.list) ·
+[Field census](../.analysis/replay/curve-ex-live-volley-cold-fields.log) ·
+[Rebased volley](../.analysis/replay/curve-ex-live-volley-window.log) ·
+[Exact consumers](../.analysis/replay/curve-ex-live-volley-cold-exact-consumers.log).
+
+A tangent helper in case 8 is out of line under `/Ob1`: the apparent
+**2,000 B** split substitutes its own call for the missing polar identity.
+Forcing it inline recovers that call at **2,016 B**, still without the
+second terminal literal. A typed sampler-output record plus the inline
+helper keeps the extra polar at **2,004 B** but not the literal. Moving the
+source default before delete or hold is neutral. Attested target
+`+0x485` pops x87 zero and falls into the default increment at `+0x487`;
+a high-bit timeout miss instead goes to the sampled-index increment shared
+with the ID command (`+0x67D`). Keep those distinct when testing dispatch.
+[Field and inline controls](../.analysis/work/focus/curve-ex-successor-inline-and-fields.log) ·
+[Target dispatch slice](../.analysis/replay/curve-ex-default-offsets.txt).
