@@ -53,9 +53,9 @@ int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
             InitializeFireTimer(player->chargeTimer, 0);
         }
         {
-            if (player->chargeTimer.current != player->chargeTimer.previous)
-                FirePlayerChargeShots(player, player->chargeTimer.current);
             ZunTimer &fire = player->chargeTimer;
+            if (fire.current != fire.previous)
+                FirePlayerChargeShots(player, player->chargeTimer.current);
             if (player->chargeTimer.current >= 6 && (g_GdInput21C & 1u) != 0)
                 SetUpdateTimerCurrent(&fire, -1);
             if (player->chargeTimer.current >= 14) {

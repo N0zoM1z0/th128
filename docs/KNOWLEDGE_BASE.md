@@ -19373,6 +19373,23 @@ adopted Active source update rather than cold-building it in isolation.
 [Fire entry](../.analysis/player-active-g42/forms-proof.log) ·
 [Text store proof](../.analysis/player-active-g42/scale-order-proof.log).
 
+Begin the borrowed `ZunTimer` view at the fire-timer comparison. Keep the
+cadence call reading the tick through the player. VC10 now reloads the
+tick into EBX rather than copying EAX, and the entire **162 B / 8-field**
+fire window at `+0x91..+0x133` agrees. The cold `player-active-system`
+owner advances from **1,449 to 1,453 B** (target 1,454 B), **101 to 89**
+differing instruction positions, and **3 to 12 of 64** positioned external
+fields. All 64 external identities still resolve, with four extra sound
+receiver loads. The strict extent gate still rejects the owner. The
+`player-update-state` caller listing is unchanged, and the only affected
+exact unit, `player-shot-burst-polar`, passed at **32 B**. Using one view
+for the cadence argument too loses the reload; making the charge path
+use the player base throughout recovers some instructions but grows it.
+[Cold listing](../.analysis/replay/player-active-system-fire-counter-view.list) ·
+[Field and window proof](../.analysis/replay/player-active-system-fire-counter-view-fields.log) ·
+[Exact consumer](../.analysis/replay/player-shot-burst-polar-fire-counter-view-strict.json) ·
+[Charge controls](../.analysis/work/focus/player-active-charge-after-fire-view.log).
+
 ### The player shared update owns the shot culling table and 256-slot loop
 
 JP v1.00a / VC10 RTM `/GL`, `player-shared-system` at `0x0043F760`.
