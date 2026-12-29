@@ -45312,6 +45312,27 @@ expands to 1,996 B and does not recover it.
 [Exact peers](../.analysis/replay/curve-ex-late-volley-counts-consumers.log) ·
 [Cursor controls](../.analysis/work/focus/curve-ex-live-cursor-and-interval-operands.log).
 
+### Curve EX turn command publishes one integer-state record
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01`: treat the four
+words at sub 4's `width` as turn operands/state. Capture the mode before
+advancing the live cursor and write it afterward. This restores the preceding
+width/speed/zero store order, repositions both security-cookie calls, and
+reduces the cold diagnostic from **160 to 143 positions at 1,976 B**. The
+animation rebind now fetches its resource earlier than the target. Capturing
+the hold width explicitly reduces the positional count further but loses
+paired hold/volley instructions; keep the unchanged hold arm.
+
+The complete decoder resolves **29/31 external identities, three positioned**;
+the strict field gate still rejects the merged successor. All five exact
+consumers passed in the two affected link contexts. Curve initialization
+still replays all 28 fields with 22 ordinary differences.
+[Cold listing](../.analysis/replay/curve-ex-turn-operands-canonical.list) ·
+[Positioned fields](../.analysis/replay/curve-ex-turn-operands-positioned.log) ·
+[Exact same-link peers](../.analysis/replay/curve-ex-turn-operands-exact-same-link.log) ·
+[Exact spawn peer](../.analysis/replay/curve-ex-turn-operands-enemy-laser-spawn-packet.json) ·
+[Rebind controls](../.analysis/work/focus/curve-ex-turn-rebind-owners.log).
+
 ### Line box cancel: pair the initial X with its full stride
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineCancel::CancelInBox` at

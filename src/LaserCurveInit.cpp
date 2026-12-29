@@ -674,6 +674,16 @@ visible:
 }
 
 namespace {
+// The turn command treats the width/speed words and unknown28 of sub 4
+// as integer operands and state, not as geometric floats.
+struct CurveTurnOperands {
+    int first, second, progress, mode;
+};
+static_assert(sizeof(CurveTurnOperands) == 0x10, "curve turn operand extent");
+static_assert(offsetof(LfbLaserSub, width) == 0x20 &&
+    offsetof(LfbLaserSub, speed) == 0x24 && offsetof(LfbLaserSub, unknown28) == 0x28,
+    "curve turn operand layout");
+
 inline void StoreCurveWord(float &field, int value)
 {
     memcpy(&field, &value, sizeof(value));
@@ -756,16 +766,20 @@ void Ow20LaserTwoVm::Slot01()
             break;
         }
         case 0x10:
+        {
             active |= type;
             subs[4].position.y = command.r;
             subs[4].position.x = command.s > -999.0 ? command.s : subs[0].speed;
             SetUpdateTimerCurrent(reinterpret_cast<ZunTimer *>(&subs[3].timer), 0);
-            StoreCurveWord(subs[4].width, command.operand[0]);
-            StoreCurveWord(subs[4].speed, command.operand[1]);
-            *reinterpret_cast<int *>(&subs[4].unknown28[0]) = 0;
+            CurveTurnOperands &turn = reinterpret_cast<CurveTurnOperands &>(subs[4].width);
+            turn.first = command.operand[0];
+            turn.second = command.operand[1];
+            turn.progress = 0;
+            const int mode = command.operand[2];
             ++commandIndex594;
-            *reinterpret_cast<int *>(&subs[4].unknown28[4]) = command.operand[2];
+            turn.mode = mode;
             break;
+        }
         case 0x40:
             if (command.operand[0] > 0)
             {
