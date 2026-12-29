@@ -45375,3 +45375,25 @@ All five exact consumers of the shared helper and changed TUs passed.
 [Prefix audit](../.analysis/replay/game-shutdown-shared-mother-pause-prefix.log) ·
 [Exact consumers](../.analysis/replay/game-shutdown-shared-mother-pause-consumers.log) ·
 [Pool-release controls](../.analysis/work/focus/shutdown-real-pool-release-context.log).
+
+### Shutdown matches with `/EHsc` on the caller
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
+compile the shutdown TU with the same C++ unwind convention as the pool
+providers. Adding `/EHsc` only to that caller restores both destructor
+receivers in EAX and removes the excess EH frames in their linked bodies
+(285 → 220 B for bullets, 268 → 203 B for items). The explicit destructor
+and deallocation form gives the same result, so retain ordinary `delete`.
+Adding the exact pool callers and providers, or using their link entry,
+does not fix a caller built without `/EHsc`. This establishes the scoped
+profile, not the original TU partition.
+
+The complete **1,233 B** primary PDB contribution and all **124 linked
+fields (79 DIR32, 45 REL32)** match with **zero differences**. The only
+existing recipe compiling this TU, `game-play-time-accumulate`, was updated
+to use the same caller profile and still cold-replays **119 B / 8 fields**
+exact. The pool destructor listings in the shutdown link now agree; their
+separate exact recipes were not changed.
+[Strict proof](../.analysis/replay/game-shutdown-ehsc-caller-strict.json) ·
+[Play-time proof](../.analysis/replay/game-shutdown-ehsc-caller-play-time-strict.json) ·
+[Caller controls](../.analysis/work/focus/shutdown-pool-caller-unwind-context.log).

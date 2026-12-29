@@ -59,7 +59,12 @@ logs cited below are available only on the originating machine.
 | `laser-line-commands` | 1736/1734 | `0x400` advances the live cursor and `0x800` reuses the zero latch. Next: `0x200` resource/script order, the immediate VM word, and the volley fields. [Windows](../.analysis/replay/line-ex-cursor-latches-windows.log). |
 | `laser-line-cancel-box` | 1773/1773 | Pairing the initial world X with its full stride restores both short branches; copying the saved origin as raw words also restores the leading-cut X sum. 33 of 34 fields are positioned, with 21 diagnostic differences. The initial X/stride schedule and the exchanged sample-count and rotation slots remain. The zero literal is ten bytes late. [Cold listing](../.analysis/replay/line-box-raw-origin-canonical.list) · [Fields](../.analysis/replay/line-box-raw-origin-fields.txt). |
 | `laser-reflect` | 1484/1469 | Making `NormalizeAngle` visible to LTCG recovers the side-wall manager use and final `-192.0f` reload. Next: move the bottom-wall manager reload ahead of the two x87 loads. The capacity-reject edge currently duplicates those loads and jumps back from the left allocator. [Cold diff](../.analysis/laser-reflect-current/angle-visible-cold.diff). |
-| `game-thread-shutdown` | 1231/1233 | The shared Mother pause helper restores the mode-10/11 VM slot and resource setup. The first `0x16C` bytes agree after replaying 36 positioned fields. The two pool destructor calls still push `this` instead of moving it into EAX, losing one byte per call and shifting the tail. All 124 binding identities resolve; strict comparison fails the extent gate. [Cold listing](../.analysis/replay/game-shutdown-shared-mother-pause-canonical.list) · [Prefix audit](../.analysis/replay/game-shutdown-shared-mother-pause-prefix.log). |
+
+`game-thread-shutdown` is now **exact: 1,233 B, 124 fields, zero differences**.
+Keep the shared Mother pause helper and `/EHsc` on the shutdown caller, not
+just the pool destructor provider. The two pool calls now pass `this` in
+EAX. The only affected exact consumer, `game-play-time-accumulate`, also passes.
+[Strict proof](../.analysis/replay/game-shutdown-ehsc-caller-strict.json).
 
 `laser-infinite-frame` (`th128::LaserInfiniteFrame::Update`) is now
 **exact: 852 B, 28 fields, zero differences**. Copying the boss position as

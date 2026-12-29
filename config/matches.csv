@@ -800,6 +800,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00425E40,th128::FrameThreadState::FrameThreadState,30,exact,100.00,game-thread-construct,linked-pe cold replay exact match (30B; both complete REL32 call identities)
 0x00425E60,th128::RunGameThreadStartup,1467,exact,100.00,game-thread-startup,"Pinned VC10 RTM LTCG cold replay: complete 1467-byte primary PDB contribution and all 152 linked fields, zero differences; .analysis/replay/game-thread-startup-combined.json."
 0x00426420,th128::GameThreadStartupEntry,5,exact,100.00,game-thread-startup-entry,Cold pinned VC10 RTM /GL replay; complete 5B primary PDB contribution and its REL32 jump to the real startup candidate; zero differences.
+0x00426430,th128::ShutdownGameThread,1233,exact,100.00,game-thread-shutdown,"Cold VC10 RTM /GL /EHsc linked-PE replay: 1,233-byte primary PDB contribution with all 124 linked fields (79 DIR32 and 45 REL32) and zero byte differences."
 0x00426910,th128::CreateGameThread,109,exact,100.00,game-thread-factory,"Cold VC10 /GL full 109B primary contribution, eight exhaustive fields and zero differences; real constructor, loader and ThreadInf::Stop context."
 0x00426980,GtGameThread::DestroyGlobal,38,exact,100.00,gt-game-thread-destroy-global,Cold replay passed via scripts/replay-exact-units.py --source src/GameThreadHelpers.cpp
 0x004269D0,th128::RunGameThreadFrame,1227,exact,100.00,game-thread-frame,Cold pinned VC10 RTM /GL linked-PE replay: complete 1227-byte owner and all 94 reviewed fields with zero byte differences.
