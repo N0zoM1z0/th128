@@ -42251,6 +42251,23 @@ and `score-add` remain exact and the other affected owners are unchanged.
 [Length and TU controls](../.analysis/gui-dialog-fresh/texture-six-byte-boundary-census.log) ·
 [Complete cold scope](../.analysis/gui-dialog-fresh/native-glyph-pixel-complete-cold-proof.log).
 
+A later cold replay with the maintained rectangle-first renderer gives
+**696 B / 42 positioned fields / 4 bytes** for the outline writer and
+**584 B / 37 fields / 4 bytes** for the alternate writer. The alternate
+writer's two parameter-home bytes from the older six-byte comparison
+already agree. Its only residual is the `strlen` register pair at
+`+0xEB/+0xF1/+0xF4/+0xF8`. A manual one-past-terminator scan keeps 584 B
+but displaces 67–96 instruction positions. Borrowing or copying the
+outline rectangle/texture pair is byte-neutral; separating the GDI
+object and D3D surface moves other stack operands. Texture-first
+formals on the outline writer recover just its two prologue stores, not
+their two uses; the exact 210 B sprite renderer grows to 216 B. Keep the
+rectangle-first interface. No source or exact row changed.
+[Cold outline](../.analysis/replay/text-writer-maintained-text-texture-draw.json) ·
+[Cold alternate](../.analysis/replay/text-writer-maintained-text-texture-draw-alternate.json) ·
+[Destination and scan controls](../.analysis/work/focus/text-writer-native-destination-and-scan.log) ·
+[Formal-order controls](../.analysis/work/focus/text-writer-destination-formal-order.log).
+
 The inline length scan's four differing bytes come from global allocation,
 not the local cursor. A read-only C2 relink reproduces both complete owners.
 The byte tested at `+0xF3` admits ECX, EDX, and EBX at equal cost, and the
@@ -44415,6 +44432,20 @@ signed test based on whole-owner pairing alone. No source was retained.
 [Signed tests](../.analysis/work/focus/card-sweep-signed-row.log) ·
 [Result exits](../.analysis/work/focus/card-sweep-result-exits.log) ·
 [Caller entry](../.analysis/work/focus/card-sweep-caller-entry.log).
+
+Keeping the hit result directly in `Update` and giving the distance latch
+its own exit removes the initial sample jump and restores `TEST; JS`.
+C2 then repeats both coordinate conversions on the back edge and outlines
+the pulse VM lookup: **4,548 B / 195 positions**. Forcing that lookup inline
+moves the owner to **4,612 B / 201**. Keeping a single shared sample label
+preserves `JS` but brings back the entry layout gap (**4,548 B / 184**).
+Clearing the miss pointer on just one row edge returns to the maintained
+shape; borrowing the lower row bound leaves the smaller, combined unsigned
+check. No variant closes both the sweep entry and back edge. Keep the
+4,548 B / 156-position maintained build.
+[Local result](../.analysis/work/focus/card-sweep-inline-result-ownership.log) ·
+[Latch and lookup](../.analysis/work/focus/card-sweep-latch-and-inline-lookup.log) ·
+[Reject results](../.analysis/work/focus/card-sweep-rejection-results.log).
 
 Reproduce the diagnostic on the canonical `CardEffectUpdate` link with
 `whole.py --dir build/match-linked/CardEffectUpdate --diff
