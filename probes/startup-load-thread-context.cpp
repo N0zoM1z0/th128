@@ -4,14 +4,12 @@
 #include "../src/FileSystem.hpp"
 #include "../src/ZeroCallMedium9.hpp"
 #include "../src/AsciiStartup.hpp"
+#include "../src/SoundMgrWave.hpp"
 #include "../src/AnmVm.hpp"
 #include "../src/Supervisor.hpp"
 #include <windows.h>
 th128::StartupOwner *g_StartupOwner;
-unsigned char *g_StartupBgmFormat;
-char g_StartupBgmArchiveName[16];
 th128::RswScoreFile *g_StartupScoreFile;
-volatile int g_BgmArchiveSink;
 AnmVm *volatile g_AnmVmProbe;
 th128::AsciiStartup *volatile g_AsciiStartupProbe;
 // These callees have other callers in the game. Give each an opaque one so that
@@ -19,11 +17,7 @@ th128::AsciiStartup *volatile g_AsciiStartupProbe;
 unsigned char *(__stdcall *volatile g_OpenPathProbe)(const char *, int *, int);
 int (__stdcall *volatile g_FileExistsProbe)(const char *);
 Zc9SoundMgr *volatile g_SoundMgrProbe;
-th128::BgmArchiveOwner *volatile g_BgmArchiveProbe;
-__declspec(noinline) void th128::BgmArchiveOwner::OpenArchive()
-{
-    g_BgmArchiveSink += *reinterpret_cast<int *>(this);
-}
+th128::SmwSoundMgr *volatile g_ArchiveSoundProbe;
 extern "C" int __stdcall StartupLoadThreadProbe()
 {
     HANDLE thread = CreateThread(0, 0,
@@ -37,6 +31,8 @@ extern "C" int __stdcall StartupLoadThreadProbe()
     g_FileExistsProbe = FileSystem::FileExists;
     Zc9SoundResetAndVolume(g_SoundMgrProbe);
     g_FileExistsProbe("probe");
-    g_BgmArchiveProbe->OpenArchive();
+    // Keep the archive receiver live through LTCG, as in the retail caller.
+    if (g_ArchiveSoundProbe != 0)
+        g_ArchiveSoundProbe->StartStreamingBgm("thbgm.dat");
     return thread != 0 && g_OpenPathProbe("probe", 0, 0) != 0;
 }

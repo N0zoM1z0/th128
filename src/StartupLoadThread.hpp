@@ -15,13 +15,7 @@ struct StartupOwner {
     int signatureReady;                 // +0x520
     int textStarted;                    // +0x524
 };
-// Receiver of the BGM archive open at 0x00457D80 (see SoundMgrWave.cpp).
-struct BgmArchiveOwner {
-    void OpenArchive();
-};
 }
 
 extern th128::StartupOwner *g_StartupOwner;     // 0x004B8A64
-extern unsigned char *g_StartupBgmFormat;       // 0x004D73EC
-extern char g_StartupBgmArchiveName[];          // 0x004DAD94
 extern th128::RswScoreFile *g_StartupScoreFile; // 0x004B8A88

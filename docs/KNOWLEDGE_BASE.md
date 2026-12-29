@@ -3848,7 +3848,9 @@ lookup, or giving the lookup and clock update one inline owner, leaves those
 bytes unchanged. A timer reference shared across both entrance steps holds
 the clock address before switch dispatch, changing the frame and unrelated
 timer accesses. Neither a pointer nor a reference in a local clock request
-restores just the two instructions. Keep the pointer-first ABI unless a
+restores just the two instructions. A real `ZunTimer` member for the second
+setter keeps the setter's 61-byte listing but still generates the same two
+reversed instructions in this caller. Keep the pointer-first ABI unless a
 candidate also preserves the affected exact caller families.
 [Strict maintained result](../.analysis/replay/title-main-pointer-first.json) ·
 [Owner controls](../.analysis/work/focus/title-entrance-clock-owner.log) ·
@@ -31200,8 +31202,8 @@ This restores the creator's stack layout (track pointer on the stack,
 notification size in EDX) and the full **226 B / 11 fields** for
 `bgm-start-streaming`. The existing 276-byte preloaded-stream loader still
 passes in the same link; the scene caller and seven other affected exact
-owners also pass. This does not yet replace the startup loader's older
-archive-owner binding or exact the file creator. The queue is still 1,368 B.
+owners also pass. The startup loader now calls this same archive owner. The file creator and
+1,368-byte queue are still frontiers.
 [Target](../.analysis/work/focus/bgm-stream-start-target.txt) ·
 [Archive startup proof](../.analysis/replay/sound-archive-start-actual-canonical.json) ·
 [Other consumers](../.analysis/replay/sound-archive-start-actual-other-consumers.log).
@@ -43070,6 +43072,19 @@ private convention than in the game:
   `AnmManager.cpp` without `/Ob1`;
 - the fields it writes are members of `g_Supervisor`. Separate globals let
   the compiler swap the failure-path store with the later pointer load.
+
+**The real archive startup is now wired in.** The loader writes the format
+pointer and archive name through the same `g_SmwSoundMgr` used by the queue
+and worker; their target offsets are `+0x1984` and `+0x532C`. The result
+remains **438 B / 39 fields exact** in VC10 RTM `/GL`. Linking the starter
+alone removes the caller's `MOV EAX,ESI`. Retaining a general receiver and
+linking the real teardown and file creator restores the move and the
+starter's 226-byte diagnostic listing. The loader now qualifies the EH
+handler as the compiler-emitted static at `0x0049962B`, not an offset from
+`~AsciiStartup`; moving code in the link no longer invalidates that binding.
+This does not consolidate the separate SFX manager view elsewhere.
+[Strict loader proof](../.analysis/replay/startup-loader-actual-stream-providers-startup-loader-thread-strict.json) ·
+[Caller and starter listings](../.analysis/work/focus/startup-loader-actual-stream-providers.list).
 
 ### Unmapped source is common; scan for it before writing new code (2026-12-22)
 
