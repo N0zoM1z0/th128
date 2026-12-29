@@ -45891,6 +45891,20 @@ not improve the x87 add schedule. No executable inputs were retained.
 [Default placement](../.analysis/work/focus/item-pickup-default-placement.log) ·
 [Retirement lifetimes](../.analysis/work/focus/item-clamp-finish-lifetime.log).
 
+Borrowing the item state as `const int &` in `IlItemMgrCalc` changes only
+seven movement add pairs. It restores the depth pair in states 1–3 and Y
+in state 4, at the cost of the Y pair in states 1–3. Net: **41 → 39**
+positions and **11 fewer ordinary byte differences**. The cold **2,824 B**
+owner has the same **113 emitted fields**, including all 10 local
+bindings, with 109 positioned. The four displaced clamp/retirement fields
+still fail strict replay. All four exact consumers pass. Capturing world
+position across the movement phases changes the frame; making the state
+reference mutable and using it for the transitions changes the extent.
+[Cold listing](../.analysis/replay/item-borrowed-motion-state-cold.list) ·
+[Field and byte proof](../.analysis/replay/item-borrowed-motion-state-cold-field-and-byte-proof.log) ·
+[Consumer replay](../.analysis/replay/item-borrowed-motion-state-cold-consumers.log) ·
+[State controls](../.analysis/work/focus/item-motion-state-reference-ownership.log).
+
 A stock read-only C2 relink preserves all **2,824 bytes and 113 emitted
 fields**. At late-flow entry the upper-clamp jump targets the retirement
 entry used for failed/default awards (final `+0x617`). By late-flow stage

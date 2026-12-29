@@ -135,7 +135,7 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
     pool->activeCount = 0;
     for (int i = 0; i < 716; ++i, ++slot) {
         ItemCalcEntry &item = *slot;
-        const int state = item.state;
+        const int &state = item.state;
         if (state == 0)
             continue;
         if (state == 5) {
