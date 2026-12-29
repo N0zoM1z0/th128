@@ -60,11 +60,11 @@ logs cited below are available only on the originating machine.
 | `laser-reflect` | 1484/1469 | Making `NormalizeAngle` visible to LTCG recovers the side-wall manager use and final `-192.0f` reload. Next: move the bottom-wall manager reload ahead of the two x87 loads. The capacity-reject edge currently duplicates those loads and jumps back from the left allocator. [Cold diff](../.analysis/laser-reflect-current/angle-visible-cold.diff). |
 | `game-thread-shutdown` | 1233/1233 | Guarded owner snapshots and real bullet/item pool destruction cut the diagnostic differences from 115 to 27. The mode-10/11 pause VM must retain the ID slot; the two pool destructors still receive `this` on the stack in this context instead of EAX. Strict field positions fail; `game-play-time-accumulate` still passes. [Cold listing](../.analysis/replay/game-shutdown-shared-retry-canonical.list). |
 
-`laser-curve-initialize` replays all **28** fields at 1,570 B, with **30**
-ordinary byte differences (down from 69). The adjusted-start block now
-agrees. Two windows remain: the initial Y load across `FUCOMPP` and the
-interval X/end store order. The latter is already reversed at C2 `Schedule`
-entry. [Strict result](../.analysis/replay/curve-init-offset-axes-strict.json).
+`laser-curve-initialize` replays all **28** fields at 1,570 B, with **22**
+ordinary byte differences (down from 30). Independent destination references
+restore the default interval X/end store order. Only the initial copy at
+`+0x191..+0x1A6` remains: the target loads Y and runs `FUCOMPP` before
+publishing the sample buffer. [Strict result](../.analysis/replay/curve-init-independent-end-strict.json).
 The new `laser-curve-cancel-box` recipe restores the original `EBP-0x380`
 frame through the real rectangle-segment caller. It emits **1,057/1,065 B**
 and all 18 binding identities but fails the extent gate. Next: the head

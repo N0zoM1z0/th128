@@ -45045,3 +45045,22 @@ provider profiles still gives 285/220 B and 268/203 B for the pool support
 destructors, and 27 instruction differences in the shutdown caller. Their
 EH/receiver issue is not a missing element profile. No inputs changed.
 [Shutdown controls](../.analysis/work/focus/shutdown-pool-evidence-cohort.log).
+
+## Independent references restore the curve interval end publication
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: `Ow20LaserTwoVm::Slot03`
+(`0x0042F100`) now replays **1,570 B / 28 fields** with **22 ordinary bytes**
+left, down from 30. Passing the default interval's end, origin and motion
+as separate output references puts the raw X store between the end
+constant's `FLD` and `FSTP`. Only `+0x191..+0x1A6` differs: the original loads
+Y and executes `FUCOMPP` before publishing the allocated sample buffer,
+then loads Z before storing Y. Keep the widened comparison and existing
+adjusted-start publication; aggregate copying and separate references to
+individual initial coordinates regress.
+
+All five affected exact units passed in two build contexts. The RunEx
+listing in the same link remains at 1,976 B and 165 diagnostic differences.
+[Strict frontier](../.analysis/replay/curve-init-independent-end-strict.json) ·
+[Cold listing](../.analysis/replay/curve-init-independent-end-canonical.list) ·
+[Consumer replay](../.analysis/replay/curve-init-independent-end-consumers.log) ·
+[Initial copy controls](../.analysis/work/focus/curve-init-start-field-references.log).

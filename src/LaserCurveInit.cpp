@@ -156,6 +156,16 @@ static __forceinline bool LoadCurveStart(ZunVec3 &position, const EnemyShooterPo
 }
 }
 
+static inline void PublishDefaultInterval(float &end, ZunVec3 &origin, int &motion,
+    unsigned int x, unsigned int y, unsigned int z)
+{
+    WriteCurveCoordinate(origin.x, x);
+    end = 999999.0f;
+    WriteCurveCoordinate(origin.y, y);
+    motion = 0;
+    WriteCurveCoordinate(origin.z, z);
+}
+
 int Ow20LaserTwoVm::Slot03(const void *packet)
 {
     static_cast<EnemyLaserCurvePacket &>(state) = *static_cast<const EnemyLaserCurvePacket *>(packet);
@@ -251,11 +261,7 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
         const unsigned int y = ReadCurveCoordinate(motion.position.y);
         intervals.start = 0.0f;
         const unsigned int z = ReadCurveCoordinate(motion.position.z);
-        intervals.end = 999999.0f;
-        WriteCurveCoordinate(intervals.origin.x, x);
-        WriteCurveCoordinate(intervals.origin.y, y);
-        intervals.motion = 0;
-        WriteCurveCoordinate(intervals.origin.z, z);
+        PublishDefaultInterval(intervals.end, intervals.origin, intervals.motion, x, y, z);
     }
     samples[0].velocity = motion.velocity;
     for (int i = 0; i < state.curveParameter; ++i)
