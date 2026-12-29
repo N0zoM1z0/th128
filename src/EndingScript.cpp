@@ -96,6 +96,13 @@ static __forceinline void ClearEndingText(AnmId (&slots)[5])
     }
 }
 
+static __forceinline void FinishEndingWait(EndingScriptView &state)
+{
+    SetUpdateTimerCurrent(&state.waitTimer, 0);
+    state.line = 0;
+    g_End4D2AD4 = 0;
+}
+
 int __stdcall AdvanceEndingScript(EndingScriptState *context) {
     EndingScriptView *state = reinterpret_cast<EndingScriptView *>(context);
     if (state->flags & 4) return 0;
@@ -137,16 +144,15 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
             if (timer.current <= 0)
                 SetUpdateTimerCurrent(&timer, Argument(state->instruction, 0));
             timer.Add(-1.0f);
-            if ((g_EndingPressedInput & 0x80201) || timer.current <= 0) {
-                g_SoundManager.PlaySfx(0);
-            } else {
+            if (!(g_EndingPressedInput & 0x80201) && timer.current > 0) {
                 if ((g_EndMgr->flags20 & 1) || !(state->flags & 8) ||
                     (EclGetKeyHoldFrames(9) < 20U && EclGetKeyHoldFrames(0) < 20U) ||
                     timer.current % 6 != 0) return 0;
+                FinishEndingWait(*state);
+                break;
             }
-            SetUpdateTimerCurrent(&timer, 0);
-            state->line = 0;
-            g_End4D2AD4 = 0;
+            g_SoundManager.PlaySfx(0);
+            FinishEndingWait(*state);
             break;
         }
         case 7: {

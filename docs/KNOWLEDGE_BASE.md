@@ -7679,6 +7679,22 @@ without fixing its formatter registers or changing the Ending caller.
 Keep the canonical renderer proof separate.
 [Real-writer and width controls](../.analysis/work/focus/ending-draw-text-width-and-format.log).
 
+Give wait-6's fast-forward and manual/expired paths their own exits through
+one inline cleanup. VC10 shares the cleanup and places the sound call after
+it in the body, with a jump back to the reset. The cold **1,696 B** owner
+moves from **68 to 62** differing listing positions and **41 to 44** of
+69 external fields positioned. The reset at `+0x2DA`, global clear at
+`+0x2E3`, and SFX call at `+0x2EF` are now at their target offsets. Sixteen
+of 19 local fields still agree. Borrowing the timer only after the first
+initializer disrupts this layout, and returning the first slot from the
+clear helper does not remove its post-draw spill. The strict field gate
+still rejects the whole interpreter. All **eight** affected exact units
+passed in **six** separate linked groups.
+[Cold listing](../.analysis/replay/ending-wait-owned-cleanup-canonical.list) ·
+[Field audit](../.analysis/replay/ending-wait-owned-cleanup-canonical-fields.log) ·
+[Scoped replay](../.analysis/replay/ending-wait-owned-cleanup-exact-consumers.log) ·
+[Wait controls](../.analysis/work/focus/ending-wait-cold-sound-and-live-count.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
