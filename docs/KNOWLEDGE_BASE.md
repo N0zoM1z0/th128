@@ -46259,3 +46259,31 @@ a high-bit timeout miss instead goes to the sampled-index increment shared
 with the ID command (`+0x67D`). Keep those distinct when testing dispatch.
 [Field and inline controls](../.analysis/work/focus/curve-ex-successor-inline-and-fields.log) ·
 [Target dispatch slice](../.analysis/replay/curve-ex-default-offsets.txt).
+
+### Switching on active contact restores BulletFrame's early center
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
+dispatch active contact as hit, graze, or neither. The two-case switch
+puts `&position` in EDI before displacement and retains it for rectangle,
+circle and graze calls. Both scaled-rectangle windows now agree at
+`+0x187` and `+0x417`, including their size and center argument setup.
+The full extent improves **1,840 → 1,796/1,804 B**, positions **82 → 79**,
+and all **57 external identities** resolve with **34 positioned** (was 30).
+Strict comparison still rejects the extent, and all five table entries
+remain in scope. All **13 exact consumers in eight build groups** pass;
+relative, absolute and aimed turn comparisons remain at **36/24/34**
+ordinary differences.
+[Cold fields and windows](../.analysis/replay/bullet-frame-contact-switch-cold-fields.log) ·
+[Cold listing](../.analysis/replay/bullet-frame-contact-switch-cold.list) ·
+[Scoped replay](../.analysis/replay/bullet-frame-contact-switch-cold-exact-consumers.log)
+([remaining groups](../.analysis/replay/bullet-frame-contact-switch-cold-exact-consumers-rest.log)).
+
+VC10 still emits two decrements in the contact decoder and places the
+graze block before impact, whereas the target compares against 1 and 2
+and puts impact first. Named dispatch labels and single-case switch plus
+conditional graze lose the early EDI placement. The frame is still
+`0x28` vs. `0x20`; separate effect IDs and a shared impact work record
+keep EDI but grow to **1,812 B** and lose paired instructions. Keep the
+contact switch independently of further frame-slot work.
+[Dispatch controls](../.analysis/work/focus/bullet-frame-active-dispatch-layout.log) ·
+[Impact storage controls](../.analysis/work/focus/bullet-frame-switch-impact-work.log).

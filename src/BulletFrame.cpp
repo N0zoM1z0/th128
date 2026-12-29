@@ -145,7 +145,8 @@ int BulletFrameOwner::Update() {
                     collision = g_EnemyFramePlayer->CollideCircle(reinterpret_cast<const CoreFloat3 *>(&position), hitbox.x * scale);
                 }
             }
-            if (collision == 1) {
+            switch (collision) {
+            case 1:
                 state = 3;
                 reinterpret_cast<CardAnmVmMini *>(&animation)->SetInterrupt(1);
                 if (cancelScript >= 0) {
@@ -155,9 +156,13 @@ int BulletFrameOwner::Update() {
                     Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(effect),
                         30, 6, &g_Zc11CamPos, reinterpret_cast<const Zc11Float3 *>(&movement));
                 }
-            } else if (collision == 2 && !(flags & 4U)) {
-                RegisterPlayerGraze(reinterpret_cast<const CoreFloat3 *>(&position));
-                flags |= 4U;
+                break;
+            case 2:
+                if (!(flags & 4U)) {
+                    RegisterPlayerGraze(reinterpret_cast<const CoreFloat3 *>(&position));
+                    flags |= 4U;
+                }
+                break;
             }
         }
         break;
