@@ -7695,6 +7695,33 @@ passed in **six** separate linked groups.
 [Scoped replay](../.analysis/replay/ending-wait-owned-cleanup-exact-consumers.log) ·
 [Wait controls](../.analysis/work/focus/ending-wait-cold-sound-and-live-count.log).
 
+### Ending dispatch and the first text slot differ before scheduling
+
+JP v1.00a / VC10 RTM `/GL`, `AdvanceEndingScript` at `0x00413A20`.
+A read-only C2 relink reproduces all 514 entries in the maintained listing,
+including the 18 table words. Pairing the 495 emitted instruction tuples
+shows that the dispatch instruction pointer is already in EAX at schedule
+entry (ECX in the target). The first text slot is already spilled and
+reloaded with two instructions after `DrawTextAt`; the target uses the slot
+address in EBX and needs one load. Neither difference is caused by moving
+instructions during scheduling.
+[Tuple pairing](../.analysis/replay/ending-dispatch-and-slot-schedule.log).
+
+Borrowing the complete instruction record at dispatch or projecting the
+first slot to its ID word ties the **1,696 B / 62-position** baseline.
+Borrowing the opcode byte alone gives 64 positions. Keeping the resolved
+VM and slot together widens the interpreter to **1,712 B**; a shared
+render helper removes the color-register mismatch in the second draw but
+still needs two loads after the first draw and gives 64 positions overall.
+Shared held-key gates either merge or extend the wait arms; borrowing only
+the modulo input is neutral. The short-width `DrawTextAt` controls preserve
+its **132 B** extent but keep the formatter differences and leave the
+interpreter unchanged. No source or ledger change.
+[Dispatch controls](../.analysis/work/focus/ending-opcode-dispatch-owners.log) ·
+[Slot controls](../.analysis/work/focus/ending-line-resolution-and-publication.log) ·
+[Wait controls](../.analysis/work/focus/ending-wait-held-input-projections.log) ·
+[Text controls](../.analysis/work/focus/ending-formatted-line-render-proof.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
