@@ -46143,3 +46143,33 @@ copying X/Z through their own helper are neutral at **1,750 B / 47
 positions**. No source retained.
 [Score controls](../.analysis/work/focus/gui-overlay-score-result-and-anchor.log) ·
 [Chance row controls](../.analysis/work/focus/gui-overlay-chance-source-lanes.log).
+
+### One float-word publisher restores all six remaining ECL Run branches
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+publish the bitwise float result through one checked copy in 44, 51/53/55/57,
+79/80/85/88. Use the stack borrowed for the second operand to publish 70's
+integer result. The float copy alone restores 68's edges to `+0xED8` and
+`+0xB6F` and moves 73's branches to 70. With 70's borrow, its two edges join
+68's destinations and both true branches from 73 join 72 at `+0x11F7`.
+The complete **7,453 B** replays **180 fields (114 external, 66 local)**;
+ordinary differences fall **42 → 32**, all single-byte scale-one SIB
+base/index exchanges. All six wrong payload-store SIBs in the float writers
+are gone, though the changed compilation context introduces other wrong SIBs.
+[Strict result](../.analysis/replay/ecl-float-word-routed-strict.json) ·
+[SIB census](../.analysis/replay/ecl-float-word-routed-sib-proof.log) ·
+[Routing controls](../.analysis/work/focus/ecl-float-result-cohort-routing.log).
+
+The change leaves only untagged callers of the generic `Push` in the old
+link, so VC10 specializes its out-of-line body to **48 B**, not the target's
+**74 B**. The target has no Ghidra incoming reference to that owner; the
+standalone runtime-tag API call retains the general body without a fake game
+caller or a change to `Push`. The new canonical context replays all 74 B
+exact with no fields. Reinstating one generic float call changes the Run
+extent, and moving the word copy into generic `Push` either loses the six
+edges or breaks the standalone match. All **41 affected exact units in 22
+build groups** passed. Run itself receives no exact credit.
+[Target xrefs](../.analysis/replay/ecl-stack-push-target-callers.txt) ·
+[Push proof](../.analysis/replay/ecl-float-word-routed-stack-push-strict.json) ·
+[Generic copy controls](../.analysis/work/focus/ecl-generic-push-word-copy.log) ·
+[Consumer results](../.analysis/replay/ecl-float-word-routed-consumers.log).

@@ -335,6 +335,18 @@ static __forceinline int PublishEclInteger(EclRunStack &stack, const void *paylo
     return 0;
 }
 
+// Float results keep their bit pattern when publishing the tagged stack word.
+static __forceinline int PublishEclFloatWord(EclRunStack &stack, const float &payload)
+{
+    if (stack.sp + 4 >= 0x1000)
+        return -1;
+    stack.data[stack.sp] = 'f';
+    stack.sp += 4;
+    memcpy(stack.data + stack.sp, &payload, sizeof(payload));
+    stack.sp += 4;
+    return 0;
+}
+
 // Float comparisons consume the encoded word and its tag before converting
 // an integer operand. Leave the generic stack reader unchanged for other uses.
 static __forceinline int PopEclFloatOperand(EclRunStack &stack, float *out)
@@ -489,7 +501,7 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 44: {
                 float v = GetFloatArg(0);
-                stack.Push(&v, 'f');
+                PublishEclFloatWord(stack, v);
                 break;
             }
             case 45: {
@@ -542,7 +554,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 a += b;
-                stack.Push(&a, 'f');
+                PublishEclFloatWord(stack, a);
                 break;
             }
             case 53: {
@@ -550,7 +562,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 a -= b;
-                stack.Push(&a, 'f');
+                PublishEclFloatWord(stack, a);
                 break;
             }
             case 55: {
@@ -558,7 +570,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 a *= b;
-                stack.Push(&a, 'f');
+                PublishEclFloatWord(stack, a);
                 break;
             }
             case 57: {
@@ -566,7 +578,7 @@ int EclRunContext::Run(float deltaTime) {
                 stack.Pop(&b, 'f');
                 stack.Pop(&a, 'f');
                 a /= b;
-                stack.Push(&a, 'f');
+                PublishEclFloatWord(stack, a);
                 break;
             }
             case 59: {
@@ -681,7 +693,7 @@ int EclRunContext::Run(float deltaTime) {
                 EclRunStack &operands = stack;
                 PopEclTaggedFloat(operands, &a);
                 int r = (a >= b) ? 1 : 0;
-                PublishEclInteger(stack, &r);
+                PublishEclInteger(operands, &r);
                 break;
             }
             case 72: {
@@ -742,7 +754,7 @@ int EclRunContext::Run(float deltaTime) {
                 float a;
                 stack.Pop(&a, 'f');
                 a = -a;
-                stack.Push(&a, 'f');
+                PublishEclFloatWord(stack, a);
                 break;
             }
             case 78: {
@@ -755,21 +767,21 @@ int EclRunContext::Run(float deltaTime) {
                 float a;
                 stack.Pop(&a, 'f');
                 float r = (float)sin(a);
-                stack.Push(&r, 'f');
+                PublishEclFloatWord(stack, r);
                 break;
             }
             case 88: {
                 float a;
                 stack.Pop(&a, 'f');
                 float r = (float)sqrt(a);
-                stack.Push(&r, 'f');
+                PublishEclFloatWord(stack, r);
                 break;
             }
             case 80: {
                 float a;
                 stack.Pop(&a, 'f');
                 float r = (float)cos(a);
-                stack.Push(&r, 'f');
+                PublishEclFloatWord(stack, r);
                 break;
             }
             case 81: {

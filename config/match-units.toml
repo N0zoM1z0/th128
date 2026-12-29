@@ -24370,12 +24370,11 @@ linkages = []
 [units.ecl-run-stack-push]
 artifact_kind = "linked-pe"
 inputs = ["src/EclVmRun.hpp"]
-support_profiles = { "src/ZunTimer.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 source = "src/EclVmRun.cpp"
-support_sources = ["probes/ecl-run-caller-context.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp"]
-output_dir = "build/match-linked/EclRunMainCaller"
+support_sources = ["probes/ecl-stack-push-context.cpp"]
+output_dir = "build/match-linked/EclRunStackPush"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "EclRunCallerProbe@8"
+entry = "EclPushOperand@12"
 functions = ["th128::EclRunStack::Push"]
 symbol = "?Push@EclRunStack@th128@@QAEHPBXD@Z"
 target_address = 0x00470780
