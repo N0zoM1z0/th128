@@ -45089,3 +45089,26 @@ not exact credit.
 [Target code and table](../.analysis/work/focus/infinite-frame-target-code.txt) ·
 [Cold fields](../.analysis/replay/infinite-frame-hold-shrink-fields.txt) ·
 [X operand trials](../.analysis/work/focus/infinite-frame-step-x-lifetime.log).
+The real beam motion writer regresses to six differing instructions; the
+line-style velocity builder, live boss-origin reference and separate X
+input/destination references leave the pair unchanged.
+[Producer controls](../.analysis/work/focus/infinite-frame-motion-source.log) ·
+[Reference controls](../.analysis/work/focus/infinite-frame-x-references.log).
+
+### Source and link controls for the large queue and ECL runner
+
+JP TH128 v1.00a, VC10 RTM `/GL`: selecting `SoundUpdateBatch.cpp` as the
+primary TU in the exact preloaded-stream provider cohort emits
+**1,352/1,356 B** for `SmwSoundMgr::Update`. It is not the existing
+1,360 B support contribution; entry and dispatch positions change even
+with the same real providers. Comparing the signed count cursor's distance
+from the bank widens the owner to **1,372 B**. Keep the current pointer
+walk and the existing support context. The ResetStream, preloaded loader
+and Supervisor caller diagnostic bodies remained unchanged.
+[Primary and signed-cursor controls](../.analysis/work/focus/sound-queue-primary-tail-index.log).
+
+Borrowing the left-pop stack in ECL opcode 72, in 73, or across 72–74
+leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
+not redirect opcode 73's true paths to 72. `Push` and `GetIntArg` retain
+their identical diagnostic bodies. No executable inputs were retained.
+[Logical operand controls](../.analysis/work/focus/ecl-run-logical-left-stack.log).
