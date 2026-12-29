@@ -45376,7 +45376,7 @@ replays all **180** fields and has **47** ordinary differences, down from
 68 in the old source and 49 in the first typed-reader trial. The remaining
 37 positions are 31 scale-one SIB encodings and six branches. Opcodes 68
 and 70 still jump to `+0x128F`/`+0x5E2` rather than `+0xED8`/`+0xB6F`.
-Opcode 73's true edges still join 66 at `+0x1119`, not 72 at `+0x11F7`.
+Opcode 73's true edges still join 68 at `+0x1119`, not 72 at `+0x11F7`.
 
 All **41** prior affected exact units passed in **21** scoped builds,
 including `Push` and `GetIntArg`. Do not change shared `Pop`: moving the
@@ -45400,11 +45400,28 @@ new SIB differences in 63's first pop; replacing all four keeps 7,453 B but
 moves the integer writer out of `+0xB6F`. Replacing add/sub and borrowing
 both operands in 63 keeps 37 diagnostic positions, but introduces a wrong
 63 writer edge; leave the existing source. Separate tag records and an
-`int` reference for 68/70 leave their edges unchanged. The strict maintained
-comparison still reports 180 fields and 47 ordinary differences.
+`int` reference for 68/70 leave their edges unchanged. The comparison at this
+stage reported 180 fields and 47 ordinary differences.
 [Arithmetic controls](../.analysis/work/focus/ecl-float-arithmetic-publication.log) ·
 [Signed comparison controls](../.analysis/work/focus/ecl-float-arithmetic-signed-compare.log) ·
 [Tag-record controls](../.analysis/work/focus/ecl-predicate-encoded-result-record.log).
+
+Read the tag and word as one operand record in 68, 70 and 72. The cold
+7,453 B owner replays all 180 fields and differs by **42 ordinary bytes**,
+down from 47: six scale-one SIB encodings recover and the tag load in 72
+regresses by one. The six branch edges are unchanged. The target writer at `+0xB6F` is owned by 61 and
+has the cursor first in both SIBs, unlike the candidate's shared `+0x5E2`
+writer. As 68/70 move to the 61 writer, retest 73: its true destinations
+currently use 68's success block and must use the one in 72. Extending the
+record to the right operand of 60, 62 or 64 adds two differences. Unifying the two reader bodies in a
+compile-time layout template displaces dispatch destinations; don't use
+that shape to deduplicate the readers. All 41 affected exact units passed
+in 21 build groups.
+[Strict result](../.analysis/replay/ecl-tagged-comparison-operands-strict.json) ·
+[Cold listing](../.analysis/replay/ecl-tagged-comparison-operands-canonical.list) ·
+[Exact consumers](../.analysis/replay/ecl-tagged-comparison-operands-consumers.log) ·
+[Residuals by opcode](../.analysis/replay/ecl-tagged-comparison-residual-owners.log) ·
+[Reader controls](../.analysis/work/focus/ecl-paired-operand-follow-up.log).
 
 ### Item calc: the four displaced fields belong to one swapped block
 

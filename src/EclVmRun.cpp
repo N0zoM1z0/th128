@@ -354,6 +354,30 @@ static __forceinline int PopEclFloatOperand(EclRunStack &stack, float *out)
     return 0;
 }
 
+// The ordered comparisons and float zero test read the tag and payload from
+// the same eight-byte operand. The payload is the top word on the stack.
+static __forceinline int PopEclTaggedFloat(EclRunStack &stack, float *out)
+{
+    if (stack.sp - 4 < 0)
+        return -1;
+    stack.sp -= 4;
+    float &value = *out;
+    int &word = reinterpret_cast<int &>(value);
+    struct TaggedFloatWord {
+        char tag;
+        unsigned char reserved[3];
+        int word;
+    };
+    const int tagOffset = stack.sp - 4;
+    const TaggedFloatWord &entry = *reinterpret_cast<const TaggedFloatWord *>(stack.data + tagOffset);
+    word = entry.word;
+    stack.sp = tagOffset;
+    const char tag = entry.tag;
+    if (tag != 'f' && tag == 'i')
+        value = (float)word;
+    return 0;
+}
+
 int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
@@ -644,25 +668,25 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 68: {
                 float b, a;
-                PopEclFloatOperand(stack, &b);
+                PopEclTaggedFloat(stack, &b);
                 EclRunStack &operands = stack;
-                PopEclFloatOperand(operands, &a);
+                PopEclTaggedFloat(operands, &a);
                 int r = (a > b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
             }
             case 70: {
                 float b, a;
-                PopEclFloatOperand(stack, &b);
+                PopEclTaggedFloat(stack, &b);
                 EclRunStack &operands = stack;
-                PopEclFloatOperand(operands, &a);
+                PopEclTaggedFloat(operands, &a);
                 int r = (a >= b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
             }
             case 72: {
                 float a;
-                stack.Pop(&a, 'f');
+                PopEclTaggedFloat(stack, &a);
                 int r = (a == 0.0f) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;

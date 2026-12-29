@@ -1,6 +1,6 @@
 # TH128 reconstruction handoff
 
-Source baseline for this handoff: `dcad28d7`. The target is the original
+The target is the original
 Japanese TH12.8 v1.00a, not a patch or later build. The compiler is pinned
 VC10 RTM. [Progress](PROGRESS.md) is generated from the canonical ledgers;
 the complete game's authored-code denominator is still unknown. The native
@@ -40,7 +40,7 @@ differences; “ordinary bytes” means differences after strict field replay.
 
 | Unit | Last measured frontier and useful next question |
 | --- | --- |
-| `ecl-run-main` | **7,453 B / 180 replayed fields / 47 ordinary bytes.** 68/70 route to the wrong false block and writer; both 73 true edges should join 72, not 66. Another 31 bytes are scale-one SIBs. Keep the shared `Push`, `Pop` and `GetIntArg` unchanged unless their whole scope is intended. [Strict result](../.analysis/replay/ecl-float-operand-byte-view-strict.json). |
+| `ecl-run-main` | **7,453 B / 180 replayed fields / 42 ordinary bytes.** Reading one tagged record in 68/70/72 improves the operand loads. 68/70 still route to the wrong false block and writer; both 73 true edges should join 72, not 68. Another 26 bytes are scale-one SIBs. Keep the shared `Push`, `Pop` and `GetIntArg` unchanged unless their whole scope is intended. [Strict result](../.analysis/replay/ecl-tagged-comparison-operands-strict.json). |
 | `card-effect-manager-update` | **4,548/4,540 B / 156 positions.** The 4,532 B sweep control folds the two signed row tests. The local latch that restores `JS` duplicates both conversions; the cold placement label and borrowed manager for the rank lookup are neutral. Investigate block placement or switch owners, rather than repeating predicate spellings. [Sweep](../.analysis/work/focus/card-sweep-latch-and-inline-lookup.log) · [Rank/HUD](../.analysis/work/focus/card-rank-live-lookup-hud-join.log). |
 | `player-update-state` | **Private control only: 2,896 B / 102 fields / 17 ordinary bytes.** Remaining: two bound sums, rank joins, active `MOV EAX,1`. Static sound-stop changes other caller ABIs; don't promote it from this link. [Private comparison](../.analysis/player-stop-current/player-real-clock-strict.json). |
 | `item-manager-calc` | **2,824 B / 113 field identities, 109 positioned.** Kind 3 already joins kind 8 at `+0x5EA`; the lower clamp belongs after the retirement block. Both score award/popup pairs are positioned. [Field audit](../.analysis/replay/item-rank-retirement-maintained-fields.log). |
