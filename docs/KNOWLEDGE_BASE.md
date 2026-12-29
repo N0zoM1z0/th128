@@ -19390,6 +19390,23 @@ use the player base throughout recovers some instructions but grows it.
 [Exact consumer](../.analysis/replay/player-shot-burst-polar-fire-counter-view-strict.json) ·
 [Charge controls](../.analysis/work/focus/player-active-charge-after-fire-view.log).
 
+Keep the scale publication inside each tint arm, passing the scale pair
+and both flag words as separate outputs. The ready scale literal moves
+from `+0x58B` to `+0x53E` (target `+0x53F`), and the final **51 B** agree
+relative to the owner end. The idle blend store now precedes the state-bit
+clear; its register is still wrong. The cold extent stays **1,453/1,454 B**
+with **81** differing instruction positions (was 89), **12/64** external
+fields positioned, four extra sound receiver fields, and the fire window
+unchanged. Passing the whole VM to the scale helper shrinks the owner and
+regresses. Changing only which charge reads go through the player does not
+recover its register. `player-shot-burst-polar` still passes; the enclosing
+player update listing is unchanged.
+[Cold listing](../.analysis/replay/player-active-system-indicator-scale-outputs.list) ·
+[Field and suffix proof](../.analysis/replay/player-active-system-indicator-scale-outputs-fields.log) ·
+[Exact consumer](../.analysis/replay/player-shot-burst-polar-indicator-scale-outputs-strict.json) ·
+[Charge controls](../.analysis/work/focus/player-active-charge-player-reload.log) ·
+[Scale controls](../.analysis/work/focus/player-active-vm-scale-owner-arguments.log).
+
 ### The player shared update owns the shot culling table and 256-slot loop
 
 JP v1.00a / VC10 RTM `/GL`, `player-shared-system` at `0x0043F760`.

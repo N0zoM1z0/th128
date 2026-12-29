@@ -37,6 +37,13 @@ inline int ReadActiveIceGauge() {
     return value;
 }
 
+inline void PublishIndicatorScale(unsigned int &stateFlags, unsigned int &flags, CoreFloat2 &scale, float factor) {
+    stateFlags &= ~4u;
+    scale.x = factor;
+    flags |= 8u;
+    scale.y = factor;
+}
+
 inline void InitializeFireTimer(ZunTimer &timer, int tick) {
     timer.Initialize();
     timer.currentF = (float)tick;
@@ -184,24 +191,19 @@ int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
     const int gauge = g_Ow9Game.iceGauge;
     if (gauge < 3000) {
         vm.flags = (vm.flags & ~0xC0u) | 0x20u;
-        vm.stateFlags &= ~4u;
-        scale.x = 1.1f;
-        vm.flags |= 8u;
-        scale.y = 1.1f;
+        PublishIndicatorScale(vm.stateFlags, vm.flags, scale, 1.1f);
         vm.color = 0x00FFFFFFu;
         return 0;
     }
     if (gauge < 10000) {
         vm.flags = (vm.flags & ~0xC0u) | 0x20u;
         vm.color = 0x50FFFF80u;
+        PublishIndicatorScale(vm.stateFlags, vm.flags, scale, 1.3f);
     } else {
         vm.flags = (vm.flags & ~0xC0u) | 0x20u;
         vm.color = 0xC0FFFF00u;
+        PublishIndicatorScale(vm.stateFlags, vm.flags, scale, 1.3f);
     }
-    vm.stateFlags &= ~4u;
-    scale.x = 1.3f;
-    vm.flags |= 8u;
-    scale.y = 1.3f;
     return 0;
 }
 
