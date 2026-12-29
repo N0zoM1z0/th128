@@ -59,6 +59,11 @@ ordinary byte differences (down from 69). The adjusted-start block now
 agrees. Two windows remain: the initial Y load across `FUCOMPP` and the
 interval X/end store order. The latter is already reversed at C2 `Schedule`
 entry. [Strict result](../.analysis/replay/curve-init-offset-axes-strict.json).
+The new `laser-curve-cancel-box` recipe restores the original `EBP-0x380`
+frame through the real rectangle-segment caller. It emits **1,057/1,065 B**
+and all 18 binding identities but fails the extent gate. Next: the head
+compaction loop and the split factory's manager/count lifetime.
+[Cold listing](../.analysis/work/focus/curve-cancel-box-real-segment-cold.list).
 
 `laser-beam-frame` is now **exact: 1,410 B, 39 fields, zero differences**.
 The inline origin move restores the early Z add without reversing the nine

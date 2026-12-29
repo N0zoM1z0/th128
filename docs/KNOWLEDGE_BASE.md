@@ -23024,6 +23024,22 @@ Neither matches the target frame (`EBP-0x380` versus aligned `ESP-0x38C`).
 [Slot and field evidence](../.analysis/enemy-extension-opcodes/curve-box-virtual/slot-and-fields.txt).
 The maintained curve vtable is unchanged.
 
+The scoped `laser-curve-cancel-box` recipe now declares the complete
+**1,065 B** target extent and all 18 target fields. The rectangle predicate has three observed callers:
+curve box cancel, curve box count, and `HitTestRotatedRectSegment`.
+Linking the real segment caller restores local alignment in the
+218 B rectangle predicate and removes the inherited alignment from box
+cancel. The cancel contribution changes from **979 to 1,057 B**, with the
+target's `EBP-0x380` frame, `RET 0x14`, full diagnostic decode, and all 18
+binding identities (one positioned). The unaligned case still fails the
+extent gate. Box count as the second caller has the same effect in the
+private link; the recipe needs only the segment caller. Next refine the
+saved argument homes, head compaction loop, and manager/count lifetime.
+[Target span](../.analysis/work/focus/curve-cancel-box-target-review.txt) ·
+[Rectangle xrefs](../.analysis/work/focus/curve-box-rect-xrefs.txt) ·
+[Cold listing](../.analysis/work/focus/curve-cancel-box-real-segment-cold.list) ·
+[Fields](../.analysis/replay/curve-cancel-box-real-segment-fields.log).
+
 The current factory at `0x0042A400` is **248/244B**. The target has no
 EBP frame; allowing omission and linking the real base and subclasses
 brings a private factory to **244/244B**, but only the initial manager
@@ -23068,6 +23084,15 @@ All five existing exact consumers passed across two builds.
 [Cold listing](../.analysis/work/focus/curve-ex-command-lanes-cold.list) ·
 [Field census](../.analysis/replay/curve-ex-command-lanes-fields.log) ·
 [Scoped replay](../.analysis/replay/curve-ex-command-lanes.log).
+
+The maintained EX link still has four sampler calls but only one of the two
+successor polar calls. Sampling the duration once or passing it by reference
+changes no useful extent or field shape. An inline motion-setup helper is
+neutral; a separate reference to case 8's successor with its own end store
+recovers the split, but grows the owner to **2,016–2,020 B** with 462/514
+instructions paired. No source retained.
+[Time and successor controls](../.analysis/work/focus/curve-ex-time-and-sample-owners.log) ·
+[Motion-setup controls](../.analysis/work/focus/curve-ex-motion-setup-owner.log).
 
 **Curve initializer frame and borrowed head (2026-12-28).** In
 `Ow20LaserTwoVm::Slot03` (`0x0042F100`), sample the preceding speed and
