@@ -44979,10 +44979,11 @@ essential; its `else` must not bind to the pointer guard.
 The observed slot/call pairs are `0x004B8930`/`0x00408370` (bullet pool)
 and `0x004B8A5C`/`0x00428430` (item pool). The shutdown links now use the
 same `DebugMenuOwnedPools` declarations and `DebugMenuLifecycle.cpp`
-provider as the independently exact destructors, including the bullet
-read in the retry path. Both linked destructors acquire EH frames and take
-stack receivers in this shutdown context, not their independently proven
-EAX receivers. Adding the array-element destructor providers or direct
+provider as the independently exact destructors. The retry arm also uses
+both pool globals: the item memset still covers the 0x1CAB00-byte array at
+`+0x14`, followed by the two counter clears. Both linked destructors acquire
+EH frames and take stack receivers in this shutdown context, not their
+independently proven EAX receivers. Adding the array-element destructor providers or direct
 probe calls did not recover the private ABI. Those controls were not kept.
 
 Most residual owner differences are displaced branches after the mode-10/11
@@ -44992,14 +44993,18 @@ candidate keeps the ASCII object. Replacing the coordinate helper with a
 plain vector or a slot-creation helper did not restore that schedule. Both
 chain cuts and their one shared LeaveCriticalSection import already agree
 at the tail; calling `Chain::Cut` instead collapses the two inline blocks.
+Using the debug menu's `UnlinkChainEntry` declaration there is neutral;
+keep the existing `CbcChainCut` provider. The actual `EnsurePauseVm` call
+in mode 10/11 stays out of line, reducing the owner to 1,171 B, so it is
+not a replacement for this inline block.
 
 The cold comparison decodes **124 fields (79 DIR32, 45 REL32)** but rejects
 nonmatching field positions. This is a frontier, not exact credit. The only
 existing exact consumer, `game-play-time-accumulate`, passed its scoped
-replay. [Cold listing](../.analysis/replay/game-shutdown-real-pools-canonical.list) ·
-[Fields](../.analysis/replay/game-shutdown-real-pools-fields.txt) ·
-[Strict result](../.analysis/replay/game-shutdown-real-pools-strict.json) ·
-[Consumer replay](../.analysis/replay/game-shutdown-real-pools-consumers.log).
+replay. [Cold listing](../.analysis/replay/game-shutdown-shared-retry-canonical.list) ·
+[Fields](../.analysis/replay/game-shutdown-shared-retry-fields.txt) ·
+[Strict result](../.analysis/replay/game-shutdown-shared-retry-strict.log) ·
+[Consumer replay](../.analysis/replay/game-shutdown-shared-retry-consumers.log).
 
 Nearby large-owner controls, not retained: [CardEffect sweep and real ANM
 providers](../.analysis/work/focus/card-sweep-row-and-provider.log) did not

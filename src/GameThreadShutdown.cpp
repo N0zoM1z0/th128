@@ -112,8 +112,8 @@ void __stdcall ShutdownGameThread(FrameThreadState *frame) {
             reinterpret_cast<ChainElem *>(replay->calcChain2)->flags &= ~2u;
         if (replay->drawChain != NULL)
             reinterpret_cast<ChainElem *>(replay->drawChain)->flags &= ~2u;
-        EffItemMgrMini *items = g_EffItemMgr;
-        memset(items->pool, 0, sizeof(items->pool));
+        DebugMenuItemPool *items = g_DebugMenuItemPool;
+        memset(items->entries, 0, sizeof(items->entries));
         items->field1CAB18 = 0;
         items->field1CAB20 = 0;
     }
