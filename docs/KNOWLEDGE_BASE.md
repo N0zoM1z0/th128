@@ -45569,6 +45569,39 @@ the target reuses the scaled-hitbox stack lanes for effect drift.
 [Cold baseline](../.analysis/work/focus/bullet-step-output-base.list) ·
 [Displacement controls](../.analysis/work/focus/bullet-active-step-output-owner.log).
 
+A non-inlined active-motion helper brings the EDI-relative center back at
+both collision calls, but takes the displacement out of the frame owner
+(**1,748/1,804 B**); forcing it inline loses the early center. Converting the
+returned effect ID to a temporary reproduces the baseline. Adding the real
+`BulletCommands.cpp` provider to this probe changes receiver/frame allocation
+and regresses from **82 to 156** differing listing positions. This is not a
+replacement for the maintained context.
+[Motion and impact controls](../.analysis/work/focus/bullet-frame-motion-impact-owners.log) ·
+[Real EX provider control](../.analysis/replay/bullet-frame-with-real-command-provider-build.log).
+
+### Relative bullet turn loads its angle before incrementing the count
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::StepExMode0`
+(`0x0040AE90`): compute the next heading before incrementing the repeat
+count. This recovers the early angle load and brings the complete **433 B /
+9-field** owner from **38 to 36 ordinary differences** in the same cold
+recipe. `FADD` still precedes `INC` and the saved-aim comparison instead
+of following them. Absolute and aimed turns stay at **427 B / 9 fields /
+24 bytes** and **453 B / 11 fields / 34 bytes**. The canonical bullet frame
+listing is unchanged (**1,840/1,804 B, 82 positions**); no existing exact
+unit consumes this TU.
+
+All three target turns read `count` after publishing `currentF`, `current`
+and `previous` in the timer reset. The candidate interposes the count load
+before those three stores. Reordering the reset assignments, borrowing the
+count fields by reference and separating the repeat fields into a subrecord
+are neutral for this load. The explicit reset on each completion outcome
+instead duplicates the reset and grows the owner. No new exact entries.
+[Relative strict result](../.analysis/replay/bullet-ex-turn-relative-heading-strict.json) ·
+[Cold turn listing](../.analysis/replay/bullet-turn-relative-heading-cold.list) ·
+[Reset controls](../.analysis/work/focus/bullet-turn-reset-publication.log) ·
+[Repeat controls](../.analysis/work/focus/bullet-turn-paired-heading-and-repeat.log).
+
 ### Infinite beam update is exact with a raw boss-position copy
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserInfiniteFrame::Update` at

@@ -55,8 +55,8 @@ int BulletFrameOwner::StepExMode0()
     {
         if (exSound >= 0)
             g_SoundManager.PlaySfx(exSound);
-        ++turn.count;
         const float nextHeading = heading + turn.angle;
+        ++turn.count;
         if (turn.aimMode == 3)
         {
             heading = nextHeading;
