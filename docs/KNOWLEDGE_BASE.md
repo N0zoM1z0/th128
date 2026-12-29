@@ -24813,6 +24813,15 @@ this context. None was retained.
 [Command views](../.analysis/work/focus/line-ex-physical-command-lanes.log) ·
 [Volley publication controls](../.analysis/work/focus/line-ex-volley-packet-publication.log).
 
+Passing the turn and bounce output records to separate inlined writers
+also leaves **1,734 B / 20 positions**. The turn still regresses to **78
+positions** if that writer captures mode before advancing. Capturing both
+bounce operands by value gains no register match: it loads the mask one
+instruction earlier, still into ESI, for **21 positions**. Do not repeat
+cursor or output-view refactors expecting a scheduling fix.
+[Publication controls](../.analysis/work/focus/line-ex-turn-bounce-publication-owners.log) ·
+[Output views](../.analysis/work/focus/line-ex-turn-bounce-output-views.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
