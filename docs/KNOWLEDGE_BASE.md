@@ -31060,6 +31060,20 @@ linked here, which use their passed state.
 [After link](../.analysis/replay/sound-queue-real-bindings-after.log) ·
 [Exact consumer](../.analysis/replay/sound-queue-real-bindings-supervisor-exact.json).
 
+The queue now also links real stream volume, pause, resume, play, stop,
+and buffer recreation. `WfSoundManager::StopStreamingBgm` calls the real
+`CSoundStream::Stop` instead of its historical probe implementation at the
+same `0x0046D310` binding. Both directly affected exact units still pass:
+`supervisor-scene-calc` **169 B / 11 fields** and `wf_stop_streaming_bgm`
+**154 B / 4 fields**. The queue owner remains **1,320/1,356 B / 92 decoded
+fields** in the supervisor link. An additional real `GetBuffer0` and
+`FillBufferWithSound` control shrank it to 1,268 B and merged the target's
+two distinct fill calls; that control was not retained. Preserve those
+physical callsites when connecting the pointer-valued buffer argument.
+[Current fields](../.analysis/replay/sound-queue-stream-controls-fields.log) ·
+[Scope](../.analysis/replay/sound-queue-stream-controls-consumers.log) ·
+[Merge control](../.analysis/work/focus/sound-queue-buffer-fill-merged-fields.log).
+
 ## Supervisor first draw callback
 
 TH128 JP v1.00a, 0x00433700: the 329B fastcall owner and all fifteen

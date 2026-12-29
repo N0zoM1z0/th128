@@ -31,15 +31,9 @@ struct SubBgmPlayer {
     unsigned char pad20[0x58];
     int field78;                    // +0x78
 
-    void SetVolume(int vol);        // 0x46d290
     int Sub46d8b0();                // 0x46d8b0
     int Sub46d1a0();                // 0x46d1a0
     int Sub46ce90(int pos, int flag); // 0x46ce90
-    void Sub46d200();               // 0x46d200
-    void Sub46d310(int flag);       // 0x46d310
-    void Sub46cca0();               // 0x46cca0
-    void Sub46d3a0();               // 0x46d3a0
-    void Sub46d420();               // 0x46d420
 };
 
 struct SubDsBufferVtbl {

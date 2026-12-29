@@ -9771,8 +9771,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SupervisorSceneCalc.cpp"
 inputs = ["src/SoundUpdateBatch.hpp", "src/SupervisorPauseHelpers.hpp"]
-support_sources = ["src/SoundUpdateBatch.cpp", "src/SupervisorPauseHelpers.cpp", "probes/supervisor-scene-calc-context.cpp", "src/WaveFive.cpp", "src/ZeroCallMedium12.cpp"]
-support_profiles = { "src/WaveFive.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ZeroCallMedium12.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_sources = ["src/SoundUpdateBatch.cpp", "src/SupervisorPauseHelpers.cpp", "probes/supervisor-scene-calc-context.cpp", "src/WaveFive.cpp", "src/ZeroCallMedium12.cpp", "src/CSoundManager.cpp", "src/DirectSoundStream.cpp", "src/SoundStreamPlay.cpp", "src/SoundStreamResume.cpp", "src/SoundIoWave.cpp"]
+support_profiles = { "src/WaveFive.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ZeroCallMedium12.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/CSoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/DirectSoundStream.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundIoWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
 output_dir = "build/match-linked/SupervisorSceneCalc"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 entry = "SupervisorSceneCalcProbe@4"
@@ -27767,7 +27767,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/WaveFive.cpp"
 inputs = ["src/WaveFive.hpp"]
-support_sources = ["probes/wave-five-context.cpp"]
+support_sources = ["probes/wave-five-context.cpp", "src/DirectSoundStream.cpp"]
+support_profiles = { "src/DirectSoundStream.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/WaveFive"
 profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
 entry = "WaveFiveProbe@8"
@@ -27776,7 +27777,7 @@ symbol = "?StopStreamingBgm@WfSoundManager@th128@@QAEXXZ"
 target_address = 0x00458210
 size = 154
 linkages = [
-  { offset = 17, type = "REL32", symbol = "?Stop@WfSoundStream@th128@@QAEXH@Z", target = 0x0046D310 },
+  { offset = 17, type = "REL32", symbol = "?Stop@CSoundStream@@QAEJH@Z", target = 0x0046D310 },
   { offset = 34, type = "DIR32", symbol = "__imp__PostThreadMessageA@16", target = 0x0049A214 },
   { offset = 52, type = "DIR32", symbol = "__imp__WaitForSingleObject@8", target = 0x0049A100 },
   { offset = 100, type = "DIR32", symbol = "__imp__CloseHandle@4", target = 0x0049A0A4 },

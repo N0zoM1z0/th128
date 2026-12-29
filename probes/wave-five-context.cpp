@@ -1,3 +1,4 @@
+#include "../src/DirectSoundStream.hpp"
 #include "../src/WaveFive.hpp"
 
 namespace th128 {
@@ -22,12 +23,6 @@ void *g_WfPreloadBufs[16];
 void *g_WfPreloadCurs[16];
 int g_WfPreloadSizes[16];
 char g_WfPreloadNames[16][256];
-
-__declspec(noinline) void WfSoundStream::Stop(int flag) {
-    if (this->buf != NULL) {
-        g_WfSink += (int)this->buf + flag;
-    }
-}
 
 __declspec(noinline) int WfSoundManager::FindBgmIndex(const char *path) {
     g_WfSink += (int)this->bgmTable + (int)path;
@@ -79,8 +74,8 @@ extern "C" int __stdcall WaveFiveProbe(int a, int b) {
     WfSoundManager *sm = (WfSoundManager *)(int)k;
     sm->StopStreamingBgm();
     (sm + 1)->StopStreamingBgm();
-    ((WfSoundStream *)(int)a)->Stop(b);
-    ((WfSoundStream *)(int)b)->Stop(a);
+    ((CSoundStream *)(int)a)->Stop(b);
+    ((CSoundStream *)(int)b)->Stop(a);
 
     WfAnmManager *am = (WfAnmManager *)(int)k;
     WfAnmVm *vm = (WfAnmVm *)(int)a;

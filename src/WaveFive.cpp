@@ -1,5 +1,7 @@
 #include "WaveFive.hpp"
 
+#include "DirectSoundStream.hpp"
+
 #include <stdlib.h>
 #include <string.h>
 
@@ -88,7 +90,7 @@ void WfSoundManager::StopStreamingBgm() {
     if (this->stream == NULL) {
         return;
     }
-    this->stream->Stop(1);
+    reinterpret_cast<CSoundStream *>(this->stream)->Stop(1);
     if (this->threadHandle != NULL) {
         PostThreadMessageA(this->threadId, WM_QUIT, 0, 0);
         while (WaitForSingleObject(this->threadHandle, 0x100) != 0) {

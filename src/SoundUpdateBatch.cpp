@@ -1,5 +1,9 @@
 #include "SoundUpdateBatch.hpp"
 
+#include "CSoundManager.hpp"
+#include "DirectSoundStream.hpp"
+#include "SoundStreamPlay.hpp"
+#include "SoundStreamResume.hpp"
 #include "WaveFive.hpp"
 #include "ZeroCallMedium12.hpp"
 
@@ -37,7 +41,7 @@ int SubSoundManager::Update() {
         switch (cmd->type) {
         case 8:
             if (g_SubSoundMgr.bgm != 0) {
-                g_SubSoundMgr.bgm->SetVolume(g_SubSoundMgr.bgmVol);
+                reinterpret_cast<CSoundView *>(g_SubSoundMgr.bgm)->SetVolume(g_SubSoundMgr.bgmVol);
             }
             goto dequeue;
         case 1:
@@ -72,7 +76,7 @@ int SubSoundManager::Update() {
                         goto dequeue;
                     }
                 } else if (cmd->state == 7) {
-                    g_SubSoundMgr.bgm->Sub46d200();
+                    reinterpret_cast<th128::SoundPlayView *>(g_SubSoundMgr.bgm)->Play();
                 } else if (cmd->state >= 20) {
                     goto dequeue;
                 }
@@ -84,12 +88,12 @@ int SubSoundManager::Update() {
                     goto dequeue;
                 }
                 if (cmd->state == 0) {
-                    bgm->Sub46d310(0);
+                    reinterpret_cast<CSoundStream *>(bgm)->Stop(0);
                 } else if (cmd->state == 1) {
                     if (bgm->field78 != 0) {
                         goto after_switch;
                     }
-                    bgm->Sub46cca0();
+                    reinterpret_cast<CSoundStream *>(bgm)->RecreateBuffers();
                 } else if (cmd->state == 2) {
                     const char *name = (cmd->param >= 0) ? g_SubSoundMgr.bgmNames[cmd->param] : cmd->name;
                     int idx = SubFindTrack(&g_SubSoundMgr, name);
@@ -103,7 +107,7 @@ int SubSoundManager::Update() {
                         goto dequeue;
                     }
                 } else if (cmd->state == 4) {
-                    bgm->Sub46d200();
+                    reinterpret_cast<th128::SoundPlayView *>(bgm)->Play();
                 } else if (cmd->state >= 7) {
                     goto dequeue;
                 }
@@ -115,7 +119,7 @@ int SubSoundManager::Update() {
                 goto dequeue;
             }
             if (cmd->state == 0) {
-                g_SubSoundMgr.bgm->Sub46d310(1);
+                reinterpret_cast<CSoundStream *>(g_SubSoundMgr.bgm)->Stop(1);
                 goto inc_state;
             }
             if (cmd->state == 1) {
@@ -153,7 +157,7 @@ int SubSoundManager::Update() {
                 goto dequeue;
             }
             if (cmd->state == 0) {
-                g_SubSoundMgr.bgm->Sub46d310(1);
+                reinterpret_cast<CSoundStream *>(g_SubSoundMgr.bgm)->Stop(1);
                 goto inc_state;
             }
             if (cmd->state == 1) {
@@ -179,7 +183,7 @@ int SubSoundManager::Update() {
             if (g_SubSoundMgr.bgm->field78 != 0) {
                 goto after_switch;
             }
-            g_SubSoundMgr.bgm->Sub46d3a0();
+            reinterpret_cast<CSoundView *>(g_SubSoundMgr.bgm)->Pause();
             goto dequeue;
         case 7:
             if (g_SubSup.bgmEnabled != 1) {
@@ -188,7 +192,7 @@ int SubSoundManager::Update() {
             if (g_SubSoundMgr.bgm->field78 != 0) {
                 goto after_switch;
             }
-            g_SubSoundMgr.bgm->Sub46d420();
+            reinterpret_cast<th128::SoundResumeView *>(g_SubSoundMgr.bgm)->ResumePaused();
             goto dequeue;
         default:
             goto after_switch;

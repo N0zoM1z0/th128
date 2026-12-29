@@ -37,7 +37,6 @@ struct WfGui {
 struct WfSoundStream {
     void *buf;
     virtual void *Destroy(int flag) = 0;
-    void Stop(int flag);
 };
 
 struct WfBgmEntry {
