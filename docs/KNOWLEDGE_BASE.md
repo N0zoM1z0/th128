@@ -45164,6 +45164,12 @@ listing in the same link remains at 1,976 B and 165 diagnostic differences.
 [Consumer replay](../.analysis/replay/curve-init-independent-end-consumers.log) ·
 [Initial copy controls](../.analysis/work/focus/curve-init-start-field-references.log).
 
+Putting sample allocation or both allocations in inline owners does not
+move the Y load or `FUCOMPP`. Giving the offset branch two copies of the
+start-position write expands the initializer to 1,603 B. Keep the single
+word copy and the independent interval output references.
+[Allocation and compare controls](../.analysis/work/focus/curve-init-allocation-and-offset-owners.log).
+
 ## Infinite beam enters shrink on the frame the hold completes
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `LaserInfiniteFrame::Update`
@@ -45332,6 +45338,21 @@ still replays all 28 fields with 22 ordinary differences.
 [Exact same-link peers](../.analysis/replay/curve-ex-turn-operands-exact-same-link.log) ·
 [Exact spawn peer](../.analysis/replay/curve-ex-turn-operands-enemy-laser-spawn-packet.json) ·
 [Rebind controls](../.analysis/work/focus/curve-ex-turn-rebind-owners.log).
+
+The read-only C2 relink of this candidate reproduces all **1,976 bytes
+and 36 emitted fields**, including the local table fixups. In late-flow
+stage 2 the case-8 successor jump first changes to a different local
+label, then joins the surviving case-4 successor at `+0x1A5` (emitted
+jump at `+0x2A7`). Both negative-duration checks also reach the same
+terminal store at `+0x1C9`. This is tail relinking, not an omitted polar
+call in the source or a late branch displacement choice. The current
+split-last-node control keeps both calls, but runs to 2,020 B when paired
+with delay/default sharing and the current volley. An explicit common
+high-bit miss/ID cursor label did not change that build. Leave the source
+unchanged until the separated tails can keep the other arms positioned.
+[Late-flow trace](../.analysis/work/focus/curve-ex-successor-flow-stock.trace) ·
+[Trace parity](../.analysis/work/focus/curve-ex-successor-flow-parity.log) ·
+[Split controls](../.analysis/work/focus/curve-ex-interval-cursor-cohort.log).
 
 ### Line box cancel: pair the initial X with its full stride
 
