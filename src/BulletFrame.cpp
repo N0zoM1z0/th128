@@ -165,9 +165,10 @@ int BulletFrameOwner::Update() {
             }
         }
         break;
-    case 5:
-        if (age.current < 3) break;
-        if (age.current == 3) {
+    case 5: {
+        const int elapsed = age.current;
+        if (elapsed < 3) break;
+        if (elapsed == 3) {
             reinterpret_cast<CardAnmVmMini *>(&animation)->SetInterrupt(1);
             if (cancelScript >= 0) {
                 EnemyWorldAnimationResource *const resource =
@@ -181,6 +182,7 @@ int BulletFrameOwner::Update() {
             }
         }
         // State five joins the dying half-step after age three.
+    }
     case 3:
         position += ScaleBulletVector(ScaleBulletVector(velocity, g_TimeScale), 0.5f);
         break;

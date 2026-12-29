@@ -46507,3 +46507,30 @@ with identical field and difference lists.
 [Contact controls](../.analysis/work/focus/bullet-frame-active-hit-and-graze.log) ·
 [Motion controls](../.analysis/work/focus/bullet-frame-nested-graze-and-motion.log) ·
 [Scoped replay](../.analysis/replay/bullet-frame-impact-before-graze-cold-consumers.log).
+
+### Capturing delayed-effect age restores all six BulletFrame x87 add pairs
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `BulletFrameOwner::Update`: read
+`age.current` once as a value on entry to state five. The cold **1,804 B**
+owner replays the same **63 fields**. The ordinary residual is
+**33 → 1 byte**: the ModRM at `+0x516`, from `SUB EAX, 2` versus
+`CMP EAX, 2` at `+0x515`. All 12 x87 instruction differences are gone.
+The owner remains a frontier. All **13 exact consumers in eight groups**
+passed, and the three turn comparison field and difference lists are unchanged.
+[Strict result](../.analysis/replay/bullet-frame-delayed-age-snapshot-cold-strict.json) ·
+[Scoped replay](../.analysis/replay/bullet-frame-delayed-age-snapshot-cold-consumers.log).
+
+A read-only C2 relink reproduces the cold listing. At the final peephole
+pass, the snapshot adds one local symbol and moves both Y/Z position value
+IDs from **1657/1669 to 1658/1670**. The member keys rise from `0x14008`
+to `0x18008`, past all six displacement keys, while the X member ID and
+operand order stay fixed. The older hit/graze switch had the same Y/Z
+operand order with keys `0x1C008`; it did not need the same IDs to match.
+The age reference is neutral; borrowing the live sprite pointer slot is
+an independent control that also leaves one byte. Neither an ordinary
+`if` graze with the age snapshot nor with the sprite borrow keeps the
+early center; both grow to **1,840 B**. Explicit default/no-contact labels
+and an early already-grazed exit within the switch preserve the `SUB`.
+[Value-key comparison](../.analysis/replay/bullet-frame-motion-value-keys.log) ·
+[Motion controls](../.analysis/work/focus/bullet-frame-motion-key-context.log) ·
+[Graze controls](../.analysis/work/focus/bullet-frame-graze-after-age-capture.log).
