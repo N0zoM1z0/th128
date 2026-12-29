@@ -32,8 +32,8 @@ differences. For a missing or stale receipt, build `app-win-main` before
 comparing. The detached Chain node initializer closes the startup schedule;
 all [230 affected exact consumers](../.analysis/replay/winmain-chain-consumers.log)
 passed in 85 build groups, including the [core Chain group](../.analysis/replay/app-chain-link-detached-core.log).
-`CreateGameWindow` remains separate: its 566 B comparison in the WinMain
-link is diagnostic, not its own normal-COFF comparison.
+`CreateGameWindow` has its own primary linked recipe with the same real
+caller, but is not exact.
 
 `pause-replay-draw` (`th128::Ow19DrawTimedPair`) is now **exact**: **1,159 B,
 73 fields** including both dispatch tables. The shared route/entry time
@@ -109,8 +109,10 @@ branches and rounded squared-distance comparison.
 
 Other leads: `item-manager-calc` has all 113 bindings at 2,824 B, 109
 positioned. The kind-8 lower clamp sits ahead of retirement instead of behind
-it. Both score popup/award pairs are already positioned; the kind-3 pan and
-movement x87 pairs remain. [Field audit](../.analysis/replay/item-rank-retirement-maintained-fields.log).
+it. The kind-3 rank add already joins the kind-8 publication at `+0x5EA`;
+explicitly sharing the clamp and retirement does not recover the lower edge.
+Both score popup/award pairs are positioned. The kind-3 pan and movement
+x87 pairs remain. [Field audit](../.analysis/replay/item-rank-retirement-maintained-fields.log).
 `title-main-menu` independently replays all
 118 fields at 2,816 B; the eight ordinary differences are the swapped
 address setup and argument push at the entrance timer call. The private

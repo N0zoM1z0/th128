@@ -45336,6 +45336,19 @@ leaves the same six branch mismatches and needs a second reader; keep one.
 [Junction controls](../.analysis/work/focus/ecl-late-predicate-junctions.log) ·
 [Record controls](../.analysis/work/focus/ecl-ordered-float-result-owner.log).
 
+The float arithmetic writers (51/53/55/57) are coupled to the placement of
+61's integer writer. A scoped encoded-float writer fixes the scale-one SIB
+in each selected output store. A single replacement trades one fix for two
+new SIB differences in 63's first pop; replacing all four keeps 7,453 B but
+moves the integer writer out of `+0xB6F`. Replacing add/sub and borrowing
+both operands in 63 keeps 37 diagnostic positions, but introduces a wrong
+63 writer edge; leave the existing source. Separate tag records and an
+`int` reference for 68/70 leave their edges unchanged. The strict maintained
+comparison still reports 180 fields and 47 ordinary differences.
+[Arithmetic controls](../.analysis/work/focus/ecl-float-arithmetic-publication.log) ·
+[Signed comparison controls](../.analysis/work/focus/ecl-float-arithmetic-signed-compare.log) ·
+[Tag-record controls](../.analysis/work/focus/ecl-predicate-encoded-result-record.log).
+
 ### Item calc: the four displaced fields belong to one swapped block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` at `0x00428610`: the
@@ -45360,6 +45373,27 @@ not improve the x87 add schedule. No executable inputs were retained.
 [Clamp controls](../.analysis/work/focus/item-rank-retirement-owner.log) ·
 [Default placement](../.analysis/work/focus/item-pickup-default-placement.log) ·
 [Retirement lifetimes](../.analysis/work/focus/item-clamp-finish-lifetime.log).
+
+Kind 3's `+24` path jumps into kind 8's `+12` path **after the add and
+before the rank store**. This join already appears at `+0x5EA` with the
+shared inline clamp. Unifying that entry explicitly gives 2,836 B and
+158 diagnostic differences; combining the award clamp and retirement in
+one inline helper duplicates retirement and grows to 2,988 B. Preserve
+the existing join and isolate the layout of its lower-bound edge.
+[Shared rank controls](../.analysis/work/focus/item-shared-power-rank-continuation.log).
+
+### Bullet frame: the active center does not follow borrowed displacement outputs
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
+returning the moved `CoreFloat3 &` preserves the 1,840/1,804 B baseline,
+including the late center load before graze. Separating the output lanes
+or sharing the center with effect creation does not bring the EDI load
+forward. Borrowing only XY reduces the extent to 1,836 B by merging the
+rectangle setup, not by restoring the center lifetime. No source change.
+The active and dying branches still need distinct effect-ID homes, and
+the target reuses the scaled-hitbox stack lanes for effect drift.
+[Cold baseline](../.analysis/work/focus/bullet-step-output-base.list) ·
+[Displacement controls](../.analysis/work/focus/bullet-active-step-output-owner.log).
 
 ### Infinite beam update is exact with a raw boss-position copy
 
