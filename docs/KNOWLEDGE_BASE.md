@@ -46478,4 +46478,32 @@ With conditional hit/graze tests, explicitly borrowing the center before
 or after the EX steps does not recover its EDI allocation. A motion view,
 separate XYZ writes, and passing the center into an inline collision
 selector also emit **1,840 B**, still missing the early `lea edi`. Keep the
-**1,796 B / 38-position** switch baseline. [Center ownership controls](../.analysis/work/focus/bullet-frame-conditional-center-owners.log).
+**1,796 B / 38-position** switch baseline for those trials. [Center ownership controls](../.analysis/work/focus/bullet-frame-conditional-center-owners.log).
+
+### Separate the active hit from the graze switch to restore BulletFrame's extent
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `BulletFrameOwner::Update` at `0x00408640`.
+Handle a hit with `if (collision == 1)` and leave the graze case in a
+switch on the other path. This keeps the early EDI center and two effect
+return objects while placing impact before graze. The cold comparison now
+covers **1,804 B**, up from 1,796 B, with all **63 fields** replayed (57
+external, six local). Both contact paths and all physical table words are
+positioned. The strict result is a mismatch: **33 ordinary bytes in 13
+instructions**, from `SUB EAX, 2` versus `CMP EAX, 2` at `+0x515` and six
+Y/Z x87 add pairs across the three motion steps. The branch destinations
+and X-axis code agree.
+[Strict result](../.analysis/replay/bullet-frame-impact-before-graze-cold-strict.json) ·
+[Byte proof](../.analysis/replay/bullet-frame-impact-before-graze-cold-byte-proof.log) ·
+[Cold listing](../.analysis/replay/bullet-frame-impact-before-graze-cold.list).
+
+An ordinary nested graze `if` brings back the late center and 1,840 B
+extent; putting the graze condition in a hit switch's default also regresses.
+Leaving the hit path with an explicit `break` before the graze switch is
+neutral. Splitting motion into ordinary component assignments or assigning
+a constructed vector changes the extent and worsens pairing; preserve the
+current `+=` calls. All **13 exact consumers in eight groups** pass. The
+relative, absolute and aimed turn frontiers still give **36/24/34** bytes
+with identical field and difference lists.
+[Contact controls](../.analysis/work/focus/bullet-frame-active-hit-and-graze.log) ·
+[Motion controls](../.analysis/work/focus/bullet-frame-nested-graze-and-motion.log) ·
+[Scoped replay](../.analysis/replay/bullet-frame-impact-before-graze-cold-consumers.log).
