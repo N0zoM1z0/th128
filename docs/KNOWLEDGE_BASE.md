@@ -44936,3 +44936,31 @@ Smaller traps from the same days:
 - A global whose type is declared in an anonymous namespace gets a symbol with
   a path hash (`?A0x...`). Put the type in a named namespace.
 - Units that share an `output_dir` must have the same main `source`.
+
+## Player frame: separate the timer schedule from the sound ABI
+
+JP TH128 v1.00a, VC10 RTM `/GL`: expressing the inlined frame increment
+with the same integer and binary32 temporaries as `ZunTimer::Increment`
+reduces the private borrowed-bounds control for `UpdatePlayerState`
+(`0x0043B680`) from 28 to **17 ordinary byte differences**. The cold primary
+contribution is **2,896 B** and replays all **102 linked fields**. The
+remaining windows are two commuted bound sums (`+0x5F5`, `+0x7FF`), two
+rank-entry branches (`+0x910`, `+0x918`), and the active return sequence
+(`+0x985..+0x98B`). The near layout still depends on a private success-test
+control, not the original unconditional return. Sharing the finish, calling
+`ZunTimerModulo`, and using vector add or VM deletion helpers did not
+recover the caller. The clock change alone regresses the maintained link.
+[Cold private comparison](../.analysis/player-stop-current/player-real-clock-strict.json) ·
+[Positioned listing](../.analysis/player-stop-current/player-timer-increment-step-body.list) ·
+[Return controls](../.analysis/player-stop-current/player-frame-finish-owner.log).
+
+A `static` `SoundManager::StopSfx` reading the singleton is a viable ABI
+hypothesis: it removes the receiver loads from Player Update and preserves
+strict comparisons of the standalone **137 B / 6-field** method and the
+**259 B / 26-field** score destructor. But it does not fix the 16-byte
+Player tail deficit with unconditional success, and the active-player and
+bomb links specialize its body differently. Keep the maintained declaration
+until a full owner comparison warrants changing the shared API.
+[Static method control](../.analysis/player-stop-current/static-stop-sound-manager-stop-sfx-strict.json) ·
+[Score control](../.analysis/player-stop-current/static-stop-ebc-score-mgr-dtor-strict.json) ·
+[Specialization controls](../.analysis/player-stop-current/static-stop-player-and-bomb.log).
