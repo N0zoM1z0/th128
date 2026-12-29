@@ -24711,6 +24711,16 @@ turn cursor and rebind, then isolate the pool load's ordering.
 [Field audit](../.analysis/replay/line-ex-rebind-turn-cursor-canonical-fields.log) ·
 [Cursor controls](../.analysis/work/focus/line-ex-font-rebind-and-live-dispatch.log).
 
+The resource setup precedes the launch-index calculation on entry to
+machine scheduling; the resource spill alone moves down next to the VM
+reset call. The traced relink reproduces all **1,734 B and 23 emitted
+fields**. Borrowing the launch record or its base-script word leaves the
+remaining field unchanged. Giving a separate inline helper the whole
+rebind holds the extent in one form but displaces two more fields.
+[Schedule trace](../.analysis/work/focus/line-ex-rebind-schedule-current.trace) ·
+[Trace parity](../.analysis/replay/line-ex-rebind-schedule-parity.log) ·
+[Load controls](../.analysis/work/focus/line-ex-rebind-remaining-load.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
