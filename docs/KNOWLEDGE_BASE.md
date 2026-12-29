@@ -24762,6 +24762,22 @@ volley's position directly through the shooter packet are neutral
 the rebind spill is not improved by widening the operand's lifetime.
 [Operand and volley controls](../.analysis/work/focus/line-ex-common-command-operand.log).
 
+**Resolve the rebind script before borrowing the resource.** Use the
+command itself to compute the script in an inline helper, and advance the
+live cursor before publishing the turn mode. The two changes together
+restore the rebind's **81 B / four-field** window at `+0x344..+0x395`
+and position all **23 fields** in the full **1,734 B** extent. Script-first
+alone leaves the rebind sequence one byte late; the live turn increment
+recovers that byte. The strict comparison now reaches the byte gate:
+**72 ordinary bytes** remain (nine turn, two bounce, 61 volley), and the
+listing improves from 32 to 20 differing positions. No exact unit uses
+this TU. Do not move the mode load back before the increment by itself:
+that changes the allocated registers across the rebind again.
+[Strict comparison](../.analysis/replay/line-ex-script-before-rebind-canonical-strict.json) ·
+[Cold listing](../.analysis/replay/line-ex-script-before-rebind-canonical.list) ·
+[Window and residual audit](../.analysis/replay/line-ex-script-before-rebind-windows.log) ·
+[Coupled controls](../.analysis/work/focus/line-ex-turn-and-rebind-combined.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -45780,6 +45796,15 @@ one motion family); copying the original coordinates before adding the
 step grows it to 3,040 B. Accumulating into the step instead grows it to
 2,920 B. Keep the positioned displacement slots and live position update.
 [Movement copy controls](../.analysis/work/focus/item-motion-raw-position-publication.log).
+
+For kind 8, separating paid, failed and upper-clamped retirement exits
+rather than joining all cases expands the owner to 2,916–2,956 B. Using
+only the common switch exit instead gives 2,820 B without restoring the
+target retirement layout. In kind 3, reading pan through the slot and leaving the
+popup through the item reference shrinks the body to 2,812 B; switching
+only the popup pointer is neutral. Keep the current 2,824 B owner and its
+109 positioned fields. [Retirement controls](../.analysis/work/focus/item-small-award-retirement-edges.log) ·
+[Pan controls](../.analysis/work/focus/item-large-award-live-pan.log).
 
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 

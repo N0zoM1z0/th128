@@ -49,6 +49,11 @@ typedef char LineExTurnOffset[offsetof(LineExMotion, turnTimer) == 0x15C - 0x74 
 typedef char LineExIntervalOffset[offsetof(LineExMotion, interval) == 0x234 - 0x74 ? 1 : -1];
 typedef char LineExCommandSize[sizeof(LaserCommand) == sizeof(th128::EnemyShooterCommand) ? 1 : -1];
 
+inline int LineRebindScript(const th128::EnemyShooterCommand &command)
+{
+    return th128::g_BulletLaunchTypes[command.operand[0]].mainScript + command.operand[1];
+}
+
 inline void SetLineTimer(ZunTimer &timer, int value)
 {
     timer.Initialize();
@@ -112,11 +117,8 @@ void LaserLineInf::Slot01()
             motion.turnDuration = command.operand[0];
             motion.turnRepeat = command.operand[1];
             motion.turnCount = 0;
-            {
-                const int mode = command.operand[2];
-                commandIndex = index + 1;
-                motion.turnMode = mode;
-            }
+            ++commandIndex;
+            motion.turnMode = command.operand[2];
             continue;
         case 0x40:
             if (command.operand[0] > 0)
@@ -140,9 +142,8 @@ void LaserLineInf::Slot01()
             break;
         case 0x200:
         {
-            const int typeIndex = command.operand[0];
+            const int script = LineRebindScript(command);
             AnmResource *const resource = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager)->resource;
-            const int script = g_BulletLaunchTypes[typeIndex].mainScript + command.operand[1];
             AnmVm &vm = *reinterpret_cast<AnmVm *>(bytes + 0x914);
             vm.ResetForReuse();
             FontVmView &font = *reinterpret_cast<FontVmView *>(&vm);
