@@ -44661,6 +44661,15 @@ a carried cell pointer regresses the grid. None changed the maintained
 source. [Sweep and pulse controls](../.analysis/work/focus/card-sweep-and-pulse-current-layout.log) ·
 [Grid controls](../.analysis/work/focus/card-grid-forward-row-current-layout.log).
 
+Keeping both the computed laser row and its published copy does not stop
+VC10 folding the two signed tests. The whole owner still emits 4,540 B,
+but the extra value changes stack allocation even in the preceding bullet
+scan (the bullet count moves from `[esp+0x1C]` to `[esp+0x20]`). Reading
+one copy through `memcpy` does the same. The maintained layout stays at
+40 differing positions; these controls give at least 83. Preserving the
+existing row storage avoids changes outside the sweep.
+[Coordinate range controls](../.analysis/work/focus/card-sweep-coordinate-range-owners.log).
+
 The five bytes at the pulse UI loop entry depend on the sweep's extent, not
 on a missing UI lookup. In the maintained link the marked UI label reaches
 `+0x900` already aligned. The top-tested sweep control moves the preceding
