@@ -31091,6 +31091,25 @@ home, second division guard and epilogue.
 [Fields](../.analysis/replay/sound-queue-count-bank-fields.log) ·
 [Consumer proof](../.analysis/replay/sound-queue-count-bank-supervisor-scene-calc.json).
 
+The two fills stay separate once `CStreamingSound::ResetStream` uses the
+same `CSoundView::RestoreBuffer` and `SiwSound::FillBufferWithSound`
+providers as the target. Under VC10 LTCG this gives `ResetStream` its
+incoming EDI receiver and makes both queue reset arms restore the `[EBP-4]`
+command pointer. Both `GetBuffer0` calls now return actual buffer pointers,
+and both fills use the EBX receiver. The queue recovers the `SUB ESP,0xc`
+frame and the hot-entry EBX save. It is **1,368/1,356 B**, with diagnostic
+differences down from 239 to 134 across the 371 target instructions and
+jump-table entries. The reset helper is **229/239 B**; its early error
+exits, EBX save and later wave-file register still differ. Linking the
+empty `/GL` `SoundDebugLog` body in this context deletes the observed
+logging call, so the caller uses the canonical declaration without the
+body in this diagnostic link. Neither owner gains exact credit. All **15**
+affected exact units in **six** builds passed.
+[Queue listing](../.analysis/work/focus/sound-queue-shared-restore.list) ·
+[Reset target](../.analysis/work/focus/sound-queue-reset-target.txt) ·
+[Reset listing](../.analysis/work/focus/sound-queue-reset-restored.list) ·
+[Exact consumers](../.analysis/replay/sound-queue-shared-restore-consumers.log).
+
 ## Supervisor first draw callback
 
 TH128 JP v1.00a, 0x00433700: the 329B fastcall owner and all fifteen

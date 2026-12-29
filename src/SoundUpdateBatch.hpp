@@ -3,24 +3,8 @@
 
 #include <windows.h>
 
-struct CWaveFileStream;
+struct CStreamingSound;
 namespace th128 { struct SmwTrackInfo; }
-
-struct SubBgmPlayer {
-    virtual ~SubBgmPlayer();        // vtable[0]
-    int pad04;                      // +0x04
-    int pad08;                      // +0x08
-    CWaveFileStream *stream;        // +0x0c
-    int pad10;                      // +0x10
-    int fadeCur;                    // +0x14
-    int fadeMax;                    // +0x18
-    int fadeFlag;                   // +0x1c
-    unsigned char pad20[0x58];
-    int field78;                    // +0x78
-
-    int Sub46d1a0();                // 0x46d1a0
-    int Sub46ce90(int pos, int flag); // 0x46ce90
-};
 
 struct SubDsBufferVtbl {
     void *pad[9];
@@ -63,7 +47,7 @@ struct SubSoundManager {
     SubSoundCmd cmds[32];           // +0x21ac (0x4d7c14..0x4d9d93, 32*0x10c=0x2180)
     char bgmNames[16][256];         // +0x432c (0x4d9d94..0x4dad93)
     unsigned char pad532c[0x100];   // +0x532c..+0x542b
-    SubBgmPlayer *bgm;              // +0x542c (0x4dae94)
+    CStreamingSound *bgm;           // +0x542c (0x4dae94)
     HANDLE bgmEvent;                // +0x5430 (0x4dae98)
     unsigned char pad5434[0x20];    // +0x5434..+0x5453
     int bgmVol;                     // +0x5454 (0x4daebc)
@@ -90,6 +74,5 @@ extern SubSoundManager g_SubSoundMgr;       // 0x4d5a68
 
 void __stdcall SubLoadBgm(const char *name, int p); // 0x457ec0
 int SubCheck4580c0();                               // 0x4580c0
-void __cdecl SubDebugLog(const char *fmt, ...);     // 0x4591a0
 
 #endif

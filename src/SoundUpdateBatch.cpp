@@ -2,6 +2,8 @@
 
 #include "CSoundManager.hpp"
 #include "DirectSoundStream.hpp"
+#include "SoundIoWave.hpp"
+#include "SoundManager.hpp"
 #include "SoundMgrWave.hpp"
 #include "SoundStreamPlay.hpp"
 #include "SoundStreamResume.hpp"
@@ -70,16 +72,17 @@ int SubSoundManager::Update() {
                         goto dequeue;
                     }
                 } else if (cmd->state == 2) {
-                    CStreamingSound *bgm = reinterpret_cast<CStreamingSound *>(g_SubSoundMgr.bgm);
+                    CStreamingSound *bgm = g_SubSoundMgr.bgm;
                     if (bgm != 0 && bgm->ResetStream() < 0) {
                         goto dequeue;
                     }
                 } else if (cmd->state == 5) {
-                    SubBgmPlayer *bgm = g_SubSoundMgr.bgm;
-                    int pos = bgm->Sub46d1a0();
-                    int flag = (bgm->stream->trackInfo->dataSize != 0) ? 1 : 0;
+                    CStreamingSound *bgm = g_SubSoundMgr.bgm;
+                    IDirectSoundBufferFullView *buffer = reinterpret_cast<CSoundView *>(bgm)->GetBuffer0();
+                    int flag = (bgm->waveFile->trackInfo->dataSize != 0) ? 1 : 0;
                     cmd->param = flag;
-                    if (g_SubSoundMgr.bgm->Sub46ce90(pos, flag) < 0) {
+                    if (reinterpret_cast<th128::SiwSound *>(g_SubSoundMgr.bgm)->FillBufferWithSound(
+                            reinterpret_cast<th128::SiwDsBuffer *>(buffer), flag) < 0) {
                         goto dequeue;
                     }
                 } else if (cmd->state == 7) {
@@ -90,28 +93,29 @@ int SubSoundManager::Update() {
                 ++cmd->state;
                 goto after_switch;
             } else {
-                SubBgmPlayer *bgm = g_SubSoundMgr.bgm;
+                CStreamingSound *bgm = g_SubSoundMgr.bgm;
                 if (bgm == 0) {
                     goto dequeue;
                 }
                 if (cmd->state == 0) {
-                    reinterpret_cast<CSoundStream *>(bgm)->Stop(0);
+                    bgm->Stop(0);
                 } else if (cmd->state == 1) {
-                    if (bgm->field78 != 0) {
+                    if (bgm->unused78 != 0) {
                         goto after_switch;
                     }
-                    reinterpret_cast<CSoundStream *>(bgm)->RecreateBuffers();
+                    bgm->RecreateBuffers();
                 } else if (cmd->state == 2) {
                     const char *name = (cmd->param >= 0) ? g_SubSoundMgr.bgmNames[cmd->param] : cmd->name;
                     int idx = reinterpret_cast<th128::SmwSoundMgr &>(g_SubSoundMgr).FindTrackIndex(name);
-                    g_SubSoundMgr.bgm->stream->ReopenTrack(
+                    g_SubSoundMgr.bgm->waveFile->ReopenTrack(
                         reinterpret_cast<BgmTrackInfoStream *>(&g_SubSoundMgr.trackTable[idx]), 0);
                 } else if (cmd->state == 3) {
-                    int pos = bgm->Sub46d1a0();
-                    reinterpret_cast<CStreamingSound *>(bgm)->ResetStream();
-                    int flag = (g_SubSoundMgr.bgm->stream->trackInfo->dataSize != 0) ? 1 : 0;
+                    IDirectSoundBufferFullView *buffer = reinterpret_cast<CSoundView *>(bgm)->GetBuffer0();
+                    bgm->ResetStream();
+                    int flag = (g_SubSoundMgr.bgm->waveFile->trackInfo->dataSize != 0) ? 1 : 0;
                     cmd->param = flag;
-                    if (g_SubSoundMgr.bgm->Sub46ce90(pos, flag) < 0) {
+                    if (reinterpret_cast<th128::SiwSound *>(g_SubSoundMgr.bgm)->FillBufferWithSound(
+                            reinterpret_cast<th128::SiwDsBuffer *>(buffer), flag) < 0) {
                         goto dequeue;
                     }
                 } else if (cmd->state == 4) {
@@ -127,7 +131,7 @@ int SubSoundManager::Update() {
                 goto dequeue;
             }
             if (cmd->state == 0) {
-                reinterpret_cast<CSoundStream *>(g_SubSoundMgr.bgm)->Stop(1);
+                g_SubSoundMgr.bgm->Stop(1);
                 goto inc_state;
             }
             if (cmd->state == 1) {
@@ -165,7 +169,7 @@ int SubSoundManager::Update() {
                 goto dequeue;
             }
             if (cmd->state == 0) {
-                reinterpret_cast<CSoundStream *>(g_SubSoundMgr.bgm)->Stop(1);
+                g_SubSoundMgr.bgm->Stop(1);
                 goto inc_state;
             }
             if (cmd->state == 1) {
@@ -173,14 +177,14 @@ int SubSoundManager::Update() {
             }
             goto inc_state;
         case 5: {
-            SubDebugLog("Sound : Fade Out Stage %d\r\n", cmd->param);
+            SoundDebugLog("Sound : Fade Out Stage %d\r\n", cmd->param);
             float secs = (float)cmd->param;
-            SubBgmPlayer *bgm = g_SubSoundMgr.bgm;
+            CStreamingSound *bgm = g_SubSoundMgr.bgm;
             if (bgm != 0) {
-                bgm->fadeFlag = 1;
+                bgm->fadeMode = 1;
                 int frames = (int)((double)secs * 60.0);
-                bgm->fadeCur = frames;
-                bgm->fadeMax = frames;
+                bgm->fadeRemaining = frames;
+                bgm->fadeTotal = frames;
             }
             goto dequeue;
         }
@@ -188,7 +192,7 @@ int SubSoundManager::Update() {
             if (g_SubSup.bgmEnabled != 1) {
                 goto dequeue;
             }
-            if (g_SubSoundMgr.bgm->field78 != 0) {
+            if (g_SubSoundMgr.bgm->unused78 != 0) {
                 goto after_switch;
             }
             reinterpret_cast<CSoundView *>(g_SubSoundMgr.bgm)->Pause();
@@ -197,7 +201,7 @@ int SubSoundManager::Update() {
             if (g_SubSup.bgmEnabled != 1) {
                 goto dequeue;
             }
-            if (g_SubSoundMgr.bgm->field78 != 0) {
+            if (g_SubSoundMgr.bgm->unused78 != 0) {
                 goto after_switch;
             }
             reinterpret_cast<th128::SoundResumeView *>(g_SubSoundMgr.bgm)->ResumePaused();

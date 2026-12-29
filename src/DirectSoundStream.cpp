@@ -1,5 +1,8 @@
 #include "DirectSoundStream.hpp"
 
+#include "CSoundManager.hpp"
+#include "SoundIoWave.hpp"
+
 #include <new>
 #include <stdlib.h>
 #include <string.h>
@@ -727,14 +730,16 @@ HRESULT CStreamingSound::ResetStream()
         return (HRESULT)0x800401F0;
     }
     int wasRestored;
-    HRESULT hr = RestoreBuffer(buf, &wasRestored);
+    HRESULT hr = reinterpret_cast<CSoundView *>(this)->RestoreBuffer(
+        reinterpret_cast<IDirectSoundBufferFullView *>(buf), &wasRestored);
     if (hr < 0)
     {
         return hr;
     }
     if (wasRestored != 0)
     {
-        hr = FillBufferWithSound(buffers[0], FALSE);
+        hr = reinterpret_cast<th128::SiwSound *>(this)->FillBufferWithSound(
+            reinterpret_cast<th128::SiwDsBuffer *>(buffers[0]), FALSE);
         if (hr < 0)
         {
             return hr;
