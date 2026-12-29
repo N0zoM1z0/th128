@@ -121,7 +121,13 @@ dialogue contexts. [Strict title result](../.analysis/replay/title-main-pointer-
 Borrowing both step coordinates in the 303 B scene mesh
 rectangle changes exact `scene-calc`. Consult the
 [knowledge base](KNOWLEDGE_BASE.md) by owner or address for those controls and
-for movement, Ending, GUI overlay and the curve lasers.
+for movement, GUI overlay and the curve lasers.
+
+`ending-script-run` links the real texture writers and now matches the slow
+fractional tick's x87 operand order: **1,696 B / 68 positions**, down from
+70. All eight affected exact consumers passed. The first-line ID spill and
+wait-6 sound block still displace fields. [Cold listing](../.analysis/replay/ending-live-fraction-canonical.list) ·
+[Field census](../.analysis/replay/ending-live-fraction-fields.log).
 
 Use [functions.csv](../config/functions.csv) and
 [match-units.toml](../config/match-units.toml) for source-present owners without

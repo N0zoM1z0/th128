@@ -7632,15 +7632,29 @@ in EBX; the extra reload displaces fields before the wait cases.
 [Cold fields](../.analysis/replay/ending-wait-timer-reference-fields.log) ·
 [Scoped replay](../.analysis/replay/ending-wait-timer-reference.log).
 
-With that wait-6 reference in place, borrowing `timer.currentF` for the
-slow tick restores `fld currentF; fadd [speed]`. Simply reversing the
-source sum is neutral. An explicit instruction sample used by the initial
-image operations or a pointer walk over the first line's five IDs also
-restores that x87 pair, without restoring EBX ownership of the first ID.
-All three reach 68 rather than 70 positional differences. None changes the
-misplaced sound block, so these two-instruction gains were not replayed
-or retained on their own. [Line controls](../.analysis/work/focus/ending-line-slot-lifetime.log) ·
-[Cursor controls](../.analysis/work/focus/ending-instruction-cursor.log).
+With the wait-6 reference in place, giving the first line's five clears a
+separate inline scope and borrowing `timer.currentF` for the slow tick
+restores `fld currentF; fadd [speed]`. The maintained **1,696 B** owner now
+has **68/514** diagnostic positions, down from 70, with all **69** external
+identities (41 positioned) and **19** local fields (16 positioned). The
+strict field gate still rejects the owner. All eight previous exact
+consumers passed in six builds. Simply reversing the source sum or
+borrowing the fraction alone is neutral. A single live instruction cursor
+expands to 1,712 B and does not recover the target ECX dispatch. Retain the
+separate first-line and subsequent-line ID samples.
+[Cold comparison](../.analysis/replay/ending-live-fraction-canonical.list) ·
+[Field census](../.analysis/replay/ending-live-fraction-fields.log) ·
+[Consumer replay](../.analysis/replay/ending-live-fraction-consumers.log) ·
+[Cursor and wait controls](../.analysis/work/focus/ending-dispatch-bottom-check.log).
+
+The Ending interpreter now links the real texture writers in its own
+frontier directory. Its 210 B sprite-renderer support body is
+indistinguishable in the diagnostic listing. This leaves the caller's
+spilled first-line ID and wait-6 sound placement unchanged. An
+`unsigned short` width restores `DrawTextAt`'s 132 B extent in this link
+without fixing its formatter registers or changing the Ending caller.
+Keep the canonical renderer proof separate.
+[Real-writer and width controls](../.analysis/work/focus/ending-draw-text-width-and-format.log).
 
 ## Shared offset construction recovers the complete `0x25B` case
 

@@ -88,6 +88,14 @@ static __forceinline void DrawCurrentEndingLine(EndingScriptView &state)
     g_AnmManager->StopVmById(drawn, 2);
 }
 
+static __forceinline void ClearEndingText(AnmId (&slots)[5])
+{
+    for (int i = 0; i < 5; ++i) {
+        TextVm(slots[i])->DrawTextAt(0xFFFFFF, 0, 4, 0, 0, " ");
+        g_AnmManager->StopVmById(slots[i], 3);
+    }
+}
+
 int __stdcall AdvanceEndingScript(EndingScriptState *context) {
     EndingScriptView *state = reinterpret_cast<EndingScriptView *>(context);
     if (state->flags & 4) return 0;
@@ -98,10 +106,7 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
             return -1;
         case 3:
             if (state->line == 0) {
-                for (int i = 0; i < 5; ++i) {
-                    TextVm(state->textVms[i])->DrawTextAt(0xFFFFFF, 0, 4, 0, 0, " ");
-                    g_AnmManager->StopVmById(state->textVms[i], 3);
-                }
+                ClearEndingText(state->textVms);
                 DrawEndingLine(*state, state->textVms[0]);
                 ++state->line;
             } else {
@@ -233,7 +238,8 @@ int __stdcall AdvanceEndingScript(EndingScriptState *context) {
         timer.current = ++current;
         timer.currentF = (float)(1.0 + timer.currentF);
     } else {
-        const float next = *speed + timer.currentF;
+        const float &fractionalFrame = timer.currentF;
+        const float next = fractionalFrame + *speed;
         timer.currentF = next;
         timer.current = (int)next;
     }
