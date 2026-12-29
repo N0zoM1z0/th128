@@ -24778,6 +24778,16 @@ that changes the allocated registers across the rebind again.
 [Window and residual audit](../.analysis/replay/line-ex-script-before-rebind-windows.log) ·
 [Coupled controls](../.analysis/work/focus/line-ex-turn-and-rebind-combined.log).
 
+The restored rebind layout is insensitive to borrowing the volley
+lookahead's outputs separately or borrowing its whole shooter; both
+leave the same 20 differences. Capturing the turn mode before the live
+increment, even through a word copy, changes register allocation across
+the rebind (78 positions). Publishing the bounce mask after the increment
+without capturing it also changes the extent. Keep the turn and bounce
+forms independent while working on the volley setup.
+[Lookahead and mode controls](../.analysis/work/focus/line-ex-publish-lookahead-and-mode.log) ·
+[Turn copy control](../.analysis/work/focus/line-ex-publish-lookahead-and-mode-retry.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
