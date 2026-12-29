@@ -45838,6 +45838,19 @@ boss fields. All five affected exact units passed in four builds.
 [Exact consumers](../.analysis/replay/gui-overlay-percent-coordinate-words-consumers.log) ·
 [Coordinate controls](../.analysis/work/focus/gui-overlay-percent-coordinate-copies.log).
 
+The four retained GUI link contexts produce the same 1,750 B / 47-position
+listing. Starting the displayed score with its continue digit, using
+unsigned word arithmetic, and naming the intermediate multiply by five are
+neutral. Reading the first percentage after the depth copy displaces two
+more positions; replacing the depth copy with a float store shrinks the
+owner to 1,744 B. Moving the boss color read into the coordinate setup
+recovers the color register in one control but reorders the anchor and
+text calls. A helper that borrows the whole ASCII queue changes the extent
+(1,714–1,718 B). Keep the separate raw copies and live style writes.
+[Score controls](../.analysis/work/focus/gui-overlay-decimal-score-word.log) ·
+[Depth controls](../.analysis/work/focus/gui-overlay-percent-depth-and-style-order.log) ·
+[Boss controls](../.analysis/work/focus/gui-overlay-boss-queue-style-color.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
