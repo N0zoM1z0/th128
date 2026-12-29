@@ -89,9 +89,11 @@ squared-distance test. The ray/circle helper still needs its ordered rejection
 branches and rounded squared-distance comparison.
 [Cold comparisons and controls](KNOWLEDGE_BASE.md#the-two-beam-blocker-calls-inherit-the-wrong-frame-alignment).
 
-Other leads: `item-manager-calc` has all 113 field identities at 2,824 B;
-the kind-8 lower clamp accounts for four misplaced fields. The kind-3 pan
-and movement x87 pairs remain. `title-main-menu` independently replays all
+Other leads: `item-manager-calc` has all 113 bindings at 2,824 B, 109
+positioned. The kind-8 lower clamp sits ahead of retirement instead of behind
+it. Both score popup/award pairs are already positioned; the kind-3 pan and
+movement x87 pairs remain. [Field audit](../.analysis/replay/item-rank-retirement-maintained-fields.log).
+`title-main-menu` independently replays all
 118 fields at 2,816 B; the eight ordinary differences are the swapped
 address setup and argument push at the entrance timer call. The private
 value-first signature matches the menu but breaks exact ANM, pause and

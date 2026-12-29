@@ -45206,3 +45206,28 @@ or 41-consumer replay for this partial result.
 [Residuals](../.analysis/replay/ecl-tagged-float-split-cold-residuals.log) ·
 [Reader controls](../.analysis/work/focus/ecl-typed-float-stack-owner.log) ·
 [Candidate source](../.analysis/work/focus/ecl-float-stack-owner-typed-left-and-final-right.candidate.cpp).
+
+### Item calc: the four displaced fields belong to one swapped block
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` at `0x00428610`: the
+maintained **2,824 B** cold owner decodes all **113** bindings, **109** at
+their target offsets. In kind 8, the target's upper-clamp path falls
+through to retirement at `+0x600`; the lower test at `+0x63E` rejoins it.
+The candidate has the lower test first. Its rank store field moves from
+`+0x647` to `+0x60B`, and the retirement sound call, StopVm call, and
+player reload each move **19 bytes later**. The height-score and yellow
+score arms already have their own positioned popup and award calls; they
+are not missing fields. The strict field gate still rejects the owner.
+
+Calling the real `IlClamp4B4D30Min` instead of using the already published
+rank expands the body to 2,848 B. A single source retirement label folds it
+to 2,820 B but loses the target layout; attaching the default label directly
+to kind 8's retirement produces 2,900 B. The explicit upper-cap result and
+separate lower test reach 2,824 B with 43 diagnostic differences (maintained:
+41). A combined XYZ velocity owner merges motion and homing paths and does
+not improve the x87 add schedule. No executable inputs were retained.
+[Cold field audit](../.analysis/replay/item-rank-retirement-maintained-fields.log) ·
+[Strict rejection](../.analysis/replay/item-rank-retirement-maintained.log) ·
+[Clamp controls](../.analysis/work/focus/item-rank-retirement-owner.log) ·
+[Default placement](../.analysis/work/focus/item-pickup-default-placement.log) ·
+[Retirement lifetimes](../.analysis/work/focus/item-clamp-finish-lifetime.log).
