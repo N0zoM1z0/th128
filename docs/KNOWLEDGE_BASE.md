@@ -46197,6 +46197,29 @@ readers and existing frame pops stay in place. [Typed reader controls](../.analy
 [Frame controls](../.analysis/work/focus/ecl-return-frame-read-cohorts.log) ·
 [Generic read controls](../.analysis/work/focus/ecl-routed-checked-pop-addresses.log).
 
+### The float comparison reader restores three more ECL address encodings
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+use `PopEclFloatOperand` for both operands of float equality and inequality
+(opcodes 60 and 62). Keep the separate tagged reader for 68/70/72. The cold
+owner is **7,453 B / 180 identical replayed fields / 29 → 26 ordinary
+bytes**, with no new differences. The three recovered SIB encodings are
+`+0x4E8`, `+0xE98`, and `+0x1063`: the middle is the local 60 tag load,
+while the other two are in opcodes 52 and 66, whose source did not change.
+All branch edges still agree. All **41 exact consumers in 22 build groups**
+passed, including the independent stack `Push` context.
+[Strict result](../.analysis/replay/ecl-equality-encoded-operands-cold-strict.json) ·
+[Remaining SIBs](../.analysis/replay/ecl-equality-encoded-operands-cold-sib-proof.log) ·
+[Consumer results](../.analysis/replay/ecl-equality-encoded-operands-cold-exact-consumers.log).
+
+Changing only one equality operand is neutral or worse. Including 64's
+first read in this improved cohort is neutral; changing 64 alone moves
+branch edges. Testing the requested tag first in general `Pop` shrinks Run
+to **7,341 B**, and reading the tag through conditionals in place of the
+switch shrinks it to **7,437 B**. Neither preserves the extent.
+[Decode controls](../.analysis/work/focus/ecl-pop-tag-decode-ownership.log) ·
+[Scope controls](../.analysis/work/focus/ecl-pop-tag-decode-reader-scopes.log).
+
 ### A borrowed top test shares the wrong CardEffect length comparison
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `CardEffectCalcView::Update`
@@ -46316,3 +46339,9 @@ to **1,840 B**. A separate no-contact test before the switch lands at
 **1,804 B / 52 positions** by adding a test the target lacks; do not keep
 it based on length. [Result handoff controls](../.analysis/work/focus/bullet-frame-full-expression-effect-cohorts.log) ·
 [Contact controls](../.analysis/work/focus/bullet-frame-resource-and-contact-shapes.log).
+
+With conditional hit/graze tests, explicitly borrowing the center before
+or after the EX steps does not recover its EDI allocation. A motion view,
+separate XYZ writes, and passing the center into an inline collision
+selector also emit **1,840 B**, still missing the early `lea edi`. Keep the
+**1,796 B / 38-position** switch baseline. [Center ownership controls](../.analysis/work/focus/bullet-frame-conditional-center-owners.log).

@@ -644,16 +644,16 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 60: {
                 float b, a;
-                stack.Pop(&b, 'f');
+                PopEclFloatOperand(stack, &b);
                 EclRunStack &operands = stack;
-                operands.Pop(&a, 'f');
+                PopEclFloatOperand(operands, &a);
                 int r = (a == b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
             }
             case 62: {
                 float b, a;
-                stack.Pop(&b, 'f');
+                PopEclFloatOperand(stack, &b);
                 EclRunStack &operands = stack;
                 PopEclFloatOperand(operands, &a);
                 int r = (a != b) ? 1 : 0;
