@@ -44246,6 +44246,19 @@ but pairs only 1,204 of 1,221 target instructions. Keep the baseline.
 [Probe](../.analysis/tools/card-loop-labels.gdb.py) ·
 [First-sample controls](../.analysis/work/focus/card-sweep-first-sample.log).
 
+In the accumulated-hit variant, returning on a negative row but breaking
+on the upper bound (or vice versa) restores separate tests but also restores
+the entire **4,548 B / 156-difference** baseline layout. An independent
+sign-bit test emits a mask test and `JNE`, not the target `TEST EAX,EAX; JS`.
+The signed-column spelling still reaches the smaller **4,532 B** layout
+only by collapsing the row tests. Moving the real seed, step and length guard
+to the caller grows to **4,580 B** or shortens to **4,516 B** while losing
+matched instructions; neither exacts the sweep entry. Do not trade away the
+signed test based on whole-owner pairing alone. No source was retained.
+[Signed tests](../.analysis/work/focus/card-sweep-signed-row.log) ·
+[Result exits](../.analysis/work/focus/card-sweep-result-exits.log) ·
+[Caller entry](../.analysis/work/focus/card-sweep-caller-entry.log).
+
 Reproduce the diagnostic on the canonical `CardEffectUpdate` link with
 `whole.py --dir build/match-linked/CardEffectUpdate --diff
 card-effect-manager-update --full`; `align.py --listing` exposes the changed
