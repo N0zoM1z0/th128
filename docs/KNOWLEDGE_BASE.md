@@ -111,6 +111,14 @@ rejects the caller.
 [Bottom controls](../.analysis/laser-reflect-current/reflect-bottom-latch.log) ·
 [Left controls](../.analysis/laser-reflect-current/reflect-left-exit.log).
 
+Using the bottom spawner's returned success to refresh the saved manager
+for the left wall loses the matched allocator shape (**1,446 B, 343/386
+paired**). Grouping complete wall tests into inline horizontal or side
+owners is neutral at **1,484 B / 31 positions**. Neither moves the bottom
+manager reload ahead of the two x87 loads. Keep the maintained source.
+[Spawn-result controls](../.analysis/laser-reflect-current/reflect-bottom-spawn-result.log) ·
+[Wall owner controls](../.analysis/laser-reflect-current/reflect-horizontal-side-owners.log).
+
 ## Beam laser update is exact with a separate inline origin move
 
 JP 1.00a / VC10 RTM `/GL`: `LaserBeamFrame::Update` (`0x00432260`) is
@@ -44504,6 +44512,14 @@ padding before changing the switch itself.
 [Current listing](../.analysis/replay/card-current-maintained-reference.list) ·
 [Aligned blocks](../.analysis/replay/card-current-maintained-aligned.log).
 
+Entering a shared lookup before the first advance removes the extra
+entry jump but duplicates the two coordinate conversions on the backedge;
+this grows the owner to 4,628 B. A pulse-specific shared manager and
+bottom-tested list walks are neutral. Factoring the pulse's two list
+walks instead grows it to 4,596 B. No source was retained.
+[Entry controls](../.analysis/work/focus/card-sweep-entry-alignment.log) ·
+[Pulse-list controls](../.analysis/work/focus/card-pulse-list-alignment.log).
+
 ## Motion position update: vector size read from the frame (2026-12-26)
 
 `CoreMotionState::StepPosition`, `ApplyPosition` and `QuantizePosition`
@@ -45442,6 +45458,15 @@ in 21 build groups.
 [Residuals by opcode](../.analysis/replay/ecl-tagged-comparison-residual-owners.log) ·
 [Reader controls](../.analysis/work/focus/ecl-paired-operand-follow-up.log).
 
+In this positioned source, native-width addresses *only in the comparison
+publisher* retain the same 32 differing positions and the six wrong edges.
+Separating its buffer and cursor adds differences without retargeting those
+edges. Publishing through a complete typed tag/word destination widens the
+owner to at least 7,501 B. These scoped controls are distinct from the old
+native-address Push/Pop experiment; no shared helper was changed.
+[Address controls](../.analysis/work/focus/ecl-comparison-join-native.log) ·
+[Writer controls](../.analysis/work/focus/ecl-comparison-record-writers.log).
+
 ### Item calc: the four displaced fields belong to one swapped block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` at `0x00428610`: the
@@ -45466,6 +45491,20 @@ not improve the x87 add schedule. No executable inputs were retained.
 [Clamp controls](../.analysis/work/focus/item-rank-retirement-owner.log) ·
 [Default placement](../.analysis/work/focus/item-pickup-default-placement.log) ·
 [Retirement lifetimes](../.analysis/work/focus/item-clamp-finish-lifetime.log).
+
+A stock read-only C2 relink preserves all **2,824 bytes and 113 emitted
+fields**. At late-flow entry the upper-clamp jump targets the retirement
+entry used for failed/default awards (final `+0x617`). By late-flow stage
+2 the same jump targets the entry that restores the slot receiver (final
+`+0x613`); the encoder places it at `+0x600`. The lower-bound destination
+itself stays on the same tuple (`+0x602`). This separates the changed
+retirement entry from the earlier block-order difference. Making all
+item cases enter a single source retirement label gives 2,820 B and
+loses paired code; it does not restore the target split entry. No source
+change.
+[Late-flow trace](../.analysis/work/focus/item-rank-flow-stock.trace) ·
+[Trace parity](../.analysis/work/focus/item-rank-flow-parity.log) ·
+[Shared retirement controls](../.analysis/work/focus/item-common-retirement-entry.log).
 
 Kind 3's `+24` path jumps into kind 8's `+12` path **after the add and
 before the rank store**. This join already appears at `+0x5EA` with the
