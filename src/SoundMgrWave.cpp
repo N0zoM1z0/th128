@@ -299,8 +299,7 @@ int SmwSoundMgr::LoadPreloadedBgm(int slot) {
     g_SmwSoundMgr.bgmThread18 = CreateThread(NULL, 0, CbdBgmThreadProc,
         g_SubSup.deviceWindow, 0, &g_SmwSoundMgr.bgmThreadId14);
     notifySize -= notifySize % blockAlign;
-    DswSoundManager *device = reinterpret_cast<DswSoundManager *>(g_SmwSoundMgr.csoundMgr10);
-    if (FAILED(device->CreateStreamingFromMemory(
+    if (FAILED(reinterpret_cast<DswSoundManager *>(g_SmwSoundMgr.csoundMgr10)->CreateStreamingFromMemory(
             &g_SmwSoundMgr.stream542c,
             g_SmwSoundMgr.preloadData1900[slot],
             g_SmwSoundMgr.preloadSize1940[slot],

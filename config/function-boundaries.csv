@@ -1806,7 +1806,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00457D80,0x00457E61,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x00457D80..0x00457E61 (226 bytes) ends with ret; then padding-then-start 0x00457E70
 0x00457E70,0x00457EB4,reviewed,high,bdesc-exact,start padding; refs jmpx1; descent body 0x00457E70..0x00457EB4 (69 bytes) ends with ret; then padding-then-start 0x00457EC0
 0x00457EC0,0x004580BB,reviewed,high,bdesc-exact,start padding; refs callx2; descent body 0x00457EC0..0x004580BB (508 bytes) ends with ret; then padding-then-start 0x004580C0
-0x004580C0,0x004581D3,reviewed,high,bdesc-exact,start padding; refs callx1; descent body 0x004580C0..0x004581D3 (276 bytes) ends with ret; then padding-then-start 0x004581E0
+0x004580C0,0x004581D3,reviewed,high,bgm-load-preloaded-stream-boundary,"Complete hash-attested 276-byte extent, following INT3 padding, and the sole incoming queue call at 0x00458718."
 0x004581E0,0x0045820B,reviewed,medium,bdesc-exact-weak,"start padding; refs none; descent body 0x004581E0..0x0045820B (44 bytes) ends with ret; then padding-then-start 0x00458210; WEAK: no call, jump, pointer or vtable reference found"
 0x00458210,0x004582A9,reviewed,high,wf_stop_streaming_bgm-boundary,Direct target extent
 0x004582B0,0x0045840E,reviewed,high,zc9-sound-reset-and-volume-boundary,0x004582B0..0x0045840E (351 bytes)

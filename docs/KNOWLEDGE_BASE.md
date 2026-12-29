@@ -31179,6 +31179,18 @@ ordinary byte differences.
 [Thread proof](../.analysis/replay/sound-queue-preloaded-stream-cbd-bgm-thread-proc-strict.json) ·
 [Other consumers](../.analysis/replay/sound-queue-preloaded-stream-consumers.log).
 
+**The command-2 loader is now exact.** Evaluating the `DswSoundManager`
+receiver directly at `CreateStreamingFromMemory`, instead of first
+saving it as a local, puts the event load after the notification-size
+`DIV` and restores the GUID/track/output argument schedule. The VC10 RTM
+`/GL` `bgm-load-preloaded-stream` recipe uses the real queue caller and
+replays the complete **276 B / 29 fields** with zero ordinary differences.
+The queue remains **1,368/1,356 B**. All eight other exact consumers of
+`SoundMgrWave.cpp` passed in six scoped contexts.
+[Strict loader proof](../.analysis/replay/bgm-load-direct-receiver-canonical.json) ·
+[Argument controls](../.analysis/work/focus/bgm-loader-creation-arguments.log) ·
+[Exact consumers](../.analysis/replay/bgm-load-direct-receiver-consumers.log).
+
 ## Supervisor first draw callback
 
 TH128 JP v1.00a, 0x00433700: the 329B fastcall owner and all fifteen
