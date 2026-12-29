@@ -44573,6 +44573,21 @@ a carried cell pointer regresses the grid. None changed the maintained
 source. [Sweep and pulse controls](../.analysis/work/focus/card-sweep-and-pulse-current-layout.log) ·
 [Grid controls](../.analysis/work/focus/card-grid-forward-row-current-layout.log).
 
+The five bytes at the pulse UI loop entry depend on the sweep's extent, not
+on a missing UI lookup. In the maintained link the marked UI label reaches
+`+0x900` already aligned. The top-tested sweep control moves the preceding
+world/UI labels to `+0x8E2` and provisional `+0x8FB`; VC10 then emits the
+original short transfer and three-byte alignment at the UI entry. Both
+read-only traces match their donor's complete **4,540 B / 177 fields**.
+The control hoists laser length into a stack double and changes the latch
+and later operand order (129 positions); neither borrowing the length nor
+copying its word restores the original loop. Fix the sweep before revisiting
+the pulse loop. No source change.
+[Maintained trace](../.analysis/work/focus/card-current-loop-labels.trace) ·
+[Top-tested trace](../.analysis/work/focus/card-sweep-top-test-loop-labels.trace) ·
+[Top-tested parity](../.analysis/replay/card-sweep-top-test-loop-trace-parity.log) ·
+[Length controls](../.analysis/work/focus/card-sweep-top-test-and-live-length.log).
+
 ## Motion position update: vector size read from the frame (2026-12-26)
 
 `CoreMotionState::StepPosition`, `ApplyPosition` and `QuantizePosition`
