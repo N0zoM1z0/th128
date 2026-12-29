@@ -1,4 +1,5 @@
 #include "Laser.hpp"
+#include "ItemVmReset.hpp"
 #include "AnmResource.hpp"
 #include "BulletLaunchViews.hpp"
 #include "OpusWave07.hpp"
@@ -113,7 +114,7 @@ void LaserLineInf::Slot01()
             motion.turnCount = 0;
             {
                 const int mode = command.operand[2];
-                ++commandIndex;
+                commandIndex = index + 1;
                 motion.turnMode = mode;
             }
             continue;
@@ -139,11 +140,14 @@ void LaserLineInf::Slot01()
             break;
         case 0x200:
         {
-            const int script = g_BulletLaunchTypes[command.operand[0]].mainScript + command.operand[1];
+            const int typeIndex = command.operand[0];
             AnmResource *const resource = reinterpret_cast<BulletPoolFrame *>(g_EnemyBulletManager)->resource;
+            const int script = g_BulletLaunchTypes[typeIndex].mainScript + command.operand[1];
             AnmVm &vm = *reinterpret_cast<AnmVm *>(bytes + 0x914);
             vm.ResetForReuse();
-            *reinterpret_cast<unsigned short *>(vm.unknown4CC + 4) = 0x1010;
+            FontVmView &font = *reinterpret_cast<FontVmView *>(&vm);
+            font.fontWidth = 16;
+            font.fontHeight = 16;
             resource->BindVmScript(&vm, script);
             ++commandIndex;
             continue;

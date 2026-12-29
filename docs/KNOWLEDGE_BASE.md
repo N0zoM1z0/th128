@@ -24690,6 +24690,27 @@ unsigned mask loses the two-lane schedule. Keep the current candidate.
 [Rebind plan](../.analysis/work/focus/line-ex-rebind-plan.log) ·
 [Volley lifetimes](../.analysis/work/focus/line-ex-volley-placement.log).
 
+**Pair the saved turn index with the font-byte rebind.**
+For JP TH128 v1.00a / VC10 RTM `/GL`, `LaserLineInf::Slot01` (`0x0042AC10`)
+reaches **1,734 B / 32 differing listing positions**, down from 1,736 B /
+62 positions. The `0x200` arm samples the launch type, resolves the pool
+resource, then uses the existing `FontVmView` for both font bytes. In `0x10`,
+publish the next cursor as `index + 1` rather than incrementing the live
+member; no call changes it inside this arm. This combination positions
+**22 of 23** external fields, up from 12. The remaining pool load is at
+`+0x346` instead of `+0x34B`; the script table, reset, bind, and volley
+fields all land at their target offsets. The strict field gate still
+rejects the complete owner. No exact unit consumes the changed TU.
+
+The font rebind alone reaches 1,735 B / 21 positioned fields but loses
+more paired instructions. Changing the `0x100000` bit publication does
+not remove that byte. A typed volley selection word and its narrow count
+lanes are neutral, while a raw X-origin copy regresses. Keep the combined
+turn cursor and rebind, then isolate the pool load's ordering.
+[Cold listing](../.analysis/replay/line-ex-rebind-turn-cursor-canonical.list) ·
+[Field audit](../.analysis/replay/line-ex-rebind-turn-cursor-canonical-fields.log) ·
+[Cursor controls](../.analysis/work/focus/line-ex-font-rebind-and-live-dispatch.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
