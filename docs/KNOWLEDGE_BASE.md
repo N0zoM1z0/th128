@@ -19243,6 +19243,17 @@ window, and no variant was retained.
 [Direction controls](../.analysis/work/focus/player-movement-direction-and-focus-staging.log) ·
 [Interpolation controls](../.analysis/work/focus/player-movement-option-product-lifetimes.log).
 
+Normalizing a snapshot of the two weighted offsets in place recovers
+extent (**1,673/1,682 B**) but worsens the body to 227 differing instruction
+positions (maintained: **1,649 B / 194**). Both multiplies precede the
+first divide, but the X product comes first instead of Y and the spill
+slots are wrong. Computing Y first in source or retaining only the snap X
+regresses pairing. Returning a normalized pair from a helper is identical
+to dividing its axes directly (**1,651 B / 203**). No source was retained.
+[Paired products](../.analysis/work/focus/player-movement-paired-weighted-offsets.log) ·
+[In-place controls](../.analysis/work/focus/player-movement-normalized-weighted-offsets.log) ·
+[Multiply-order controls](../.analysis/work/focus/player-movement-multiply-order-and-snap-x.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
@@ -24787,6 +24798,20 @@ without capturing it also changes the extent. Keep the turn and bounce
 forms independent while working on the volley setup.
 [Lookahead and mode controls](../.analysis/work/focus/line-ex-publish-lookahead-and-mode.log) ·
 [Turn copy control](../.analysis/work/focus/line-ex-publish-lookahead-and-mode-retry.log).
+
+The current VC10 RTM `/GL` schedule trace pairs all 386 emitted
+instructions with machine tuples; its relink reproduces the complete
+**1,734 B / 23-field** canonical candidate. The turn's `INC` before the
+mode load and the bounce mask's ESI allocation already exist at schedule
+entry. In contrast, scheduling delays the volley aim and ways stores:
+the ways store moves past 11 instruction tuples, landing after the second
+angle store. This separates upstream operand allocation from store
+scheduling. Native word views for the commands, value initialization of
+the shooter packet, and widening the volley X operands are neutral in
+this context. None was retained.
+[Trace and tuple pairing](../.analysis/replay/line-ex-volley-schedule-parity.log) ·
+[Command views](../.analysis/work/focus/line-ex-physical-command-lanes.log) ·
+[Volley publication controls](../.analysis/work/focus/line-ex-volley-packet-publication.log).
 
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
@@ -45740,6 +45765,14 @@ the root as two typed zero words or passing the return time through
 from `607/638` to `606/637`. Naming and reusing the root test throughout
 `CallSub` adds 24 bytes. No ECL source changes were retained.
 [Call-frame controls](../.analysis/work/focus/ecl-call-frame-record-lifetimes.log).
+
+Sharing the capacity check for the final return word, rather than only
+its store, also loses the original shape. Keeping separate root and
+non-root time pushes and issuing one common return-word push shrinks
+`CallSub` to **663/677 B**; a shared encoded time word shrinks it further
+(**641 B**). The target keeps two checks and a shared store. Leave the
+maintained frame path in place.
+[Common-word controls](../.analysis/work/focus/ecl-call-sub-common-frame-word.log).
 
 Reusing a popped operand's word for the comparison result does not
 recover the missing join: either operand of 68/70 grows Run to 7,469 B;
