@@ -44494,6 +44494,16 @@ card-effect-manager-update --full`; `align.py --listing` exposes the changed
 blocks, but masks stack displacements. Compare those separately before choosing
 between source variants.
 
+The cold reload at target `0x0040FAD1` is entered only when the survivor or
+pulse-state test skips the award. It reloads the ANM manager and returns to the
+first rank-VM lookup. The first miss clears the ID twice (`0x0040FA71`);
+second-lookup misses join after both stores (`0x0040FA7D`). Preserve this
+asymmetry when testing rank/HUD placement. The five switch entries all pair
+with the current clear-mask arms after rebasing; resolve the sweep and VM
+padding before changing the switch itself.
+[Current listing](../.analysis/replay/card-current-maintained-reference.list) ·
+[Aligned blocks](../.analysis/replay/card-current-maintained-aligned.log).
+
 ## Motion position update: vector size read from the frame (2026-12-26)
 
 `CoreMotionState::StepPosition`, `ApplyPosition` and `QuantizePosition`
@@ -45365,6 +45375,15 @@ adding the live origin) and the exchanged counter/rotation slots remain.
 [Exact consumers](../.analysis/replay/line-box-independent-world-axes-consumers.log) ·
 [Axis controls](../.analysis/work/focus/line-box-count-and-axis-owners.log) ·
 [Offset controls](../.analysis/work/focus/line-box-offset-and-count-layout.log).
+
+In the same VC10 link, reversing the first sums, explicitly promoting the
+origin lanes, and copying the box delta as words all leave the 14 differing
+positions unchanged. Accumulating into local doubles keeps the first-sample
+mismatch and reopens the leading-cut Y/Z sums. A shared `skipped` distance
+for replacement segments instead changes the X multiply at the leading
+cut (16 positions). Keep the independent axes and trace the rotation and
+sample-count lifetimes separately. No source change.
+[Live sample controls](../.analysis/work/focus/line-box-live-sample-checkpoint.log).
 
 ### ECL binary float comparisons: keep the popped tag offset separate
 
