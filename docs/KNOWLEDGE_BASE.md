@@ -45017,3 +45017,31 @@ was neutral. The item [cold lower clamp and pan
 controls](../.analysis/work/focus/item-pickup-cold-rank-lifetime.log) move the
 clamp out of line but displace too much of the pickup arm (2,848/2,824 B);
 borrowing the pan alone is neutral.
+
+## Pause replay and ranking draw is exact with the shared score accessors
+
+TH128 JP v1.00a, VC10 RTM `/GL /Ob1`: `th128::Ow19DrawTimedPair` at
+`0x00436A10` is **exact, 1,159 B / 73 fields** (60 DIR32, 13 REL32).
+Using the existing `AsRouteScore::Entry` and `EntryTime` accessors instead
+of direct nested indexing restores the ranking table address calculation
+and its reload after `_localtime64`. The raw-index candidate was 1,143 B;
+retaining a single route/record local shrank it to 1,135 B and lost the
+original schedule. Keep the selected row declaration before the timer in
+the name-entry arm: that orders the `[EBP+8]` and `[EBP-4]` stores.
+
+The compared extent includes RET 4, the alignment instruction, the four
+DWORD destinations and the 19-byte index table. All six local fields and
+all string/float payload uses were checked. The only entry caller is
+`Ow19PairDraw`; the actual callback and name-entry helper still have their
+7 B and 375 B diagnostic bodies in the new link. No existing exact recipe
+compiles `PauseReplayDraw.cpp`, so no unrelated replays were run.
+[Strict proof](../.analysis/replay/pause-replay-draw-strict.json) ·
+[Target span](../.analysis/work/focus/pause-replay-draw-target-span.txt) ·
+[Fields](../.analysis/replay/pause-replay-draw-canonical-fields.txt) ·
+[Row and timer controls](../.analysis/work/focus/pause-replay-draw-name-entry.log).
+
+The separate shutdown trial with the exact debug pool element and Chain
+provider profiles still gives 285/220 B and 268/203 B for the pool support
+destructors, and 27 instruction differences in the shutdown caller. Their
+EH/receiver issue is not a missing element profile. No inputs changed.
+[Shutdown controls](../.analysis/work/focus/shutdown-pool-evidence-cohort.log).

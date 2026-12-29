@@ -1106,6 +1106,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00436720,th128::DestroyPauseOrReplay,29,exact,100.00,lwb-destroy-pause-or-replay,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00436740,th128::PauseMenuFrame::DispatchFrame,329,exact,100.00,pause-menu-frame-dispatch,"compare-linked-function.py --unit pause-menu-frame-dispatch: complete 329 B, zero differences."
 0x00436890,th128::AsDrawNameEntry,375,exact,100.00,as-draw-name-entry,Exact VC10 /GL linked-PE match via compare-linked-function.py.
+0x00436A10,th128::Ow19DrawTimedPair,1159,exact,100.00,pause-replay-draw,"Cold pinned VC10 RTM /GL; full 1159B primary PDB contribution, 73 reviewed fields, both dispatch tables, zero differences. .analysis/replay/pause-replay-draw-strict.json"
 0x00436EA0,th128::Ow19PairCalc,7,exact,100.00,pause-menu-frame-callback,Cold VC10 RTM /GL replay of the complete 7-byte calc adapter and its REL32 to the real pause frame dispatcher.
 0x00436EB0,th128::Ow19PairDraw,7,exact,100.00,ow19-pair-draw,Cold VC10 RTM /GL linked-PE comparison in the Ow19TimedPair context; complete 7B adapter and its REL32 replayed with zero differences; the six existing context owners stay exact
 0x00437050,th128::Ow4EndReplayPlayback,342,exact,100.00,gui-dialog-replay-end,Cold pinned VC10 RTM /GL replay; complete 342-byte primary-TU PDB contribution and all 24 reviewed fields match with zero differences.

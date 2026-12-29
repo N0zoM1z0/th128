@@ -92,8 +92,8 @@ int __stdcall Ow19DrawTimedPair(void *pair)
     case 10:
     case 18:
     case 26: {
-        const int timer = pause->timer;
         const int row = pause->cursor;
+        const int timer = pause->timer;
         ZunVec3 pos;
         pos.z = 0.0f;
         if (timer < 10) {
@@ -131,9 +131,9 @@ int __stdcall Ow19DrawTimedPair(void *pair)
         pos.y = 96.0f;
         for (int i = 0; i < 10; ++i) {
             SetRowColor(i == row);
-#define PAUSE_SCORE g_AsScoreData->routes[g_RibGameState.route].entries[g_RibGameState.rank][i]
+#define PAUSE_SCORE (*g_AsScoreData->routes[g_RibGameState.route].Entry(g_RibGameState.rank, i))
             if (PAUSE_SCORE.timestamp != 0) {
-                struct tm *const t = _localtime64(&PAUSE_SCORE.timestamp);
+                struct tm *const t = g_AsScoreData->routes[g_RibGameState.route].EntryTime(g_RibGameState.rank, i);
                 g_AsciiInf->CreateTextF(&pos, "%2d %s %.9ld%d %.2d/%.2d/%.2d %s", i + 1,
                     PAUSE_SCORE.name, PAUSE_SCORE.score, PAUSE_SCORE.cont, t->tm_year % 100,
                     t->tm_mon + 1, t->tm_mday, g_PauseStageNames[PAUSE_SCORE.stage]);

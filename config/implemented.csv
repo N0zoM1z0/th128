@@ -1258,7 +1258,6 @@ NormalizeAngle
 NormalizeAngleDiff
 NormalizeAnmCoordinates
 NormalizeScaledVector
-Ow19DrawTimedPair
 Ow23MotherThread
 Owner::RegisterDraw
 PauseMenu::LeaveTo15
@@ -1989,6 +1988,7 @@ th128::Oc1HideGuiAnms
 th128::Oc1ShowGuiAnms
 th128::Ow10GradientCalc
 th128::Ow10ShakeBCalc
+th128::Ow19DrawTimedPair
 th128::Ow19PairCalc
 th128::Ow19PairDraw
 th128::Ow20CurveInterval::Sample

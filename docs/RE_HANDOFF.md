@@ -35,6 +35,11 @@ passed in 85 build groups, including the [core Chain group](../.analysis/replay/
 `CreateGameWindow` remains separate: its 566 B comparison in the WinMain
 link is diagnostic, not its own normal-COFF comparison.
 
+`pause-replay-draw` (`th128::Ow19DrawTimedPair`) is now **exact**: **1,159 B,
+73 fields** including both dispatch tables. The shared route/entry time
+accessors and the name-entry row spill close the owner.
+[Strict proof](../.analysis/replay/pause-replay-draw-strict.json).
+
 ## Open functions
 
 Focus on one difficult owner and the helpers it actually depends on. If a
