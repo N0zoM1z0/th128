@@ -44564,6 +44564,15 @@ consumers** passed across **six** affected build groups.
 ([line](../.analysis/replay/card-sweep-hud-laser-line-cancel-circle.json)) ·
 [Fade controls](../.analysis/work/focus/card-rank-fade-branch-owned-clock.log).
 
+With the restored rank/HUD layout, splitting the sweep's rejection results
+still regains the separate row tests only at **4,556 B**, without removing
+the entry gap. A pulse-only bottom-tested UI walk keeps 4,540 B but does
+not recover the missing five bytes. Reusing either sweep coordinate as
+the indexed forward row counter leaves the two grid slots exchanged;
+a carried cell pointer regresses the grid. None changed the maintained
+source. [Sweep and pulse controls](../.analysis/work/focus/card-sweep-and-pulse-current-layout.log) ·
+[Grid controls](../.analysis/work/focus/card-grid-forward-row-current-layout.log).
+
 ## Motion position update: vector size read from the frame (2026-12-26)
 
 `CoreMotionState::StepPosition`, `ApplyPosition` and `QuantizePosition`
