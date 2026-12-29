@@ -31206,6 +31206,20 @@ archive-owner binding or exact the file creator. The queue is still 1,368 B.
 [Archive startup proof](../.analysis/replay/sound-archive-start-actual-canonical.json) ·
 [Other consumers](../.analysis/replay/sound-archive-start-actual-other-consumers.log).
 
+The archive creator at `0x0046C5B0` calls the shared
+`CWaveFileStream::OpenFile` at `0x0046D9E0`, not the Dsw opener used by the
+standalone probe. Binding the real opener in the VC10 RTM startup/queue link
+recovers the creator's **613 B** extent from 599 B and the EDI pathname / EBX
+track call; the remaining 66 positional differences include the ESI file
+lifetime, saved notification size, and the first COM dispatch. Initializing the
+descriptor with its byte count first only moves that store one slot closer.
+The shared opener's 235-byte exact proof is still in its standalone context:
+in the queue link VC10 sees the empty `WaveDebugLog` body and specializes its
+calls. No new exact credit here.
+[File creator alignment](../.analysis/work/focus/bgm-file-creator-desc-first.list) ·
+[Provider comparison](../.analysis/work/focus/bgm-file-creator-real-open-peers.list) ·
+[Seven affected exact owners](../.analysis/replay/bgm-file-creator-desc-first-consumers.log).
+
 Moving command-2 progress after both halves is neutral. Separating state
 7's progress makes the other state-advance edges share the correct join
 but merges state 7's own increment into the wrong tail (1,360 B). Moving

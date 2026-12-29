@@ -1,9 +1,19 @@
 #include "DSoundWave.hpp"
 
+#include "DirectSoundStream.hpp"
+
 #include <new>
 #include <string.h>
 
 namespace th128 {
+
+// The archive creator calls the shared CWaveFileStream opener.
+static_assert(sizeof(DswWaveFile) == sizeof(CWaveFileStream) &&
+    offsetof(DswWaveFile, handle) == offsetof(CWaveFileStream, handle) &&
+    offsetof(DswWaveFile, trackInfo) == offsetof(CWaveFileStream, trackInfo) &&
+    sizeof(DswTrackInfo) == sizeof(BgmTrackInfoStream) &&
+    offsetof(DswTrackInfo, format) == offsetof(BgmTrackInfoStream, format),
+    "shared file and track layout for the streaming opener");
 
 HRESULT DswWaveFile::ReopenTrack(DswTrackInfo *info, DWORD seekPos) {
     if (fromMemory != 0) {
@@ -311,18 +321,18 @@ HRESULT DswSoundManager::CreateStreamingFromFile(
     DswWaveFile *pWaveFile = new DswWaveFile();
     pWaveFile->fromMemory = 0;
     pWaveFile->mode = 1;
-    if (pWaveFile->OpenFile(strWaveFileName, info) != 0) {
+    if (reinterpret_cast<CWaveFileStream *>(pWaveFile)->OpenFile(
+            strWaveFileName, reinterpret_cast<BgmTrackInfoStream *>(info)) != 0) {
         delete pWaveFile;
         return E_FAIL;
     }
 
-    DWORD dwDSBufferSize = dwNotifySize * dwNotifyCount;
-    DswBufferDesc dsbd;
-    memset(&dsbd, 0, sizeof(dsbd));
-    dsbd.dwSize = sizeof(dsbd);
-    dsbd.dwFlags = dwCreationFlags;
+    DswBufferDesc dsbd = {};
+    const DWORD dwDSBufferSize = dwNotifySize * dwNotifyCount;
     dsbd.dwBufferBytes = dwDSBufferSize;
     dsbd.guid3DAlgorithm = guid3DAlgorithm;
+    dsbd.dwSize = sizeof(dsbd);
+    dsbd.dwFlags = dwCreationFlags;
     dsbd.lpwfxFormat = &pWaveFile->trackInfo->format;
 
     if (ds->CreateSoundBuffer(&dsbd, &pDSBuffer, NULL) < 0) {
