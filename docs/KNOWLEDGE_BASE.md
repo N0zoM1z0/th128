@@ -44730,6 +44730,16 @@ one copy through `memcpy` does the same. The maintained layout stays at
 existing row storage avoids changes outside the sweep.
 [Coordinate range controls](../.analysis/work/focus/card-sweep-coordinate-range-owners.log).
 
+Forming the preceding or following row between the bounds checks prevents
+folding, but emits `JL` rather than `JS` and leaves the entry gap. These
+controls are **4,556 B**. An independent cell walker using the live survivor
+count leaves **4,540 B / 40 positions** with the same exchanged slots.
+Returning a boolean from the area tick preserves the slots and adds two
+unrelated HUD x87 operand differences. Returning a separate count per
+cell widens the owner to **4,556 B**. No source retained.
+[Neighbor-index controls](../.analysis/work/focus/card-sweep-neighbor-index-lifetimes.log) ·
+[Cell walk](../.analysis/work/focus/card-grid-cell-walk-counts.log).
+
 The five bytes at the pulse UI loop entry depend on the sweep's extent, not
 on a missing UI lookup. In the maintained link the marked UI label reaches
 `+0x900` already aligned. The top-tested sweep control moves the preceding
@@ -46137,6 +46147,19 @@ widens the function to **1,575 B**. No source retained.
 [Planar/depth controls](../.analysis/work/focus/curve-init-live-depth-and-planar-snapshot.log) ·
 [Read-order controls](../.analysis/work/focus/curve-init-planar-record-order.log) ·
 [Maintained strict result](../.analysis/replay/curve-init-independent-end-strict.json).
+
+A current read-only schedule trace re-links both the maintained copy and
+an X-first/YZ-snapshot control to their full **1,570 B** listings, pairing
+all **416 emitted instructions** in each. Schedule moves `FLDZ` and
+`FUCOMPP` up across both copies, but in both it leaves the sample pointer
+store before `FUCOMPP` and the Y load after X's store. The tail snapshot
+uses EAX for Y and ECX for Z; this postpones only the last store past
+`FNSTSW` and stack cleanup, giving **seven** differences instead of five.
+Native vector assignment is neutral, and inlining the whole origin setup
+with the offset branch does not improve it. Keep the current copy.
+[Tuple pairing](../.analysis/replay/curve-init-copy-vs-depth-schedule.log) ·
+[Native copy controls](../.analysis/work/focus/curve-init-native-launch-views.log) ·
+[Origin owners](../.analysis/work/focus/curve-init-whole-origin-owners.log).
 
 ### Publishing line-box X directly removes the target's first-sample copy
 
