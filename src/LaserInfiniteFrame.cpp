@@ -11,7 +11,6 @@
 #include "ZunTimer.hpp"
 
 namespace th128 {
-namespace {
 struct LaserFrameBoss {
     unsigned char unknown0000[0x11FC];
     ZunVec3 position;                           // +0x11FC
@@ -21,6 +20,7 @@ struct LaserFrameEnemyMgr {
     unsigned char unknown00[0x5C];
     LaserFrameBoss *boss;                       // +0x5C
 };
+namespace {
 // Slot 8, which cancels the beam where the player's bomb or death reaches it.
 struct LaserBoxCancel {
     virtual void Slot0();
@@ -34,6 +34,13 @@ struct LaserBoxCancel {
     virtual int CancelInBox(const ZunVec3 *center, const ZunVec3 *extent, float angle,
         int unused, int skipProtected);
 };
+
+inline void PublishInfiniteOrigin(ZunVec3 &out, const ZunVec3 &step, const ZunVec3 &position)
+{
+    out.x = step.x + position.x;
+    out.y = position.y + step.y;
+    out.z = position.z + step.z;
+}
 
 __forceinline void SetBeamScale(float &component, unsigned int &flags, const float &value,
     const float &divisor)
@@ -78,9 +85,7 @@ int LaserInfiniteFrame::Update()
     }
     const ZunVec3 step = {velocity.x * g_LfbTimeScale, velocity.y * g_LfbTimeScale,
         velocity.z * g_LfbTimeScale};
-    position.x = step.x + position.x;
-    position.y += step.y;
-    position.z += step.z;
+    PublishInfiniteOrigin(position, step, position);
 
     switch (phase) {
     case 3:
@@ -104,8 +109,10 @@ int LaserInfiniteFrame::Update()
         if (phaseTimer.current >= holdFrames) {
             SetUpdateTimerCurrent(&phaseTimer, 0);
             phase = 5;
+        } else {
+            break;
         }
-        break;
+        // A completed hold begins shrinking on this frame.
     case 5: {
         const int frames = shrinkFrames;
         if (phaseTimer.current >= frames)
@@ -127,8 +134,10 @@ int LaserInfiniteFrame::Update()
     }
 
     AnmVm &main = beam;
-    SetBeamScale(main.scaleX, main.flags, width, main.anmFileEntry->spriteWidth);
-    SetBeamScale(main.scaleY, main.flags, length, main.anmFileEntry->spriteHeight);
+    const AnmFileEntry *sprite = beam.anmFileEntry;
+    SetBeamScale(main.scaleX, main.flags, width, sprite->spriteWidth);
+    sprite = beam.anmFileEntry;
+    SetBeamScale(main.scaleY, main.flags, length, sprite->spriteHeight);
     main.Update();
     if (trimmed == 0.0f)
         tip.Update();

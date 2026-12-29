@@ -45613,6 +45613,50 @@ linkages = [
   { offset = 361, type = "REL32", symbol = "__ftol2_sse", target = 0x0048FAC0 },
 ]
 
+[units.laser-infinite-frame]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserInfiniteFrame.cpp"
+support_sources = ["probes/laser-infinite-frame-context.cpp", "src/LaserPoint.cpp", "src/LaserMotherHelpers.cpp", "src/ZunTimer.cpp", "src/EnemyCollision.cpp", "src/PlayerGraze.cpp", "src/AnmVmScript.cpp", "src/OpusWave20.cpp", "src/LowFpuWaveB.cpp", "src/AngleMath.cpp", "src/EnemyDeath.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/AnmVmCtor.cpp", "src/AnmVmUpdateWrapper.cpp"]
+normal_support_sources = ["src/AngleMath.cpp", "src/AnmVmCtor.cpp"]
+profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
+entry = "LaserInfiniteFrameProbe@4"
+output_dir = "build/match-linked/LaserInfiniteFrame"
+functions = ["th128::LaserInfiniteFrame::Update"]
+symbol = "?Update@LaserInfiniteFrame@th128@@UAEHXZ"
+target_address = 0x0042D770
+size = 852
+linkages = [
+  { offset = 0x00A, type = "DIR32", symbol = "___security_cookie", target = 0x004B01F4 },
+  { offset = 0x043, type = "DIR32", symbol = "__real@bf800000", target = 0x004A6688 },
+  { offset = 0x052, type = "REL32", symbol = "?Add@ZunTimer@@QAEXM@Z", target = 0x0046AA20 },
+  { offset = 0x07E, type = "DIR32", symbol = "?g_LfbTimeScale@th128@@3MA", target = 0x004B6F58 },
+  { offset = 0x0B3, type = "DIR32", symbol = "?g_LfbTimeScale@th128@@3MA", target = 0x004B6F58 },
+  { offset = 0x0CA, type = "REL32", symbol = "?AddAngles@@YGMMM@Z", target = 0x0046A660 },
+  { offset = 0x0DB, type = "DIR32", symbol = "?g_LaserFrameEnemyMgr@@3PAULaserFrameEnemyMgr@th128@@A", target = 0x004B8948 },
+  { offset = 0x109, type = "DIR32", symbol = "?g_LfbTimeScale@th128@@3MA", target = 0x004B6F58 },
+  { offset = 0x15D, type = "DIR32", local = true, target = 0x0042DAB4 },
+  { offset = 0x176, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
+  { offset = 0x19B, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
+  { offset = 0x1C0, type = "REL32", symbol = "?SetUpdateTimerCurrent@@YGXPAUZunTimer@@H@Z", target = 0x00403280 },
+  { offset = 0x1E8, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 0x226, type = "DIR32", symbol = "__real@41800000", target = 0x004A6760 },
+  { offset = 0x23A, type = "DIR32", symbol = "__real@42000000", target = 0x004A6618 },
+  { offset = 0x262, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 0x26D, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 0x275, type = "DIR32", symbol = "__real@4008000000000000", target = 0x004A6668 },
+  { offset = 0x29C, type = "REL32", symbol = "?CollideBox@EnemyFramePlayer@th128@@QAEHPBUCoreFloat3@@MMM@Z", target = 0x0043C660 },
+  { offset = 0x2A7, type = "DIR32", symbol = "__real@42000000", target = 0x004A6618 },
+  { offset = 0x2AD, type = "DIR32", symbol = "?g_EnemyFramePlayer@th128@@3PAUEnemyFramePlayer@1@A", target = 0x004B8A80 },
+  { offset = 0x312, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x32B, type = "REL32", symbol = "?Update@AnmVm@@QAEHXZ", target = 0x00459D90 },
+  { offset = 0x33A, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x004728FD },
+  { offset = 0x344, type = "DIR32", local = true, target = 0x0042D91F },
+  { offset = 0x348, type = "DIR32", local = true, target = 0x0042D8D1 },
+  { offset = 0x34C, type = "DIR32", local = true, target = 0x0042D8F6 },
+  { offset = 0x350, type = "DIR32", local = true, target = 0x0042D93B },
+]
+
 [units.laser-infinite-draw]
 frontier = true # one scheduling slot off: the original issues lea eax, [esi+0xE20] (marker VM receiver) before the second fadd, VC10 issues it after
 artifact_kind = "linked-pe"

@@ -45064,3 +45064,28 @@ listing in the same link remains at 1,976 B and 165 diagnostic differences.
 [Cold listing](../.analysis/replay/curve-init-independent-end-canonical.list) ·
 [Consumer replay](../.analysis/replay/curve-init-independent-end-consumers.log) ·
 [Initial copy controls](../.analysis/work/focus/curve-init-start-field-references.log).
+
+## Infinite beam enters shrink on the frame the hold completes
+
+TH128 JP v1.00a, VC10 RTM `/GL`: `LaserInfiniteFrame::Update`
+(`0x0042D770`, vtable `0x004A2CFC`) now has a cold **852 B / 28-field**
+frontier with **six ordinary byte differences**, all at `+0x12E..+0x133`.
+The phase-2 expiry resets its timer and falls through to phase 5; exiting
+the switch at that point had displaced the widen formula and phase table.
+Preserve both sprite descriptor loads through the beam receiver, and
+publish each translated component directly into the current origin.
+These changes bring the current family from 36 diagnostic positions to
+two, an exchanged `FLD`/`FADD` input pair for X. Reversing source operand
+order, widening one operand or using the step as an accumulator did not
+exchange the machine inputs. Whole-vector return variants add storage.
+
+The reviewed span is 834 instruction bytes, two alignment bytes, and four
+DWORD phase destinations; its only interior references from outside the
+instruction span come from that owned table. The binding review covers
+18 DIR32 and ten REL32 fields and the literal payloads. No previous exact
+recipe uses the changed TU, so there were no dependent replays. This is
+not exact credit.
+[Strict frontier](../.analysis/replay/infinite-frame-hold-shrink-strict.json) ·
+[Target code and table](../.analysis/work/focus/infinite-frame-target-code.txt) ·
+[Cold fields](../.analysis/replay/infinite-frame-hold-shrink-fields.txt) ·
+[X operand trials](../.analysis/work/focus/infinite-frame-step-x-lifetime.log).

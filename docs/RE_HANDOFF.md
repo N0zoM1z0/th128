@@ -60,6 +60,11 @@ logs cited below are available only on the originating machine.
 | `laser-reflect` | 1484/1469 | Making `NormalizeAngle` visible to LTCG recovers the side-wall manager use and final `-192.0f` reload. Next: move the bottom-wall manager reload ahead of the two x87 loads. The capacity-reject edge currently duplicates those loads and jumps back from the left allocator. [Cold diff](../.analysis/laser-reflect-current/angle-visible-cold.diff). |
 | `game-thread-shutdown` | 1233/1233 | Guarded owner snapshots and real bullet/item pool destruction cut the diagnostic differences from 115 to 27. The mode-10/11 pause VM must retain the ID slot; the two pool destructors still receive `this` on the stack in this context instead of EAX. Strict field positions fail; `game-play-time-accumulate` still passes. [Cold listing](../.analysis/replay/game-shutdown-shared-retry-canonical.list). |
 
+`laser-infinite-frame` now replays all **28** fields at **852 B**. The
+completed hold enters shrink immediately, and the two sprite-size reloads
+agree. Only six ordinary bytes remain in the reversed X-motion sum.
+[Strict result](../.analysis/replay/infinite-frame-hold-shrink-strict.json).
+
 `laser-curve-initialize` replays all **28** fields at 1,570 B, with **22**
 ordinary byte differences (down from 30). Independent destination references
 restore the default interval X/end store order. Only the initial copy at
