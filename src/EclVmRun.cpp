@@ -384,7 +384,7 @@ static __forceinline int PopEclTaggedFloat(EclRunStack &stack, float *out)
     const TaggedFloatWord &entry = *reinterpret_cast<const TaggedFloatWord *>(stack.data + tagOffset);
     word = entry.word;
     stack.sp = tagOffset;
-    const char tag = entry.tag;
+    const char &tag = entry.tag;
     if (tag != 'f' && tag == 'i')
         value = (float)word;
     return 0;

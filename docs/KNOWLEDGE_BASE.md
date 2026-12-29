@@ -46173,3 +46173,26 @@ build groups** passed. Run itself receives no exact credit.
 [Push proof](../.analysis/replay/ecl-float-word-routed-stack-push-strict.json) ·
 [Generic copy controls](../.analysis/work/focus/ecl-generic-push-word-copy.log) ·
 [Consumer results](../.analysis/replay/ecl-float-word-routed-consumers.log).
+
+### Borrowing the tagged operand byte restores three later integer loads
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+keep the reference to the tagged-record byte through conversion instead of
+copying it to a local. The cold **7,453 B / 180-field** owner changes only
+three SIBs, all in the later generic integer tag tests at `+0x1260`,
+`+0x12B6`, and `+0x12F5`. All branch edges remain exact; **32 → 29**
+ordinary bytes, with no new differences. The read change does not directly
+touch those three instructions; the compiler changes their base/index order
+elsewhere in the inlined owner. All **41 exact consumers in 22 groups**
+pass, including the standalone runtime-tag `Push` proof.
+[Strict result](../.analysis/replay/ecl-routed-borrowed-tag-strict.json) ·
+[Consumer results](../.analysis/replay/ecl-routed-borrowed-tag-consumers.log).
+
+Unifying on one byte reader leaves 30 SIBs; unifying on the tagged record
+leaves 36. Replacing opcode 10's three untagged Pop calls with standalone
+word copies did not preserve the extent (best such copy was **7,469 B**).
+Binding the generic Pop's word or tag address to the decrement widens or
+shrinks the owner, or reorders more encodings at the same extent. The mixed
+readers and existing frame pops stay in place. [Typed reader controls](../.analysis/work/focus/ecl-routed-tagged-readers.log) ·
+[Frame controls](../.analysis/work/focus/ecl-return-frame-read-cohorts.log) ·
+[Generic read controls](../.analysis/work/focus/ecl-routed-checked-pop-addresses.log).
