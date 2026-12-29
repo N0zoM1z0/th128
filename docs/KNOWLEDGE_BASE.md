@@ -46354,6 +46354,20 @@ switch shrinks it to **7,437 B**. Neither preserves the extent.
 [Decode controls](../.analysis/work/focus/ecl-pop-tag-decode-ownership.log) ·
 [Scope controls](../.analysis/work/focus/ecl-pop-tag-decode-reader-scopes.log).
 
+Read-only strict replay still gives **7,453 B / 180 fields / 26 bytes**.
+Borrowing the current instruction only for dispatch, naming its signed
+opcode, and reusing the existing raw reader in `FreeFrame` are neutral.
+Keeping the timed instruction snapshot across the loop's entry tests
+reorders the owner at the same extent. A shared stack borrow across frame
+teardown and restoration shrinks it to 7,425 B and changes the flow.
+For `CallSub`, restoring the separate checked branches into one frame
+write gives **682/677 B**, or **679/677 B** with member `Push` for the
+initial base word; neither improves the maintained **678/677 B** link.
+Keeping separate encoded and decoded integer argument locals widens
+`CallSub` to at least 691 B. No source retained.
+[Run controls](../.analysis/work/focus/ecl-run-dispatch-and-frame-cursor.log) ·
+[CallSub controls](../.analysis/work/focus/ecl-call-sub-source-and-return-words.log).
+
 ### A borrowed top test shares the wrong CardEffect length comparison
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `CardEffectCalcView::Update`
@@ -46534,3 +46548,15 @@ and an early already-grazed exit within the switch preserve the `SUB`.
 [Value-key comparison](../.analysis/replay/bullet-frame-motion-value-keys.log) ·
 [Motion controls](../.analysis/work/focus/bullet-frame-motion-key-context.log) ·
 [Graze controls](../.analysis/work/focus/bullet-frame-graze-after-age-capture.log).
+
+The early center does not require a switch on the contact result itself:
+putting a nonzero collision-enable arm in a switch keeps the early `LEA`
+and produces the target graze `CMP`. It is **1,812 B**, however: it now
+extracts the enable bit into EAX and uses `SUB` or `DEC` there instead of
+the target `TEST AL, 2`; the rest of the contact fields slide. Moving that
+nonzero switch to the not-yet-grazed flag also leaves an **1,812 B** owner.
+Zero/default variants put the center late again. Selector-only switches on
+scale or hitbox shape do not recover it. Retain the one-byte frontier.
+[Collision enable](../.analysis/work/focus/bullet-frame-collision-enable-dispatch.log) ·
+[One-shot flag](../.analysis/work/focus/bullet-frame-graze-one-shot-switch.log) ·
+[Shape controls](../.analysis/work/focus/bullet-frame-graze-and-shape-dispatch.log).
