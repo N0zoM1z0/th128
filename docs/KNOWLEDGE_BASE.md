@@ -23123,6 +23123,23 @@ in two scoped builds. The initializer remains a frontier.
 [Listing](../.analysis/work/focus/curve-init-origin-coordinate-words-cold.list) ·
 [Consumer replay](../.analysis/replay/curve-init-origin-words-consumers.log).
 
+**Start copy and offset compare (2026-12-29).** Pass the offset distance
+by value as `double` to the inline start-copy helper. VC10 hoists the
+comparison across the start copy without the binary32 argument spill that
+appears with a `float` value parameter. Publish the adjusted start through
+separate start/distance references, using raw coordinate words to preserve
+the Y load and reset ordering. The full **1,570 B** still replays all
+**28** fields; ordinary differences drop from **69 to 43** and the listing
+from 17 to 9 positional differences. All five exact consumers pass in two
+builds. The remaining windows are the early Y load across `FUCOMPP`, the
+adjusted X reload crossing the Y addition, and the interval X store just
+after its end store. Copying the packet's position by value did not improve
+the first window; merging movement into the adjusted-start helper was
+neutral in the second. No new exact credit.
+[Strict result](../.analysis/replay/curve-init-launch-schedule-strict.json) ·
+[Listing](../.analysis/work/focus/curve-init-launch-schedule-cold.list) ·
+[Exact consumers](../.analysis/replay/curve-init-launch-schedule-consumers.log).
+
 ### Real shoot-one path and prepared ANM binding
 
 JP TH128 v1.00a / VC10 RTM: the 2,196B shoot-one body at `0x004091F0`

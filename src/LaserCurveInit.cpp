@@ -131,6 +131,24 @@ inline void CopyCurveInterval(Ow20CurveInterval *out, const Ow20CurveInterval *i
     out->acceleration = in->acceleration;
     out->accelerationAngle = in->accelerationAngle;
 }
+
+static inline void PublishAdjustedCurveStart(EnemyShooterPosition &start, float &distance,
+    const ZunVec3 &origin)
+{
+    const unsigned int newX = ReadCurveCoordinate(origin.x);
+    const unsigned int newY = ReadCurveCoordinate(origin.y);
+    WriteCurveCoordinate(start.x, newX);
+    distance = 0.0f;
+    const unsigned int newZ = ReadCurveCoordinate(origin.z);
+    WriteCurveCoordinate(start.y, newY);
+    WriteCurveCoordinate(start.z, newZ);
+}
+
+static __forceinline bool LoadCurveStart(ZunVec3 &position, const EnemyShooterPosition &start, double distance)
+{
+    memcpy(&position, &start, sizeof(position));
+    return distance != 0.0;
+}
 }
 
 int Ow20LaserTwoVm::Slot03(const void *packet)
@@ -164,15 +182,13 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     samples = static_cast<Ow20CurveSample *>(malloc(count * sizeof(Ow20CurveSample)));
 
     LfbLaserSub &motion = subs[0];
-    memcpy(&motion.position, &state.start, sizeof(motion.position));
-    if (state.distance != 0.0f)
+    if (LoadCurveStart(motion.position, state.start, state.distance))
     {
         ZunVec3 offset;
         offset.SetPolarXY(state.angle, state.distance);
         motion.position.x += offset.x;
         motion.position.y += offset.y;
-        memcpy(&state.start, &motion.position, sizeof(state.start));
-        state.distance = 0.0f;
+        PublishAdjustedCurveStart(state.start, state.distance, motion.position);
     }
     motion.width = state.value340;
     const float angle = state.angle;
