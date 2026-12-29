@@ -45112,3 +45112,44 @@ leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
 not redirect opcode 73's true paths to 72. `Push` and `GetIntArg` retain
 their identical diagnostic bodies. No executable inputs were retained.
 [Logical operand controls](../.analysis/work/focus/ecl-run-logical-left-stack.log).
+
+### Keep title mode 11 and 14 entries inside their startup routes
+
+JP TH128 v1.00a, VC10 RTM `/GL`: a private `TitleFrameView::Update` control
+moves both switch labels into their startup-route blocks and leaves the
+common timer tail at the end of the switch. In the old provider context
+this changes **1,180 B / 252 diagnostic positions** to **1,144 B / 130**.
+Moving case 1 into its startup route as well is neutral. The real title
+pages, replay slot loader and replay destructor, together with a borrowed
+replay header and staged publication, give **1,152/1,180 B / 99 positions**.
+The full owner decodes **96/97 fields**. By symbol and offset, **23 of 79**
+external bindings are positioned instead of three; 71 identities resolve
+versus 72 before. This is a shape lead, not an exact match.
+
+The callback still lists its original **10 B**. The combined link gives the
+replay destructor an EH frame and a stack receiver (**434/373 B**); the
+slot loader is **154/177 B**. Fix that lifetime boundary and the remaining
+idle-demo remainder and cursor clamps before changing the 21 exact
+consumers of `TitleFrame.cpp`. Explicit signed quotient arithmetic still
+normalizes to the positive magic multiplier. Calling the shared clamp
+out of line shortens the wrong block. No executable inputs were retained.
+[Nested entries](../.analysis/work/focus/title-frame-nested-mode-entries.log) ·
+[Live stage listing](../.analysis/work/focus/title-frame-nested-main-and-live-stage.list).
+
+### Curve EX: a shared delay latch shortens the split-successor control
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01`: the alternate
+with separate case-8 successor setup reaches **2,000/1,976 B / 129 positions**
+when the default advance shares the delay arm and the nonpositive high-bit
+timeout uses that same live latch. This improves the older **2,016 B / 135**
+control, but the target's timeout miss still uses the sampled-index advance
+shared with `0x8000`, not this alternate. Whole-arm timed-interval templates
+expand to 2,088 B. Routing the bounce miss through the delay latch or
+borrowing the script provider and operands does not improve the 2,000 B
+control. The latter decodes all 38 fields, including all 31 external
+identities, four sampler calls, and both terminal-time literals. It still
+fails the owner-size requirement. Initialization keeps its 1,570 B layout
+in each diagnostic link; no inputs or exact claims changed.
+[Interval and latch controls](../.analysis/work/focus/curve-ex-whole-interval-owner.log) ·
+[Live-latch listing](../.analysis/work/focus/curve-ex-live-latch-after-delay.list) ·
+[Decoded fields](../.analysis/work/focus/curve-ex-live-latch-fields.log).
