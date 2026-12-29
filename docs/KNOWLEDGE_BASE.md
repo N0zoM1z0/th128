@@ -45443,6 +45443,17 @@ cut (16 positions). Keep the independent axes and trace the rotation and
 sample-count lifetimes separately. No source change.
 [Live sample controls](../.analysis/work/focus/line-box-live-sample-checkpoint.log).
 
+Writing the rotation into a distinct destination recovers the sample-count
+and sine scratch homes, including the hidden animation ID destination in
+the third effect arm. It still emits 1,773 B but exchanges the world step
+and box point homes and displaces the early rotation instructions (67
+positions). Keeping both half-steps in one record instead emits both
+world-coordinate loads and register adds, but hoists the Y half-step across
+the X sum (16 positions). Loading the record's axes separately restores the
+baseline, not the target. No executable inputs were retained.
+[Rotation and half-step controls](../.analysis/work/focus/line-box-half-step-and-basis-lifetimes.log) ·
+[Paired-axis controls](../.analysis/work/focus/line-box-live-paired-half-step.log).
+
 ### ECL binary float comparisons: keep the popped tag offset separate
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` at `0x0046E100`:
