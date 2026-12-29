@@ -77,10 +77,10 @@ int SmwSoundMgr::Update() {
                     goto inc_state;
                 }
                 reinterpret_cast<WfSoundManager &>(sound).StopStreamingBgm();
-                sound.PreloadBgm(cmd->name, cmd->param);
+                sound.PreloadBgm(cmd->param, cmd->name);
                 repeat = 1;
             } else {
-                sound.PreloadBgm(cmd->name, cmd->param);
+                sound.PreloadBgm(cmd->param, cmd->name);
                 repeat = 1;
             }
             goto dequeue;

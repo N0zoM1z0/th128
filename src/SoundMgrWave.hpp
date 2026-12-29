@@ -131,7 +131,7 @@ struct SmwSoundMgr {
     int Update();
     int FindTrackIndex(const char *path);
     int StartStreamingBgm(const char *archive);
-    int PreloadBgm(const char *name, int slot);
+    int PreloadBgm(int slot, const char *name);
     int LoadPreloadedBgm(int slot);
     int LoadWav(int slotIdx, const char *wavName);
     int OpenBgmByName(const char *name);

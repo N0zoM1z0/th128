@@ -226,7 +226,7 @@ static_assert(offsetof(SubSupervisor, criticalSections) == 8 + offsetof(SpSuperv
     offsetof(SubSupervisor, lockDepths) == 8 + offsetof(SpSupervisor, lockDepth930),
     "shared sound supervisor critical-section storage");
 
-int SmwSoundMgr::PreloadBgm(const char *name, int slot) {
+int SmwSoundMgr::PreloadBgm(int slot, const char *name) {
     if (g_SmwSoundMgr.preloadBuf18c0[slot] != NULL &&
         strcmp(name, g_SmwSoundMgr.preloadNames432c[slot]) == 0) {
         return 0;
@@ -254,9 +254,10 @@ int SmwSoundMgr::PreloadBgm(const char *name, int slot) {
         }
         return -1;
     }
-    int idx = g_SmwSoundMgr.FindTrackIndex(name);
+    const int idx = g_SmwSoundMgr.FindTrackIndex(name);
     SetFilePointer(h, g_SmwSoundMgr.trackTable1984[idx].dataOffset, NULL, FILE_BEGIN);
-    unsigned char *buf = (unsigned char *)malloc(g_SmwSoundMgr.trackTable1984[idx].preloadSize);
+    const SmwTrackInfo &track = g_SmwSoundMgr.trackTable1984[idx];
+    unsigned char *buf = (unsigned char *)malloc(track.preloadSize);
     if (buf == NULL) {
         CloseHandle(h);
         SoundDebugLog("error : bgmfile is not find %s\r\n", g_SmwSoundMgr.bgmFileName532c);
@@ -264,7 +265,7 @@ int SmwSoundMgr::PreloadBgm(const char *name, int slot) {
         return -1;
     }
     DWORD bytesRead;
-    ReadFile(h, buf, g_SmwSoundMgr.trackTable1984[idx].preloadSize, &bytesRead, NULL);
+    ReadFile(h, buf, track.preloadSize, &bytesRead, NULL);
     CloseHandle(h);
     PreloadSupervisor()->UnlockCritSec(2);
     SmwTrackInfo *info = &g_SmwSoundMgr.trackTable1984[idx];

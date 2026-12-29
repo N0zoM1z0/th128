@@ -31147,7 +31147,23 @@ removed. Both command-1 edges call the real `SmwSoundMgr::PreloadBgm`
 (`0x00457EC0`), with the name in EAX and the slot on the stack. The
 loader uses the queue's supervisor storage; its two unlocks use the
 `base + 8` view of `SpSupervisor::UnlockCritSec`, verified at
-`0x0045804C` and `0x00458081`. The provider is **503/508 B**, not exact.
+`0x0045804C` and `0x00458081`.
+
+With the slot declared first in `PreloadBgm(int slot, const char *name)`,
+VC10 RTM keeps the same private name-in-EAX and stack-slot ABI, but both
+command-1 sites now form the name address before pushing the slot, as the
+target does. The queue drops from **1,368 to 1,360 B** (target 1,356 B),
+retains all 93 decoded fields, and still has both fills and both stops.
+Using a dispatch label with a local repeat flag, as in the adjacent game,
+alone was neutral. Borrowing the preload record across allocation and read
+restores most of that owner's register and stack homes: **504/508 B**,
+seven positional differences down from 22. VC10 still reuses the byte count
+rather than rereading it before `ReadFile`. Separate length accessors and
+an allocation declaration control did not restore that load. Neither owner
+is exact. All **42 affected exact units** passed across 24 build contexts.
+[Queue fields](../.analysis/replay/sound-queue-preload-slot-first-fields.log) ·
+[Owner listings](../.analysis/replay/sound-queue-preload-slot-first-canonical.list) ·
+[Scoped replay](../.analysis/replay/sound-queue-preload-slot-first-consumers.log).
 
 The other target callers of streaming stop are shutdown at `0x00457B4C`
 and streaming startup at `0x00457DB5`. Both now use the real provider.
