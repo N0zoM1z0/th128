@@ -21,6 +21,7 @@
 #include "CleanBatchE.hpp"
 #include "GameThreadHelpers.hpp"
 #include "SoundManager.hpp"
+#include "DebugMenuOwnedPools.hpp"
 #include <string.h>
 
 namespace th128 {
@@ -61,7 +62,10 @@ void __stdcall ShutdownGameThread(FrameThreadState *frame) {
     } else if (g_FrameNextScene == 12) {
         EnsurePauseVm(384.0f, 392.0f);
         g_StartupGame.flags |= 2u;
-    } else if (g_FrameNextScene == 4 || g_FrameNextScene == 16) {
+    } else if (g_FrameNextScene == 4) {
+        goto pauseAtRight;
+    } else if (g_FrameNextScene == 16) {
+    pauseAtRight:
         EnsurePauseVm(480.0f, 392.0f);
     } else if (g_FrameNextScene == 14) {
         EnsurePauseVm(480.0f, 392.0f);
@@ -74,23 +78,35 @@ void __stdcall ShutdownGameThread(FrameThreadState *frame) {
         g_StartupGame.flags |= 1u;
     }
     if ((g_StartupGame.flags & 2u) == 0) {
-        if (g_FrameNextScene != 15 && g_FrameNextScene != 16)
-            delete g_Rw1ReplayManager;
-        delete g_ScenePrimaryOwner;
-        delete g_SceneFlashOwner;
-        delete g_LwbPauseOrReplay;
-        delete g_GuiStageState;
-        delete g_EbfPlayer;
-        delete g_LwbBulletMgr;
-        delete g_Iw1ItemManager;
-        delete g_LwaLaserMgr;
-        delete g_McwSoundTest;
+        if (g_FrameNextScene != 15 && g_FrameNextScene != 16) {
+            if (const auto owner = g_Rw1ReplayManager)
+                delete owner;
+        }
+        if (const auto owner = g_ScenePrimaryOwner)
+            delete owner;
+        if (const auto owner = g_SceneFlashOwner)
+            delete owner;
+        if (const auto owner = g_LwbPauseOrReplay)
+            delete owner;
+        if (const auto owner = g_GuiStageState)
+            delete owner;
+        if (const auto owner = g_EbfPlayer)
+            delete owner;
+        if (const auto owner = g_DebugMenuBulletPool)
+            delete owner;
+        if (const auto owner = g_DebugMenuItemPool)
+            delete owner;
+        if (const auto owner = g_LwaLaserMgr)
+            delete owner;
+        if (const auto owner = g_McwSoundTest)
+            delete owner;
     } else {
         GuiStageState::CleanupForStageChange();
-        delete g_SceneFlashOwner;
+        if (const auto owner = g_SceneFlashOwner)
+            delete owner;
         g_SceneFlashOwner = g_ScenePrimaryOwner;
         DisableShutdownPair(reinterpret_cast<FrameChainOwner *>(g_LwbPauseOrReplay));
-        DisableShutdownPair(reinterpret_cast<FrameChainOwner *>(g_LwbBulletMgr));
+        DisableShutdownPair(reinterpret_cast<FrameChainOwner *>(g_DebugMenuBulletPool));
         Rw1ReplayManager *replay = g_Rw1ReplayManager;
         if (replay->calcChain2 != NULL)
             reinterpret_cast<ChainElem *>(replay->calcChain2)->flags &= ~2u;
@@ -101,11 +117,14 @@ void __stdcall ShutdownGameThread(FrameThreadState *frame) {
         items->field1CAB18 = 0;
         items->field1CAB20 = 0;
     }
-    if ((g_StartupGame.flags & 9u) == 0)
-        delete g_LwaEnemyMgr;
-    else
+    if ((g_StartupGame.flags & 9u) == 0) {
+        if (const auto owner = g_LwaEnemyMgr)
+            delete owner;
+    } else {
         LwaEnemyPreCleanup(g_LwaEnemyMgr);
-    delete g_SgwItemMgr;
+    }
+    if (const auto owner = g_SgwItemMgr)
+        delete owner;
     GcwEnemyFlagMgr *background = g_GcwEnemyFlagMgr;
     if (background != NULL) {
         background->Cleanup();

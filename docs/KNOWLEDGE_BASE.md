@@ -44964,3 +44964,51 @@ until a full owner comparison warrants changing the shared API.
 [Static method control](../.analysis/player-stop-current/static-stop-sound-manager-stop-sfx-strict.json) ·
 [Score control](../.analysis/player-stop-current/static-stop-ebc-score-mgr-dtor-strict.json) ·
 [Specialization controls](../.analysis/player-stop-current/static-stop-player-and-bomb.log).
+
+## Shutdown uses the same bullet and item pool owners as the debug menu
+
+TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now
+emits **1,233/1,233 B**, with **27 of 332 instruction positions differing**
+versus **115** at 1,237 B. Giving scene 4 and 16 their own comparisons with
+one shared right-position path restores the original branch order. Capture
+and test each owner immediately before deletion: this removes the extra
+copy/test registers from most disposal sites without pulling later global
+reads across destructors. Braces around the enemy-retention check are
+essential; its `else` must not bind to the pointer guard.
+
+The observed slot/call pairs are `0x004B8930`/`0x00408370` (bullet pool)
+and `0x004B8A5C`/`0x00428430` (item pool). The shutdown links now use the
+same `DebugMenuOwnedPools` declarations and `DebugMenuLifecycle.cpp`
+provider as the independently exact destructors, including the bullet
+read in the retry path. Both linked destructors acquire EH frames and take
+stack receivers in this shutdown context, not their independently proven
+EAX receivers. Adding the array-element destructor providers or direct
+probe calls did not recover the private ABI. Those controls were not kept.
+
+Most residual owner differences are displaced branches after the mode-10/11
+pause VM block: the target keeps the address of the ID slot in EDI and loads
+the resource before preparing the hidden return pointer, whereas the
+candidate keeps the ASCII object. Replacing the coordinate helper with a
+plain vector or a slot-creation helper did not restore that schedule. Both
+chain cuts and their one shared LeaveCriticalSection import already agree
+at the tail; calling `Chain::Cut` instead collapses the two inline blocks.
+
+The cold comparison decodes **124 fields (79 DIR32, 45 REL32)** but rejects
+nonmatching field positions. This is a frontier, not exact credit. The only
+existing exact consumer, `game-play-time-accumulate`, passed its scoped
+replay. [Cold listing](../.analysis/replay/game-shutdown-real-pools-canonical.list) ·
+[Fields](../.analysis/replay/game-shutdown-real-pools-fields.txt) ·
+[Strict result](../.analysis/replay/game-shutdown-real-pools-strict.json) ·
+[Consumer replay](../.analysis/replay/game-shutdown-real-pools-consumers.log).
+
+Nearby large-owner controls, not retained: [CardEffect sweep and real ANM
+providers](../.analysis/work/focus/card-sweep-row-and-provider.log) did not
+recover the signed-row entry; moving the distance update earlier also
+regressed. In ECL Run, [borrowed interpolation/rotation
+records](../.analysis/work/focus/ecl-run-late-value-owners.log) and [shared
+publisher forms](../.analysis/work/focus/ecl-run-publisher-owner-context.log)
+were no better than 46 diagnostic positions; reversing the logical-OR test
+was neutral. The item [cold lower clamp and pan
+controls](../.analysis/work/focus/item-pickup-cold-rank-lifetime.log) move the
+clamp out of line but displace too much of the pickup arm (2,848/2,824 B);
+borrowing the pan alone is neutral.
