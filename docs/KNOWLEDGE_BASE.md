@@ -45313,3 +45313,32 @@ still rejects the owner. Both provider listings (124 B ANM preload and
 [Fields](../.analysis/replay/player-init-raw-profile-selection-fields.log) ·
 [Failure-block controls](../.analysis/work/focus/player-init-shot-profile-indexing.log) ·
 [Selector controls](../.analysis/work/focus/player-init-raw-profile-selection.log).
+
+Trying a two-dimensional path table, a row pointer, or a raw copy of the
+chosen path leaves the one-byte setup gap unchanged. Sharing the three
+clock seeds changes two register/operand choices but only reduces 35
+positions to 34 without moving the loader setup. Raw bounds copies and
+borrowed preset lanes are neutral or worse. No source changes from these
+controls. [Path indexing](../.analysis/work/focus/player-init-selected-path-shape.log) ·
+[Clock controls](../.analysis/work/focus/player-init-clock-state-publication.log) ·
+[Bounds and presets](../.analysis/work/focus/player-init-bounds-presets-publication.log).
+
+### GUI overlay preserves the world-VM alpha before the high-score color
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
+the live high-score words by reference between writing the VM alpha byte
+and publishing the packed high-score color. Keeping the output lanes
+separate stops C2 from dropping the alpha transfer, without an extra call
+or volatile access. Publishing the current-score position as raw words
+through the digit-mode and color outputs improves the second row's copy.
+The cold body reaches **1,750/1,750 B / 52 of 423 positions** (was
+1,739 B / 74), with all **86 field identities, 78 positioned**. The strict
+field gate still rejects it. Reading the score as raw words without the
+independent outputs also keeps alpha, but gives 122 diagnostic differences.
+Placement of the score loads, position copies, percentage reload and
+boss-timer setup remains open. All five affected exact units passed in four
+builds.
+[Cold listing](../.analysis/replay/gui-overlay-high-score-publication-canonical.list) ·
+[Field audit](../.analysis/replay/gui-overlay-high-score-publication-field-positions.log) ·
+[Exact consumers](../.analysis/replay/gui-overlay-high-score-publication-consumers.log) ·
+[Live style controls](../.analysis/work/focus/gui-overlay-high-score-live-style.log).

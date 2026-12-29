@@ -6,6 +6,8 @@
 #include "ReplayInitBatch.hpp"
 #include "AnmHelpers.hpp"
 
+#include <string.h>
+
 namespace th128 {
 
 extern int g_GuiHighScoreContinues; // 0x004B4D2C
@@ -29,6 +31,24 @@ static inline AnmVm *ResolveOverlayVm(AnmId *id) {
 static inline void SetOverlayScale(float x, float y) {
     g_AsciiInf->scaleX = x;
     g_AsciiInf->scaleY = y;
+}
+
+static inline int PrepareOverlayHighScore(int &horizontal, unsigned char &alpha, int &vertical,
+    unsigned int &packed, const AnmVm &vm, const int &score, const int &continues) {
+    horizontal = 4;
+    alpha = (unsigned char)(vm.color >> 24);
+    vertical = 1;
+    const int display = score * 10 + continues;
+    packed = 0xFFC0FFC0u;
+    return display;
+}
+
+static inline void PublishScorePosition(ZunVec3 &position, const ZunVec3 &point,
+    int &digits, int &alternate, AsciiColor &color) {
+    digits = 2;
+    alternate = 1;
+    memcpy(&position, &point, sizeof(position));
+    color.value = 0xFFFFFFC0u;
 }
 
 int __stdcall DrawGuiOverlay(GuiStageState *gui) {
@@ -90,17 +110,14 @@ int __stdcall DrawGuiOverlay(GuiStageState *gui) {
     }
 
     OverlayPosition position(128.0f, 16.0f, 0.0f);
-    g_AsciiInf->alignmentX = 4;
-    g_AsciiInf->color.channels.alpha = (unsigned char)(gui->worldVms[0].vm.color >> 24);
-    g_AsciiInf->alignmentY = 1;
-    g_AsciiInf->color.value = 0xFFC0FFC0u;
-    static_cast<AsciiNumberText *>(g_AsciiInf)->CreateCommaNumber(
-        g_RibGameState.pad00 * 10 + g_GuiHighScoreContinues, &position);
+    const int display = PrepareOverlayHighScore(g_AsciiInf->alignmentX, g_AsciiInf->color.channels.alpha,
+        g_AsciiInf->alignmentY, g_AsciiInf->color.value, gui->worldVms[0].vm,
+        g_RibGameState.pad00, g_GuiHighScoreContinues);
+    static_cast<AsciiNumberText *>(g_AsciiInf)->CreateCommaNumber(display, &position);
 
-    position = OverlayPosition(512.0f, 16.0f, 0.0f);
-    g_AsciiInf->unknown1C878 = 2;
-    g_AsciiInf->unknown1C87C = 1;
-    g_AsciiInf->color.value = 0xFFFFFFC0u;
+    const OverlayPosition scorePosition(512.0f, 16.0f, 0.0f);
+    PublishScorePosition(position, scorePosition, g_AsciiInf->unknown1C878,
+        g_AsciiInf->unknown1C87C, g_AsciiInf->color);
     static_cast<AsciiNumberText *>(g_AsciiInf)->CreateCommaNumber(
         gui->scoreSnapshot * 10 + g_RibGameState.field68, &position);
 
