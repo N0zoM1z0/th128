@@ -26,4 +26,12 @@ struct MotherDrawState {
 
 extern MotherAsciiState *g_MotherAsciiState;
 
+inline void EnsureMotherPauseVm(MotherAsciiState *ascii, const ZunVec3 *position) {
+    AnmId *slot = &ascii->pauseVm;
+    if (slot->id == 0) {
+        AnmId created = ascii->resource->CreateVmByScript(22, position, 23, 0);
+        *slot = created;
+    }
+}
+
 } // namespace th128

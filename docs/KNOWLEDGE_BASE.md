@@ -45342,3 +45342,36 @@ builds.
 [Field audit](../.analysis/replay/gui-overlay-high-score-publication-field-positions.log) ·
 [Exact consumers](../.analysis/replay/gui-overlay-high-score-publication-consumers.log) ·
 [Live style controls](../.analysis/work/focus/gui-overlay-high-score-live-style.log).
+
+Further overlay controls were not retained. Moving current-score color
+publication ahead of the raw position copy moves three more positions away
+from target. Passing the high-score continue count by value is neutral;
+reading the whole score by value misplaces six more positions. An early
+percentage snapshot trades two fewer differences for a different boss
+schedule. Borrowing the boss X scale in the whole style setup folds the body
+to 1,694 B; separate boss anchor outputs recover some instruction pairs but
+not the required literal positions.
+[Score scheduling](../.analysis/work/focus/gui-overlay-score-sampler-order.log) ·
+[Score operands](../.analysis/work/focus/gui-overlay-live-score-arguments.log) ·
+[Boss anchor](../.analysis/work/focus/gui-overlay-boss-anchor-and-color.log).
+
+### Shutdown uses the same inline pause-slot setup as Mother draw
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
+reuse Mother draw's inline pause helper for modes 10 and 11. Checking the
+slot through its own pointer keeps it in EDI, loads the resource before the
+hidden result pointer, and writes the result before reloading scene state.
+After verifying and replaying the 36 positioned prefix fields, the first
+**`0x16C` bytes** agree. The two pool teardown calls are now the only
+non-paired instructions: each uses `PUSH EDI` where the target uses
+`MOV EAX,EDI`, shifting the tail by two bytes. The complete owner is
+**1,231/1,233 B**, with all **124 field identities**, **55 positioned** and
+**330/332** instructions paired (previously 322). The loss of positioned
+tail fields is not an extent match; strict comparison still rejects it.
+Adding the real pool release providers and debug-menu caller, or calling
+those inline releases directly, does not recover the two private receivers.
+All five exact consumers of the shared helper and changed TUs passed.
+[Cold listing](../.analysis/replay/game-shutdown-shared-mother-pause-canonical.list) ·
+[Prefix audit](../.analysis/replay/game-shutdown-shared-mother-pause-prefix.log) ·
+[Exact consumers](../.analysis/replay/game-shutdown-shared-mother-pause-consumers.log) ·
+[Pool-release controls](../.analysis/work/focus/shutdown-real-pool-release-context.log).

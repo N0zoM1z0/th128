@@ -50,13 +50,11 @@ void __stdcall ShutdownGameThread(FrameThreadState *frame) {
     g_StartupCounterA = 0;
     g_StartupCounterB = 0;
     if (g_FrameNextScene == 10 || g_FrameNextScene == 11) {
-        IbVec3 position(384.0f, 392.0f, 0.0f);
-        MotherAsciiState *ascii = g_MotherAsciiState;
-        AnmId &pauseVm = ascii->pauseVm;
-        if (pauseVm.id == 0) {
-            AnmId created = ascii->resource->CreateVmByScript(22, reinterpret_cast<const ZunVec3 *>(&position), 23, 0);
-            pauseVm = created;
-        }
+        ZunVec3 position;
+        position.x = 384.0f;
+        position.y = 392.0f;
+        position.z = 0.0f;
+        EnsureMotherPauseVm(g_MotherAsciiState, &position);
         if (g_StartupGame.unknown058 == g_StartupGame.stage)
             g_StartupGame.flags |= 1u;
     } else if (g_FrameNextScene == 12) {
