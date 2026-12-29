@@ -26,12 +26,6 @@ inline void TickRunningBulletTimer(ZunTimer *timer) {
         timer->current = (int)time;
     }
 }
-inline AnmVm *ResolveEffect(const AnmId &id) {
-    return AnmHelpers::ResolveVmIdPtr(const_cast<AnmId *>(&id));
-}
-__forceinline AnmVm *CreateEffectVm(EnemyWorldAnimationResource *resource, int state, int script, const CoreFloat3 *position) {
-    return ResolveEffect(resource->Create(state, script, position));
-}
 struct BulletMovement : ZunVec3 {
     BulletMovement(float px, float py, float pz) {
         x = px;
@@ -150,7 +144,11 @@ int BulletFrameOwner::Update() {
                 state = 3;
                 reinterpret_cast<CardAnmVmMini *>(&animation)->SetInterrupt(1);
                 if (cancelScript >= 0) {
-                    AnmVm *effect = CreateEffectVm(reinterpret_cast<EnemyWorldAnimationResource *>(g_CardEffectResources->resource), 23, cancelScript, reinterpret_cast<const CoreFloat3 *>(&position));
+                    EnemyWorldAnimationResource *const resource =
+                        reinterpret_cast<EnemyWorldAnimationResource *>(g_CardEffectResources->resource);
+                    // VC10 permits taking the return object's address during this call.
+                    AnmVm *effect = AnmHelpers::ResolveVmIdPtr(&resource->Create(
+                        23, cancelScript, reinterpret_cast<const CoreFloat3 *>(&position)));
                     const BulletMovement movement = ScaleBulletVector(
                         ScaleBulletVector(velocity, g_TimeScale), 10.0f);
                     Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(effect),
@@ -171,7 +169,10 @@ int BulletFrameOwner::Update() {
         if (age.current == 3) {
             reinterpret_cast<CardAnmVmMini *>(&animation)->SetInterrupt(1);
             if (cancelScript >= 0) {
-                AnmVm *effect = CreateEffectVm(reinterpret_cast<EnemyWorldAnimationResource *>(g_CardEffectResources->resource), 23, cancelScript, reinterpret_cast<const CoreFloat3 *>(&position));
+                EnemyWorldAnimationResource *const resource =
+                    reinterpret_cast<EnemyWorldAnimationResource *>(g_CardEffectResources->resource);
+                AnmVm *effect = AnmHelpers::ResolveVmIdPtr(&resource->Create(
+                    23, cancelScript, reinterpret_cast<const CoreFloat3 *>(&position)));
                 const BulletMovement movement = ScaleBulletVector(
                     ScaleBulletVector(velocity, g_TimeScale), 10.0f);
                 Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(effect),

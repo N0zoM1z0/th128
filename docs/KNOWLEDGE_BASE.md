@@ -46287,3 +46287,32 @@ keep EDI but grow to **1,812 B** and lose paired instructions. Keep the
 contact switch independently of further frame-slot work.
 [Dispatch controls](../.analysis/work/focus/bullet-frame-active-dispatch-layout.log) ·
 [Impact storage controls](../.analysis/work/focus/bullet-frame-switch-impact-work.log).
+
+### Resolving the factory return in place restores BulletFrame's stack homes
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
+borrow the animation resource at each effect site, then pass the address
+of `Create`'s return object directly to `ResolveVmIdPtr` in the same full
+expression. VC10 supports this address-of extension; do not hold the
+pointer past that expression. The two output IDs now occupy `[ebp-0x10]`
+and `[ebp-0x14]`, drift occupies `[ebp-0xc]`, and the frame is `0x20`.
+At each impact site, all **127 B / seven fields** from resource acquisition
+through timer initialization agree after rebasing the slice. The resource
+borrow also restores the movement sum orders lost by the direct expression
+alone. The full cold owner is still **1,796/1,804 B**, but positions fall
+**79 → 38** (479 → 480 paired instructions). The same 57 external identities
+resolve, with 34 positioned. The contact comparisons and block order still
+shift the final branches and table, so strict replay rejects the extent.
+All **13 exact consumers in eight build groups** passed, and the three turn
+comparisons are unchanged at 36/24/34 bytes.
+[Impact windows](../.analysis/replay/bullet-frame-effect-id-windows.log) ·
+[Cold listing](../.analysis/replay/bullet-frame-effect-id-return-object-cold.list) ·
+[Consumer results](../.analysis/replay/bullet-frame-effect-id-return-object-consumers.log).
+
+Giving the result a named value or reference in each branch returns the
+frame to `0x28`. The conditional hit/graze spelling with the direct
+factory calls keeps the `0x20` frame but loses the early center and grows
+to **1,840 B**. A separate no-contact test before the switch lands at
+**1,804 B / 52 positions** by adding a test the target lacks; do not keep
+it based on length. [Result handoff controls](../.analysis/work/focus/bullet-frame-full-expression-effect-cohorts.log) ·
+[Contact controls](../.analysis/work/focus/bullet-frame-resource-and-contact-shapes.log).
