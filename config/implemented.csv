@@ -1556,7 +1556,6 @@ StoreAnmId
 StoreVectorAngle2
 Stub46C240
 Stub46C270
-SubSoundManager::Update
 SupervisorFrame::HandleScreenshot
 SupervisorFrame::PresentAdaptive
 SupervisorFrame::PresentImmediate
@@ -2132,6 +2131,7 @@ th128::SmwSoundMgr::LoadPreloadedBgm
 th128::SmwSoundMgr::OpenBgmByName
 th128::SmwSoundMgr::PreloadBgm
 th128::SmwSoundMgr::StartStreamingBgm
+th128::SmwSoundMgr::Update
 th128::SoundEffectSlotView::LoadSoundEffectSlot
 th128::SoundPlayView::Play
 th128::SoundResumeView::ResumePaused

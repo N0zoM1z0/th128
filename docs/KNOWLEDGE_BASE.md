@@ -31127,6 +31127,31 @@ remains a frontier. The 15 affected exact consumers still pass.
 [Caller and helper controls](../.analysis/work/focus/sound-reset-rewind-return.log) ·
 [Exact consumers](../.analysis/replay/sound-reset-checked-restore-consumers.log).
 
+**Shared sound queue and preload storage.** `SmwSoundMgr::Update` now uses
+`g_SmwSoundMgr` at `0x004D5A68`, the same singleton as initialization,
+preload and shutdown. The old queue-only object and COM slot overlays are
+removed. Both command-1 edges call the real `SmwSoundMgr::PreloadBgm`
+(`0x00457EC0`), with the name in EAX and the slot on the stack. The
+loader uses the queue's supervisor storage; its two unlocks use the
+`base + 8` view of `SpSupervisor::UnlockCritSec`, verified at
+`0x0045804C` and `0x00458081`. The provider is **503/508 B**, not exact.
+
+The other target callers of streaming stop are shutdown at `0x00457B4C`
+and streaming startup at `0x00457DB5`. Both now use the real provider.
+Retaining the actual startup caller in the queue link recovers the stop
+provider's ESI receiver and **154 B** body, and restores the queue's
+separate `Stop(0)` and `Stop(1)` callsites. The shared-global-only control
+used **177 B** for the stop helper and lost one queue callsite. The queue
+remains support-only at **1,368/1,356 B**, with **93 decoded fields**.
+Command 2 still needs the preloaded stream creation and notification path.
+The **12** affected exact units passed in **nine** builds; the reset
+frontier still replays its four fields at **239 B** with ten byte differences.
+[Preload target](../.analysis/work/focus/bgm-preload-owners-target.txt) ·
+[Stop callers](../.analysis/work/focus/sound-stream-stop-real-xrefs.txt) ·
+[Queue fields](../.analysis/replay/sound-queue-real-stop-callgraph-fields.log) ·
+[Shutdown proof](../.analysis/replay/sound-queue-real-stop-callgraph-smw-sound-mgr-shutdown-strict.json) ·
+[Other consumers](../.analysis/replay/sound-queue-real-stop-callgraph-other-consumers.log).
+
 ## Supervisor first draw callback
 
 TH128 JP v1.00a, 0x00433700: the 329B fastcall owner and all fifteen

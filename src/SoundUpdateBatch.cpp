@@ -12,44 +12,58 @@
 
 #include <stddef.h>
 
-static_assert(offsetof(SubSoundManager, threadId) == offsetof(th128::WfSoundManager, threadId) &&
-    offsetof(SubSoundManager, threadHandle) == offsetof(th128::WfSoundManager, threadHandle) &&
-    offsetof(SubSoundManager, bgm) == offsetof(th128::WfSoundManager, stream) &&
-    offsetof(SubSoundManager, bgmEvent) == offsetof(th128::WfSoundManager, notifyEvent),
-    "shared streaming sound state");
-static_assert(offsetof(SubSoundManager, trackTable) == offsetof(th128::SmwSoundMgr, trackTable1984) &&
-    sizeof(th128::SmwTrackInfo) == 0x34 && sizeof(BgmTrackInfoStream) == 0x34,
-    "shared BGM track table and entry stride");
-static_assert(sizeof(SubSfxSlot) == 0x18 && sizeof(Zc12SfxChan) == 0x14 &&
-    offsetof(SubSoundManager, wavBuffers) == offsetof(th128::SmwSoundMgr, wavBufs20a8) &&
-    offsetof(SubSoundManager, cmds) == 0x21ac,
-    "SFX slot stride, followed by WAV buffers and BGM commands");
-
 SubSupervisor g_SubSup;
-SubSoundManager g_SubSoundMgr;
 
-int SubSoundManager::Update() {
+namespace th128 {
+
+SmwSoundMgr g_SmwSoundMgr;
+
+static_assert(offsetof(SmwSoundMgr, bgmThreadId14) == offsetof(WfSoundManager, threadId) &&
+    offsetof(SmwSoundMgr, bgmThread18) == offsetof(WfSoundManager, threadHandle) &&
+    offsetof(SmwSoundMgr, stream542c) == offsetof(WfSoundManager, stream) &&
+    offsetof(SmwSoundMgr, notifyEvent5430) == offsetof(WfSoundManager, notifyEvent),
+    "shared streaming sound state");
+static_assert(sizeof(SmwTrackInfo) == 0x34 && sizeof(BgmTrackInfoStream) == 0x34 &&
+    offsetof(SmwSoundMgr, trackTable1984) == 0x1984, "shared BGM track table");
+static_assert(sizeof(SmwSfxSlot) == 0x18 && sizeof(Zc12SfxChan) == 0x14 &&
+    sizeof(SmwBgmCommand) == 0x10c &&
+    offsetof(SmwSoundMgr, sfxQueuePan) == 0x80 &&
+    offsetof(SmwSoundMgr, sfxSlots1988) == 0x1988 &&
+    offsetof(SmwSoundMgr, wavBufs20a8) == 0x20a8 &&
+    offsetof(SmwSoundMgr, cmds) == 0x21ac &&
+    offsetof(SmwSoundMgr, preloadNames432c) == 0x432c,
+    "sound queue banks, channel slots, and BGM commands");
+
+namespace {
+inline CStreamingSound *ActiveStream(const SmwSoundMgr &sound)
+{
+    return reinterpret_cast<CStreamingSound *>(sound.stream542c);
+}
+}
+
+int SmwSoundMgr::Update() {
+    SmwSoundMgr &sound = g_SmwSoundMgr;
     if (g_SubSup.supFlags & 0x8000) {
-        EnterCriticalSection(&g_SubSup.soundCs);
-        ++g_SubSup.soundCsDepth;
+        EnterCriticalSection(&g_SubSup.criticalSections[11]);
+        ++g_SubSup.lockDepths[11];
     }
 
-    if (g_SubSoundMgr.threadActive == 0) {
+    if (sound.csoundMgr10 == 0) {
         if (g_SubSup.supFlags & 0x8000) {
-            LeaveCriticalSection(&g_SubSup.soundCs);
-            --g_SubSup.soundCsDepth;
+            LeaveCriticalSection(&g_SubSup.criticalSections[11]);
+            --g_SubSup.lockDepths[11];
         }
         return 0;
     }
 
-    SubSoundCmd *cmd = &g_SubSoundMgr.cmds[0];
+    SmwBgmCommand *cmd = &sound.cmds[0];
     int repeat;
     do {
         repeat = 0;
         switch (cmd->type) {
         case 8:
-            if (g_SubSoundMgr.bgm != 0) {
-                reinterpret_cast<CSoundView *>(g_SubSoundMgr.bgm)->SetVolume(g_SubSoundMgr.bgmVol);
+            if (sound.stream542c != 0) {
+                reinterpret_cast<CSoundView *>(ActiveStream(sound))->SetVolume(sound.bgmVol5454);
             }
             goto dequeue;
         case 1:
@@ -57,11 +71,11 @@ int SubSoundManager::Update() {
                 if (cmd->state != 0) {
                     goto inc_state;
                 }
-                reinterpret_cast<th128::WfSoundManager &>(g_SubSoundMgr).StopStreamingBgm();
-                SubLoadBgm(cmd->name, cmd->param);
+                reinterpret_cast<WfSoundManager &>(sound).StopStreamingBgm();
+                sound.PreloadBgm(cmd->name, cmd->param);
                 repeat = 1;
             } else {
-                SubLoadBgm(cmd->name, cmd->param);
+                sound.PreloadBgm(cmd->name, cmd->param);
                 repeat = 1;
             }
             goto dequeue;
@@ -72,28 +86,28 @@ int SubSoundManager::Update() {
                         goto dequeue;
                     }
                 } else if (cmd->state == 2) {
-                    CStreamingSound *bgm = g_SubSoundMgr.bgm;
+                    CStreamingSound *bgm = ActiveStream(sound);
                     if (bgm != 0 && bgm->ResetStream() < 0) {
                         goto dequeue;
                     }
                 } else if (cmd->state == 5) {
-                    CStreamingSound *bgm = g_SubSoundMgr.bgm;
+                    CStreamingSound *bgm = ActiveStream(sound);
                     IDirectSoundBufferFullView *buffer = reinterpret_cast<CSoundView *>(bgm)->GetBuffer0();
                     int flag = (bgm->waveFile->trackInfo->dataSize != 0) ? 1 : 0;
                     cmd->param = flag;
-                    if (reinterpret_cast<th128::SiwSound *>(g_SubSoundMgr.bgm)->FillBufferWithSound(
-                            reinterpret_cast<th128::SiwDsBuffer *>(buffer), flag) < 0) {
+                    if (reinterpret_cast<SiwSound *>(ActiveStream(sound))->FillBufferWithSound(
+                            reinterpret_cast<SiwDsBuffer *>(buffer), flag) < 0) {
                         goto dequeue;
                     }
                 } else if (cmd->state == 7) {
-                    reinterpret_cast<th128::SoundPlayView *>(g_SubSoundMgr.bgm)->Play();
+                    reinterpret_cast<SoundPlayView *>(ActiveStream(sound))->Play();
                 } else if (cmd->state >= 20) {
                     goto dequeue;
                 }
                 ++cmd->state;
                 goto after_switch;
             } else {
-                CStreamingSound *bgm = g_SubSoundMgr.bgm;
+                CStreamingSound *bgm = ActiveStream(sound);
                 if (bgm == 0) {
                     goto dequeue;
                 }
@@ -105,21 +119,21 @@ int SubSoundManager::Update() {
                     }
                     bgm->RecreateBuffers();
                 } else if (cmd->state == 2) {
-                    const char *name = (cmd->param >= 0) ? g_SubSoundMgr.bgmNames[cmd->param] : cmd->name;
-                    int idx = reinterpret_cast<th128::SmwSoundMgr &>(g_SubSoundMgr).FindTrackIndex(name);
-                    g_SubSoundMgr.bgm->waveFile->ReopenTrack(
-                        reinterpret_cast<BgmTrackInfoStream *>(&g_SubSoundMgr.trackTable[idx]), 0);
+                    const char *name = (cmd->param >= 0) ? sound.preloadNames432c[cmd->param] : cmd->name;
+                    int idx = sound.FindTrackIndex(name);
+                    ActiveStream(sound)->waveFile->ReopenTrack(
+                        reinterpret_cast<BgmTrackInfoStream *>(&sound.trackTable1984[idx]), 0);
                 } else if (cmd->state == 3) {
                     IDirectSoundBufferFullView *buffer = reinterpret_cast<CSoundView *>(bgm)->GetBuffer0();
                     bgm->ResetStream();
-                    int flag = (g_SubSoundMgr.bgm->waveFile->trackInfo->dataSize != 0) ? 1 : 0;
+                    int flag = (ActiveStream(sound)->waveFile->trackInfo->dataSize != 0) ? 1 : 0;
                     cmd->param = flag;
-                    if (reinterpret_cast<th128::SiwSound *>(g_SubSoundMgr.bgm)->FillBufferWithSound(
-                            reinterpret_cast<th128::SiwDsBuffer *>(buffer), flag) < 0) {
+                    if (reinterpret_cast<SiwSound *>(ActiveStream(sound))->FillBufferWithSound(
+                            reinterpret_cast<SiwDsBuffer *>(buffer), flag) < 0) {
                         goto dequeue;
                     }
                 } else if (cmd->state == 4) {
-                    reinterpret_cast<th128::SoundPlayView *>(bgm)->Play();
+                    reinterpret_cast<SoundPlayView *>(bgm)->Play();
                 } else if (cmd->state >= 7) {
                     goto dequeue;
                 }
@@ -127,37 +141,37 @@ int SubSoundManager::Update() {
                 goto after_switch;
             }
         case 4:
-            if (g_SubSoundMgr.bgm == 0) {
+            if (sound.stream542c == 0) {
                 goto dequeue;
             }
             if (cmd->state == 0) {
-                g_SubSoundMgr.bgm->Stop(1);
+                ActiveStream(sound)->Stop(1);
                 goto inc_state;
             }
             if (cmd->state == 1) {
-                if (g_SubSoundMgr.threadHandle == 0) {
+                if (sound.bgmThread18 == 0) {
                     goto dequeue;
                 }
-                PostThreadMessageA(g_SubSoundMgr.threadId, 0x12, 0, 0);
+                PostThreadMessageA(sound.bgmThreadId14, 0x12, 0, 0);
                 goto inc_state;
             }
             if (cmd->state == 2) {
-                if (WaitForSingleObject(g_SubSoundMgr.threadHandle, 0x100) != 0) {
-                    PostThreadMessageA(g_SubSoundMgr.threadId, 0x12, 0, 0);
+                if (WaitForSingleObject(sound.bgmThread18, 0x100) != 0) {
+                    PostThreadMessageA(sound.bgmThreadId14, 0x12, 0, 0);
                     --cmd->state;
                 } else {
-                    g_SubSoundMgr.threadHandle = 0;
+                    sound.bgmThread18 = 0;
                 }
                 goto inc_state;
             }
             if (cmd->state == 3) {
-                CloseHandle(g_SubSoundMgr.threadHandle);
-                CloseHandle(g_SubSoundMgr.bgmEvent);
-                g_SubSoundMgr.threadHandle = 0;
-                if (g_SubSoundMgr.bgm != 0) {
-                    delete g_SubSoundMgr.bgm;
+                CloseHandle(sound.bgmThread18);
+                CloseHandle(sound.notifyEvent5430);
+                sound.bgmThread18 = 0;
+                if (sound.stream542c != 0) {
+                    delete ActiveStream(sound);
                 }
-                g_SubSoundMgr.bgm = 0;
+                sound.stream542c = 0;
                 goto inc_state;
             }
             if (cmd->state == 10) {
@@ -165,11 +179,11 @@ int SubSoundManager::Update() {
             }
             goto inc_state;
         case 3:
-            if (g_SubSoundMgr.bgm == 0) {
+            if (sound.stream542c == 0) {
                 goto dequeue;
             }
             if (cmd->state == 0) {
-                g_SubSoundMgr.bgm->Stop(1);
+                ActiveStream(sound)->Stop(1);
                 goto inc_state;
             }
             if (cmd->state == 1) {
@@ -179,7 +193,7 @@ int SubSoundManager::Update() {
         case 5: {
             SoundDebugLog("Sound : Fade Out Stage %d\r\n", cmd->param);
             float secs = (float)cmd->param;
-            CStreamingSound *bgm = g_SubSoundMgr.bgm;
+            CStreamingSound *bgm = ActiveStream(sound);
             if (bgm != 0) {
                 bgm->fadeMode = 1;
                 int frames = (int)((double)secs * 60.0);
@@ -192,19 +206,19 @@ int SubSoundManager::Update() {
             if (g_SubSup.bgmEnabled != 1) {
                 goto dequeue;
             }
-            if (g_SubSoundMgr.bgm->unused78 != 0) {
+            if (ActiveStream(sound)->unused78 != 0) {
                 goto after_switch;
             }
-            reinterpret_cast<CSoundView *>(g_SubSoundMgr.bgm)->Pause();
+            reinterpret_cast<CSoundView *>(ActiveStream(sound))->Pause();
             goto dequeue;
         case 7:
             if (g_SubSup.bgmEnabled != 1) {
                 goto dequeue;
             }
-            if (g_SubSoundMgr.bgm->unused78 != 0) {
+            if (ActiveStream(sound)->unused78 != 0) {
                 goto after_switch;
             }
-            reinterpret_cast<th128::SoundResumeView *>(g_SubSoundMgr.bgm)->ResumePaused();
+            reinterpret_cast<SoundResumeView *>(ActiveStream(sound))->ResumePaused();
             goto dequeue;
         default:
             goto after_switch;
@@ -227,8 +241,8 @@ int SubSoundManager::Update() {
     after_switch:
 
     if (g_SubSup.sfxEnabled != 0) {
-        int (*pan)[128] = g_SubSoundMgr.sfxQueuePan;
-        int *count = g_SubSoundMgr.sfxQueue + SfxQueueCapacity;
+        int (*pan)[128] = sound.sfxQueuePan;
+        int *count = sound.playQueue20 + SfxQueueCapacity;
         do {
             int &queuedId = count[-SfxQueueCapacity];
             int id = queuedId;
@@ -238,14 +252,14 @@ int SubSoundManager::Update() {
             int cnt = *count;
             queuedId = -1;
             if (cnt < 0) {
-                SubSfxSlot *slot = &g_SubSoundMgr.sfxSlots[id];
+                SmwSfxSlot *slot = &sound.sfxSlots1988[id];
                 slot->playing = 0;
-                SubDsBuffer *buf = slot->buf;
+                ISmwBuffer *buf = slot->buf0;
                 if (buf != 0) {
                     DWORD status;
-                    buf->vtbl->GetStatus(buf, &status);
+                    buf->GetStatus(&status);
                     slot->playing = status & 1;
-                    slot->buf->vtbl->Stop(slot->buf);
+                    slot->buf0->Stop();
                 }
                 *count = 0;
             } else {
@@ -261,18 +275,20 @@ int SubSoundManager::Update() {
                         sum /= cnt;
                     }
                 }
-                Zc12SfxChan *slot = reinterpret_cast<Zc12SfxChan *>(&g_SubSoundMgr.sfxSlots[id]);
+                Zc12SfxChan *slot = reinterpret_cast<Zc12SfxChan *>(&sound.sfxSlots1988[id]);
                 *count = 0;
                 Zc12PlaySfxChannel(slot, sum);
             }
             ++pan;
             ++count;
-        } while (count < g_SubSoundMgr.sfxQueue + 2 * SfxQueueCapacity);
+        } while (count < sound.playQueue20 + 2 * SfxQueueCapacity);
     }
 
     if (g_SubSup.supFlags & 0x8000) {
-        LeaveCriticalSection(&g_SubSup.soundCs);
-        --g_SubSup.soundCsDepth;
+        LeaveCriticalSection(&g_SubSup.criticalSections[11]);
+        --g_SubSup.lockDepths[11];
     }
-    return g_SubSoundMgr.cmds[0].type;
+    return sound.cmds[0].type;
 }
+
+} // namespace th128

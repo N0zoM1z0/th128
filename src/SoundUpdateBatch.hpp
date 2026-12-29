@@ -3,58 +3,6 @@
 
 #include <windows.h>
 
-struct CStreamingSound;
-namespace th128 { struct SmwTrackInfo; }
-
-struct SubDsBufferVtbl {
-    void *pad[9];
-    HRESULT (__stdcall *GetStatus)(void *self, DWORD *status); // +0x24
-    void *pad2[8];
-    HRESULT (__stdcall *Stop)(void *self);                     // +0x48
-};
-
-struct SubDsBuffer {
-    SubDsBufferVtbl *vtbl;
-};
-
-struct SubSfxSlot {
-    SubDsBuffer *buf;               // +0x00
-    int pad04[4];                   // +0x04..+0x13
-    DWORD playing;                  // +0x14 (total 0x18 = 24 bytes)
-};
-
-struct SubSoundCmd {
-    int type;                       // +0x00
-    int param;                      // +0x04
-    int state;                      // +0x08
-    char name[0x100];               // +0x0c..+0x10b (total 0x10c = 0x43 dwords)
-};
-
-struct SubSoundManager {
-    unsigned char pad00[0x10];      // +0x0000 (0x4d5a68)
-    int threadActive;               // +0x0010 (0x4d5a78)
-    DWORD threadId;                 // +0x0014 (0x4d5a7c)
-    HANDLE threadHandle;            // +0x0018 (0x4d5a80)
-    int pad1c;                      // +0x001c (0x4d5a84)
-    enum { SfxQueueCapacity = 12 };
-    // Parallel banks: channel IDs first, then their pending request counts.
-    int sfxQueue[2 * SfxQueueCapacity]; // +0x0020 (0x4d5a88..0x4d5ae7)
-    int sfxQueuePan[SfxQueueCapacity][128]; // +0x0080 (0x4d5ae8..0x4d72e7)
-    unsigned char pad1880[0x104];   // +0x1880..+0x1983
-    th128::SmwTrackInfo *trackTable; // +0x1984 (0x4d73ec)
-    SubSfxSlot sfxSlots[0x4c];      // +0x1988 (0x4d73f0..0x4d7b0f)
-    void *wavBuffers[65];           // +0x20a8 (0x4d7b10..0x4d7c13)
-    SubSoundCmd cmds[32];           // +0x21ac (0x4d7c14..0x4d9d93, 32*0x10c=0x2180)
-    char bgmNames[16][256];         // +0x432c (0x4d9d94..0x4dad93)
-    unsigned char pad532c[0x100];   // +0x532c..+0x542b
-    CStreamingSound *bgm;           // +0x542c (0x4dae94)
-    HANDLE bgmEvent;                // +0x5430 (0x4dae98)
-    unsigned char pad5434[0x20];    // +0x5434..+0x5453
-    int bgmVol;                     // +0x5454 (0x4daebc)
-
-    int Update();                   // 0x458620
-};
-
 struct SubSupervisor {
     unsigned char pad00[0x1eb];     // +0x000 (0x4d2e60)
     unsigned char bgmEnabled;       // +0x1eb (0x4d304b)
@@ -63,16 +11,14 @@ struct SubSupervisor {
     unsigned char flags208;         // +0x208 (0x4d3068)
     unsigned char pad209[0x38f];
     unsigned int supFlags;          // +0x598 (0x4d33f8)
-    unsigned char pad59c[0x384];
-    CRITICAL_SECTION soundCs;       // +0x920 (0x4d3780)
-    unsigned char pad938[0x0b];
-    unsigned char soundCsDepth;     // +0x943 (0x4d37a3)
+    unsigned char pad59c[0x27c];
+    CRITICAL_SECTION criticalSections[12]; // +0x818 (0x4d3678)
+    unsigned char lockDepths[12];         // +0x938 (0x4d3798)
+    unsigned char pad944[0x9cc - 0x944];
 };
 
 extern SubSupervisor g_SubSup;              // 0x4d2e60
-extern SubSoundManager g_SubSoundMgr;       // 0x4d5a68
 
-void __stdcall SubLoadBgm(const char *name, int p); // 0x457ec0
 int SubCheck4580c0();                               // 0x4580c0
 
 #endif

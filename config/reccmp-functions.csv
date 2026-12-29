@@ -1789,7 +1789,7 @@ SoundManager::PlaySfx,0x00458410,function
 SoundManager::PlaySfxWithPan,0x004584A0,function
 SoundManager::SetSfxPan,0x00458550,function
 SoundManager::StopSfx,0x00458590,function
-SubSoundManager::Update,0x00458620,function
+th128::SmwSoundMgr::Update,0x00458620,function
 th128::Zc12PlaySfxChannel,0x00458B70,function
 CcwSoundBuffer::LoadWave,0x00458C40,function
 CbdBgmThreadProc,0x00458F30,function

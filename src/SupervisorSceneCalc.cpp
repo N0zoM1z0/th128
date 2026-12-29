@@ -6,7 +6,7 @@
 #include "EndingScript.hpp"
 #include "EndingLifetime.hpp"
 #include "InputBatch1.hpp"
-#include "SoundUpdateBatch.hpp"
+#include "SoundMgrWave.hpp"
 
 #include <windows.h>
 #include "EndingMeshHelpers.hpp"
@@ -167,7 +167,7 @@ int __fastcall SupervisorSceneCalc(void *arg)
     if ((state->flags & 0x180u) == 0x80u && state->loadingThreadState == 0)
         g_Sp4D33C0 = 3;
 
-    g_SubSoundMgr.Update();
+    g_SmwSoundMgr.Update();
     UpdateBgmFade();
     Ib1PollInputMain();
     if (AnmManager::ProcessPendingAnms() != 0)

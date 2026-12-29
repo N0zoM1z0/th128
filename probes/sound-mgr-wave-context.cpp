@@ -58,13 +58,6 @@ __declspec(noinline) HRESULT SmwCSoundManager::CreateStreamingFromMemory(
     return (HRESULT)g_Sink;
 }
 
-__declspec(noinline) void SmwSoundMgr::StopAndDestroyBgm() {
-    if (ds0 == NULL) return;
-    DWORD t = GetTickCount();
-    g_Sink += (int)ds0 + (int)t;
-    ds0 = NULL;
-}
-
 __declspec(noinline) int SmwSoundMgr::LoadWav(int slotIdx, const char *wavName) {
     DWORD t = GetTickCount();
     g_Sink += (int)this + slotIdx + (int)wavName + (int)t;

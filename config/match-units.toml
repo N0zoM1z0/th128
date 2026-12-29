@@ -9771,18 +9771,18 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SupervisorSceneCalc.cpp"
 inputs = ["src/SoundUpdateBatch.hpp", "src/SupervisorPauseHelpers.hpp"]
-support_sources = ["src/SoundUpdateBatch.cpp", "src/SupervisorPauseHelpers.cpp", "probes/supervisor-scene-calc-context.cpp", "src/WaveFive.cpp", "src/ZeroCallMedium12.cpp", "src/CSoundManager.cpp", "src/DirectSoundStream.cpp", "src/SoundStreamPlay.cpp", "src/SoundStreamResume.cpp", "src/SoundIoWave.cpp", "src/BgmTrackLookup.cpp"]
-support_profiles = { "src/WaveFive.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ZeroCallMedium12.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/CSoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/DirectSoundStream.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundIoWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
+support_sources = ["src/SoundUpdateBatch.cpp", "src/SupervisorPauseHelpers.cpp", "probes/supervisor-scene-calc-context.cpp", "src/WaveFive.cpp", "src/ZeroCallMedium12.cpp", "src/CSoundManager.cpp", "src/DirectSoundStream.cpp", "src/SoundStreamPlay.cpp", "src/SoundStreamResume.cpp", "src/SoundIoWave.cpp", "src/SoundMgrWave.cpp"]
+support_profiles = { "src/WaveFive.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/ZeroCallMedium12.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/CSoundManager.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/DirectSoundStream.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundIoWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundMgrWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
 output_dir = "build/match-linked/SupervisorSceneCalc"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "SupervisorSceneCalcProbe@4"
+entry = "SupervisorSceneCalcProbe@12"
 functions = ["th128::SupervisorSceneCalc"]
 symbol = "?SupervisorSceneCalc@th128@@YIHPAX@Z"
 target_address = 0x00433650
 size = 169
 linkages = [
   { offset = 32, type = "DIR32", symbol = "?g_Sp4D33C0@@3HA", target = 0x004D33C0 },
-  { offset = 41, type = "REL32", symbol = "?Update@SubSoundManager@@QAEHXZ", target = 0x00458620 },
+  { offset = 41, type = "REL32", symbol = "?Update@SmwSoundMgr@th128@@QAEHXZ", target = 0x00458620 },
   { offset = 46, type = "REL32", symbol = "?UpdateBgmFade@th128@@YAXXZ", target = 0x00436100 },
   { offset = 51, type = "REL32", symbol = "?Ib1PollInputMain@th128@@YAIXZ", target = 0x00468E20 },
   { offset = 56, type = "REL32", symbol = "?ProcessPendingAnms@AnmManager@@SAHXZ", target = 0x00465E50 },
@@ -9798,11 +9798,11 @@ linkages = [
 artifact_kind = "linked-pe"
 frontier = true
 source = "src/DirectSoundStream.cpp"
-support_sources = ["src/SupervisorSceneCalc.cpp", "src/SoundUpdateBatch.cpp", "src/SupervisorPauseHelpers.cpp", "probes/supervisor-scene-calc-context.cpp", "src/WaveFive.cpp", "src/ZeroCallMedium12.cpp", "src/CSoundManager.cpp", "src/SoundStreamPlay.cpp", "src/SoundStreamResume.cpp", "src/SoundIoWave.cpp", "src/BgmTrackLookup.cpp"]
-support_profiles = { "src/SupervisorSceneCalc.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundUpdateBatch.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorPauseHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "probes/supervisor-scene-calc-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/WaveFive.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundStreamPlay.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundStreamResume.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundIoWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/BgmTrackLookup.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+support_sources = ["src/SupervisorSceneCalc.cpp", "src/SoundUpdateBatch.cpp", "src/SupervisorPauseHelpers.cpp", "probes/supervisor-scene-calc-context.cpp", "src/WaveFive.cpp", "src/ZeroCallMedium12.cpp", "src/CSoundManager.cpp", "src/SoundStreamPlay.cpp", "src/SoundStreamResume.cpp", "src/SoundIoWave.cpp", "src/SoundMgrWave.cpp"]
+support_profiles = { "src/SupervisorSceneCalc.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundUpdateBatch.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorPauseHelpers.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "probes/supervisor-scene-calc-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/WaveFive.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundStreamPlay.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundStreamResume.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SoundIoWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"], "src/SoundMgrWave.cpp" = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"] }
 output_dir = "build/match-linked/DirectSoundStreamReset"
 profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "SupervisorSceneCalcProbe@4"
+entry = "SupervisorSceneCalcProbe@12"
 functions = ["CStreamingSound::ResetStream"]
 symbol = "?ResetStream@CStreamingSound@@QAEJXZ"
 target_address = 0x0046D8B0
@@ -27123,7 +27123,8 @@ linkages = [
 artifact_kind = "linked-pe"
 source = "src/SoundMgrWave.cpp"
 inputs = ["src/SoundMgrWave.hpp"]
-support_sources = ["probes/sound-mgr-wave-context.cpp"]
+support_sources = ["probes/sound-mgr-wave-context.cpp", "src/WaveFive.cpp", "src/DirectSoundStream.cpp", "src/SupervisorPauseHelpers.cpp"]
+support_profiles = { "src/DirectSoundStream.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/SupervisorPauseHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
 output_dir = "build/match-linked/SoundMgrWave"
 profile = ["/TP", "/MT", "/O2", "/Gy", "/GF", "/Oi", "/DNDEBUG", "/Isrc", "/GL", "/Ob1", "/Oy-"]
 entry = "SoundMgrWaveProbe@8"
@@ -27144,7 +27145,7 @@ linkages = [
   { offset = 106, type = "DIR32", symbol = "?g_SmwSoundMgr@th128@@3USmwSoundMgr@1@A", addend = 12, target = 0x004D5A68 },
   { offset = 115, type = "DIR32", symbol = "__imp__KillTimer@8", target = 0x0049A218 },
   { offset = 120, type = "DIR32", symbol = "?g_SmwSoundMgr@th128@@3USmwSoundMgr@1@A", target = 0x004D5A68 },
-  { offset = 125, type = "REL32", symbol = "?StopAndDestroyBgm@SmwSoundMgr@th128@@QAEXXZ", target = 0x00458210 },
+  { offset = 125, type = "REL32", symbol = "?StopStreamingBgm@WfSoundManager@th128@@QAEXXZ", target = 0x00458210 },
   { offset = 130, type = "DIR32", symbol = "?g_SmwSoundMgr@th128@@3USmwSoundMgr@1@A", addend = 8, target = 0x004D5A68 },
   { offset = 136, type = "DIR32", symbol = "?g_SmwSoundMgr@th128@@3USmwSoundMgr@1@A", target = 0x004D5A68 },
   { offset = 149, type = "DIR32", symbol = "?g_SmwSoundMgr@th128@@3USmwSoundMgr@1@A", addend = 8, target = 0x004D5A68 },

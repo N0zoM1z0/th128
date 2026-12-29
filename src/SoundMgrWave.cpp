@@ -3,6 +3,10 @@
 #include "CSoundManager.hpp"
 #include "CleanCoreWave.hpp"
 #include "GameErrorContext.hpp"
+#include "SoundManager.hpp"
+#include "SoundUpdateBatch.hpp"
+#include "SupervisorPauseHelpers.hpp"
+#include "WaveFive.hpp"
 
 #include <new>
 #include <stdlib.h>
@@ -132,7 +136,7 @@ int SmwSoundMgr::Shutdown() {
     }
     if (g_SmwSoundMgr.csoundMgr10 != NULL) {
         KillTimer(g_SmwSoundMgr.hwndC, 1);
-        g_SmwSoundMgr.StopAndDestroyBgm();
+        reinterpret_cast<WfSoundManager &>(g_SmwSoundMgr).StopStreamingBgm();
         g_SmwSoundMgr.ds0 = NULL;
         g_SmwSoundMgr.silentBuf8->Stop();
         if (g_SmwSoundMgr.silentBuf8 != NULL) {
@@ -191,7 +195,7 @@ int SmwSoundMgr::StartStreamingBgm(const char *archive) {
     if (ds0 == NULL) {
         return -1;
     }
-    StopAndDestroyBgm();
+    reinterpret_cast<WfSoundManager &>(*this).StopStreamingBgm();
     SmwTrackInfo *info = trackTable1984;
     DWORD blockAlign = info->format.nBlockAlign;
     DWORD notifySize = (info->format.nSamplesPerSec * blockAlign * 4) >> 4;
@@ -205,31 +209,41 @@ int SmwSoundMgr::StartStreamingBgm(const char *archive) {
     return 0;
 }
 
+// The critical-section methods receive the supervisor view at base + 8.
+static inline SpSupervisor *PreloadSupervisor()
+{
+    return reinterpret_cast<SpSupervisor *>(reinterpret_cast<unsigned char *>(&g_SubSup) + 8);
+}
+
+static_assert(offsetof(SubSupervisor, criticalSections) == 8 + offsetof(SpSupervisor, critSecs810) &&
+    offsetof(SubSupervisor, lockDepths) == 8 + offsetof(SpSupervisor, lockDepth930),
+    "shared sound supervisor critical-section storage");
+
 int SmwSoundMgr::PreloadBgm(const char *name, int slot) {
     if (g_SmwSoundMgr.preloadBuf18c0[slot] != NULL &&
         strcmp(name, g_SmwSoundMgr.preloadNames432c[slot]) == 0) {
         return 0;
     }
     strcpy(g_SmwSoundMgr.preloadNames432c[slot], name);
-    if ((g_SmwSupervisor.flags200 & 0x10) == 0 || g_SmwSoundMgr.csoundMgr10 == NULL) {
+    if ((g_SubSup.flags208 & 0x10) == 0 || g_SmwSoundMgr.csoundMgr10 == NULL) {
         return 0;
     }
     if (g_SmwSoundMgr.preloadBuf18c0[slot] != NULL) {
         free(g_SmwSoundMgr.preloadBuf18c0[slot]);
         g_SmwSoundMgr.preloadBuf18c0[slot] = NULL;
     }
-    SmwSoundDebugLog("Streming BGM PreLoad %d\r\n", slot);
-    if (g_SmwSupervisor.gameFlags590 & 0x8000) {
-        EnterCriticalSection(&g_SmwSupervisor.critSecs810[2]);
-        ++g_SmwSupervisor.lockDepth930[2];
+    SoundDebugLog("Streming BGM PreLoad %d\r\n", slot);
+    if (g_SubSup.supFlags & 0x8000) {
+        EnterCriticalSection(&g_SubSup.criticalSections[2]);
+        ++g_SubSup.lockDepths[2];
     }
     HANDLE h = CreateFileA(g_SmwSoundMgr.bgmFileName532c, GENERIC_READ, FILE_SHARE_READ, NULL,
                            OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN | FILE_ATTRIBUTE_NORMAL, NULL);
     if (h == INVALID_HANDLE_VALUE) {
-        SmwSoundDebugLog("error : bgmfile is not find %s\r\n", g_SmwSoundMgr.bgmFileName532c);
-        if (g_SmwSupervisor.gameFlags590 & 0x8000) {
-            LeaveCriticalSection(&g_SmwSupervisor.critSecs810[2]);
-            --g_SmwSupervisor.lockDepth930[2];
+        SoundDebugLog("error : bgmfile is not find %s\r\n", g_SmwSoundMgr.bgmFileName532c);
+        if (g_SubSup.supFlags & 0x8000) {
+            LeaveCriticalSection(&g_SubSup.criticalSections[2]);
+            --g_SubSup.lockDepths[2];
         }
         return -1;
     }
@@ -238,14 +252,14 @@ int SmwSoundMgr::PreloadBgm(const char *name, int slot) {
     unsigned char *buf = (unsigned char *)malloc(g_SmwSoundMgr.trackTable1984[idx].preloadSize);
     if (buf == NULL) {
         CloseHandle(h);
-        SmwSoundDebugLog("error : bgmfile is not find %s\r\n", g_SmwSoundMgr.bgmFileName532c);
-        g_SmwSupervisor.UnlockCritSec(2);
+        SoundDebugLog("error : bgmfile is not find %s\r\n", g_SmwSoundMgr.bgmFileName532c);
+        PreloadSupervisor()->UnlockCritSec(2);
         return -1;
     }
     DWORD bytesRead;
     ReadFile(h, buf, g_SmwSoundMgr.trackTable1984[idx].preloadSize, &bytesRead, NULL);
     CloseHandle(h);
-    g_SmwSupervisor.UnlockCritSec(2);
+    PreloadSupervisor()->UnlockCritSec(2);
     SmwTrackInfo *info = &g_SmwSoundMgr.trackTable1984[idx];
     g_SmwSoundMgr.preloadTrack1880[slot] = info;
     g_SmwSoundMgr.preloadBuf18c0[slot] = buf;

@@ -15,7 +15,7 @@ struct ISmwBuffer {
     virtual HRESULT __stdcall V06() = 0;
     virtual HRESULT __stdcall V07() = 0;
     virtual HRESULT __stdcall V08() = 0;
-    virtual HRESULT __stdcall V09() = 0;
+    virtual HRESULT __stdcall GetStatus(LPDWORD status) = 0;            // +0x24
     virtual HRESULT __stdcall V10() = 0;
     virtual HRESULT __stdcall Lock(DWORD off, DWORD bytes, void **p1, LPDWORD b1, void **p2, LPDWORD b2, DWORD flags) = 0; // +0x2C
     virtual HRESULT __stdcall Play(DWORD r1, DWORD prio, DWORD flags) = 0; // +0x30
@@ -94,8 +94,15 @@ struct SmwSfxSlot {
     SmwSfxTableEntry *tbl8; // +0x08
     int indexC;             // +0x0C
     int f10;
-    int f14;
+    DWORD playing;         // +0x14
 }; // 0x18 bytes
+
+struct SmwBgmCommand {
+    int type;
+    int param;
+    int state;
+    char name[0x100];
+}; // 0x10C bytes
 
 struct SmwSoundMgr {
     ISmwDirectSound8 *ds0;              // +0x00 (0x4D5A68)
@@ -106,8 +113,10 @@ struct SmwSoundMgr {
     DWORD bgmThreadId14;                // +0x14 (0x4D5A7C)
     HANDLE bgmThread18;                 // +0x18 (0x4D5A80)
     int pad1c;
-    int playQueue20[12];                // +0x20..+0x4F
-    unsigned char pad50[0x1880 - 0x50];
+    enum { SfxQueueCapacity = 12 };
+    // Parallel banks: queued channel IDs, then their pending request counts.
+    int playQueue20[2 * SfxQueueCapacity];
+    int sfxQueuePan[SfxQueueCapacity][128]; // +0x80
     SmwTrackInfo *preloadTrack1880[16]; // +0x1880 (0x4D72E8)
     unsigned char *preloadBuf18c0[16];  // +0x18C0 (0x4D7328)
     unsigned char *preloadData1900[16]; // +0x1900 (0x4D7368)
@@ -116,7 +125,7 @@ struct SmwSoundMgr {
     SmwTrackInfo *trackTable1984;       // +0x1984 (0x4D73EC)
     SmwSfxSlot sfxSlots1988[0x4c];      // +0x1988 (0x4D73F0..0x4D7B0F)
     void *wavBufs20a8[65];              // +0x20A8 (0x4D7B10..0x4D7C13)
-    unsigned char pad21ac[0x432c - 0x21ac];
+    SmwBgmCommand cmds[32];             // +0x21AC..+0x432B
     char preloadNames432c[16][256];     // +0x432C (0x4D9D94)
     char bgmFileName532c[256];          // +0x532C (0x4DAD94)
     SmwStreamingSound *stream542c;      // +0x542C (0x4DAE94)
@@ -127,11 +136,11 @@ struct SmwSoundMgr {
 
     int Initialize(HWND hwnd);
     int Shutdown();
+    int Update();
     int FindTrackIndex(const char *path);
     int StartStreamingBgm(const char *archive);
     int PreloadBgm(const char *name, int slot);
     int LoadPreloadedBgm(int slot);
-    void StopAndDestroyBgm();
     int LoadWav(int slotIdx, const char *wavName);
     int OpenBgmByName(const char *name);
 };
