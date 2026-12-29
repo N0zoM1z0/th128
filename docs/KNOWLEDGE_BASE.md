@@ -45271,3 +45271,22 @@ consumers passed again from one cold TU build.
 [Consumer proofs](../.analysis/replay/line-box-raw-origin-consumers.log) ·
 [Coordinate copy controls](../.analysis/work/focus/line-box-coordinate-snapshots.log) ·
 [Stride controls](../.analysis/work/focus/line-box-stepped-word-lifetime.log).
+
+### Curve initialization: keep the distance test fused with the branch
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot03` at `0x0042F100`:
+returning the widened distance from the copy helper and testing it in the
+caller is byte-neutral, as is copying the whole launch packet with `memcpy`.
+Neither moves the Y load or `FUCOMPP` ahead of sample-pointer publication.
+A helper that allocates and then saves `distance != 0.0` as a bool forces
+`FNSTSW` early while the allocation result is still live, and grows to
+1,582 B. Duplicating the start copy in the offset and no-offset arms grows
+to 1,595 B. Holding the buffer pointer until after a separate Y word load
+adds at least five bytes. Preserve the current widened condition and look
+for a producer shape that changes scheduling without materializing the bool.
+The maintained cold receipt still replays all **28 fields at 1,570 B**;
+only `+0x191..+0x1A6` differs. No executable inputs changed.
+[Strict result](../.analysis/replay/curve-init-allocation-publication-maintained.json) ·
+[Allocation and bool controls](../.analysis/work/focus/curve-init-allocation-publication-owner.log) ·
+[Raw packet control](../.analysis/work/focus/curve-init-distance-result-owner.log) ·
+[Pending pointer controls](../.analysis/work/focus/curve-init-pending-sample-pointer.log).
