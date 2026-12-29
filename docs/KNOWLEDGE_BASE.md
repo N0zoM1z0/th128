@@ -3864,6 +3864,21 @@ candidate also preserves the affected exact caller families.
 [Owner controls](../.analysis/work/focus/title-entrance-clock-owner.log) ·
 [Clock request controls](../.analysis/work/focus/title-entrance-timer-request.log).
 
+The call setup order is already different at the entrance to VC10's
+machine scheduler. The pointer-first source presents `PUSH, LEA, CALL`;
+value-first presents `LEA, PUSH, CALL`. Both orders survive scheduling
+unchanged. The value-first traced relink agrees with its diagnostic donor
+in all **2,816 owner bytes and 118 decoded fields**; this is trace parity,
+not an accepted main-menu match. Starting the ready clock separately for
+existing and newly created entrance VMs folds to the same pointer-first
+call order. Neither the timer address through the owner layout nor named
+entrance thresholds change it. Look upstream of scheduling for this call;
+leave the shared signature unchanged.
+[Pointer-first trace](../.analysis/work/focus/title-main-clock-schedule.trace) ·
+[Value-first trace](../.analysis/work/focus/title-main-value-first-clock-schedule.trace) ·
+[Parity](../.analysis/replay/title-main-clock-schedule-parity.log) ·
+[Caller controls](../.analysis/work/focus/title-main-clock-scope.log).
+
 ## Title label refreshes need both slot 1 and slot 2 callers
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `title-option-labels` (`0x00446CB0`,
