@@ -45252,3 +45252,22 @@ previous exact consumers, so only this canonical unit needed a cold build.
 [Strict proof](../.analysis/replay/infinite-frame-boss-position-copy-strict.json) ·
 [Field listing](../.analysis/replay/infinite-frame-boss-position-copy-fields.txt) ·
 [Raw copy controls](../.analysis/work/focus/infinite-boss-coordinate-words.log).
+
+### Line box cancel: the origin snapshot fixes the leading-cut X sum
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineCancel::CancelInBox` at
+`0x0042C180`: copy the original position's coordinate words when saving the
+origin for replacement segments. This restores the leading-cut X add at
+`+0x47D` without changing the 1,773 B extent, both short branches, or any
+of the 34 field positions; diagnostic differences fall from **23 to 21**.
+Copying the box-space point as raw words instead also restores that add.
+Keep the paired world X entry/stride: reverting it with the raw copy revives
+both long branches. Additional half-step or full-stride snapshots regress.
+The initial X/stride schedule and the exchanged rotation and sample-count
+slots still differ. The zero literal remains at `+0x1E8` instead of `+0x1DE`;
+strict comparison still rejects the owner. All three existing exact
+consumers passed again from one cold TU build.
+[Cold listing](../.analysis/replay/line-box-raw-origin-canonical.list) ·
+[Consumer proofs](../.analysis/replay/line-box-raw-origin-consumers.log) ·
+[Coordinate copy controls](../.analysis/work/focus/line-box-coordinate-snapshots.log) ·
+[Stride controls](../.analysis/work/focus/line-box-stepped-word-lifetime.log).

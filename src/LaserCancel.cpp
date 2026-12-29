@@ -379,7 +379,9 @@ int LaserLineCancel::CancelInBox(const ZunVec3 *center, const ZunVec3 *extent,
 
     int hits = 0;
     int samples = 0;
-    const ZunVec3 origin = position;
+    ZunVec3 origin;
+    // Save the original coordinate words for the replacement segments.
+    memcpy(&origin, &position, sizeof(origin));
     float along = 8.0f;
     unsigned char canceled[256];
     memset(canceled, 0, sizeof(canceled));
