@@ -123,6 +123,12 @@ rectangle changes exact `scene-calc`. Consult the
 [knowledge base](KNOWLEDGE_BASE.md) by owner or address for those controls and
 for movement, GUI overlay and the curve lasers.
 
+`laser-curve-run-ex` publishes volley ways and layers after the angles:
+**1,976 B / 160 positions**, down from 165. The cancel dispatch now uses
+EAX. Both timed successor bodies still need their own polar call and end
+literal; the maintained link has 29 of 31 external identities. All five
+prior exact consumers passed. [Cold listing](../.analysis/replay/curve-ex-late-volley-counts-canonical.list).
+
 `ending-script-run` links the real texture writers and now matches the slow
 fractional tick's x87 operand order: **1,696 B / 68 positions**, down from
 70. All eight affected exact consumers passed. The first-line ID spill and

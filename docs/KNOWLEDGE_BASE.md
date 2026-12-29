@@ -45263,6 +45263,29 @@ in each diagnostic link; no inputs or exact claims changed.
 [Live-latch listing](../.analysis/work/focus/curve-ex-live-latch-after-delay.list) ·
 [Decoded fields](../.analysis/work/focus/curve-ex-live-latch-fields.log).
 
+### Curve EX volley publishes the two counts after the angles
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
+sample `ways` from the active command before advancing, then `layers` from
+the lookahead. Publish both after `angle2`. The cold **1,976 B** body drops
+from **165 to 160** diagnostic differences, with **439/514** instructions
+paired (was 430). This positions the `MOV AX` lookahead count load and
+restores the EDX-to-EAX cancellation dispatch. All five exact consumers
+passed in two linked contexts. The field gate still rejects the owner:
+29 of 31 external identities resolve, with a successor polar call and
+terminal-time literal still missing from the merged interval tail.
+
+Holding all the volley fields until the lookahead grows the owner to
+1,984 B; changing when the flag word is stored or swapping the two
+lookahead angle/byte writes does not improve the maintained result. A
+separate increment helper or pre-incremented sampled index leaves the
+high-bit timeout edge unchanged. Reading the index at the loop latch
+expands to 1,996 B and does not recover it.
+[Cold listing](../.analysis/replay/curve-ex-late-volley-counts-canonical.list) ·
+[Fields](../.analysis/replay/curve-ex-late-volley-counts-fields.log) ·
+[Exact peers](../.analysis/replay/curve-ex-late-volley-counts-consumers.log) ·
+[Cursor controls](../.analysis/work/focus/curve-ex-live-cursor-and-interval-operands.log).
+
 ### Line box cancel: pair the initial X with its full stride
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineCancel::CancelInBox` at
