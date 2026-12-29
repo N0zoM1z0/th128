@@ -360,10 +360,14 @@ __forceinline bool LaserLineCancel::CutLeading(const ZunVec3 &step, float leadin
 inline void InitializeLineSamples(ZunVec3 &point, ZunVec3 &step, const ZunVec3 &position)
 {
     ZunVec3 initial;
-    SumVectors(&initial, position, step);
+    initial.x = step.x + position.x;
+    step.x += step.x;
+    initial.y = position.y + step.y;
+    initial.z = position.z + step.z;
     point = initial;
     point.z = 0.0f;
-    SumVectors(&step, step, step);
+    step.y += step.y;
+    step.z += step.z;
 }
 
 // 0x0042C180: cut the line at the samples a rotated box covers.

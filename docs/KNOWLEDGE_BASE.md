@@ -44847,9 +44847,10 @@ two downstream branches. The target's provisional offsets are not observed.
 Rounding just the first coordinate or the relative box angle shortens both
 branches but reverses the initial Y addition without fixing X. Setting the
 step depth before the polar call hits the target extent, but moves vector
-slots and loses six aligned instructions. Doubling the stride in place is
-neutral; scaling by two instead of adding loses the x87 pairs. Keep the
-maintained initializer.
+slots and loses six aligned instructions. Doubling the full stride in
+place is neutral; scaling by two instead of adding loses the x87 pairs.
+The later [paired-X checkpoint](#line-box-cancel-pair-the-initial-x-with-its-full-stride)
+restores both branch widths without these changes.
 [Baseline trace](../.analysis/work/focus/line-box-branch-relaxation.trace) ·
 [Control trace](../.analysis/work/focus/line-box-branch-relaxation-control.trace) ·
 [Probe](../.analysis/tools/line-box-branches.gdb.py) ·
@@ -45153,3 +45154,25 @@ in each diagnostic link; no inputs or exact claims changed.
 [Interval and latch controls](../.analysis/work/focus/curve-ex-whole-interval-owner.log) ·
 [Live-latch listing](../.analysis/work/focus/curve-ex-live-latch-after-delay.list) ·
 [Decoded fields](../.analysis/work/focus/curve-ex-live-latch-fields.log).
+
+### Line box cancel: pair the initial X with its full stride
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineCancel::CancelInBox` at
+`0x0042C180`: compute the initial world X from the half-step, then double
+that half-step before publishing Y and Z. C2 moves the X stride store into
+that interval and keeps both forward branches short at `+0x440` and
+`+0x65D`. The cold owner is **1,773 B** (was 1,781 B), with **23/525**
+diagnostic positions differing (was 42). The entire sample loop and tail
+now line up by address. The exact gate still fails: the zero literal's
+DIR32 field is at `+0x1E8` rather than `+0x1DE`; the other **33 of 34**
+fields are positioned. The sample count and rotation scratch slots are
+exchanged, and the world-entry and leading-cut X sums still load the
+opposite operand first. Pairing every axis, moving the X stride update
+after computing Y, and importing the exact circle leading block all lose
+the target layout. All three exact consumers of this TU passed from the
+same cold build; this owner received no exact credit.
+[Cold listing](../.analysis/replay/line-box-world-x-stride-canonical.list) ·
+[Fields](../.analysis/replay/line-box-world-x-stride-fields.txt) ·
+[Consumer proofs](../.analysis/replay/line-box-world-x-stride-consumers.log) ·
+[Axis controls](../.analysis/work/focus/line-box-step-publication.log) ·
+[Stride placement](../.analysis/work/focus/line-box-x-stride-scope.log).
