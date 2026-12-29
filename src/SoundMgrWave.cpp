@@ -167,32 +167,6 @@ int SmwSoundMgr::Shutdown() {
     return 0;
 }
 
-int SmwSoundMgr::FindTrackIndex(const char *path) {
-    char buf[128];
-    int idx = 0;
-    const char *p = strrchr(path, '/');
-    if (p == NULL) {
-        p = strrchr(path, '\\');
-        if (p == NULL) {
-            strcpy(buf, path);
-        } else {
-            strcpy(buf, p + 1);
-        }
-    } else {
-        strcpy(buf, p + 1);
-    }
-    while (trackTable1984[idx].name[0] != '\0') {
-        if (strcmp(trackTable1984[idx].name, buf) == 0) {
-            break;
-        }
-        ++idx;
-    }
-    if (trackTable1984[idx].name[0] == '\0') {
-        return 0;
-    }
-    return idx;
-}
-
 int SmwSoundMgr::StartStreamingBgm(const char *archive) {
     strcpy(bgmFileName532c, archive);
     if (csoundMgr10 == NULL) {

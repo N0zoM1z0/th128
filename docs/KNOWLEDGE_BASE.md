@@ -15464,11 +15464,23 @@ the same 205B/83-instruction result; target is 223B/91 instructions. Logs:
 body uses the positive return test. Canonical frontier `bgm-track-lookup`
 records all five target fields, including both cookie calls; these selectors
 agree with the attested dump but cannot grant credit without a matching owner.
-Existing SoundMgrWave.cpp and its accepted contexts were unchanged. This
-isolated comparison body must not be linked together with its older definition
-in SoundMgrWave.cpp in a product. The canonical cold build reproduced 205B;
-the strict comparator rejected its complete PDB extent before field replay
+The original standalone cold build reproduced 205B; strict comparison
+rejected its complete PDB extent before field replay
 (`.analysis/bgm-track-lookup-canonical-compare.log`). No exact credit.
+
+The queue, preload and reopen now all link the definition in
+`src/BgmTrackLookup.cpp`; `src/SoundMgrWave.cpp` no longer carries a duplicate.
+The shared queue link moves the lookup from **221 B / 36 positional
+differences** to the same **205 B / 14 differences** as the standalone
+frontier. This fixes the duplicated basename copy, not the cookie exits.
+Unsigned names or indices, a combined search predicate and borrowing the
+selected byte do not recover the exits. The queue stays 1,360/1,356 B;
+using the separate SFX banks was neutral and delegating the pan average
+shrank it to 1,324 B with worse alignment. All 12 affected exact units
+passed; the unchanged standalone reopen proof still passes at 69 B.
+[Lookup and queue listing](../.analysis/work/focus/sound-queue-shared-track-lookup.list) ·
+[Scoped replay](../.analysis/replay/sound-queue-shared-track-lookup-consumers.log) ·
+[Tail controls](../.analysis/work/focus/sound-queue-split-bank-tail.log).
 
 ## Real timer setter inlining fixes scene-flash store scheduling (2026-11-30)
 
