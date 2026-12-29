@@ -45127,18 +45127,29 @@ The full owner decodes **96/97 fields**. By symbol and offset, **23 of 79**
 external bindings are positioned instead of three; 71 identities resolve
 versus 72 before. This is a shape lead, not an exact match.
 
-The callback still lists its original **10 B**. Adding `/EHsc` to the
-private title-frame caller restores the replay destructor to **373 B**
-with an EAX receiver, down from **434 B** with a stack receiver. Borrowing
-independent references for demo-stage publication gives **1,152/1,180 B**
-and **91** diagnostic differences. Explicit signed quotient arithmetic
-still becomes the positive magic multiplier; the integer-result clamp
-and alternate route returns are neutral. The source and recipes for
-`TitleFrame.cpp` were not changed; wire in the proven loader context
-before reopening the idle-demo, clamp and page receiver differences.
-[Nested entries](../.analysis/work/focus/title-frame-nested-mode-entries.log) ·
+Adding `/EHsc` to the title-frame caller restores the replay destructor's
+**373 B** and EAX receiver (was **434 B** with a stack receiver). Borrowing
+independent demo-stage outputs gives **1,152/1,180 B / 91** diagnostic
+positions. The real lifetime and page contexts now build together in the
+maintained `TitleFrameWithPages` link. Use the real `g_RibGameState` and
+existing supervisor provider there, not a second definition from the
+standalone replay load probe. The combined caller is **1,148/1,180 B / 88
+of 305** diagnostic differences. It decodes **96/97** fields; 23 of 79
+named external fields are positioned. Both replay helpers and the key,
+route, replay-select and name pages have zero differences in the combined
+listings. These support listings do not replace their canonical proofs.
+All **21** affected prior exact units passed in **16** scoped builds.
+
+A smaller key/name provider cohort reached 1,164 B / 86 positions but still
+passed the mode-11 and mode-8 arguments in the wrong lanes. The maintained
+cohort restores those call forms. Mode 1 still passes its receiver on the
+stack and folds away one target call. The idle-demo remainder still uses
+the positive magic multiplier; `% 3` and `% -3` both shorten the trial to
+1,136 B. The clamp controls did not restore the separate result paths.
+[Cold listing](../.analysis/replay/title-frame-real-preview-and-pages-canonical.list) ·
+[Consumers](../.analysis/replay/title-frame-real-preview-and-pages-consumers.log) ·
 [Unwind controls](../.analysis/work/focus/title-frame-replay-unwind-context.log) ·
-[Stage publication](../.analysis/work/focus/title-frame-route-and-stage-owners.log).
+[Page controls](../.analysis/work/focus/title-frame-unified-page-context.log).
 
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 

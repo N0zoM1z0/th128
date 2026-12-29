@@ -6,6 +6,8 @@
 #include "OpusWave08.hpp"
 #include "OpusWave13.hpp"
 #include "ReplayInitBatch.hpp"
+#include "ReplayFile.hpp"
+#include "ReplayManagerLifetime.hpp"
 #include "GameThreadHelpers.hpp"
 #include "SupervisorPauseHelpers.hpp"
 #include "ZunTimer.hpp"
@@ -47,8 +49,6 @@ int __stdcall UpdateTitleMode11(TitleFrameView *title);  // 0x0044B680
 int UpdateTitleMode14(TitleFrameView *title);           // 0x0044D560
 int UpdateTitleMode15(TitleFrameView *title);           // 0x0044DF00
 int UpdateTitleMode16(TitleFrameView *title);           // 0x0044E890
-RibReplayMgr *__stdcall LoadTitleDemo(const char *path); // 0x004410F0
-void DestroyTitleDemo(RibReplayMgr *replay);             // 0x00440E80
 
 extern unsigned short g_TitleHeldInput;
 extern int g_TitleIdleFrames;
@@ -67,6 +67,23 @@ __forceinline void ClampInitialCursor(MenuCursor &cursor, int index)
         cursor.value = cursor.count - 1;
     else
         cursor.value = index;
+}
+
+__forceinline void PublishDemoStage(int first, RibGameState &state, int &currentStage,
+                                    GtStageInfo40 *&publishedStage, int &runScene,
+                                    int &previousRank, const RibReplayMgr &replay)
+{
+    GtStageInfo40 *const stage = &g_GtStageTable[first];
+    state.stageNum = first;
+    currentStage = first;
+    runScene = 13;
+    const RibDataHeader &header = *replay.dataHeader;
+    const int field38 = header.field60;
+    publishedStage = stage;
+    const int rank = state.rank;
+    state.field38 = field38;
+    previousRank = rank;
+    state.rank = header.rank;
 }
 
 __forceinline void TickTitleTimer(ZunTimer &timer)
@@ -91,30 +108,30 @@ __declspec(noinline) int TitleFrameView::Update()
     Ow1ModeOwner *modeOwner = reinterpret_cast<Ow1ModeOwner *>(this);
     if (mode == 1)
     {
+        const unsigned int held = g_TitleHeldInput;
         ++g_TitleIdleFrames;
-        if (g_TitleHeldInput != 0)
+        if (held != 0)
         {
             g_TitleIdleFrames = 0;
         }
         else if (g_TitleIdleFrames >= 1800)
         {
+            const char *const demoPath = g_TitleDemoPaths[g_TitleDemoIndex];
             g_RibGameState.flags = (g_RibGameState.flags & ~0x40U) | 0x20U;
-            strcpy(g_TitleReplayPath, g_TitleDemoPaths[g_TitleDemoIndex]);
-            RibReplayMgr *replay = LoadTitleDemo(g_TitleReplayPath);
-            g_TitleDemoIndex = (g_TitleDemoIndex + 1) % 3;
+            strcpy(g_TitleReplayPath, demoPath);
+            ReplayManagerView *demo = LoadReplaySlot(g_TitleReplayPath);
+            RibReplayMgr *replay = reinterpret_cast<RibReplayMgr *>(demo);
+            const int nextDemo = g_TitleDemoIndex + 1;
+            const int cycles = nextDemo / -3;
+            g_TitleDemoIndex = nextDemo + cycles * 3;
             int first = 0;
             for (; first < 17; ++first)
                 if (replay->slots[first].stageHeader != NULL)
                     break;
-            g_RibGameState.stageNum = first;
-            g_Sp4B4D18 = first;
-            g_GtCurStageInfo = &g_GtStageTable[first];
-            g_Sp4D33C0 = 13;
-            g_RibGameState.field38 = replay->dataHeader->field60;
-            g_TitlePreviousRank = g_RibGameState.rank;
-            g_RibGameState.rank = replay->dataHeader->rank;
-            DestroyTitleDemo(replay);
-            operator delete(replay);
+            PublishDemoStage(first, g_RibGameState, g_Sp4B4D18, g_GtCurStageInfo,
+                             g_Sp4D33C0, g_TitlePreviousRank, *replay);
+            demo->~ReplayManagerView();
+            ::operator delete(demo);
             g_TitleStartupRoute = 1;
             g_TitleIdleFrames = 0;
         }
@@ -142,17 +159,19 @@ __declspec(noinline) int TitleFrameView::Update()
         startupFlags &= ~1U;
         pendingMusicFrames = 0;
     }
+    AnmManager *anm;
+    int route;
     switch (mode)
     {
     case 0:
     {
-        AnmManager *anm = g_AnmManager;
+        anm = g_AnmManager;
         anm->MarkResourceVmsForDelete(anm->loadedAnms[5]);
         anm->MarkResourceVmsForDelete(anm->loadedAnms[6]);
         anm->MarkResourceVmsForDelete(anm->loadedAnms[2]);
         anm->MarkResourceVmsForDelete(anm->loadedAnms[0]);
         Ow13StopAsciiPauseVm();
-        const int route = g_TitleStartupRoute;
+        route = g_TitleStartupRoute;
         if (route == 3)
         {
             menu.count = 10;
@@ -161,7 +180,9 @@ __declspec(noinline) int TitleFrameView::Update()
             Ow1SetMode(modeOwner, 14);
             draw->flags |= 2U;
             g_TitleStartupRoute = 1;
-            goto mode14;
+        case 14:
+            UpdateTitleMode14(this);
+            break;
         }
         if (!(g_RibGameState.flags & 0x20U))
         {
@@ -179,6 +200,11 @@ __declspec(noinline) int TitleFrameView::Update()
             startupFlags |= 2U;
             Ow1SetMode(modeOwner, 1);
             g_TitleStartupRoute = 1;
+        case 1:
+        mode1:
+            draw->flags |= 2U;
+            UpdateTitleMode1(this);
+            break;
         }
         else
         {
@@ -198,14 +224,13 @@ __declspec(noinline) int TitleFrameView::Update()
                 Ow1SetMode(modeOwner, 11);
                 draw->flags |= 2U;
                 g_TitleStartupRoute = 1;
-                goto mode11;
+            case 11:
+                UpdateTitleMode11(this);
+                break;
             }
         }
+        goto mode1;
     }
-    case 1:
-        draw->flags |= 2U;
-        UpdateTitleMode1(this);
-        break;
     case 3: UpdateTitleMode3(this); break;
     case 4: UpdateTitleMode4(this); break;
     case 2:
@@ -220,14 +245,6 @@ __declspec(noinline) int TitleFrameView::Update()
     case 16: UpdateTitleMode16(this); break;
     case 10: UpdateTitleMode10(this); break;
     case 15: UpdateTitleMode15(this); break;
-    case 11:
-mode11:
-        UpdateTitleMode11(this);
-        break;
-    case 14:
-mode14:
-        UpdateTitleMode14(this);
-        break;
     }
     TickTitleTimer(timer);
     return 1;
