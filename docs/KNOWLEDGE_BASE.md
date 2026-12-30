@@ -46010,6 +46010,18 @@ only the popup pointer is neutral. Keep the current 2,824 B owner and its
 109 positioned fields. [Retirement controls](../.analysis/work/focus/item-small-award-retirement-edges.log) ·
 [Pan controls](../.analysis/work/focus/item-large-award-live-pan.log).
 
+Capturing the age at the drift gate or the depth velocity in guided
+homing leaves **2,824 B / 39 positions**. Changing the pending countdown
+or reusing the integer age at the timer latch moves much more code;
+borrowing the live timer rate worsens the add pairing at the same extent.
+Publishing the computed rank by reference at both power awards is
+neutral, as is passing live state, pan and marker separately to the
+retirement helper. Directing the small-power miss to the unawarded
+retirement expands to **2,916 B**, not a placement fix. Keep the current
+owner.
+[Motion snapshots](../.analysis/work/focus/item-movement-phase-snapshots.log) ·
+[Pickup publication controls](../.analysis/work/focus/item-pickup-publication-edges.log).
+
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
@@ -46456,11 +46468,26 @@ changes are visible at `Color` exit, not introduced by scheduling or SIB
 emission. Copying only the saved cursor recovers `+0xAE` at the cost of
 two already positioned tags. Copying any two of the frame words shrinks
 `Run` to **7,437 B** and moves other code; copying all three recovers the
-three SIBs but grows it to **7,469 B**. Keep the 26-byte frontier. Next
-inspect which address definitions get folded into the three swapped tag
-operands, rather than retrying scheduler order or another whole-frame copy.
+three SIBs but grows it to **7,469 B**. Keep the 26-byte frontier.
 [Phase parity and four exchanges](../.analysis/replay/ecl-run-sib-color-phase-proof.log) ·
 [Frame word controls](../.analysis/work/focus/ecl-run-return-word-route.log).
+
+Follow-up: all four changed addresses already have opposite base/index
+roles at **`Lower` exit**, before `Globregs` or `Color`. In the three tag
+cases, the address belongs to a separate byte load, not the compare yet.
+`FoldTooCheapDefs` replaces the context symbol in that load without
+changing either operand's role. The compare picks up the memory operand
+later in `Color`. The saved-instruction load has the opposite change
+(cursor/context to context/cursor); its address is already part of the
+word load. Both read-only relinks reproduce their own **7,453 B** owners
+and all **180** field bindings. The maintained strict result remains
+**26 ordinary bytes**. Separate captured payload/tag offsets and a
+prechecked return-instruction offset with a live cursor did not improve
+it. Inspect the inputs to lowering the byte load, not the tag comparison
+or final register order.
+[Lowering and fold proof](../.analysis/replay/ecl-run-sib-lower-load-proof.log) ·
+[Source controls](../.analysis/work/focus/ecl-run-pop-definition-sources.log) ·
+[Maintained strict result](../.analysis/replay/ecl-run-post-lower-control-strict.json).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
