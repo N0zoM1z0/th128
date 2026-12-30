@@ -46297,6 +46297,24 @@ maintained **1,773 B** replays all **34 fields** with **18 ordinary bytes**
 remaining. [Strict baseline](../.analysis/replay/line-box-axis-dependency-baseline.json) ·
 [Publication controls](../.analysis/work/focus/line-box-first-axis-publication.log).
 
+### The line-box count and rotation scratch have equal color weights
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineCancel::CancelInBox`. Current
+read-only C2 relinks and a `/Zi` diagnostic reproduce the **1,773 B**
+listing. The count at `[esp+0x2C]` and the shared scratch at `[esp+0x30]`
+are ordered four-byte colors with **five weighted uses each**. The latter
+holds the sine, the normalized-heading argument and the third effect
+return slot. The target exchanges the two colors, not the hit count at
+`+0x28`. At the final peephole pass the first X/Y addition tuples already
+list the world loads before the live half-steps. Copying either world
+lane, promoting it at the caller, or recapturing the completed sample
+count does not fix either family. Inlining the rotation into the caller
+or returning the mask cursor grows the owner. Preserve the independent
+axis references and the current **18-byte** strict residual.
+[Color and operand proof](../.analysis/replay/line-box-current-color-and-operands.log) ·
+[Lane controls](../.analysis/work/focus/line-box-world-lane-projections.log) ·
+[Mask controls](../.analysis/work/focus/line-box-mask-run-count-ownership.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
