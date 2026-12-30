@@ -46426,6 +46426,17 @@ Keeping separate encoded and decoded integer argument locals widens
 [Run controls](../.analysis/work/focus/ecl-run-dispatch-and-frame-cursor.log) ·
 [CallSub controls](../.analysis/work/focus/ecl-call-sub-source-and-return-words.log).
 
+Borrowing a four-byte `TagSlot` in generic `EclRunStack::Pop` changes
+`Run` without moving its 7,453 B extent. It restores the third frame
+word's SIB, both tag SIBs in the first integer add and one later tag SIB.
+It also loses five previously matching SIBs and redirects four float
+comparison branches. Copying the slot instead expands the owner to
+7,473 B. Restricting the slot reader to multiply/divide changes the
+instruction pairing at the same extent; using it for a larger predicate
+group shrinks the owner to 7,437 B. These were diagnostic relinks only;
+keep the 26-byte strict frontier and the existing generic reader.
+[Tag slot controls](../.analysis/work/focus/ecl-run-tag-slot-record.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -46664,3 +46675,13 @@ scale or hitbox shape do not recover it. Retain the one-byte frontier.
 [Collision enable](../.analysis/work/focus/bullet-frame-collision-enable-dispatch.log) ·
 [One-shot flag](../.analysis/work/focus/bullet-frame-graze-one-shot-switch.log) ·
 [Shape controls](../.analysis/work/focus/bullet-frame-graze-and-shape-dispatch.log).
+
+Switching on `collision == 2` retains the early center and the correct
+`CMP`, but VC10 materializes the boolean (`SETE`, then `DEC` and a branch)
+and widens the owner to 1,812 B. Deriving the one-shot flag from the case
+value still emits `SUB EAX, 2`, and perturbs all six matching Y/Z add pairs.
+Factoring the graze action into an inline helper or borrowing the return
+reference of the active `operator+=` both return to the 1,840 B late-center
+layout. These diagnostic relinks leave the one-byte strict frontier intact.
+[Selector controls](../.analysis/work/focus/bullet-frame-contact-selector.log) ·
+[Center ownership controls](../.analysis/work/focus/bullet-frame-graze-owner.log).
