@@ -698,9 +698,10 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 72: {
                 float a;
-                PopEclTaggedFloat(stack, &a);
+                EclRunContext &context = *this;
+                PopEclTaggedFloat(context.stack, &a);
                 int r = (a == 0.0f) ? 1 : 0;
-                PublishEclInteger(stack, &r);
+                PublishEclInteger(context.stack, &r);
                 break;
             }
             case 73: {

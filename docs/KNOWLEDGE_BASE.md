@@ -47318,6 +47318,33 @@ candidate codegen evidence, not proof of an original resume helper. All
 [Typed frame controls](../.analysis/replay/ecl-return-typed-frame-words.log) ·
 [Exact consumers](../.analysis/replay/ecl-run-resume-pair-cold-consumers.log).
 
+### The floating zero test's context borrow restores the following OR tag
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+use the same context for opcode 72's pop and result publication, without
+changing either helper. The only changed byte is the first (right) tag
+read in opcode 73 at `+0x1221`. The cold **7,453 B / 180-field** owner has
+**24 ordinary byte differences**, down from 25. Borrowing only the pop or
+only the publication is neutral. The float zero-test arm itself is
+unchanged; this does not identify the target's original source. All
+**42 affected exact units in 22 link groups** pass; no exact promotion.
+[Cold comparison](../.analysis/replay/ecl-run-zero-context-cold-strict.json) ·
+[Float zero controls](../.analysis/replay/ecl-run-float-zero-ownership.log) ·
+[Predicate controls](../.analysis/replay/ecl-run-context-predicate-ownership.log) ·
+[Exact consumers](../.analysis/replay/ecl-run-zero-context-consumers.log).
+
+Reading the ordered float tags from the committed context-relative byte
+address restores eight SIBs but adds eight displacement differences. The
+`>=` arm's false edge goes to `+0x128F` instead of `+0xED8`, its true push
+goes to `+0x5E2` instead of `+0xB6F`, and both OR successes join `+0x11A4`
+instead of `+0x11F7`. An opcode-72-only version restores `+0x11CE` alone
+but needs a duplicate reader; the maintained change avoids that copy and
+keeps all branch edges. Keep the existing two comparison-result families
+when investigating the remaining tag byte addresses.
+[Context tag trials](../.analysis/replay/ecl-run-context-operand-tags.log) ·
+[Committed-cursor control](../.analysis/replay/ecl-run-committed-context-tag.list) ·
+[Reader cohorts](../.analysis/replay/ecl-run-context-tag-ordered-cohorts.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
