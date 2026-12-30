@@ -46669,6 +46669,19 @@ miss/default geometry before accepting a separated successor.
 [Tail controls](../.analysis/work/focus/curve-ex-successor-tail-ownership.log) ·
 [Cursor controls](../.analysis/work/focus/curve-ex-split-default-paths.log).
 
+Explicit range splits do not recover the target default layout. Checking
+`type > 0x400` first reduces the private split to **1,988 B** and retains
+all **31 external identities**, but places the upper arms ahead of the
+lower block: **452** positions differ and still only one field is
+positioned. Testing the lower group first grows to **2,032 B** (or
+**2,024 B** with a shared miss). Reordering the case labels to follow the
+physical arm order is neutral at **2,016 B**. The line laser's shared
+cursor latch grows the split to **2,020 B**; borrowing its script-lookup
+shape leaves **2,016 B** and worsens instruction pairing. Keep the
+maintained source; a shorter split alone is not an improvement.
+[Range and order controls](../.analysis/work/focus/curve-ex-opcode-range-dispatch.log) ·
+[Line laser controls](../.analysis/work/focus/curve-ex-line-command-idioms.log).
+
 ### Switching on active contact restores BulletFrame's early center
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
