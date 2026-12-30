@@ -46589,6 +46589,26 @@ with the ID command (`+0x67D`). Keep those distinct when testing dispatch.
 [Field and inline controls](../.analysis/work/focus/curve-ex-successor-inline-and-fields.log) ·
 [Target dispatch slice](../.analysis/replay/curve-ex-default-offsets.txt).
 
+### Curve EX appends with the end value it publishes
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
+pass the interval-end assignment directly to `AppendNode` in both timed
+arms. VC10 stops reusing the duration's stack slot for the rounded end:
+the `FSTP`/`FLD` pairs now use **ESP+0x1C**, as in the target. These are
+exactly four ordinary byte changes versus the previous cold owner; all
+**1,976 B** remain covered and all **36 emitted fields** are unchanged,
+including the seven table fields. The diagnostic count falls **131 → 127**.
+The preceding `FILD`/`FIADD` operand order and the merged case-8 successor
+are still wrong: **29 of 31** external bindings, three positioned, and the
+strict field gate still rejects it. Capturing duration explicitly regresses
+those gains; swapping the promoted addition operands is neutral. A separate
+case-8 successor restores both missing fields at **2,020 B**, not 1,976 B.
+The initializer's full **1,570 B / 28 fields** is unchanged and all **five
+exact consumers in two contexts** passed.
+[Byte and field proof](../.analysis/replay/curve-ex-timed-end-byte-proof.log) ·
+[Target timed arms](../.analysis/replay/curve-ex-attested-timed-cases.txt) ·
+[Exact consumers](../.analysis/replay/curve-ex-timed-end-consumers.log).
+
 ### Switching on active contact restores BulletFrame's early center
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
