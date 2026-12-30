@@ -47183,6 +47183,26 @@ first, unlike in Line EX, increases listing differences in both layouts
 and drops two positioned fields in the maintained owner. No source retained.
 [Split and rebind controls](../.analysis/work/focus/curve-ex-split-successor-angle-read.log).
 
+Keep the cursor advance in each VM set/clear branch, and publish the new
+case-4 interval pointer after sampling and orienting it. In the private
+split this restores the entry `DEC ECX`, positions **eight of 31** external
+fields, and gives **2,008/1,976 B / 95 positions** (was 2,016 B / 110).
+The **119 B** case-4 first interval through the duration test now agrees
+at target offsets, including three calls. The following **106 B** successor
+has only two stack-displacement differences. The extra pointer spill
+before the terminal store leaves case 8 and the rebind **+4 B** late.
+The **175 B** volley setup still matches rebased at `+0x515`.
+
+Sharing the live advance across the default, timers, rebind, sound and
+VM mode shrinks the separate-terminal control to **2,004 B**, with only
+one external field positioned. Letting both timed arms publish terminal
+end inside their branches loses six field occurrences (**1,788 B**).
+A typed cursor or splitting the post-volley cancel advance does not fix
+the dispatch. The private **2,008 B** source still fails extent; keep the
+maintained owner and its exact consumers unchanged.
+[Window and field proof](../.analysis/replay/curve-ex-split-owner-window-proof.log) ·
+[Advance and successor controls](../.analysis/replay/curve-ex-advance-owner-cohorts.log).
+
 ### Moving the item rank floor in source does not move the compiled cold block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): with one
