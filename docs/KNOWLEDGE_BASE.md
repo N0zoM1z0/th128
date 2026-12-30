@@ -25118,6 +25118,16 @@ No source retained.
 [Bounce lifetime controls](../.analysis/work/focus/line-ex-bounce-command-lifetime.log) ·
 [Packet controls](../.analysis/work/focus/line-ex-packet-initialization-boundary.log).
 
+Keeping the live command for a later busy-bit publication does not fix the
+turn or bounce load. The turn grows to **1,737 B**; the bounce ties the
+**1,734 B** extent but fails positioned fields. Owning the shooter packet
+across dispatches rather than in the volley case preserves the extent and
+all **23** fields but changes the x87/packet schedule (**174** ordinary
+bytes differ). An inline helper for clearing the typed packet is neutral
+at **22** differences. Keep the case-local packet and existing busy
+publication order.
+[Publication controls](../.analysis/replay/line-ex-live-command-publication.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
