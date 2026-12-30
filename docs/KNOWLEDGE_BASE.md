@@ -46119,6 +46119,31 @@ passed. No exact credit for the queue.
 [Field movement](../.analysis/replay/sound-queue-command-and-fade-field-movement.log) ·
 [Consumer replay](../.analysis/replay/sound-queue-command-and-fade-consumers.log).
 
+The preloaded load/reset/fill successes land at the **direct** play
+increment (`+0x3C7`) in the target, not the earlier preloaded play
+increment (`+0x34D`). Giving them one explicit continuation instead
+folds a stream read and a call: the **1,324 B** control has 69 DIR32 and
+22 REL32 fields. Giving the early direct phases independent exits shrinks
+it further to 1,308 B and loses another call. A shorter owner is not a
+fix. Capturing the phase, borrowing one command throughout dispatch, or
+scoping the front pointer separately leaves 1,356 B / 153 positions.
+[Playback edge controls](../.analysis/replay/sound-queue-playback-latch.log) ·
+[Cursor controls](../.analysis/replay/sound-queue-dispatch-cursor-lifetime.log).
+
+A read-only C2 relink of the maintained owner and the early-fade control
+reproduces both complete **1,356 B / 93-field** donors. Both already use
+EBX for the BGM type load at `Color` exit and an immediate repeat-zero
+store. The early-fade control puts `FILD` before the stream guard but
+rounds via `EBP-4`, not target `EBP-0xC`; it drops back to **17** positioned
+external fields. Both donors have an eight-byte frame and agree from the
+SFX loop header `+0x460` through `+0x52B`. The SFX live count guard is also
+already a memory comparison at `Lower` exit. Checking nonzero for the sum
+and signed-positive for the average retains both tests on the captured
+count, but adds a mismatching branch opcode and does not fix the register
+assignment. Keep the 35-field source; no source retained from these
+controls. [Relink proof](../.analysis/replay/sound-queue-dispatch-fade-phase-proof.log) ·
+[Pan controls](../.analysis/replay/sound-queue-pan-mean-ownership.log).
+
 Borrowing the left-pop stack in ECL opcode 72, in 73, or across 72–74
 leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
 not redirect opcode 73's true paths to 72. `Push` and `GetIntArg` retain
