@@ -24946,6 +24946,13 @@ still disturb the rebind layout and bounce-mask word copies are neutral.
 [X and packet controls](../.analysis/work/focus/line-ex-volley-x-and-zeroing.log) ·
 [Turn and bounce controls](../.analysis/work/focus/line-ex-mode-mask-command-words.log).
 
+Scalar X/Y snapshots, a live origin reference and an explicit pointer to
+the packet passed to `memset` all preserve the same **22** differences.
+Using `memset`'s returned pointer changes the whole owner to **1,677 B**.
+Neither a typed resource borrow nor capturing the rebind variant before
+its table lookup repairs the **1,733 B** layout after an early turn-mode
+read. [Packet and rebind controls](../.analysis/work/focus/line-ex-live-packet-and-frame.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -46058,6 +46065,13 @@ step grows it to 3,040 B. Accumulating into the step instead grows it to
 2,920 B. Keep the positioned displacement slots and live position update.
 [Movement copy controls](../.analysis/work/focus/item-motion-raw-position-publication.log).
 
+Writing the sums directly is not a scoped operand fix either. Doing it
+only in drift or only in falling gives **2,828/2,824 B**, while guided
+homing grows to **2,928 B**. Borrowing the motion receiver for velocity
+reads shrinks the extent to 2,812 B but loses pairing. Borrowing the
+pickup kind, pool or time scale leaves the same 39 diagnostic positions.
+[Motion ownership controls](../.analysis/work/focus/item-motion-owning-state-and-step.log).
+
 For kind 8, separating paid, failed and upper-clamped retirement exits
 rather than joining all cases expands the owner to 2,916–2,956 B. Using
 only the common switch exit instead gives 2,820 B without restoring the
@@ -46679,6 +46693,15 @@ when the full hit stays inside the sample loop.
 [Probe exits](../.analysis/work/focus/card-sweep-probe-exits.log) ·
 [Cursor controls](../.analysis/work/focus/card-sweep-live-cursor-exits.log).
 
+A live-length `while` around the full in-loop hit also keeps the
+first-sample alignment jump. The direct and factored hit versions both
+emit **4,556/4,540 B**, keep all **171 external identities**, but position
+only **44** and none of the six local fields. Explicit entry/advance
+exits add calls or literals; entering after the advance block instead
+loses bindings. Alternative pulse UI list latches do not undo the layout
+shift. Keep the original sweep and HUD.
+[Entry and pulse controls](../.analysis/work/focus/card-sweep-in-loop-entry-and-pulse.log).
+
 ### Moving the item rank floor in source does not move the compiled cold block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): with one
@@ -46991,3 +47014,11 @@ Naming the contact kind as an enum is neutral in the switch and fails to
 save the ordinary `if`. Borrowing the center through the final bounds test,
 or publishing motion in both collision-enable arms, still loses the frame
 layout. [Position lifetime controls](../.analysis/work/focus/bullet-frame-contact-position-lifetime.log).
+
+Capturing the raw contact word before dispatch keeps the cold **1,804 B /
+63-field / one-byte** frontier. Owning the hit in a switch and testing
+graze in its default gives **1,836 B**; evaluating the graze predicate
+before the hit gives **1,844 B**. The ordinary `if` with reordered flag
+test still loses the early center. Keep the current source.
+[Cold comparison](../.analysis/replay/bullet-frame-graze-dispatch-canonical-strict.json) ·
+[Dispatch controls](../.analysis/work/focus/bullet-frame-graze-dispatch-ownership.log).
