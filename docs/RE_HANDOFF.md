@@ -28,11 +28,11 @@ scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
 The last result validates the full 7,453 B owner and 180 fields but reports
-26 ordinary byte differences. The [C2 phase proof](../.analysis/replay/ecl-run-sib-lower-load-proof.log)
-places the four role reversals in the return-word control at `Lower` exit.
-Three come from separate tag loads before their compares acquire memory
-operands in `Color`. Inspect the address inputs to `Lower`, not scheduler
-order or the final tag compares.
+26 ordinary byte differences. The [C2 phase proof](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
+traces three role reversals in the return-word control to ordered address
+inputs already exchanged at `AddrModes` entry. The fourth (the saved-word
+load) is already reversed at `Lower` exit. Inspect the definitions feeding
+`AddrModes`, not scheduler order or the final tag compares.
 The recipe uses `EclRunMainUnalignedCaller`; `EclRunMainCaller` is the
 comparison context for `ecl-run-call-sub`, not `Run`. Build only the selected
 unit if its receipt is missing or stale;

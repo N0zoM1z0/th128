@@ -46483,9 +46483,14 @@ word load. Both read-only relinks reproduce their own **7,453 B** owners
 and all **180** field bindings. The maintained strict result remains
 **26 ordinary bytes**. Separate captured payload/tag offsets and a
 prechecked return-instruction offset with a live cursor did not improve
-it. Inspect the inputs to lowering the byte load, not the tag comparison
-or final register order.
-[Lowering and fold proof](../.analysis/replay/ecl-run-sib-lower-load-proof.log) ·
+it. For the three tag addresses, the preceding effective-address tuple
+before `Lower` is itself produced by `AddrModes`. Its two symbols match
+the ordered inputs of its producer (`0x488`) at `AddrModes` entry in each
+link. The reversal is already present there; neither address construction
+nor lowering reverses those inputs. This earlier pairing does not cover
+the saved-instruction word. Inspect the definitions feeding those three
+producers, not the tag comparison or final register order.
+[Ordered address and fold proof](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log) ·
 [Source controls](../.analysis/work/focus/ecl-run-pop-definition-sources.log) ·
 [Maintained strict result](../.analysis/replay/ecl-run-post-lower-control-strict.json).
 
