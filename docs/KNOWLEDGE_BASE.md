@@ -45549,6 +45549,22 @@ the accepted stop change to play without solving this context.
 [Cold fields](../.analysis/replay/player-singleton-boundaries/player-active-system-fields.log) ·
 [Receiver and charge controls](../.analysis/work/focus/player-active-play-receiver-cohort.log).
 
+**The real sound menu recovers the charge calls in a separate link.**
+VC10 RTM `/GL`, `UpdatePlayerActiveSystem` (`0x0043F1B0`): retain
+`SoundTestMenu::Update`, which auditions a variable ID. With the private
+`PlaySfx` singleton reference and `/Ob1` (as in the exact Player Update
+stop provider), the full **1,454 B** active owner replays all **64 fields**.
+Both sound callees reproduce their entire listings (**136 B play,
+137 B stop**). The live charge reads now preserve both the post-`Increment`
+registers and the target stop ID register. The first **0x465 bytes**
+agree; all **40 ordinary differences** are in the indicator VM retirement
+and style publication. Without `/Ob1` the same link grows to **1,611 B**.
+Raw mode copies and indicator helpers do not improve the 40-byte result;
+copying the stop ID instead gives 1,451 B. The context's support copy of
+`UpdatePlayerState` is **2,748/2,896 B**, not a replacement for its
+independently exact recipe. No shared sound or caller changes were kept.
+[Real menu controls and full comparisons](../.analysis/work/focus/player-active-real-sound-menu-context.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now
