@@ -45430,6 +45430,31 @@ until a full owner comparison warrants changing the shared API.
 [Score control](../.analysis/player-stop-current/static-stop-ebc-score-mgr-dtor-strict.json) ·
 [Specialization controls](../.analysis/player-stop-current/static-stop-player-and-bomb.log).
 
+**Capture the incremented rank before testing either cap.** With the
+private singleton sound receiver, borrowed bounds and native timer steps,
+store `rank + 1` once, then test that captured value with an `if`/`else
+if`. This restores the target's unconditional `MOV EAX,1` success return,
+both rank-entry branches (which skip the zeroing instruction), and the
+blocked-tail loop offsets. Testing the caps independently still emits the
+correct return, but removes the upper-cap jump and leaves **2,880 B**.
+Saving the result of the global `++rank` expression also stays at 2,880 B.
+The cold **2,896 B** control replays **102 fields** and improves **17 → 8
+ordinary bytes**. Only the X and Z x87 operand order in `secondaryMax`
+remains (`+0x7DB..+0x806`). The unconditional return is now verified
+independently of the old success-test control. Borrowing the secondary
+extent in the final sum trades the wrong X pair for Y, without fixing Z.
+The rank change with the maintained receiver regresses, so no production
+source or exact row changed.
+[Private cold comparison](../.analysis/player-stop-current/player-rank-captured-cold-strict.json) ·
+[Rank and return controls](../.analysis/player-stop-current/player-active-return-arm-ownership.log) ·
+[Bounds and maintained-link controls](../.analysis/player-stop-current/player-secondary-bound-and-rank.log).
+
+Explicit component sums in the maintained receiver link reschedule other
+lanes; a vector constructor that computes the secondary upper bound
+changes two more positions, and capturing the center or extent by value
+grows the owner. These do not fix the two commuted pairs independently of
+the private layout. [Maintained upper-bound controls](../.analysis/work/focus/player-state-upper-bound-lane-publication.log).
+
 The maintained cold recipe, without private return or ABI changes, also
 emits **2,896 B** but has **104 fields versus 102**. The two extra fields
 are singleton receiver loads immediately before the death-state `StopSfx`
@@ -46577,6 +46602,14 @@ the committed saved-instruction offset still recovers `+0x7F`, but leaves
 **29 ordinary bytes**. Moving the ordered float tag borrow before its
 payload read is byte-neutral. Keep the **26-byte** source unchanged.
 [Full-owner controls](../.analysis/work/focus/ecl-run-return-word-and-tag-lanes.log).
+
+Using the `Push`-style offset/value record to publish all typed Run
+results grows `Run` to **7,901 B** and loses the result joins. Applying
+that record only to the float comparisons still grows the owner to
+7,473 B. Naming the integer writer's input as an `int *` is strictly
+neutral (**7,453 B / 180 fields / 26 ordinary bytes**); keep the existing
+writer and physical joins.
+[Publisher controls](../.analysis/work/focus/ecl-run-live-publisher-record.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
