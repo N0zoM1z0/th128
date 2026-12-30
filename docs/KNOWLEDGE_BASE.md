@@ -45443,6 +45443,9 @@ ordinary bytes**. Only the X and Z x87 operand order in `secondaryMax`
 remains (`+0x7DB..+0x806`). The unconditional return is now verified
 independently of the old success-test control. Borrowing the secondary
 extent in the final sum trades the wrong X pair for Y, without fixing Z.
+Reusing the borrow for the lower bound changes the half-extent sums too;
+snapshotting or promoting depth does not flip Z and regresses earlier
+pairs. Keep the eight-byte control unchanged.
 The rank change with the maintained receiver regresses, so no production
 source or exact row changed.
 [Private cold comparison](../.analysis/player-stop-current/player-rank-captured-cold-strict.json) ·
