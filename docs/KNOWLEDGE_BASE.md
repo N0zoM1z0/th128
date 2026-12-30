@@ -47062,6 +47062,19 @@ saved words, using a checked array view, or reading before publishing
 the cursor each grows to **7,469 B**. Keep the committed-offset geometry.
 [Past-end controls](../.analysis/replay/ecl-return-past-end.log).
 
+Changing only the encoded conversion in generic `Pop` is not local to
+its tag address. A bit copy before float-to-int conversion widens `Run`
+to **7,829 B**; a union view gives **7,725 B**. Copying only the converted
+float into the output gives **7,445 B**. Restricting that copy to the
+floating add/subtract or multiply/divide readers instead gives **7,409 B**
+in either case and changes their joins. A bit copy only in conditional
+jumps ties the **7,453 B** extent but fails field positioning. Combining a
+union decode for 52/73/74 with the checked instruction-word restore gives
+**7,469 B**. Keep the generic conversion and the maintained strict
+**7,453 B / 180 fields / 26 ordinary bytes** result.
+[Conversion controls](../.analysis/replay/ecl-encoded-conversion-input.log) ·
+[Maintained strict result](../.analysis/replay/ecl-encoded-conversion-maintained.json).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
