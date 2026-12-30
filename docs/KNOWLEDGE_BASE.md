@@ -26621,6 +26621,17 @@ loses the frame. No source retained.
 [Schedule parity](../.analysis/replay/enemy-box-rotation-schedule-parity.log) ·
 [Controls](../.analysis/work/focus/enemy-collision-box-precision-owners.log).
 
+In a second parity-checked relink, the Y expression enters the final
+peephole as `(cosine, delta Y) + (sine, delta X)`, with cosine's local
+operand key `0x103E0` and delta Y's `0x10180`. The X expression keeps
+`(cosine, delta X) - (sine, delta Y)`. An out-parameter displacement
+builder can move the entire sine/X product ahead of cosine/Y, but does
+not reverse the two inputs of cosine/Y. Splitting only the Y-axis write,
+copying its rounded word, or wrapping the trig return keeps the original
+three-byte residual. Do not assume the target used the same keys.
+[Value keys and parity](../.analysis/replay/enemy-box-rotation-value-key-proof.log) ·
+[Displacement controls](../.analysis/work/focus/enemy-collision-box-displacement-owners.log).
+
 ### Historical provider review
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
@@ -46387,6 +46398,14 @@ controls. [Path indexing](../.analysis/work/focus/player-init-selected-path-shap
 [Clock controls](../.analysis/work/focus/player-init-clock-state-publication.log) ·
 [Bounds and presets](../.analysis/work/focus/player-init-bounds-presets-publication.log).
 
+An inline owner for shot selection and the real loader call preserves
+**1,485 B / 35 positions** with the array-based selector; typed fields
+worsen it to 41. A live run-state owner spanning preload, loader, rank
+publication and presets does not change the one-byte loader setup gap.
+An independent maximum-bounds owner keeps the extent but moves four
+more positions. No source retained.
+[Loader and bounds controls](../.analysis/work/focus/player-init-loader-owner.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
@@ -46573,6 +46592,13 @@ copying X/Z through their own helper are neutral at **1,750 B / 47
 positions**. No source retained.
 [Score controls](../.analysis/work/focus/gui-overlay-score-result-and-anchor.log) ·
 [Chance row controls](../.analysis/work/focus/gui-overlay-chance-source-lanes.log).
+
+Putting the current-score calculation inside its row publisher does not
+resolve the score field offsets. With color before the position copy,
+whole-vector and independent-word variants all position **75 of 86**
+fields in **1,750 B**, down from 78. Preserve the existing style and
+copy sequence; don't carry these variants into the boss-timer work.
+[Score and position controls](../.analysis/work/focus/gui-overlay-score-publication-edges.log).
 
 ### One float-word publisher restores all six remaining ECL Run branches
 
