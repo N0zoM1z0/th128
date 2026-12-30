@@ -7770,6 +7770,15 @@ interpreter unchanged. No source or ledger change.
 [Wait controls](../.analysis/work/focus/ending-wait-held-input-projections.log) ·
 [Text controls](../.analysis/work/focus/ending-formatted-line-render-proof.log).
 
+An inline wait-6 handler returning retry versus completion emits
+**1,700/1,696 B / 89 fields**; only 10 external fields and no local fields
+stay positioned. Keeping the original branches but separating the signed
+remainder, using that zero for reset, or naming the initializer input
+keeps **1,696 B / 88 fields / 44 external and 16 local fields positioned**.
+Each adds two or three diagnostic positions. Preserve the in-case exits
+and the current cleanup join. No source retained.
+[Wait result controls](../.analysis/work/focus/ending-wait-path-results.log).
+
 A cold first-line control shares the existing stale-ID handling `TextVm`
 with the clear loop. That puts the queried ID in ECX and the draw color in
 EDX, as in the target, but still reloads the slot address from the stack
@@ -46631,6 +46640,15 @@ axis references and the current **18-byte** strict residual.
 [Lane controls](../.analysis/work/focus/line-box-world-lane-projections.log) ·
 [Mask controls](../.analysis/work/focus/line-box-mask-run-count-ownership.log).
 
+Grouping the sampled position with both counters preserves **1,773 B /
+34 fields**, but changes other stack homes and leaves **55–73 ordinary
+bytes**. Putting the cancellation mask in that same record drops the
+owner to 1,695 B. Capturing the sample index before the point tests is
+neutral at 18 ordinary bytes. Borrowing the marked cell only on a hit
+keeps the fields but adds 12 differences in the replacement-run window.
+Keep the independent locals. No source retained.
+[Walk state controls](../.analysis/work/focus/line-box-walk-state.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
@@ -46854,6 +46872,18 @@ tag together keeps the extent but fails the field gate, as does indexing
 the one saved instruction word through an unsigned offset. Applying that
 last form to all three saved words grows to 7,469 B. No source retained.
 [Index-type controls](../.analysis/work/focus/ecl-buffer-index-types.log).
+
+The three tag reversals induced by the checked saved-instruction copy
+belong to the first (right) pop in opcodes **52, 73 and 74**. Using the
+complete owner and all **180 fields**, the saved-word-only control fixes
+`+0x7F` but leaves **28** differences overall (three new). Borrowing the
+right stack in those three cases keeps 7,453 B but fails field
+positioning. Giving just those operands a specialized integer reader
+shortens the owner to 7,425 B; using it in either the logical pair or
+subtraction alone gives 7,437 B. The maintained comparison is still
+**7,453 B / 180 fields / 26 ordinary differences**. No source retained.
+[Right operand controls](../.analysis/work/focus/ecl-return-right-operands.log) ·
+[Maintained proof](../.analysis/replay/ecl-return-right-maintained-strict.json).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
