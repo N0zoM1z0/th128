@@ -47665,3 +47665,14 @@ contact result instead ties extent but fails field positioning. A combined
 center/velocity/hitbox view with ordinary graze tests gives **1,824 B**
 without the early center; neither control is retained.
 [Bitfield and motion controls](../.analysis/replay/bullet-frame-native-contact-bits.log).
+
+Factoring the four hitbox paths into a returning inline helper gives
+**1,844 B** with the ordinary graze comparison or **1,808 B** with the
+original switch. Moving the one-shot flag check outside the switch
+preserves **1,804 B / 63 fields**, but exchanges the two tests and raises
+the ordinary residual to six bytes. Giving one inline active-state helper
+ownership of movement, the disabled exit, and both outcomes instead emits
+**1,820–1,824 B** and does not restore the whole layout. No source
+retained; the maintained comparison still leaves just `+0x516`.
+[Hitbox-return controls](../.analysis/replay/bullet-frame-contact-return-owners.log) ·
+[Active-guard controls](../.analysis/replay/bullet-frame-active-contact-guard.log).
