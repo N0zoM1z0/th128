@@ -46555,6 +46555,15 @@ producers, not the tag comparison or final register order.
 [Source controls](../.analysis/work/focus/ecl-run-pop-definition-sources.log) ·
 [Maintained strict result](../.analysis/replay/ecl-run-post-lower-control-strict.json).
 
+Reading any single return word from a borrowed stack array preserves the
+**7,453 B / 180-field** layout but introduces two tag reversals without
+recovering the return SIB. A raw tag-byte or payload copy in the scalar
+float reader alone adds the `+0x1063` reversal. Coupling either copy with
+the committed saved-instruction offset still recovers `+0x7F`, but leaves
+**29 ordinary bytes**. Moving the ordered float tag borrow before its
+payload read is byte-neutral. Keep the **26-byte** source unchanged.
+[Full-owner controls](../.analysis/work/focus/ecl-run-return-word-and-tag-lanes.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -46809,6 +46818,28 @@ shape leaves **2,016 B** and worsens instruction pairing. Keep the
 maintained source; a shorter split alone is not an improvement.
 [Range and order controls](../.analysis/work/focus/curve-ex-opcode-range-dispatch.log) ·
 [Line laser controls](../.analysis/work/focus/curve-ex-line-command-idioms.log).
+
+### The line laser's lookahead ownership closes Curve EX's volley setup
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
+publish ways between the two speeds, copy the raw lookahead flag word,
+and cast the live layer count at its store. Keep Curve EX's existing
+type/color lifetimes. This recovers all **29** remaining ordinary bytes
+in the field-free **175 B** window between the polar and shoot calls
+(target `+0x50F`, candidate `+0x4F0`). Copying only the flag word does not
+improve the window and changes 11 bytes elsewhere; replacing the type and
+color lifetimes with the line version is also worse.
+
+The cold full owner still measures **1,976 B**, with all ordinary bytes
+outside the window and all **36 emitted fields and destinations** unchanged.
+The case-8 polar call and terminal literal are still missing, so strict
+acceptance rejects the field set. The initializer remains byte-identical to
+its previous donor (**1,570 B / 28 fields / 22 differences**). All five
+exact consumers in two contexts passed.
+[Byte and field proof](../.analysis/replay/curve-ex-line-volley-byte-proof.log) ·
+[Full field census](../.analysis/replay/curve-ex-line-volley-fields.log) ·
+[Controls](../.analysis/work/focus/curve-ex-line-volley-ownership.log) ·
+[Scoped replay](../.analysis/replay/curve-ex-line-volley-consumers.log).
 
 ### Switching on active contact restores BulletFrame's early center
 
