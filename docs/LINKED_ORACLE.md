@@ -18,8 +18,9 @@ directory, and declared primary/support source profiles. Quoted local includes
 are recursively hashed. Selected normal support sources remain normal COFF;
 profile overrides cannot silently remove `/GL` from an LTCG source.
 
-`ltcg_link.py` uses the pinned VC10 compiler/linker, existing Wine/Xvfb wrapper,
-single CPU affinity, nice 10 and shared serialization lock. It cold-removes
+`ltcg_link.py` uses the pinned VC10 tools and `run-headless-wine.sh`,
+which runs without Xvfb, selects one CPU, adds 10 to niceness and takes the
+repository's shared tool lock. The link step cold-removes
 prior outputs and links with fixed nonincremental `/LTCG` options, no default
 libraries, no identical-code folding, and explicit PE/MAP/PDB outputs. The
 requested entry must resolve to real maintained executable code with matching

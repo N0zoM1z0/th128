@@ -1,20 +1,13 @@
 # TH128 reconstruction handoff
 
-The target is the original
-Japanese TH12.8 v1.00a, not a patch or later build. The compiler is pinned
-VC10 RTM. [Progress](PROGRESS.md) is generated from the canonical ledgers;
-the complete game's authored-code denominator is still unknown. The native
-Windows product has not been linked or runtime-validated. Diagnostic links
-are not playable builds. The two largest previously unowned `.text` spans
-are DirectInput tables plus padding and five VC10 `memcmp.obj` contributions,
-not missing game functions. Four more CRT gaps contain eight contributions
-from the locale, signal and environment code, with all 113 code fields
-verified. Five further CRT gaps cover **1,108 B** of demangler, exception,
-file-handle and x87 dispatcher code, including the full `__alloc_osfhnd`
-contribution that replaces two interior candidates. Seven further gaps
-contain **1,199 B** of CRT code and four `INT3` bytes, including the full
-`__open_osfhandle` owner and the `_printf` versus `_wprintf` distinction.
-[Gap evidence](KNOWLEDGE_BASE.md#seven-neighboring-crt-gaps-contain-1199-bytes-of-library-code).
+The target is the original Japanese TH12.8 v1.00a, not a patch or later
+build. Use the pinned VC10 RTM compiler. Read [generated progress](PROGRESS.md)
+for counts and [matches.csv](../config/matches.csv) for accepted units.
+Inventory closure and the complete authored-code denominator are still
+unproved. The native Windows product has not been linked or runtime-validated;
+diagnostic images are not playable builds. Do not count the independently
+classified DirectInput tables and [CRT gaps](KNOWLEDGE_BASE.md#seven-neighboring-crt-gaps-contain-1199-bytes-of-library-code)
+as missing authored code.
 
 ## Resume here
 
@@ -36,19 +29,22 @@ For a focused restart, compare `ecl-run-main` against its existing receipt:
 scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
-The last result validates the full 7,453 B owner and 180 fields but reports
-24 ordinary byte differences. The return-arm context borrow fixes
-`+0x483`; the floating zero test's context borrow fixes `+0x1221`.
-Neither fixes the three return loads. The [C2 phase proof](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
-traces three role reversals in the return-word control to ordered address
-inputs already exchanged at `AddrModes` entry. The fourth (the saved-word
-load) is already reversed at `Lower` exit. Inspect the definitions feeding
-`AddrModes`, not scheduler order or the final tag compares.
-The recipe uses `EclRunMainUnalignedCaller`; `EclRunMainCaller` is the
-comparison context for `ecl-run-call-sub`, not `Run`. Build only the selected
-unit if its receipt is missing or stale;
-neither condition is a mismatch verdict. Private evidence links are local
-conveniences and are absent from a fresh clone.
+Start with `src/EclVmRun.cpp`. The last cold comparison covers the full
+**7,453 B / 180 fields** and leaves **24 ordinary byte differences**. All
+**42** affected exact units passed. The two context borrows fixed `+0x483` and `+0x1221`, not
+the three return-word loads. The [historical C2 control](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
+locates its tag-role changes by `AddrModes` entry and a saved-word role
+change by `Lower` exit. This is candidate phase evidence, not a target
+compiler trace. Work upstream of those phases; do not chase scheduler order.
+If the ECL producer work stalls, return to the CardEffect sweep or Item Calc
+rather than banking unrelated small matches.
+
+Use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is the
+comparison context for `CallSub`. Build only the selected unit when its
+receipt is missing or stale; neither error is a mismatch verdict. The
+measurements below are checkpoints, not assertions about current receipt
+freshness. `.analysis/` links refer to retained private evidence on this
+machine; a fresh clone must rebuild or repeat a selected query as needed.
 
 ## Difficult open owners
 
@@ -63,7 +59,7 @@ differences; “ordinary bytes” means differences after strict field replay.
 | `item-manager-calc` | **2,824 B / 31 positions / 113 field identities, 109 positioned.** Returning the upper-clamped power rank before checking the floor preserves the three Y additions and leaves only X in states 1/3 and Z in state 4. Kind 3 still joins kind 8 at `+0x5EA`; the lower clamp belongs after retirement. Both score award/popup pairs are positioned. [Cold listing](../.analysis/replay/item-power-ceiling-cold.list) · [Field and byte proof](../.analysis/replay/item-power-ceiling-cold-proof.log). |
 | `title-main-menu` | **2,816 B / 118 replayed fields / 8 ordinary bytes** in the last strict result. The entrance address/push order differs before machine scheduling. A value-first setter fixes it in isolation but breaks exact ANM, pause and dialogue owners; don't repeat scheduling-only trials. [Strict result](../.analysis/replay/title-main-pointer-first.json) · [Trace controls](../.analysis/work/focus/title-main-clock-scope.log). |
 | `laser-curve-run-ex` | **1,976 B / 105 positions / 29 of 31 external identities, three positioned.** Both **27 B** pre-append windows, the **38 B** hold tail and the complete **175 B** field-free volley setup agree at their respective offsets. Keep the live command cursor. The private split reaches **2,008 B / 31 identities, eight positioned** and matches case 4's **119 B** first interval at its target offset. The split still fails extent. [Maintained windows](../.analysis/replay/curve-ex-line-volley-byte-proof.log) · [Split proof](../.analysis/replay/curve-ex-split-owner-window-proof.log). |
-| `bullet-frame-update` | **1,804 B / 63 replayed fields / one ordinary byte.** Capture delayed-effect age by value to restore all six Y/Z x87 add pairs. Only the graze `SUB` versus `CMP` at `+0x515` remains. An ordinary graze `if` loses the early center; switching on the nonzero collision-enable bit keeps the center and graze `CMP` but widens the enable test. Keep the `0x20` frame and same-expression factory-to-resolver handoff. [Strict result](../.analysis/replay/bullet-frame-delayed-age-snapshot-cold-strict.json) · [Value keys](../.analysis/replay/bullet-frame-motion-value-keys.log) · [Enable controls](../.analysis/work/focus/bullet-frame-collision-enable-dispatch.log). |
+| `bullet-frame-update` | **1,804 B / 63 replayed fields / one ordinary byte.** Capture delayed-effect age by value to restore all six Y/Z x87 add pairs. The graze `SUB` versus `CMP` starts at `+0x515`; the differing byte is `+0x516`. An ordinary graze `if` loses the early center; switching on the nonzero collision-enable bit keeps the center and graze `CMP` but widens the enable test. Keep the `0x20` frame and same-expression factory-to-resolver handoff. [Strict result](../.analysis/replay/bullet-frame-delayed-age-snapshot-cold-strict.json) · [Value keys](../.analysis/replay/bullet-frame-motion-value-keys.log) · [Enable controls](../.analysis/work/focus/bullet-frame-collision-enable-dispatch.log). |
 | `laser-line-cancel-box` | **1,773 B / 34 replayed fields / 18 ordinary bytes.** Keep raw origin and live promoted half-steps. The leading-cut sums and both short branches agree. The exchanged count and rotation/effect scratch colors tie at five uses; the first-sample world loads precede the half-step locals in the final peephole trace. [Strict result](../.analysis/replay/line-box-independent-world-axes-strict.json) · [Color and operand proof](../.analysis/replay/line-box-current-color-and-operands.log). |
 | `gui-overlay-draw` | **1,750 B / 47 positions / 86 field identities, 78 positioned.** Keep the live high-score alpha/score reads and raw coordinate writes. The first percentage row's X/Z stores agree; its Y/depth schedule, score publication and boss-timer setup remain. [Cold listing](../.analysis/replay/gui-overlay-percent-coordinate-words-canonical.list) · [Fields](../.analysis/replay/gui-overlay-percent-coordinate-words-fields.log). |
 | `laser-line-commands` | **1,734 B / 23 replayed fields / 22 ordinary bytes.** Copy the lookahead flags as a raw word, keep color across the live cursor advance and translate X before reading the packet. The 170 B volley tail through `ShootEnemyVolley` and the rebind window agree. Only the turn mode load, bounce mask register, volley zeroing pointer and X operand order remain. [Strict result](../.analysis/replay/line-ex-early-x-canonical-strict.json) · [Window audit](../.analysis/replay/line-ex-lookahead-flag-word-canonical-windows.log). |
@@ -87,11 +83,13 @@ register swap. [Strict window result](../.analysis/replay/create-window-linked-o
 
 `sound-queue-update` now covers all **1,356 B** of `SmwSoundMgr::Update`
 (`0x00458620`), including the eight-entry BGM table at `+0x52C`. All
-**84 external identities and addends** resolve, **35** positioned without
-losing a prior field. The local destinations still differ; strict replay
-rejects the field layout. Preserve the positioned play call at `+0x4E6`
-while investigating the BGM command and zero lifetimes.
-[Cold fields](../.analysis/replay/sound-queue-command-and-fade-cold-fields.log).
+**84 external identities and addends** resolve, **35** at target positions;
+none of the nine local fields agrees in both position and destination. Strict
+replay rejects the field layout. Preserve the positioned play call at
+`+0x4E6`. The early fade conversion control loses 18 positioned fields; the
+open issue is the BGM command/dispatch-zero lifetime and play continuations.
+[Cold fields](../.analysis/replay/sound-queue-command-and-fade-cold-fields.log) ·
+[Phase controls](../.analysis/replay/sound-queue-dispatch-fade-phase-proof.log).
 
 `numeric-popup-draw` now has a primary **827 B** frontier linked through
 its real lifecycle. All 22 field identities resolve, 20 positioned; the
@@ -160,8 +158,9 @@ listing alone cannot replay a build.
 The ignored [local handoff](../.analysis/HANDOFF.md), when present, indexes
 retained drafts, logs and diagnostic listings. Old knowledge-base links can
 point to pruned experiments. After builds finish, `build/objcache/` (used by
-`whole.py`) and superseded trial images can be removed; keep useful text/JSON
-and unique source drafts. A fresh clone needs the private target and pinned
+`whole.py`) and verified superseded trial images can be removed by explicit
+path. Keep useful text/JSON, unique drafts and diagnostic donors still needed
+for a decision. A fresh clone needs its own private target and pinned
 toolchain, then can rebuild missing canonical contexts from their recipes.
 Don't copy a shadow image into a canonical directory. `build-match-unit.py`
 without `--unit` selects all recipes and is not needed for routine handoff.

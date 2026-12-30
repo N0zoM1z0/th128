@@ -45,9 +45,10 @@ selected from this repository's configuration, independently of an ambient
 External prefixes must be the exact legacy path configured for this game.
 Do not use the operator's global Wine prefix. Factory rejects prefixes already
 owned by another repository and serializes Wine launches within this game.
-Use existing headless/Xvfb compiler wrappers where required. Historical
-verifier recipes naming system Wine retain the same shared binary and their
-recorded game-specific prefix/profile.
+Use `scripts/run-headless-wine.sh` for the compiler path. Xvfb is used for
+original-game screen capture, with a separate runtime prefix. Historical
+verifier recipes naming system Wine retain their recorded game-specific
+prefix/profile.
 
 Read-only source access to other registered games remains available through
 Factory for cross-reference. Shared tools do not grant writes to their mutable
