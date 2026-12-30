@@ -73,6 +73,12 @@ register swap. [Strict window result](../.analysis/replay/create-window-linked-o
 **232 B / five fields**. The live shape pointer slot restores its graze
 reload. All [19 exact consumers](../.analysis/replay/enemy-circle-live-shape-slot-consumers.log)
 passed; BulletFrame itself still has the one-byte graze difference.
+For the related laser helper, `enemy-collision-box` in `EnemyCollisionBox`
+replays **644 B / seven fields / three ordinary bytes**. The cosine/Y load
+order and resulting `FXCH` already differ before machine scheduling.
+The 594 B copy in `EnemyCollision` is not this context.
+[Cold box result](../.analysis/replay/enemy-collision-box-real-context-strict.json) ·
+[Phase proof](../.analysis/replay/enemy-box-rotation-schedule-parity.log).
 
 `player-update-state` and `player-option-beam-update` now have canonical
 exact rows. The singleton `StopSfx` change passed all [146 affected exact

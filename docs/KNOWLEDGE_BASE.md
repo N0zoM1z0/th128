@@ -26602,6 +26602,25 @@ conditional. Borrowing the active center through both effect paths does
 not restore its early EDI allocation. The original switch frontier stays
 unchanged. [Caller controls](../.analysis/work/focus/bullet-frame-graze-shared-contact.log).
 
+### The real box-collision link leaves only three rotation bytes
+
+JP TH128 v1.00a, VC10 RTM `/GL /Ob1`, `CollideBox` (`0x0043C660`):
+use `EnemyCollisionBox` with the real EnemyExtension and laser contexts.
+The separate `EnemyCollision` support copy emits **594/644 B** without
+stack realignment. The cold primary has the complete **644 B / seven
+replayed fields**, with only `+0x5F`, `+0x65` and `+0x81` different. It
+loads and duplicates cosine before Y, rather than Y before cosine, then
+uses `FXCH ST(3)` instead of `FXCH ST(1)`. Both trig calls and the
+rest of the owner agree. A read-only relink reproduces the full donor
+bytes and fields. The rotation tuples are already in those positions
+at machine `Schedule` entry and stay there. Reordering the products in
+source is neutral; in-place rotation gives nine residual bytes, and
+borrowing the inputs before the trig calls or changing their precision
+loses the frame. No source retained.
+[Cold comparison](../.analysis/replay/enemy-collision-box-real-context-strict.json) ·
+[Schedule parity](../.analysis/replay/enemy-box-rotation-schedule-parity.log) ·
+[Controls](../.analysis/work/focus/enemy-collision-box-precision-owners.log).
+
 ### Historical provider review
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
@@ -46725,6 +46744,15 @@ sharing just the borrow of the jump instruction is byte-neutral. Reading
 the jump offset before publishing the clock instead fails the field gate.
 [Branch operand controls](../.analysis/work/focus/ecl-branch-condition-ownership.log).
 
+Borrowing a committed payload or tag offset in the scalar float reader
+changes the extent; borrowing just the encoded payload word is neutral.
+Borrowing the committed cursor for one return word preserves **7,453 B
+/ 180 fields**, but moves other bytes even in the same return arm.
+Publishing a separate arithmetic result instead of updating the popped
+operand also changes the extent: add grows to 7,485 B, and the combined
+multiply/divide control shrinks to 7,425 B. Keep the current result owner.
+[Committed-read controls](../.analysis/work/focus/ecl-committed-read-roles.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -46848,6 +46876,19 @@ exits add calls or literals; entering after the advance block instead
 loses bindings. Alternative pulse UI list latches do not undo the layout
 shift. Keep the original sweep and HUD.
 [Entry and pulse controls](../.analysis/work/focus/card-sweep-in-loop-entry-and-pulse.log).
+
+### Curve EX's split successor stays oversized with the verified volley source
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
+reapply only the saved split timed arms on top of the current volley
+source. The private split has **2,016/1,976 B**, all **31** external
+identities and only one positioned. A reference or value for the first
+successor's angle does not change this result. Copying the angle word
+or deriving the first motion mode from the opcode grows it to 2,024 B.
+The font view leaves both layouts unchanged. Resolving the rebind script
+first, unlike in Line EX, increases listing differences in both layouts
+and drops two positioned fields in the maintained owner. No source retained.
+[Split and rebind controls](../.analysis/work/focus/curve-ex-split-successor-angle-read.log).
 
 ### Moving the item rank floor in source does not move the compiled cold block
 
