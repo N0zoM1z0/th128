@@ -46576,6 +46576,11 @@ the returned step is neutral.
 [Consumer replay](../.analysis/replay/item-power-ceiling-consumers.log) ·
 [Rank controls](../.analysis/replay/item-calc-rank-publication-record.log) ·
 [Constructor controls](../.analysis/replay/item-slot-displacement-construction.log).
+The live-speed helper and slot-member release are neutral at **31**
+positions. A release helper that also reloads the player state grows to
+**2,900 B / 115 fields**, and copying the stopped planar pair grows to
+2,940 B. These are not fixes for the state-4 depth add or rank floor.
+[Homing exit controls](../.analysis/replay/item-homing-exit-owners.log).
 
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
