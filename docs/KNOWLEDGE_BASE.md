@@ -31,6 +31,34 @@ evidence, others to pruned experiments (see
 | A global is reloaded or not | [address-taken globals](#a-global-whose-address-is-taken-anywhere-is-reloaded-everywhere-2026-12-26), [supervisor fields](#supervisor-fields-are-members-not-separate-globals-2026-12-25) |
 | `/GS` cookie or alignment without a reason | [deleted branch](#leftover-stack-protection-and-alignment-point-to-a-deleted-branch-2026-12-27) |
 
+## The two largest text gaps are SDK data and VC10 CRT code
+
+JP TH128 v1.00a / VC10 RTM. The two largest spans between previously
+tracked `.text` extents account for **12,136 bytes**, with no new authored
+functions:
+
+- `0x004708C2..0x0047230F` contains 14 `INT3` filler bytes, the 4,096-byte
+  `_c_rgodfDIKeyboard` at `0x004708D0`, and the 2,624-byte `_c_rgodfDIJoy2`
+  at `0x004718D0`. The pinned SDK `dinput8.lib` members `dilib2.obj` and
+  `dilib4.obj` match the complete arrays; all 292 address fields point to
+  the GUID payloads defined in the SDK's `dinput.h`. `c_dfDIKeyboard`
+  (`0x0049A55C`) and `c_dfDIJoystick2` (`0x0049A764`) point to these starts
+  and declare 256 and 164 records. The old joystick format matches only a
+  prefix of the larger table; it is not another owner. The data and filler
+  do not enter the function ledger.
+- `0x0048A704..0x0048BC1D` is five complete `libcmt.lib:memcmp.obj`
+  sections: `_cmpResult`, `_cmpBYTE`, `_cmpWORD`, `_cmpDWORD` and
+  `_unaligned_memcmp`. The first four match literally; for the 5,192-byte
+  `_unaligned_memcmp`, all remaining bytes and all 33 intra-section DIR32
+  fields agree with the archive and its local symbols. The adjacent
+  `_memcmp` was already classified. The five newly tracked functions
+  enter the ledgers as library exclusions, not exact reconstruction credit.
+
+[Archive and binding proof](../.analysis/replay/large-text-gap-sections.log) ·
+[Format records](../.analysis/replay/large-text-gaps-format-records.txt).
+This closes only these two gap classifications; neither inventory closure
+nor the final authored-code denominator follows from it.
+
 ## The line-laser reflection needs the complete segment intersection chain
 
 JP 1.00a / VC10 RTM `/GL`: `LaserReflect::Reflect` at `0x0042B2E0` owns

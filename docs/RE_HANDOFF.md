@@ -5,7 +5,9 @@ Japanese TH12.8 v1.00a, not a patch or later build. The compiler is pinned
 VC10 RTM. [Progress](PROGRESS.md) is generated from the canonical ledgers;
 the complete game's authored-code denominator is still unknown. The native
 Windows product has not been linked or runtime-validated. Diagnostic links
-are not playable builds.
+are not playable builds. The two largest previously unowned `.text` spans
+are DirectInput tables plus padding and five VC10 `memcmp.obj` contributions,
+not missing game functions. [Gap evidence](KNOWLEDGE_BASE.md#the-two-largest-text-gaps-are-sdk-data-and-vc10-crt-code).
 
 ## Resume here
 

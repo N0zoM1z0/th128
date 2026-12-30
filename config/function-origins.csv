@@ -3013,6 +3013,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0048A470,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0048A4D7,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0048A513,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
+0x0048A704,library,MsvcCRT,exclude,high,vc10-memcmp-archive-gap
+0x0048A714,library,MsvcCRT,exclude,high,vc10-memcmp-archive-gap
+0x0048A72A,library,MsvcCRT,exclude,high,vc10-memcmp-archive-gap
+0x0048A766,library,MsvcCRT,exclude,high,vc10-memcmp-archive-gap
+0x0048A7D6,library,MsvcCRT,exclude,high,vc10-memcmp-archive-gap
 0x0048BC1E,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0048D180,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0048D1C0,library,MsvcCRT,exclude,high,vc10-crt-archive-scan

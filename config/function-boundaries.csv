@@ -3013,6 +3013,11 @@ address,span_end,state,confidence,evidence_id,notes
 0x0048A470,0x0048A4D6,reviewed,high,vc10-crt-archive-scan,"Extent equals the _GetLcidFromLangCountry symbol extent in getqloc.obj (libcmt.lib), matched with relocations masked."
 0x0048A4D7,0x0048A512,reviewed,high,vc10-crt-archive-scan,"Extent equals the _GetLcidFromLanguage symbol extent in getqloc.obj (libcmt.lib), matched with relocations masked."
 0x0048A513,0x0048A703,reviewed,high,vc10-crt-archive-scan,"Extent equals the ___get_qualified_locale symbol extent in getqloc.obj (libcmt.lib), matched with relocations masked."
+0x0048A704,0x0048A713,reviewed,high,vc10-memcmp-archive-gap,Complete 16-byte _cmpResult section in libcmt.lib memcmp.obj; literal match.
+0x0048A714,0x0048A729,reviewed,high,vc10-memcmp-archive-gap,Complete 22-byte _cmpBYTE section in libcmt.lib memcmp.obj; literal match.
+0x0048A72A,0x0048A765,reviewed,high,vc10-memcmp-archive-gap,Complete 60-byte _cmpWORD section in libcmt.lib memcmp.obj; literal match.
+0x0048A766,0x0048A7D5,reviewed,high,vc10-memcmp-archive-gap,Complete 112-byte _cmpDWORD section in libcmt.lib memcmp.obj; literal match.
+0x0048A7D6,0x0048BC1D,reviewed,high,vc10-memcmp-archive-gap,Complete 5192-byte _unaligned_memcmp section in libcmt.lib memcmp.obj; all 33 field destinations checked against local COFF symbols.
 0x0048BC1E,0x0048D171,reviewed,medium,bdesc-extent-correction,descent extends the inventory span by 130 bytes past 0x0048D0EF; state applies to the proposed extent. start undelimited; refs callx1; descent body 0x0048BC1E..0x0048D171 (5460 bytes) ends with table; then padding-then-start 0x0048D180; tables 0x0048D0F2+128; 1 filler hole(s); WEAK: start undelimited (previous bytes do not end a body) but referenced
 0x0048D180,0x0048D1BF,reviewed,high,vc10-crt-archive-scan,"Extent equals the _strpbrk symbol extent in strpbrk.obj (libcmt.lib), matched with relocations masked."
 0x0048D1C0,0x0048D212,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?x_ismbbtype_l@@YAHPAUlocaleinfo_struct@@IHH@Z symbol extent in ismbbyte.obj (libcmt.lib), matched with relocations masked."
