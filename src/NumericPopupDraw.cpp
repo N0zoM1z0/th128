@@ -3,6 +3,7 @@
 #include "AnmVm.hpp"
 #include "AnmVmView.hpp"
 #include "MotionPopupHelpers.hpp"
+#include "PlayerStageReset.hpp"
 #include "Supervisor.hpp"
 #include "ZeroCallMedium8.hpp"
 
@@ -33,6 +34,16 @@ __forceinline void DisableFog(AnmFogState &fog)
     }
 }
 
+inline void DrawPopupGlyph(AnmVm *vm)
+{
+    vm->uvScrollX = reinterpret_cast<Zc8SpriteDesc *>(vm->anmFileEntry)->w;
+    vm->flags |= 8;
+    BuildAnmVmViewCornersMode0(vm, &g_AnmSpriteVertices[0].x,
+        &g_AnmSpriteVertices[1].x, &g_AnmSpriteVertices[2].x,
+        &g_AnmSpriteVertices[3].x);
+    AnmDrawLeaf::SubmitSprite(g_AnmManager, vm, 1);
+}
+
 __forceinline void SetDigitSprite(PopupDrawPanel *panel, AnmVm *vm, int index)
 {
     Zc8SpriteDesc *const sprite = &panel->resource->sprites[index];
@@ -45,8 +56,7 @@ __forceinline void SetDigitSprite(PopupDrawPanel *panel, AnmVm *vm, int index)
 }
 }
 
-extern PopupDrawPlayer *g_PopupDrawPlayer;      // 0x004B8A80
-
+// The historical adapter name is retained; this draws the numeric popup pool.
 // 0x00443CB0: draw the floating score numbers, fading them near the player.
 int __stdcall DrawSoundTestPanel(void *object)
 {
@@ -56,7 +66,7 @@ int __stdcall DrawSoundTestPanel(void *object)
         DisableFog(*reinterpret_cast<AnmFogState *>(
             reinterpret_cast<unsigned char *>(&g_Supervisor) + 8));
 
-    AnmVm *const vm = &panel->vm;
+    const PopupDrawPlayer *player = reinterpret_cast<const PopupDrawPlayer *>(g_PlayerStageReset);
     for (int i = 0; i < 13; ++i, ++entry)
     {
         if (!entry->active)
@@ -71,8 +81,8 @@ int __stdcall DrawSoundTestPanel(void *object)
         panel->vm.position.y = (float)(entry->position.y + 16.0);
         panel->vm.color = entry->style;
 
-        const float dx = g_PopupDrawPlayer->x - entry->position.x;
-        const float dy = g_PopupDrawPlayer->y - entry->position.y;
+        const float dx = player->x - entry->position.x;
+        const float dy = player->y - entry->position.y;
         const int distance = (int)(dx * dx + dy * dy);
         int alpha;
         if (distance > 0x4000)
@@ -82,8 +92,12 @@ int __stdcall DrawSoundTestPanel(void *object)
         else
             alpha = 0x30;
 
-        const unsigned char *digit = entry->digits + entry->digitCount - 1;
-        for (int left = entry->digitCount; left > 0; --left, --digit)
+        int left = entry->digitCount;
+        const unsigned char *digit = entry->digits + left - 1;
+        if (left <= 0)
+            continue;
+        AnmVm *const vm = &panel->vm;
+        do
         {
             if (entry->timer.current >= 0x34 && *digit != 10)
             {
@@ -95,15 +109,11 @@ int __stdcall DrawSoundTestPanel(void *object)
             else
                 SetDigitSprite(panel, vm, *digit + 196);
             reinterpret_cast<unsigned char *>(&panel->vm.color)[3] = (unsigned char)alpha;
-            vm->uvScrollX =
-                reinterpret_cast<Zc8SpriteDesc *>(panel->vm.anmFileEntry)->w;
-            vm->flags |= 8;
-            BuildAnmVmViewCornersMode0(vm, &g_AnmSpriteVertices[0].x,
-                &g_AnmSpriteVertices[1].x, &g_AnmSpriteVertices[2].x,
-                &g_AnmSpriteVertices[3].x);
-            AnmDrawLeaf::SubmitSprite(g_AnmManager, vm, 1);
+            DrawPopupGlyph(vm);
             panel->vm.position.x = panel->vm.position.x + advance;
-        }
+            --digit;
+        } while (--left > 0);
+        player = reinterpret_cast<const PopupDrawPlayer *>(g_PlayerStageReset);
     }
     return 1;
 }

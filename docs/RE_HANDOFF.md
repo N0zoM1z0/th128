@@ -78,6 +78,12 @@ lifetime and final VM lookup/publication still differ.
 **566 B / 43 fields / 12 ordinary bytes**, all the width/`GetSystemMetrics`
 register swap. [Strict window result](../.analysis/replay/create-window-linked-owner-strict.json).
 
+`numeric-popup-draw` now has a primary **827 B** frontier linked through
+its real lifecycle. All 22 field identities resolve, 20 positioned; the
+two stacked vertex addresses and digit/alpha registers still differ.
+The adapter, registration and allocation agree in the joined image.
+[Cold fields and joined proof](../.analysis/replay/numeric-popup-draw-field-proof.log).
+
 `enemy-collision-circle`, a BulletFrame provider, now matches the full
 **232 B / five fields**. The live shape pointer slot restores its graze
 reload. All [19 exact consumers](../.analysis/replay/enemy-circle-live-shape-slot-consumers.log)

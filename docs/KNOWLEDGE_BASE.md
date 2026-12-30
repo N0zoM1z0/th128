@@ -1414,6 +1414,33 @@ adopted: the misalignment is not explained by either call graph change.
 [Joined controls](../.analysis/anm-update-g257/cohort-registered.log) ·
 [856 B field proof](../.analysis/anm-update-g257/panel-combo-proof.log).
 
+### The inline glyph draw restores the numeric popup frame
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `numeric-popup-draw` (`0x00443CB0`):
+put the Mode0 corner build under the inline glyph draw that also sets
+scroll width and submits the sprite. Keeping only submission under an
+inline helper does not remove stack realignment. Reload the shared player
+pointer after the digit loop actually draws, not after a skipped entry.
+The target has player loads before the entry scan and after submitting its
+last digit; use `g_PlayerStageReset` for both rather than a separate symbol.
+
+The real lifecycle link restores the EBP-relative `0x1C` frame and
+**827 B** extent. All **22 external fields** resolve, including all six
+literal payloads; **20** are positioned. The first **248 B / 14 fields**
+differ only in the forward branch displacement at `+0xF7`. The two
+stack-passed vertex addresses remain late: addend `0x1C` at `+0x2C4`
+instead of `+0x2A8`, and addend zero at `+0x2CC` instead of `+0x2C9`.
+The inner digit/alpha register lifetimes differ. Strict replay rejects
+the field positions; the body is not exact.
+
+Root through the real allocator and registration, not a direct-call
+probe. The direct root specializes the draw adapter to `PUSH EAX`; the
+address-taken callback retains target `PUSH ECX`. With the real draw
+callee, the complete **7 B** adapter, **230 B** registration and **118 B**
+allocation still match all bytes and fields in the joined image.
+[Cold field and lifecycle proof](../.analysis/replay/numeric-popup-draw-field-proof.log) ·
+[Live player and glyph controls](../.analysis/replay/numeric-popup-draw-live-player.log).
+
 ### The popup renderer's real registration and allocation pair
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the 230 B initializer at `0x00443970`
