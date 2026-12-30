@@ -46652,6 +46652,23 @@ and disturbs the later arms; keep the live cursor.
 [Entry controls](../.analysis/work/focus/curve-ex-case-entry-values.log) ·
 [Scoped replay](../.analysis/replay/curve-ex-lookahead-hold-consumers.log).
 
+With the current source, giving only case 8 a separate successor and
+publishing its terminal end inside the selected arm recovers **all 31
+external fields** at **2,016/1,976 B**. The second case-8 append, sample,
+polar call and terminal literal are each **+8 B** late, as are the later
+rebind and hold fields. Drift rises from **+15 B** at the sound call to
+**+39 B** at the high-bit timeout's time-scale field. The split candidate
+puts a separate reload/increment/store and jump on the high-opcode default
+path instead of branching back to the target's early default. Conversely,
+splitting the source lifetimes in **both** timed cases makes the compiler
+share more code and lose six bindings. Delay/default and sampled-cursor
+labels do not close the layout gap: they give 2,020 B or more with the split
+retained. Keep the 1,976 B maintained frontier; resolve the high-bit
+miss/default geometry before accepting a separated successor.
+[Split field drift](../.analysis/replay/curve-ex-split-successor-field-drift.log) ·
+[Tail controls](../.analysis/work/focus/curve-ex-successor-tail-ownership.log) ·
+[Cursor controls](../.analysis/work/focus/curve-ex-split-default-paths.log).
+
 ### Switching on active contact restores BulletFrame's early center
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
