@@ -46481,6 +46481,16 @@ owner or clears the exhaustive field gate.
 [Row exits](../.analysis/work/focus/card-sweep-row-result-exits.log) ·
 [Limit controls](../.analysis/work/focus/card-sweep-live-limit-projection.log).
 
+A signed lower and unsigned upper row test prevents VC10 from merging
+both bounds into one `CMP`/`JA`. It keeps the column check first, but
+emits `TEST`/`JL` then `CMP`/`JAE`, not the target's `JS` and `JGE`, and
+still jumps over alignment at the first sample. Testing the sign before
+the column restores both conditional opcodes but leaves the column test
+out of order and adds a stack reload. Both are **4,556/4,540 B**. Separating
+the center probe from its eight neighbors and putting the advance under
+the explicit miss arm each reproduce the 40-position baseline. No
+source retained. [Row and latch controls](../.analysis/work/focus/card-sweep-row-latch-ownership.log).
+
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.
