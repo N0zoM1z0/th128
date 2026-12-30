@@ -45692,6 +45692,16 @@ copying the stop ID instead gives 1,451 B. The context's support copy of
 independently exact recipe. No shared sound or caller changes were kept.
 [Real menu controls and full comparisons](../.analysis/work/focus/player-active-real-sound-menu-context.log).
 
+The private real-menu recipe cold-diagnoses at **1,454 B / 64 fields /
+40 ordinary differences** again. Adding the existing ANM scale-provider
+TU leaves `AnmVmSetScale` and `AnmVmSetScaleY` as calls: the pair form ties
+1,454 B but adds three fields, and the Y-only form grows to 1,455 B.
+Borrowing the ready VM for mode writes ties the full residual. Reversing
+the retirement lookup exits keeps the extent and total field count but
+fails field positioning. Keep the current inlined scale publication and
+maintained recipe. No source or recipe retained.
+[Native indicator controls](../.analysis/work/focus/player-active-native-indicator-style.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now
@@ -46881,6 +46891,14 @@ only the initial root store is neutral at **678 B**. Reusing `GetIntVar`
 leaves an out-of-line call instead of the inline decoder. Do not backport
 that old suffix alone; the maintained 678/677 B frontier is unchanged.
 [Return publication controls](../.analysis/work/focus/ecl-call-sub-return-publication.log).
+
+Using the zero saved cursor as both empty-root words is neutral at
+**678/677 B** and keeps all five field offsets. Sourcing the same words
+from the saved base emits **685 B**, whether the first write uses the raw
+helper or the member publisher. A common checked return write with that
+base borrow gives **681 B** even with the member root publisher. Do not
+carry the saved base across the empty timing and return words. No source
+retained. [Empty-frame controls](../.analysis/work/focus/ecl-call-sub-empty-frame-words.log).
 
 ### A borrowed top test shares the wrong CardEffect length comparison
 
