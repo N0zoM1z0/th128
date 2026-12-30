@@ -119,6 +119,21 @@ manager reload ahead of the two x87 loads. Keep the maintained source.
 [Spawn-result controls](../.analysis/laser-reflect-current/reflect-bottom-spawn-result.log) ·
 [Wall owner controls](../.analysis/laser-reflect-current/reflect-horizontal-side-owners.log).
 
+A read-only relink reproduces the **1,484 B** donor, all **39** emitted
+fields and the 389 encoder emissions. The two bottom-wall coordinate
+reloads are already ahead of the manager reload on **entry to machine
+scheduling**; the three tuples leave the pass in the same order. The
+original capacity reject lands on the first of those coordinate loads,
+after the successful path's manager reload. A single guarded allocator
+that returns or updates the current manager gives **1,465 B**, but keeps
+the separate x87 landing and changes both bottom and left allocator code.
+Capturing manager and coordinates for the left test and separating polar
+displacement from the world endpoint also fail. Keep the maintained
+source and investigate which earlier pass inserts the two coordinate
+reloads; changing the final schedule is not the next source hypothesis.
+[Tuple order and parity](../.analysis/laser-reflect-current/reflect-reload-phase-proof.log) ·
+[Allocator and endpoint controls](../.analysis/laser-reflect-current/reflect-bottom-allocator-join.log).
+
 ## Beam laser update is exact with a separate inline origin move
 
 JP 1.00a / VC10 RTM `/GL`: `LaserBeamFrame::Update` (`0x00432260`) is
@@ -46223,6 +46238,10 @@ text calls. A helper that borrows the whole ASCII queue changes the extent
 [Score controls](../.analysis/work/focus/gui-overlay-decimal-score-word.log) ·
 [Depth controls](../.analysis/work/focus/gui-overlay-percent-depth-and-style-order.log) ·
 [Boss controls](../.analysis/work/focus/gui-overlay-boss-queue-style-color.log).
+For the best-time row, moving the VM alpha read ahead of Y publication
+or passing the live style outputs individually still gives **1,751 B**;
+the independent outputs do not restore the complete row schedule.
+[Best-time controls](../.analysis/work/focus/gui-overlay-time-row-style.log).
 
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
@@ -46602,6 +46621,12 @@ flow determines the grid coalescing, not a frontier to retain.
 [Hit-continuation controls](../.analysis/work/focus/card-sweep-hit-continuation.log) ·
 [Rebased grid proof](../.analysis/replay/card-sweep-in-loop-grid-byte-proof.log) ·
 [Pulse variant field census](../.analysis/replay/card-sweep-in-loop-pulse-field-control.log).
+The nine independent hit exits and the explicit last-probe fallthrough
+leave the entry jump. Capturing the list head before publication, or
+capturing the successor before advancing the live cursor, is neutral
+when the full hit stays inside the sample loop.
+[Probe exits](../.analysis/work/focus/card-sweep-probe-exits.log) ·
+[Cursor controls](../.analysis/work/focus/card-sweep-live-cursor-exits.log).
 
 ### Moving the item rank floor in source does not move the compiled cold block
 
@@ -46882,3 +46907,7 @@ reference of the active `operator+=` both return to the 1,840 B late-center
 layout. These diagnostic relinks leave the one-byte strict frontier intact.
 [Selector controls](../.analysis/work/focus/bullet-frame-contact-selector.log) ·
 [Center ownership controls](../.analysis/work/focus/bullet-frame-graze-owner.log).
+Naming the contact kind as an enum is neutral in the switch and fails to
+save the ordinary `if`. Borrowing the center through the final bounds test,
+or publishing motion in both collision-enable arms, still loses the frame
+layout. [Position lifetime controls](../.analysis/work/focus/bullet-frame-contact-position-lifetime.log).
