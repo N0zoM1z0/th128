@@ -47278,6 +47278,24 @@ maintained owner and its exact consumers unchanged.
 [Window and field proof](../.analysis/replay/curve-ex-split-owner-window-proof.log) ·
 [Advance and successor controls](../.analysis/replay/curve-ex-advance-owner-cohorts.log).
 
+The split relink under the debugger reproduces all **2,008 B** of its
+VC10 donor. The extra case-4 `MOV [ESP+0x14],EDX` at `+0x1C1` already
+exists at local-register allocation exit. The unknown-opcode advance
+is also already `INC EDI; MOV [EBX+0x594],EDI` there, separate from the
+live memory increment. Rewriting the command lookup to borrow the live
+index is neutral. Joining the unknown opcode to the delay tail emits
+**2,020 B**; sharing a late rebind or sound advance with that tail
+emits **2,004 B**. All three keep the 31 field identities but drop to
+one positioned field. A helper returning the successor can inline
+`AppendNode`, replacing the observed call with its allocation path.
+Keeping all four real `AppendNode` calls through a diagnostic no-inline
+boundary restores **2,008 B / eight positioned fields**, not a better
+split. Returning the terminal field rather than its interval drops to
+five. Do not change the shared append provider for this result.
+[Phase order](../.analysis/replay/curve-ex-split-tail-phase-order.log) ·
+[Default controls](../.analysis/replay/curve-ex-default-and-index-ownership.log) ·
+[Call-boundary controls](../.analysis/replay/curve-ex-preserve-append-boundary.log).
+
 ### Moving the item rank floor in source does not move the compiled cold block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): with one
