@@ -19378,6 +19378,24 @@ bounded option array leave the maintained listing unchanged.
 [Stack homes](../.analysis/replay/player-movement-option-stack-homes.log) ·
 [Source reuse controls](../.analysis/work/focus/player-movement-axis-reuse.log).
 
+**Index the direction table in bytes before copying the fixed-point pair.**
+The explicit byte offset and `memcpy` recover the multiply-by-eight
+sequence, load both table lanes before the focus test, and retain the
+axis Y spill. The cold **37 B** window at candidate `+0x10A` matches target
+`+0x113` after replaying the two bindings with addends 4 and 0. The previous
+**104 B** clamp window remains exact at `+0x317` versus `+0x32B`. The full
+owner improves from **1,651/1,682 B / 189 positions** to **1,657/1,682 B /
+180 positions**; all **38** external identities and addends agree in order,
+but only one field is positioned. The first focus factory call is now
+nine bytes early, down from fifteen. The strict extent gate still rejects
+the owner. All **five** affected exact units passed in five links. Separate
+lane loads emit an extra field; a live row borrow loses one. The branch-only
+right-key and early-return controls were neutral.
+[Window and field proof](../.analysis/replay/player-movement-byte-index-proof.log) ·
+[Cold listing](../.analysis/replay/player-movement-byte-index-cold.list) ·
+[Exact consumers](../.analysis/replay/player-movement-byte-index-consumers.log) ·
+[Direction controls](../.analysis/work/focus/player-movement-direction-dispatch.log).
+
 Linking the five real `PlayerOptionPairCopy` operations across TUs leaves
 five literal calls the target does not have. Inlining their same bodies
 computes both products before either divide, but uses EBX for the weighted

@@ -2,6 +2,8 @@
 #include "PlayerStageReset.hpp"
 #include "CardActivityViews.hpp"
 
+#include <string.h>
+
 namespace th128 {
 
 extern const PlayerOptionFixedPosition g_PlayerMoveDirections[9] = {
@@ -87,7 +89,10 @@ int PlayerUpdateState::MoveFromInput() {
         blend = 30;
     }
 
-    const PlayerOptionFixedPosition axis = g_PlayerMoveDirections[directionIndex];
+    const unsigned int offset = static_cast<unsigned int>(directionIndex) * sizeof(PlayerOptionFixedPosition);
+    const unsigned char *const table = reinterpret_cast<const unsigned char *>(g_PlayerMoveDirections);
+    PlayerOptionFixedPosition axis;
+    memcpy(&axis, table + offset, sizeof(axis));
     PlayerMovementData &motion = PlayerMovement(*this);
     int vx, vy;
     if (focused) {
