@@ -47314,6 +47314,23 @@ loop marks are not observed.
 [Seed and backedge controls](../.analysis/replay/card-sweep-seed-distance-ownership.log) ·
 [Maintained trace](../.analysis/work/focus/card-current-loop-labels.trace).
 
+A separate row scope with a shared miss for the column and negative row,
+plus an immediate upper-row exit, produces an **unmarked** sample entry.
+A read-only C2 relink reproduces all **4,540 B and 177 decoded fields** of
+that control. The original sample starts at `+0x4E3`; the unmarked candidate
+falls through at `+0x4E5`, after an extra `XOR EDI,EDI`. Its lower bound
+uses `JL` and the first-length failure and lower-row rejection go to a
+shared result test (`+0x6BE`) instead of directly advancing the laser
+cursor. The probe and mask fields still drift: **122 of 171** external
+fields and none of the six local fields are positioned. The unsigned
+sign test still uses an immediate bit mask, and converting the walk to
+boolean success with a result-pointer output regains the aligned entry
+and a 4,556 B extent. Keep the maintained 40-position source. The useful
+lead is the changed exit graph, not adding or removing alignment bytes.
+[Phase and byte proof](../.analysis/replay/card-sweep-scoped-row-phase-proof.log) ·
+[Exit controls](../.analysis/replay/card-sweep-scoped-row-edges.log) ·
+[Result-pointer controls](../.analysis/replay/card-sweep-bool-hit-output.log).
+
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.
