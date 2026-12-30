@@ -47778,3 +47778,27 @@ ownership of movement, the disabled exit, and both outcomes instead emits
 retained; the maintained comparison still leaves just `+0x516`.
 [Hitbox-return controls](../.analysis/replay/bullet-frame-contact-return-owners.log) ·
 [Active-guard controls](../.analysis/replay/bullet-frame-active-contact-guard.log).
+
+### BulletFrame's plain graze test loses the early center between folding and coloring
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`).
+Both the maintained graze switch and a plain `if` with an explicit center
+borrow form `this + 0x9D8` before the full-motion updates. In the switch
+it remains a `LEA` through `Color` and emits at `+0x3A8`. In the plain
+control the early tuple survives `FoldTooCheapDefs` but is gone by
+`Color` exit: the movement addresses use the object base and the graze
+call's separate center `LEA` is already present at `Color` exit. Scheduling
+does not cause the change. The graze test is distinct much earlier:
+`Lower` turns the plain equality into compare tuple `0x2F`, while the
+switch path lowers to subtract tuple `0x32`. This traces the two candidate
+compilations; it does not establish the original's source shape.
+
+Both observed links reproduce their donors' complete **1,804 / 1,840 B**
+extents, **63 decoded fields** each, and **493** encoder emissions per body.
+Sampling collision admission before movement leaves 1,844 B with the
+plain `if` or 1,808 B with the switch. Capturing the whole mode or giving
+disabled, hit and graze paths separate exits still leaves 1,840 B. Keep
+the **one-byte** strict frontier; investigate the uses reaching the
+coloring pass rather than moving the center declaration again.
+[Trace and strict proof](../.analysis/replay/bullet-frame-center-phase-proof.log) ·
+[Admission controls](../.analysis/replay/bullet-frame-active-motion-admission.log).
