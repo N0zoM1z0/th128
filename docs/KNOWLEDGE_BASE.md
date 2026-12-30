@@ -45446,8 +45446,7 @@ extent in the final sum trades the wrong X pair for Y, without fixing Z.
 Reusing the borrow for the lower bound changes the half-extent sums too;
 snapshotting or promoting depth does not flip Z and regresses earlier
 pairs. Keep the eight-byte control unchanged.
-The rank change with the maintained receiver regresses, so no production
-source or exact row changed.
+The rank change with the pre-singleton receiver regresses.
 [Private cold comparison](../.analysis/player-stop-current/player-rank-captured-cold-strict.json) ·
 [Rank and return controls](../.analysis/player-stop-current/player-active-return-arm-ownership.log) ·
 [Bounds and maintained-link controls](../.analysis/player-stop-current/player-secondary-bound-and-rank.log).
@@ -45458,7 +45457,33 @@ changes two more positions, and capturing the center or extent by value
 grows the owner. These do not fix the two commuted pairs independently of
 the private layout. [Maintained upper-bound controls](../.analysis/work/focus/player-state-upper-bound-lane-publication.log).
 
-The maintained cold recipe, without private return or ABI changes, also
+**The upper-bound operand order is selected before x87 lowering.** Two
+read-only VC10 RTM relinks reproduce every byte of their **2,896 B**
+donors and all **102 field records**. The ordered peephole inputs match
+the final load/add order for X, Y and Z. In the rank-capture donor, the
+secondary extent keys are all `0x18008`; for X they sort after the center
+(`0x1A008`), and for Z before the center (`0x14008`). Borrowing the
+secondary extent makes X's key `0x1E008` and fixes X but changes the Y/Z
+extent inputs to higher-key derived addresses. It therefore trades the
+X pair for Y. Reordering the arithmetic text alone is not a fix.
+[Value and encoder-order proof](../.analysis/player-stop-current/player-bound-value-order-proof.log).
+
+The successful source keeps the borrowed extent for the secondary
+maximum but reads live position Y/Z directly. That restores the full
+secondary maximum and moves the two discrepancies into the primary and
+tertiary Z sums. Reading the primary maximum from `player->position`
+rather than through the borrowed center restores both. With the native
+timer steps, captured rank, and the singleton receiver in `StopSfx`, the
+canonical cold recipe returns **zero ordinary differences over 2,896 B
+and 102 fields**, including the five-entry table. The option-beam callback
+also passes **328 B / 16 fields** using the same receiver. The standalone
+stop routine and score destructor still pass. This evidence does not
+replace the scoped regression replay or update the ledger on its own.
+[Player comparison](../.analysis/replay/player-singleton-boundaries/player-update-state.json) ·
+[Beam comparison](../.analysis/replay/player-singleton-boundaries/player-option-beam-update.json) ·
+[Exact compare controls](../.analysis/player-stop-current/player-secondary-bound-and-rank.log).
+
+The previous maintained cold recipe, without private return or ABI changes, also
 emits **2,896 B** but has **104 fields versus 102**. The two extra fields
 are singleton receiver loads immediately before the death-state `StopSfx`
 calls; they produce a +10-byte shift for 51 of the 96 reviewed external
