@@ -9,7 +9,10 @@ are not playable builds. The two largest previously unowned `.text` spans
 are DirectInput tables plus padding and five VC10 `memcmp.obj` contributions,
 not missing game functions. Four more CRT gaps contain eight contributions
 from the locale, signal and environment code, with all 113 code fields
-verified. [Gap evidence](KNOWLEDGE_BASE.md#the-two-largest-text-gaps-are-sdk-data-and-vc10-crt-code).
+verified. Five further CRT gaps cover **1,108 B** of demangler, exception,
+file-handle and x87 dispatcher code, including the full `__alloc_osfhnd`
+contribution that replaces two interior candidates.
+[Gap evidence](KNOWLEDGE_BASE.md#the-two-largest-text-gaps-are-sdk-data-and-vc10-crt-code).
 
 ## Resume here
 

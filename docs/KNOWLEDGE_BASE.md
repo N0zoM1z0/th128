@@ -82,6 +82,30 @@ calls the `EncodePointer` IAT slot, and both the console callback and
 [Extent census](../.analysis/replay/crt-next-text-gaps-archive-census.log) ·
 [Field replay](../.analysis/replay/crt-next-text-gap-binding-crosscheck.log).
 
+### Five more CRT gaps account for 1,108 previously untracked bytes
+
+JP TH128 v1.00a / pinned VC10 RTM `libcmt.lib`: completely replayed **48
+code fields** and **10 scope-table fields** across the owning archive
+contributions. The classifier also checks the two handle-table globals
+against the complete `__unlock_fhandle` and `__get_osfhandle` readers.
+The x87 contribution points to the archive's matching 44-byte data block;
+its labels are shared result stubs, not separate game functions.
+
+| Target gap | Bytes | Verified archive ownership |
+| --- | ---: | --- |
+| `0x00480E19..0x00480EFF` | 231 | `undname.obj`, 21 contiguous `DName` members, including the five-byte `status` accessor |
+| `0x0048D6B3..0x0048D79F` | 237 | `osfinfo.obj:__alloc_osfhnd`, prefix of the full **409 B** contribution through `0x0048D84B` |
+| `0x004916F3..0x004917C2` | 208 | `_87disp_.obj`, shared return entries inside the **458 B** dispatcher section |
+| `0x0049319F..0x00493274` | 214 | `frame.obj`, `___CxxQueryExceptionSize` and the four `___CxxCallUnwind*Dtor` contributions |
+| `0x00494DED..0x00494EC6` | 218 | `_fpexcept_.obj:__except2` |
+
+The former `0x0048D7A0` candidate starts inside an instruction. Its
+`0x0048D843` neighbor is a real SEH funclet but belongs to the same archive
+contribution; the scope table points to it. Replace both rows with the
+full owner. All changes are library exclusions, not authored exact
+credit. [Extent census](../.analysis/replay/crt-split-section-survey.log) ·
+[Complete fields](../.analysis/replay/crt-split-section-proof.log).
+
 ## The line-laser reflection needs the complete segment intersection chain
 
 JP 1.00a / VC10 RTM `/GL`: `LaserReflect::Reflect` at `0x0042B2E0` owns
