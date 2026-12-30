@@ -45535,6 +45535,20 @@ indicator mode is neutral. None of those controls was retained.
 [Bound/clock cohorts](../.analysis/player-stop-current/player-state-bound-and-clock-cohorts.log) ·
 [Charge paths](../.analysis/work/focus/player-active-independent-charge-late-borrows.log).
 
+With the accepted `StopSfx` receiver and Player Update source, a cold
+`UpdatePlayerActiveSystem` link emits **1,444/1,454 B**, all **64 external
+identities**, and 12 positioned fields. The remaining three singleton
+base references precede `PlaySfx`, not `StopSfx`. This context still
+passes the stop ID in ESI where the target uses EAX. The **213 B** HUD
+window and the **37 B** and **86 B** indicator windows agree after binding
+replay at −10 B. Borrowing the `PlaySfx` singleton removes the three
+fields, yielding **1,429 B**; adding live charge reads gives **1,458 B /
+64 fields**. It reloads the player after `Increment` but exchanges EDI
+and ESI in the charge loop and still moves the tail. Do not generalize
+the accepted stop change to play without solving this context.
+[Cold fields](../.analysis/replay/player-singleton-boundaries/player-active-system-fields.log) ·
+[Receiver and charge controls](../.analysis/work/focus/player-active-play-receiver-cohort.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now
