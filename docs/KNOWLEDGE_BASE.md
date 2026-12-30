@@ -19396,6 +19396,15 @@ right-key and early-return controls were neutral.
 [Exact consumers](../.analysis/replay/player-movement-byte-index-consumers.log) ·
 [Direction controls](../.analysis/work/focus/player-movement-direction-dispatch.log).
 
+With the byte-indexed table retained, naming the focus factory result does
+replace the return-pointer dereference with a stack read, but from
+`ESP+0x14`, not the target's `ESP+0x18`. Copying its raw word, borrowing the
+resource or return value, or factoring creation into a slot-output helper
+all give **1,659 B / 209 positions** with the same 38 fields and one positioned.
+Separately naming X and Y does not change either factory form. Keep the
+current direct assignment until the result slot and wider layout agree.
+[Focus result controls](../.analysis/work/focus/player-movement-focus-factory-word.log).
+
 Linking the five real `PlayerOptionPairCopy` operations across TUs leaves
 five literal calls the target does not have. Inlining their same bodies
 computes both products before either divide, but uses EBX for the weighted
