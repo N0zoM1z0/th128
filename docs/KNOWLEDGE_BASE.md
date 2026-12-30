@@ -24924,6 +24924,17 @@ exact consumer uses this TU.
 [Window audit](../.analysis/replay/line-ex-delayed-color-canonical-windows.log) ·
 [Delayed-color controls](../.analysis/work/focus/line-ex-volley-curve-packet-delayed-color.log).
 
+**Copy the raw lookahead flag word before building the angle pair.** A
+four-byte `memcpy` into the unsigned flag snapshot gives ECX to the flag
+load and AX to the layer load. This matches the entire **170 B** suffix
+from the type byte load through `ShootEnemyVolley` (`+0x498..+0x542`,
+one replayed call). The complete owner still replays **23 fields**, with
+**23 ordinary bytes** remaining: nine for turn, two for bounce, two for
+the zeroing packet address and ten for the X addition. Copying the layer
+word instead does not recover the same schedule.
+[Strict comparison](../.analysis/replay/line-ex-lookahead-flag-word-canonical-strict.json) ·
+[Window audit](../.analysis/replay/line-ex-lookahead-flag-word-canonical-windows.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim

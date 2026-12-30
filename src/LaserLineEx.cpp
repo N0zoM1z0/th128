@@ -193,7 +193,8 @@ void LaserLineInf::Slot01()
             ++commandIndex;
             shooter.color = color;
             const EnemyShooterCommand &nextCommand = (&command)[1];
-            const unsigned int flags = nextCommand.operand[1];
+            unsigned int flags;
+            memcpy(&flags, &nextCommand.operand[1], sizeof(flags));
             shooter.angle1 = nextCommand.r;
             shooter.field378 = packed & 0xFF;
             shooter.angle2 = nextCommand.s;
