@@ -46384,6 +46384,34 @@ positions** baseline; none restores both the entry and the latch.
 [Advance owners](../.analysis/work/focus/card-sweep-advance-and-probe-owners.log) ·
 [Latch controls](../.analysis/work/focus/card-sweep-advance-owns-latch.log).
 
+Separate row-result exits remove the entry transfer and preserve separate
+length comparisons, but add a result check and use `JL` instead of `JS`.
+The closest such control is **4,540 B / 73 positions**. A sign-bit mask
+still gives a different instruction (`TEST EAX, 0x80000000`) and **67
+positions**. Refreshing a top-tested limit on each advance keeps the extent
+but leaves **131 positions**. None improves the maintained 40-position
+owner or clears the exhaustive field gate.
+[Row exits](../.analysis/work/focus/card-sweep-row-result-exits.log) ·
+[Limit controls](../.analysis/work/focus/card-sweep-live-limit-projection.log).
+
+### CardEffect grid mismatches are in lifetime sharing, not whole-color order
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.
+A read-only C2 relink and `/Zi` diagnostic both reproduce the complete
+**4,540 B** listing. The ordered four-byte stack colors at `+0x18` and
+`+0x1C` have **18 and 13** weighted uses, respectively. The debug PDB puts
+both the X cell coordinate and survivor count at `+0x18`, and the laser
+cursor, volley random value and UI child cursor at `+0x1C`; the synthetic
+row countdown also uses `+0x1C`. The target already agrees on X and the
+laser cursor before grid entry. It differs only in which later grid
+lifetimes join those homes. Swapping the whole colors would regress the
+positioned sweep. A shared progress record and explicit row countdowns
+worsen the listing; signedness and direct bounds are neutral. No source
+retained.
+[Color and PDB proof](../.analysis/replay/card-grid-color-homes.log) ·
+[Progress controls](../.analysis/work/focus/card-grid-row-and-survivor-record.log) ·
+[Countdown controls](../.analysis/work/focus/card-grid-row-countdown-colors.log).
+
 ### Moving the item rank floor in source does not move the compiled cold block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): with one
