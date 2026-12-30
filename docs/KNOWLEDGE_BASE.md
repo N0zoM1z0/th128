@@ -24909,6 +24909,21 @@ cursor or output-view refactors expecting a scheduling fix.
 [Publication controls](../.analysis/work/focus/line-ex-turn-bounce-publication-owners.log) ·
 [Output views](../.analysis/work/focus/line-ex-turn-bounce-output-views.log).
 
+**Carry the volley color across the live command advance and publish the
+lookahead flags after the angles.** Together these restore the **64 B**
+window at `+0x4A8..+0x4E8` in VC10 RTM `/GL`, including the aim store,
+color read and ways load. The full **1,734 B** owner still replays all
+**23 fields**, with **62 ordinary bytes** remaining (down from 72) and no
+changes to the turn, bounce or rebind windows. The volley now accounts
+for 51 of those bytes; its lookahead flags and layers still land in the
+wrong registers and order. Delaying color alone adds one byte. Copying
+both count words or transplanting the full Curve EX packet makes the
+line owner worse; keep this combination specific to the line path. No
+exact consumer uses this TU.
+[Strict comparison](../.analysis/replay/line-ex-delayed-color-canonical-strict.json) ·
+[Window audit](../.analysis/replay/line-ex-delayed-color-canonical-windows.log) ·
+[Delayed-color controls](../.analysis/work/focus/line-ex-volley-curve-packet-delayed-color.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
