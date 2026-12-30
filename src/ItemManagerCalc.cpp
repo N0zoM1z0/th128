@@ -129,6 +129,17 @@ __forceinline void AdjustPickupRank(int delta) {
         state.rank = -1024;
 }
 
+__forceinline int ApplyPowerPickupCeiling(int &rank, int delta)
+{
+    const int updated = rank + delta;
+    rank = updated;
+    if (updated > 1024) {
+        rank = 1024;
+        return rank;
+    }
+    return updated;
+}
+
 __forceinline void FinishPickup(ItemCalcEntry &item) {
     item.state = 0;
     g_SoundManager.PlaySfxWithPan(0x26, item.position.x);
@@ -246,7 +257,10 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                         reinterpret_cast<PlayerStageResetState *>(PickupPlayer())->RebuildOptions();
                         ShowNumericPopup(&item.position, -1, 0xFFFFFF40u);
                         g_SoundManager.PlaySfxWithPan(13, item.position.x);
-                        AdjustPickupRank(12);
+                        int &rank = RunState().rank;
+                        const int adjusted = ApplyPowerPickupCeiling(rank, 12);
+                        if (adjusted < -1024)
+                            rank = -1024;
                     }
                     FinishPickup(item);
                     continue;
@@ -263,7 +277,10 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                         reinterpret_cast<PlayerStageResetState *>(PickupPlayer())->RebuildOptions();
                         g_SoundManager.PlaySfxWithPan(13, item.position.x);
                         ShowNumericPopup(&item.position, -1, 0xFFFFFF40u);
-                        AdjustPickupRank(24);
+                        int &rank = RunState().rank;
+                        const int adjusted = ApplyPowerPickupCeiling(rank, 24);
+                        if (adjusted < -1024)
+                            rank = -1024;
                     }
                     break;
                 case 2:

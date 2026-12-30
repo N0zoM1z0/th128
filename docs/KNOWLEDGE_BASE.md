@@ -46561,6 +46561,22 @@ remain. [Cold proof](../.analysis/replay/item-separate-displacement-lanes-cold-p
 [Consumers](../.analysis/replay/item-separate-displacement-lanes-consumers.log) ·
 [Planar controls](../.analysis/replay/item-slot-displacement-planar.log).
 
+For the positive power awards (+12 and +24), return the upper-clamped
+rank to the caller before checking the floor. The rank instructions and
+all **113** emitted fields are unchanged, but the cold owner recovers
+X in states **2 and 4** and loses the prior state-3 X pair. Net: **33 → 31**
+instruction differences and **nine fewer ordinary differing bytes**, at
+**2,824 B / 109 positioned fields**. Three x87 add pairs remain. The four
+exact consumers replay successfully. Combining both checks back into
+one helper restores the 33-position shape; none of these controls moves
+the lower clamp past retirement. A displacement constructor or second
+vector-return helper instead shrinks the owner to 2,784 B, while naming
+the returned step is neutral.
+[Cold byte and field proof](../.analysis/replay/item-power-ceiling-cold-proof.log) ·
+[Consumer replay](../.analysis/replay/item-power-ceiling-consumers.log) ·
+[Rank controls](../.analysis/replay/item-calc-rank-publication-record.log) ·
+[Constructor controls](../.analysis/replay/item-slot-displacement-construction.log).
+
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
