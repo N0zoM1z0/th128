@@ -47097,6 +47097,19 @@ producers, not the tag comparison or final register order.
 [Source controls](../.analysis/work/focus/ecl-run-pop-definition-sources.log) ·
 [Maintained strict result](../.analysis/replay/ecl-run-post-lower-control-strict.json).
 
+Forming the saved-word address from the enclosing `EclRunContext` plus
+its stack-member offset recovers **all three** return SIBs at their target
+positions. This is not a local fix: the full owner moves to **7,457 B**
+and the integer/logical pop blocks move. Computing the frame base first,
+adding the member offset last, and copying a typed raw word all produce
+the same result. Limiting the context address to the saved instruction
+shrinks the owner to 7,425 B; using it for the clock and stack cursor
+shrinks to 7,437 B. Keep the member-based reads in the maintained
+**7,453 B / 180 fields / 26 ordinary bytes** source.
+[Context-offset controls](../.analysis/replay/ecl-return-context-address.log) ·
+[Frame-base controls](../.analysis/replay/ecl-return-context-frame-base.log) ·
+[Strict replay](../.analysis/replay/ecl-return-context-maintained.json).
+
 Reading any single return word from a borrowed stack array preserves the
 **7,453 B / 180-field** layout but introduces two tag reversals without
 recovering the return SIB. A raw tag-byte or payload copy in the scalar
