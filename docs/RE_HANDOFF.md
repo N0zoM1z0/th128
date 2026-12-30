@@ -23,28 +23,30 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-For a focused restart, compare `ecl-run-main` against its existing receipt:
+The latest work is in `src/ItemManagerCalc.cpp`. To resume that owner:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
+scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
 ```
 
-Start with `src/EclVmRun.cpp`. The last cold comparison covers the full
-**7,453 B / 180 fields** and leaves **24 ordinary byte differences**. All
-**42** affected exact units passed. The two context borrows fixed `+0x483` and `+0x1221`, not
-the three return-word loads. The [historical C2 control](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
-locates its tag-role changes by `AddrModes` entry and a saved-word role
-change by `Lower` exit. This is candidate phase evidence, not a target
-compiler trace. Work upstream of those phases; do not chase scheduler order.
-If the ECL producer work stalls, return to the CardEffect sweep or Item Calc
-rather than banking unrelated small matches.
+Use `ItemManagerCalcFrontier`, not the incidental `ItemManagerCalc` support
+copy. The shared rank updater preserves the **2,824 B / 113-field** cold
+owner. Expect `exhaustive linked fields differ from manifest`: four fields
+move with the retirement and lower-floor blocks. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
+is diagnostic only. Broad floor-exit rewrites and the real callback link did
+not improve the layout; keep the motion and score/popup windows.
 
-Use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is the
-comparison context for `CallSub`. Build only the selected unit when its
-receipt is missing or stale; neither error is a mismatch verdict. The
-measurements below are checkpoints, not assertions about current receipt
-freshness. `.analysis/` links refer to retained private evidence on this
-machine; a fresh clone must rebuild or repeat a selected query as needed.
+For a change of owner, resume ECL's address producers or the CardEffect sweep.
+ECL's [C2 control](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
+locates candidate tag-role changes by `AddrModes` entry and a saved-word role
+change by `Lower` exit. It is not a trace of the target compiler. Use
+`EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
+
+Build only the selected unit when its receipt is missing or stale; neither
+error is a mismatch verdict. The measurements below are checkpoints, not
+assertions about current receipt freshness. `.analysis/` links refer to
+retained private evidence on this machine; a fresh clone must rebuild or
+repeat a selected query as needed.
 
 ## Difficult open owners
 
@@ -56,7 +58,7 @@ differences; “ordinary bytes” means differences after strict field replay.
 | `ecl-run-main` | **7,453 B / 180 replayed fields / 24 ordinary bytes, all scale-one SIB base/index exchanges.** Keep the two context borrows and the existing comparison readers. The context-relative tag control restores eight SIBs but changes `>=` and OR join edges; preserve both comparison-result families. [Strict result](../.analysis/replay/ecl-run-zero-context-cold-strict.json) · [Tag controls](../.analysis/replay/ecl-run-context-tag-ordered-cohorts.log). |
 | `ecl-run-call-sub` | **678/677 B / 28 positions / five external identities.** The integer payload load at `+0xC4` now uses the target SIB. Keep that live cursor; the remaining extent drift is in the checked frame write, with `FindSub` and the error log each one byte late. [Field and pop proof](../.analysis/replay/ecl-call-sub-live-pop-cursor-cold-field-and-pop-proof.log). |
 | `card-effect-manager-update` | **4,540 B / 40 positions / 123 of 171 external fields positioned.** The sweep adds 13 bytes at entry, then folds the signed row tests, leaving a +5 shift through the five switch arms until the pulse list walk. A separate row scope removes the alignment but adds a result test and still fails field replay. Grid countdown and survivor count join the wrong existing stack homes; swapping the whole colors would break the earlier sweep. Preserve the matched rank/HUD suffix. [Fields](../.analysis/replay/card-sweep-hud-canonical-fields.log) · [Grid color proof](../.analysis/replay/card-grid-color-homes.log). |
-| `item-manager-calc` | **2,824 B / 25 positions / 113 field identities, 109 positioned.** Both power arms now publish through the live slot, restoring the last three motion adds. Keep the rank join at `+0x5EA` and the positioned score/popup calls. The lower-bound block is physically before retirement instead of after it; the large-award pan register also differs. [Cold listing](../.analysis/replay/item-live-award-slot-cold.list) · [Field and byte proof](../.analysis/replay/item-live-award-slot-cold-proof.log). |
+| `item-manager-calc` | **2,824 B / 25 positions / 113 field identities, 109 positioned.** Keep both live-slot awards and the shared rank updater. The rank join at `+0x5EA`, motion adds and score/popup calls agree. Retirement rebases `+0x613 → +0x600` and the floor block `+0x602 → +0x63E`; the large-award pan order/register also differs. [Cold snapshot](../.analysis/replay/item-rank-shared-update-cold.json) · [Rebased block proof](../.analysis/replay/item-retirement-layout-proof.log). |
 | `title-main-menu` | **2,816 B / 118 replayed fields / 8 ordinary bytes** in the last strict result. The entrance address/push order differs before machine scheduling. A value-first setter fixes it in isolation but breaks exact ANM, pause and dialogue owners; don't repeat scheduling-only trials. [Strict result](../.analysis/replay/title-main-pointer-first.json) · [Trace controls](../.analysis/work/focus/title-main-clock-scope.log). |
 | `laser-curve-run-ex` | **1,976 B / 105 positions / 29 of 31 external identities, three positioned.** Both **27 B** pre-append windows, the **38 B** hold tail and the complete **175 B** field-free volley setup agree at their respective offsets. Keep the live command cursor. The private split reaches **2,008 B / 31 identities, eight positioned** and matches case 4's **119 B** first interval at its target offset. The split still fails extent. [Maintained windows](../.analysis/replay/curve-ex-line-volley-byte-proof.log) · [Split proof](../.analysis/replay/curve-ex-split-owner-window-proof.log). |
 | `bullet-frame-update` | **1,804 B / 63 replayed fields / one ordinary byte.** Capture delayed-effect age by value to restore all six Y/Z x87 add pairs. The graze `SUB` versus `CMP` starts at `+0x515`; the differing byte is `+0x516`. An ordinary graze `if` loses the early center; switching on the nonzero collision-enable bit keeps the center and graze `CMP` but widens the enable test. Keep the `0x20` frame and same-expression factory-to-resolver handoff. [Strict result](../.analysis/replay/bullet-frame-delayed-age-snapshot-cold-strict.json) · [Value keys](../.analysis/replay/bullet-frame-motion-value-keys.log) · [Enable controls](../.analysis/work/focus/bullet-frame-collision-enable-dispatch.log). |

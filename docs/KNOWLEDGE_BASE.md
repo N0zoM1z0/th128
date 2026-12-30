@@ -46711,6 +46711,43 @@ only the pan or factoring a shared popup/sound helper does not fix it.
 [Floor-store controls](../.analysis/replay/item-power-retirement-fallthrough.log) ·
 [Outlined-floor controls](../.analysis/replay/item-power-retirement-outlined-floor.log).
 
+### Item retirement and floor blocks match individually at rebased offsets
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): the **62 B**
+retirement window at candidate `+0x613` matches target `+0x600` after local
+edge and field rebasing, with all three bindings. The **17 B** floor test and
+store at candidate `+0x602` match target `+0x63E` with the fourth binding.
+The short join jump is at `+0x600` in the candidate and `+0x64F` in the target;
+both enter the receiver reload. This accounts for every displaced field, not
+every ordinary mismatch: the large-power pan still pushes before loading X
+through ECX where the target loads through EDX before the push. A private link
+through the real calc callback reproduces the same **2,824 B / 113 bindings /
+109 positioned** diagnostic owner; it does not move these blocks.
+[Rebased windows and edges](../.analysis/replay/item-retirement-layout-proof.log) ·
+[Real calc callback control](../.analysis/replay/item-real-calc-hook-fields.log).
+
+The latest read-only C2 relink reproduces all 2,824 bytes and all 113 fields
+of its own donor. The ceiling branch still leads to the floor tuple, and the
+upper arm's join changes from the ready retirement entry (`+0x617`) to the
+receiver reload (`+0x613`) during flow stage 2. This is evidence about the
+candidate's layout, not a trace of the original compiler run. Moving a floor
+exit to the common switch retirement or returning the pre-cap sum changes
+extent or field positions. Borrowing the retirement pan and separating the
+state clear leave the owner unchanged.
+[Current flow proof](../.analysis/replay/item-live-award-slot-rank-flow-parity.log) ·
+[Exit controls](../.analysis/replay/item-power-floor-exit-cohorts.log) ·
+[Rank result controls](../.analysis/replay/item-power-rank-result-lifetime.log).
+
+With both first awards using the live slot, the shared `AdjustPickupRank`
+now generates the same owner as the separate returned ceiling helper. The
+cold comparison preserves all 113 field locations and bindings and every
+ordinary byte, including the restored motion. This supersedes the earlier
+need for a separate ceiling helper. All four affected exact consumers pass;
+strict replay still rejects the four displaced fields. Keep the shared updater.
+[Cold binding and byte snapshot](../.analysis/replay/item-rank-shared-update-cold.json) ·
+[Unused helper controls](../.analysis/replay/item-rank-unused-helper-controls.log) ·
+[Consumers](../.analysis/replay/item-rank-shared-update-consumers.log).
+
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
