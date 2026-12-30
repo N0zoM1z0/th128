@@ -26576,6 +26576,34 @@ the polar and existing velocity units stay exact. No new exact ledger entry.
 
 ## Direct enemy collision results and precision boundaries
 
+### Circular collision reloads the live shape pointer on the graze path
+
+JP TH128 v1.00a / VC10 RTM `/GL /Ob1`, `CollideCircle` (`0x0043C570`):
+borrow the shape **pointer slot** as `CollisionShape *const &` after
+clamping the graze radius. The initial collision radius now uses the
+first shape load in EAX after the coordinate subtractions. The graze path
+reloads the shape into ECX before loading its radius, instead of carrying
+the first pointer in EDX. This closes the full **232 B / five fields**
+with zero differences; the binary64 2.5 and binary32 40 literal payloads
+also agree independently. Borrowing a snapshot of the pointer is neutral;
+copying the radius restores the extent but inserts a spill and leaves 25
+ordinary differences. All **19 existing exact consumers in 11 groups**
+passed. The complete `BulletFrameOwner::Update` link still replays **1,804 B
+/ 63 fields / one ordinary byte** at `+0x516`: the provider change is
+neutral for its caller.
+[Circle strict comparison](../.analysis/replay/enemy-circle-live-shape-slot-strict.json) ·
+[Literal payloads](../.analysis/replay/enemy-circle-live-shape-slot-literals.log) ·
+[Consumers](../.analysis/replay/enemy-circle-live-shape-slot-consumers.log) ·
+[Caller comparison](../.analysis/replay/bullet-frame-live-circle-shape-slot-strict.json).
+
+Sharing the entire graze condition and registration between BulletFrame's
+half-step and active states emits the same **1,840 B** body as the direct
+conditional. Borrowing the active center through both effect paths does
+not restore its early EDI allocation. The original switch frontier stays
+unchanged. [Caller controls](../.analysis/work/focus/bullet-frame-graze-shared-contact.log).
+
+### Historical provider review
+
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
 oriented box **0x0043C660 / 644B** return **0, 1 or 2**, despite the current
 frame declaration returning void. Attested complete code, following bytes

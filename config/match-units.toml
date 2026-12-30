@@ -36939,7 +36939,6 @@ linkages = [
 "probes/enemy-collision-context.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
 
 [units.enemy-collision-circle]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyCollision.cpp"
 inputs = ["src/EnemyFrame.hpp"]

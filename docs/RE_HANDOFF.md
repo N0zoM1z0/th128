@@ -69,6 +69,11 @@ movement, line EX commands, reflection, sound queue, and curve cancellation.
 **566 B / 43 fields / 12 ordinary bytes**, all the width/`GetSystemMetrics`
 register swap. [Strict window result](../.analysis/replay/create-window-linked-owner-strict.json).
 
+`enemy-collision-circle`, a BulletFrame provider, now matches the full
+**232 B / five fields**. The live shape pointer slot restores its graze
+reload. All [19 exact consumers](../.analysis/replay/enemy-circle-live-shape-slot-consumers.log)
+passed; BulletFrame itself still has the one-byte graze difference.
+
 `player-update-state` and `player-option-beam-update` now have canonical
 exact rows. The singleton `StopSfx` change passed all [146 affected exact
 consumers in 69 contexts](../.analysis/replay/player-singleton-boundaries/affected-cold-replay.log).

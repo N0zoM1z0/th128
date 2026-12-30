@@ -69,7 +69,8 @@ int EnemyFramePlayer::CollideCircle(const CoreFloat3 *position, float radius) {
     if (distanceSquared >= radiusSquared + playerRadius * playerRadius) {
         radius = (float)((double)radius / 2.5);
         if (radius < 40.0f) radius = 40.0f;
-        const double expanded = (double)player->shape->radius + radius;
+        CollisionShape *const &shape = player->shape;
+        const double expanded = (double)shape->radius + radius;
         if (distanceSquared >= radiusSquared + expanded * expanded) return 0;
         return 2;
     }
