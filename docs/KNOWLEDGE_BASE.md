@@ -46593,9 +46593,14 @@ walk and rank/HUD move, and the owner grows to **4,556/4,540 B**. Factoring
 just one of the two hit kinds keeps those effects; moving only the contact
 sound inside or branching to the whole handler outside loses the grid
 homes again. In the factored pulse trial all **177 fields** decode, but
-only **42 of 171** external fields are positioned. This is evidence that
-earlier control flow determines the grid coalescing, not a frontier to
-retain. [Hit-continuation controls](../.analysis/work/focus/card-sweep-hit-continuation.log) ·
+only **42 of 171** external fields are positioned. At its own offset
+`+0x9AA` (target `+0x99A`), the **351 B** grid window agrees after
+checking all ten bindings and replaying their fields. The later survivor
+increment also matches at a `+16 B` shift. The maintained build misses
+those five stack displacements. This is evidence that earlier control
+flow determines the grid coalescing, not a frontier to retain.
+[Hit-continuation controls](../.analysis/work/focus/card-sweep-hit-continuation.log) ·
+[Rebased grid proof](../.analysis/replay/card-sweep-in-loop-grid-byte-proof.log) ·
 [Pulse variant field census](../.analysis/replay/card-sweep-in-loop-pulse-field-control.log).
 
 ### Moving the item rank floor in source does not move the compiled cold block
