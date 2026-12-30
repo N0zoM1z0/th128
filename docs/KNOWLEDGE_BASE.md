@@ -47102,6 +47102,23 @@ stack placement elsewhere (100 positions versus 40 maintained); the
 caller-slot variant leaves 83. No source retained.
 [Cell publication controls](../.analysis/work/focus/card-sweep-cell-publication.log).
 
+Spelling a single backward `goto` instead of the sample `do` loop does
+not remove the `+0x4F0` alignment. Shared return gives the same **4,540 B
+/ 40 positions**; separate returns split the signed row tests (`JL`, not
+the target's `JS`) but expand to **4,556 B / 47 of 171 external fields
+positioned**. Moving the distance
+initializer under the positive-length guard adds two field occurrences
+and expands to **4,588 B**. Positive nested bounds and an explicit
+excluded-laser exit are neutral. The maintained C2 trace marks the sample
+header at provisional `+0x499` and again at `+0x4E3`. Its first three
+instructions occupy 4, 6 and 6 bytes: in the pinned `AlignmentWins`
+check they cannot all fit before a boundary at any nonzero remainder.
+For that marked header, changing only the preceding byte count is not a
+way to retain the target's unaligned `+0x4E3` entry. The target's compiler
+loop marks are not observed.
+[Seed and backedge controls](../.analysis/replay/card-sweep-seed-distance-ownership.log) ·
+[Maintained trace](../.analysis/work/focus/card-current-loop-labels.trace).
+
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.
@@ -47181,6 +47198,18 @@ emits **2,844–2,864 B**. Keep the call sites and movement in place; no source
 retained. [Cold clamp controls](../.analysis/work/focus/item-power-clamp-cold-continuation.log) ·
 [Motion lanes](../.analysis/work/focus/item-motion-lane-interfaces.log) ·
 [Power notice controls](../.analysis/work/focus/item-power-award-position-owner.log).
+
+A scoped cold build in `ItemManagerCalcFrontier` reproduces **2,824 B /
+39 positions / 99 of 103 external and all ten local fields positioned**.
+`ItemManagerCalc` is a different support context. Publishing X/Y/Z
+separately into the displacement before translating is neutral in drift
+and homing; scaling a velocity snapshot in place instead grows to
+2,904 B. Writing rank once and then checking the two live bounds keeps
+the extent and field positions but adds two differences; capturing the
+updated rank for two separate checks grows to 2,848 B. Neither fixes the
+retirement entry and cold floor. No source retained.
+[Cold fields](../.analysis/replay/item-calc-resume-fields.log) ·
+[Publication controls](../.analysis/replay/item-calc-vector-and-bound-publication.log).
 
 ### Curve EX volley separates type and color reads from their stores
 
