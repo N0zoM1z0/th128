@@ -2709,6 +2709,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047CEC5,0x0047CF22,reviewed,high,vc10-crt-archive-scan,"Extent equals the __configthreadlocale symbol extent in setlocal.obj (libcmt.lib), matched with relocations masked."
 0x0047CF4C,0x0047D00D,reviewed,medium,bdesc-extent-correction,descent extends the inventory span by 24 bytes past 0x0047CFF5; state applies to the proposed extent. start undelimited; refs jmpx1; descent body 0x0047CF4C..0x0047D00D (194 bytes) ends with ret; then adjacent-start 0x0047D00E; WEAK: start undelimited (previous bytes do not end a body) but referenced; EH/SEH table entries point at own handler blocks; absorbs 0x0047CFF9 0x0047D005 (EH/SEH entries)
 0x0047D00E,0x0047D018,reviewed,high,vc10-crt-archive-scan,"Extent equals the ___free_locale symbol extent in setlocal.obj (libcmt.lib), matched with relocations masked."
+0x0047D019,0x0047D0C7,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:setlocal.obj contribution; 14 code fields replayed. Two SEH scope-table fields replayed.
+0x0047D0C8,0x0047D0CC,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:setlocal.obj contribution; 1 code fields replayed.
+0x0047D0CD,0x0047D0CF,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:setlocal.obj contribution; 0 code fields replayed.
 0x0047D0D0,0x0047D10F,reviewed,medium,bdesc-exact-weak,start undelimited; refs callx4; descent body 0x0047D0D0..0x0047D10F (64 bytes) ends with noreturn-call; then padding-then-start 0x0047D111; WEAK: start undelimited (previous bytes do not end a body) but referenced; call followed by int3 padding treated as no-return
 0x0047D111,0x0047D22F,reviewed,high,vc10-crt-archive-scan,"Extent equals the ___lc_strtolc symbol extent in setlocal.obj (libcmt.lib), matched with relocations masked."
 0x0047D230,0x0047D299,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x0047D230..0x0047D299 (106 bytes) ends with noreturn-call; then padding-then-start 0x0047D29B; call followed by int3 padding treated as no-return
@@ -2744,7 +2747,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047F029,0x0047F0FC,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 11 bytes past 0x0047F0F1; state applies to the proposed extent. start after-terminator; refs callx3; descent body 0x0047F029..0x0047F0FC (212 bytes) ends with ret; then adjacent-start 0x0047F0FD; EH/SEH table entries point at own handler blocks; absorbs 0x0047F0F5 (EH/SEH entries)
 0x0047F0FD,0x0047F145,reviewed,high,vc10-crt-archive-scan,"Extent equals the __getbuf symbol extent in _getbuf.obj (libcmt.lib), matched with relocations masked."
 0x0047F146,0x0047F19B,reviewed,high,vc10-crt-archive-scan,"Extent equals the __isatty symbol extent in isatty.obj (libcmt.lib), matched with relocations masked."
-0x0047F19C,0x0047F1A1,reviewed,high,bdesc-exact,start after-terminator; refs callx5; descent body 0x0047F19C..0x0047F1A1 (6 bytes) ends with ret; then adjacent-start 0x0047F1A2
+0x0047F19C,0x0047F1A1,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:_file.obj contribution; 1 code fields replayed. Verified the 640-byte FILE table initializer and its two buffer bindings.
 0x0047F1A2,0x0047F252,reviewed,high,bnew-referenced,"found by after-terminator,dataptr; start after-terminator; refs datax1; descent body 0x0047F1A2..0x0047F252 (177 bytes) ends with ret; then adjacent-start 0x0047F253"
 0x0047F253,0x0047F272,reviewed,high,bnew-referenced,"found by after-terminator,dataptr; start after-terminator; refs datax1; descent body 0x0047F253..0x0047F272 (32 bytes) ends with ret; then adjacent-start 0x0047F273"
 0x0047F273,0x0047F2B3,reviewed,high,vc10-crt-archive-scan,"Extent equals the __lock_file symbol extent in _file.obj (libcmt.lib), matched with relocations masked."
@@ -2753,11 +2756,12 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047F322,0x0047F350,reviewed,high,vc10-crt-archive-scan,"Extent equals the __unlock_file2 symbol extent in _file.obj (libcmt.lib), matched with relocations masked."
 0x0047F351,0x0047F376,reviewed,high,vc10-crt-archive-scan,"Extent equals the __fileno symbol extent in fileno.obj (libcmt.lib), matched with relocations masked."
 0x0047F377,0x0047F399,reviewed,high,vc10-crt-archive-scan,"Extent equals the __initp_misc_cfltcvt_tab symbol extent in cmiscdat.obj (libcmt.lib), matched with relocations masked."
-0x0047F441,0x0047F459,provisional,low,bdesc-open,"start undelimited; refs none; descent body 0x0047F441..0x0047F459 (25 bytes) ends with ret; then adjacent-start 0x0047F45A; OPEN: start undelimited and unreferenced; WEAK: no call, jump, pointer or vtable reference found"
-0x0047F45A,0x0047F472,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x0047F45A..0x0047F472 (25 bytes) ends with ret; then adjacent-start 0x0047F473; WEAK: no call, jump, pointer or vtable reference found"
-0x0047F473,0x0047F48A,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x0047F473..0x0047F48A (24 bytes) ends with ret; then adjacent-start 0x0047F48B; WEAK: no call, jump, pointer or vtable reference found"
-0x0047F48B,0x0047F4A3,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x0047F48B..0x0047F4A3 (25 bytes) ends with ret; then adjacent-start 0x0047F4A4; WEAK: no call, jump, pointer or vtable reference found"
-0x0047F4A4,0x0047F4BB,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x0047F4A4..0x0047F4BB (24 bytes) ends with ret; then adjacent-start 0x0047F4BC; WEAK: no call, jump, pointer or vtable reference found"
+0x0047F39A,0x0047F440,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:printf.obj contribution; 15 code fields replayed. One SEH scope-table field replayed; __output_l distinguishes it from _wprintf.
+0x0047F441,0x0047F459,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:printf.obj contribution; 1 code fields replayed.
+0x0047F45A,0x0047F472,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:printf.obj contribution; 1 code fields replayed.
+0x0047F473,0x0047F48A,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:printf.obj contribution; 1 code fields replayed.
+0x0047F48B,0x0047F4A3,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:printf.obj contribution; 1 code fields replayed.
+0x0047F4A4,0x0047F4BB,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:printf.obj contribution; 1 code fields replayed.
 0x0047F4BC,0x0047F4E5,reviewed,high,vc10-crt-archive-scan,"Extent equals the __set_printf_count_output symbol extent in printf.obj (libcmt.lib), matched with relocations masked."
 0x0047F4E6,0x0047F4FB,reviewed,high,vc10-crt-archive-scan,"Extent equals the __get_printf_count_output symbol extent in printf.obj (libcmt.lib), matched with relocations masked."
 0x0047F4FC,0x0047F650,reviewed,high,vc10-crt-archive-scan,"Extent equals the __wctomb_s_l symbol extent in wctomb.obj (libcmt.lib), matched with relocations masked."
@@ -2805,6 +2809,20 @@ address,span_end,state,confidence,evidence_id,notes
 0x00480791,0x00480C74,reviewed,medium,bdesc-extent-correction,descent extends the inventory span by 36 bytes past 0x00480C50; state applies to the proposed extent. start after-terminator; refs callx1; descent body 0x00480791..0x00480C74 (1252 bytes) ends with table; then adjacent-start 0x00480C75; tables 0x00480C51+36; WEAK: next start 0x00480C75 follows without padding at an unaligned address
 0x00480C75,0x00480C7F,reviewed,medium,bnew-unreferenced-delimited,"found by after-table; start after-table; refs none; descent body 0x00480C75..0x00480C7F (11 bytes) ends with ret; then adjacent-start 0x00480C80; WEAK: no call, jump, pointer or vtable reference found"
 0x00480C80,0x00480C8C,provisional,low,bnew-open,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x00480C80..0x00480C8C (13 bytes) ends with ret; then uncovered 0x00480C8D; OPEN: followed by uncovered bytes at 0x00480C8D; WEAK: no call, jump, pointer or vtable reference found"
+0x00480C8D,0x00480C9A,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480C9B,0x00480CA8,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480CA9,0x00480CB6,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480CB7,0x00480CC4,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480CC5,0x00480CD6,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480CD7,0x00480CE4,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480CE5,0x00480CF2,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480CF3,0x00480D00,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480D01,0x00480D0B,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480D0C,0x00480D16,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480D17,0x00480D21,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480D22,0x00480D2F,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480D30,0x00480D3A,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
+0x00480D3B,0x00480D48,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 1 code fields replayed.
 0x00480D49,0x00480D67,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?UScore@UnDecorator@@SAPBDW4Tokens@@@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
 0x00480D68,0x00480DEF,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?getMemory@_HeapManager@@QAEPAXIH@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
 0x00480DF0,0x00480E00,reviewed,medium,bnew-unreferenced-delimited,"found by after-terminator-aligned; start after-terminator; refs none; descent body 0x00480DF0..0x00480E00 (17 bytes) ends with ret; then adjacent-start 0x00480E01; WEAK: no call, jump, pointer or vtable reference found"
@@ -2929,7 +2947,8 @@ address,span_end,state,confidence,evidence_id,notes
 0x0048585F,0x0048587E,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?getPointerTypeArray@UnDecorator@@CA?AVDName@@ABV2@0@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
 0x0048587F,0x0048589E,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?getPointerTypeArray@UnDecorator@@CA?AVDName@@ABV2@0@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
 0x0048589F,0x004858BC,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?getReferenceType@UnDecorator@@CA?AVDName@@ABV2@0PBD@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
-0x004858BD,0x00485956,provisional,medium,bdesc-extent-correction,descent extends the inventory span by 9 bytes past 0x0048594D; state applies to the proposed extent. start after-terminator; refs callx2; descent body 0x004858BD..0x00485956 (154 bytes) ends with ret; then uncovered 0x00485957; OPEN: followed by uncovered bytes at 0x00485957; EH/SEH table entries point at own handler blocks; absorbs 0x0048594E (EH/SEH entries)
+0x004858BD,0x00485956,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 15 code fields replayed. One SEH scope-table field replayed.
+0x00485957,0x004859F0,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:undname.obj contribution; 15 code fields replayed. One SEH scope-table field replayed.
 0x004859F1,0x00485DB3,reviewed,medium,bdesc-extent-correction,descent extends the inventory span by 37 bytes past 0x00485D8E; state applies to the proposed extent. start undelimited; refs callx4; descent body 0x004859F1..0x00485DB3 (963 bytes) ends with table; then adjacent-start 0x00485DB4; tables 0x00485D91+24 0x00485DA9+11; 1 filler hole(s); WEAK: start undelimited (previous bytes do not end a body) but referenced
 0x00485DB4,0x00485F64,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?getPrimaryDataType@UnDecorator@@CA?AVDName@@ABV2@@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
 0x00485F65,0x00486033,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?getDataType@UnDecorator@@CA?AVDName@@PAV2@@Z symbol extent in undname.obj (libcmt.lib), matched with relocations masked."
@@ -3078,9 +3097,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0048D5ED,0x0048D68B,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 14 bytes past 0x0048D67D; state applies to the proposed extent. start after-terminator; refs callx5; descent body 0x0048D5ED..0x0048D68B (159 bytes) ends with ret; then adjacent-start 0x0048D68C; EH/SEH table entries point at own handler blocks; absorbs 0x0048D683 (EH/SEH entries)
 0x0048D68C,0x0048D6B2,reviewed,high,vc10-crt-archive-scan,"Extent equals the __unlock_fhandle symbol extent in osfinfo.obj (libcmt.lib), matched with relocations masked."
 0x0048D6B3,0x0048D84B,reviewed,high,vc10-crt-split-section-replay,"Complete 409-byte archive owner, including the SEH funclet at 0x0048D843. The former 0x0048D7A0 entry cuts an instruction."
-0x0048D8F0,0x0048D934,provisional,low,bnew-open,"found by padded-aligned; start padding; refs none; descent body 0x0048D8F0..0x0048D934 (69 bytes) ends with jmp; then adjacent-start 0x0048D935; OPEN: jump-outside-region at 0x0048D928 0x0048D930; WEAK: no call, jump, pointer or vtable reference found"
-0x0048D935,0x0048D939,provisional,low,bnew-open,"found by after-terminator,dataptr; start after-terminator; refs datax1; descent body 0x0048D935..0x0048D939 (5 bytes) ends with None; then adjacent-start 0x0048D93A; OPEN: falls through into start 0x0048D93A; does not end on a terminator"
-0x0048D93A,0x0048D961,reviewed,medium,bnew-weak,found by call; start after-non-terminator; refs callx1; descent body 0x0048D93A..0x0048D961 (40 bytes) ends with ret; then adjacent-start 0x0048D962; WEAK: start after-non-terminator (previous bytes do not end a body) but referenced
+0x0048D84C,0x0048D961,reviewed,high,vc10-crt-tail-neighbor-replay,"Complete libcmt.lib:osfinfo.obj contribution; 13 code fields replayed. Owns the previously split entries at 0x0048D8F0, 0x0048D935 and 0x0048D93A; the last two are unwind continuations. Scope-table binding verified."
 0x0048D962,0x0048D9A3,reviewed,high,vc10-crt-archive-scan,"Extent equals the __putwch_nolock symbol extent in putwch.obj (libcmt.lib), matched with relocations masked."
 0x0048D9F0,0x0048DA1A,reviewed,high,vc10-crt-archive-scan,"Extent equals the __alloca_probe symbol extent in chkstk.obj (libcmt.lib), matched with relocations masked."
 0x0048DA1B,0x0048DAB6,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 9 bytes past 0x0048DAAD; state applies to the proposed extent. start after-terminator; refs callx1; descent body 0x0048DA1B..0x0048DAB6 (156 bytes) ends with ret; then adjacent-start 0x0048DAB7; EH/SEH table entries point at own handler blocks; absorbs 0x0048DAAE (EH/SEH entries)
@@ -3092,9 +3109,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x0048DCA6,0x0048DD41,reviewed,high,vc10-crt-archive-scan,"Extent equals the __stbuf symbol extent in _sftbuf.obj (libcmt.lib), matched with relocations masked."
 0x0048DD42,0x0048DD75,reviewed,high,vc10-crt-archive-scan,"Extent equals the __ftbuf symbol extent in _sftbuf.obj (libcmt.lib), matched with relocations masked."
 0x0048DD76,0x0048DDFA,reviewed,high,bdesc-extent-correction,descent extends the inventory span by 11 bytes past 0x0048DDEF; state applies to the proposed extent. start after-terminator; refs callx6; descent body 0x0048DD76..0x0048DDFA (133 bytes) ends with ret; then adjacent-start 0x0048DDFB; EH/SEH table entries point at own handler blocks; absorbs 0x0048DDF3 (EH/SEH entries)
-0x0048DDFB,0x0048DE17,reviewed,high,vc10-crt-archive-scan,"Extent equals the __vprintf_p_l symbol extent in vprintf.obj (libcmt.lib), matched with relocations masked."
-0x0048DE18,0x0048DE34,reviewed,high,vc10-crt-archive-scan,"Extent equals the __vprintf_p_l symbol extent in vprintf.obj (libcmt.lib), matched with relocations masked."
-0x0048DE35,0x0048DE51,reviewed,high,vc10-crt-archive-scan,"Extent equals the __vprintf_p_l symbol extent in vprintf.obj (libcmt.lib), matched with relocations masked."
+0x0048DDFB,0x0048DE17,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:vprintf.obj contribution; 2 code fields replayed. The formatter relocation selects __output_l.
+0x0048DE18,0x0048DE34,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:vprintf.obj contribution; 2 code fields replayed. The formatter relocation selects __output_s_l.
+0x0048DE35,0x0048DE51,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:vprintf.obj contribution; 2 code fields replayed. The formatter relocation selects __output_p_l.
 0x0048DE52,0x0048DE6D,reviewed,high,vc10-crt-archive-scan,"Extent equals the __vprintf_p symbol extent in vprintf.obj (libcmt.lib), matched with relocations masked."
 0x0048DE6E,0x0048DE89,reviewed,high,vc10-crt-archive-scan,"Extent equals the __vprintf_p symbol extent in vprintf.obj (libcmt.lib), matched with relocations masked."
 0x0048DE8A,0x0048DEA5,reviewed,high,vc10-crt-archive-scan,"Extent equals the __vprintf_p symbol extent in vprintf.obj (libcmt.lib), matched with relocations masked."
@@ -3304,7 +3321,10 @@ address,span_end,state,confidence,evidence_id,notes
 0x00491B1C,0x00491B34,reviewed,high,vc10-crt-archive-scan,"Extent equals the __convertTOStoQNaN symbol extent in _common_.obj (libcmt.lib), matched with relocations masked."
 0x00491B35,0x00491B77,reviewed,high,vc10-crt-archive-scan,"Extent equals the __fload_withFB symbol extent in _common_.obj (libcmt.lib), matched with relocations masked."
 0x00491B78,0x00491B8D,reviewed,high,vc10-crt-archive-scan,"Extent equals the __checkTOS_withFB symbol extent in _common_.obj (libcmt.lib), matched with relocations masked."
+0x00491B8E,0x00491B9A,reviewed,high,vc10-crt-tail-neighbor-replay,Shared entry in the fully replayed 396-byte libcmt.lib:_common_.obj contribution (10 code fields plus 68 bytes of x87 constants).
 0x00491B9B,0x00491BC4,reviewed,high,vc10-crt-archive-scan,"Extent equals the __math_exit symbol extent in _common_.obj (libcmt.lib), matched with relocations masked."
+0x00491BC5,0x00491BD8,reviewed,high,vc10-crt-tail-neighbor-replay,Shared entry in the fully replayed 396-byte libcmt.lib:_common_.obj contribution (10 code fields plus 68 bytes of x87 constants).
+0x00491BD9,0x00491C7B,reviewed,high,vc10-crt-tail-neighbor-replay,Shared entry in the fully replayed 396-byte libcmt.lib:_common_.obj contribution (10 code fields plus 68 bytes of x87 constants).
 0x00491C80,0x00491C96,reviewed,high,vc10-crt-archive-scan,"Extent equals the __startTwoArgErrorHandling symbol extent in _genexcep_.obj (libcmt.lib), matched with relocations masked."
 0x00491C97,0x00491CD2,reviewed,high,vc10-crt-archive-scan,"Extent equals the __startOneArgErrorHandling symbol extent in _genexcep_.obj (libcmt.lib), matched with relocations masked."
 0x00491CE0,0x00491CF7,reviewed,high,vc10-crt-archive-scan,"Extent equals the __CItan_pentium4 symbol extent in _tan_pentium4_.obj (libcmt.lib), matched with relocations masked."
@@ -3423,6 +3443,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00497E1B,0x00497EB9,reviewed,high,vc10-crt-archive-scan,"Extent equals the __abstract_cw symbol extent in _ieee87_.obj (libcmt.lib), matched with relocations masked."
 0x00497EBA,0x00497F47,reviewed,high,vc10-crt-archive-scan,"Extent equals the __hw_cw symbol extent in _ieee87_.obj (libcmt.lib), matched with relocations masked."
 0x00497F48,0x00497F8A,provisional,low,bdesc-open,"start after-terminator; refs none; descent body 0x00497F48..0x00497F8A (67 bytes) ends with ret; then uncovered 0x00497F8B; OPEN: followed by uncovered bytes at 0x00497F8B; WEAK: no call, jump, pointer or vtable reference found"
+0x00497F8B,0x0049802A,reviewed,high,vc10-crt-tail-neighbor-replay,Complete libcmt.lib:_ieee87_.obj contribution; 0 code fields replayed.
 0x0049802B,0x004980CA,reviewed,high,vc10-crt-archive-scan,"Extent equals the ___hw_cw_sse2 symbol extent in _ieee87_.obj (libcmt.lib), matched with relocations masked."
 0x004980CB,0x0049810D,provisional,low,bdesc-open,"start after-terminator; refs none; descent body 0x004980CB..0x0049810D (67 bytes) ends with ret; then uncovered 0x0049810E; OPEN: followed by uncovered bytes at 0x0049810E; WEAK: no call, jump, pointer or vtable reference found"
 0x0049811A,0x004981AB,reviewed,high,vc10-crt-archive-scan,"Extent equals the __statusfp symbol extent in _ieee87_.obj (libcmt.lib), matched with relocations masked."

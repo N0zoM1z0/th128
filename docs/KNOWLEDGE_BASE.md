@@ -106,6 +106,33 @@ full owner. All changes are library exclusions, not authored exact
 credit. [Extent census](../.analysis/replay/crt-split-section-survey.log) ·
 [Complete fields](../.analysis/replay/crt-split-section-proof.log).
 
+### Seven neighboring CRT gaps contain 1,199 bytes of library code
+
+JP TH128 v1.00a / pinned VC10 RTM `libcmt.lib`. All **1,203** bytes in
+these gaps are classified, including **four `INT3` bytes** after the x87
+contribution. The complete archive owners replay **82 code fields** and
+**five SEH fields**; the x87 immediate pool and the 640-byte CRT FILE
+table are checked separately. The same x87 contribution also supplies
+the previously untracked 13-byte `__fast_exit`.
+
+| Target gap | Verified owner |
+| --- | --- |
+| `0x0047D019..0x0047D0CF` | `setlocal.obj:__get_current_locale`, its jump thunk and three-byte dummy stub |
+| `0x0047F39A..0x0047F440` | `printf.obj:_printf`; the call to `__output_l` rules out the masked `_wprintf` match |
+| `0x00480C8D..0x00480D48` | Fourteen `undname.obj` flag helpers referencing the same demangler state |
+| `0x00485957..0x004859F0` | `undname.obj:___unDNameEx`; `___unDName` immediately before it also passes full replay |
+| `0x0048D84C..0x0048D8EF` | Prefix of the complete **278 B** `osfinfo.obj:__open_osfhandle` through `0x0048D961` |
+| `0x00491BC5..0x00491C7F` | `_common_.obj` overflow/range entries and the four padding bytes |
+| `0x00497F8B..0x0049802A` | `_ieee87_.obj:___abstract_cw_sse2` |
+
+Merge the three interior handle candidates into their one owner: the
+scope record names `0x0048D935`, and `0x0048D93A` is an internal unwind
+call destination. The three equal-sized `vprintf` aliases resolve via
+different formatter addresses, which in turn distinguish their five
+neighboring variadic wrappers. No authored exact credit.
+[Archive and scope replay](../.analysis/replay/crt-tail-neighbor-proof.log) ·
+[Handle span](../.analysis/replay/crt-tail-neighbor-osfhandle-span.txt).
+
 ## The line-laser reflection needs the complete segment intersection chain
 
 JP 1.00a / VC10 RTM `/GL`: `LaserReflect::Reflect` at `0x0042B2E0` owns
