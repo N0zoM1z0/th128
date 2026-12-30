@@ -54,6 +54,11 @@ struct ItemCalcEntry {
     float homingSpeed;
     int releaseDelay;
     unsigned char unknownA2C[0x14];
+
+    ZunVec3 Displacement(const float &rate) const {
+        const ZunVec3 delta = {velocity.x * rate, velocity.y * rate, velocityZ * rate};
+        return delta;
+    }
 };
 
 struct ItemCalcPool {
@@ -164,9 +169,7 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 item.state = 3;
                 goto ContinueHoming;
             }
-            const ZunVec3 step = {item.velocity.x * g_TimeScale,
-                item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
-            item.position += step;
+            item.position += item.Displacement(g_TimeScale);
             item.velocity.y = (float)(item.velocity.y + g_TimeScale * (double)0.03f);
             if (item.velocity.y >= 0.0f)
                 item.velocity.x = 0.0f;
@@ -177,9 +180,7 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 continue;
             }
         } else if (state == 2) {
-            const ZunVec3 step = {item.velocity.x * g_TimeScale,
-                item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
-            item.position += step;
+            item.position += item.Displacement(g_TimeScale);
             item.velocity.y = (float)(item.velocity.y + g_TimeScale * (double)0.03f);
             if (item.velocity.y >= 0.0f) {
                 item.homingSpeed = PickupPlayer()->homing->speed;
@@ -195,9 +196,7 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
         ContinueHoming:
             const float angle = Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&item.position));
             item.velocity.FromAngle(angle, item.homingSpeed);
-            const ZunVec3 step = {item.velocity.x * g_TimeScale,
-                item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
-            item.position += step;
+            item.position += item.Displacement(g_TimeScale);
             if (item.homingSpeed < 12.0f)
                 item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
             if (PickupPlayer()->state == 4) {
@@ -209,9 +208,7 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
             {
                 const float angle = Ow7AngleFromPointToPlayer(reinterpret_cast<const Ow7Vec2 *>(&item.position));
                 item.velocity.FromAngle(angle, item.homingSpeed);
-                const ZunVec3 step = {item.velocity.x * g_TimeScale,
-                    item.velocity.y * g_TimeScale, item.velocityZ * g_TimeScale};
-                item.position += step;
+                item.position += item.Displacement(g_TimeScale);
                 if (item.homingSpeed < 12.0f)
                     item.homingSpeed = (float)(item.homingSpeed + (double)0.2f);
             }

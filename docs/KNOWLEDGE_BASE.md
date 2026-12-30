@@ -46532,6 +46532,24 @@ owner.
 [Motion snapshots](../.analysis/work/focus/item-movement-phase-snapshots.log) ·
 [Pickup publication controls](../.analysis/work/focus/item-pickup-publication-edges.log).
 
+Returning the displacement from `ItemCalcEntry` while borrowing the time
+scale restores the Y add pair in states **1, 2 and 3** and reverses the
+previously correct state-4 X pair. Net: **39 → 35** differing instructions
+and **15 fewer ordinary differing bytes**. This is the only change in the
+cold **2,824 B** owner: all **113** emitted fields, positions, addends and
+local destinations remain unchanged (109 positioned); all four exact
+consumers pass. The rank/retirement fields still prevent strict replay.
+A read-only relink of the prior candidate shows the three wrong Y
+operands already have position key `0x14008` at the final peephole;
+their displacement keys are `0x101A0`, `0x10260` and `0x10340`.
+A separate position/velocity record, marker references and aggregate
+pickup bounds are neutral alone. Explicitly promoting the displacement
+products retains extent but raises the diagnostic difference count to 49.
+[Cold byte and field proof](../.analysis/replay/item-slot-displacement-cold-proof.log) ·
+[Consumer replay](../.analysis/replay/item-slot-displacement-consumers.log) ·
+[Prior value keys](../.analysis/replay/item-calc-motion-value-key-proof.log) ·
+[Displacement controls](../.analysis/replay/item-calc-kinematic-record.log).
+
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
