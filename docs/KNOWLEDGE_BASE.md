@@ -26632,6 +26632,13 @@ three-byte residual. Do not assume the target used the same keys.
 [Value keys and parity](../.analysis/replay/enemy-box-rotation-value-key-proof.log) ·
 [Displacement controls](../.analysis/work/focus/enemy-collision-box-displacement-owners.log).
 
+Expressing rotated Y as a two-input dot product is also neutral, with
+scalar values, scalar borrows, or promoted products: **644 B / seven
+fields**, differences at `+0x5F`, `+0x65`, and `+0x81`. The axis record
+instead loses realignment (594 B), and projecting X through the same dot
+product with negated sine grows to 646 B. No source retained.
+[Projection controls](../.analysis/work/focus/enemy-box-rotation-dot.log).
+
 ### Historical provider review
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
@@ -46779,6 +46786,15 @@ operand also changes the extent: add grows to 7,485 B, and the combined
 multiply/divide control shrinks to 7,425 B. Keep the current result owner.
 [Committed-read controls](../.analysis/work/focus/ecl-committed-read-roles.log).
 
+Capturing one checked tail for both offsets in the conditional-jump
+readers keeps the **7,453 B** extent but fails the exhaustive field gate.
+Testing the captured tail before subtraction also fails that gate.
+Capturing both integer arithmetic tails gives 7,469 B; capturing only
+its first gives 7,441 B. Starting the float multiply and divide pops
+from a checked tag/payload record gives 7,477 B. The size ties are not
+local SIB fixes. No source retained.
+[Checked-tail controls](../.analysis/work/focus/ecl-operand-prechecked-tail.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -46851,6 +46867,18 @@ out of order and adds a stack reload. Both are **4,556/4,540 B**. Separating
 the center probe from its eight neighbors and putting the advance under
 the explicit miss arm each reproduce the 40-position baseline. No
 source retained. [Row and latch controls](../.analysis/work/focus/card-sweep-row-latch-ownership.log).
+
+Separating the first column conversion while sharing the row continuation
+removes the entry jump in the explicit advance-tail control, but VC10
+emits a second full X/Y conversion: one extra binding for each of the
+three coordinate constants and two extra `__ftol2_sse` calls. All **171**
+expected external identities still resolve, but there are **182** total
+fields instead of 177, and the owner grows to **4,620/4,540 B**. The
+other first-column forms, including the in-loop hit owner, also emit
+182 fields. Keep a single coordinate producer rather than splitting one
+axis at entry. No source retained.
+[First-column controls](../.analysis/work/focus/card-sweep-column-entry.log) ·
+[Extra bindings](../.analysis/work/focus/card-sweep-column-entry-first-column-and-shared-row-with-single-advance-tail.fields).
 
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
