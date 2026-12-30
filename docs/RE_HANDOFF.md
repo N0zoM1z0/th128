@@ -21,17 +21,18 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-Start with one difficult owner. For example, the existing line-box receipt
-can identify the two remaining mismatch families without another build:
+For a focused restart, compare `ecl-run-main` against its existing receipt:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-box
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
-The last strict comparison replays all 34 fields in 1,773 B and reports
-18 ordinary byte differences, so the owner is not exact. A missing or stale receipt
-is not a mismatch verdict; build only the selected unit when evidence is
-needed. Private evidence links below are local conveniences, not Git inputs.
+The last result validates the full 7,453 B owner and 180 fields but reports
+26 ordinary byte differences. Its recipe uses `EclRunMainUnalignedCaller`;
+`EclRunMainCaller` is the comparison context for `ecl-run-call-sub`, not
+`Run`. Build only the selected unit if its receipt is missing or stale;
+neither condition is a mismatch verdict. Private evidence links are local
+conveniences and are absent from a fresh clone.
 
 ## Difficult open owners
 
@@ -41,6 +42,7 @@ differences; “ordinary bytes” means differences after strict field replay.
 | Unit | Last measured frontier and useful next question |
 | --- | --- |
 | `ecl-run-main` | **7,453 B / 180 replayed fields / 26 ordinary bytes, all scale-one SIB base/index exchanges.** Use the scalar float operand reader for both operands of equality and inequality; keep the tagged reader for 68/70/72. All branch edges agree. Replacing the frame pops or unifying all float comparisons regresses. [Strict result](../.analysis/replay/ecl-equality-encoded-operands-cold-strict.json) · [Remaining sites](../.analysis/replay/ecl-equality-encoded-operands-cold-sib-proof.log). |
+| `ecl-run-call-sub` | **678/677 B / 28 positions / five external identities.** The integer payload load at `+0xC4` now uses the target SIB. Keep that live cursor; the remaining extent drift is in the checked frame write, with `FindSub` and the error log each one byte late. [Field and pop proof](../.analysis/replay/ecl-call-sub-live-pop-cursor-cold-field-and-pop-proof.log). |
 | `card-effect-manager-update` | **4,540 B / 40 positions / 123 of 171 external fields positioned.** The sweep adds 13 bytes at entry, then folds the signed row tests, leaving a +5 shift through the five switch arms until the pulse list walk. Separate result exits remove the transfer but add a result test. Grid countdown and survivor count join the wrong existing stack homes; swapping the whole colors would break the earlier sweep. Preserve the matched rank/HUD suffix. [Fields](../.analysis/replay/card-sweep-hud-canonical-fields.log) · [Grid color proof](../.analysis/replay/card-grid-color-homes.log). |
 | `player-update-state` | **Maintained: 2,896 B / 104 fields vs. 102.** Two extra `StopSfx` receiver loads displace 51 external fields by +10. The related `player-option-beam-update` now isolates the same ABI issue: **333/328 B / 16 identities**, one extra receiver load and its branch displacement changes. A private singleton control closes the beam, but the main owner's unconditional return layout still regresses; leave shared sound code unchanged. [Maintained fields](../.analysis/replay/player-state-authoritative-fields.log) · [Beam audit](../.analysis/replay/player-option-beam-retired-path-cold-fields.log). |
 | `item-manager-calc` | **2,824 B / 39 positions / 113 field identities, 109 positioned.** Borrowing the slot state gives seven remaining x87 operand pairs, down from eight. Kind 3 joins kind 8 at `+0x5EA`; the lower clamp belongs after retirement. Both score award/popup pairs are positioned. [Cold listing](../.analysis/replay/item-borrowed-motion-state-cold.list) · [Field and byte proof](../.analysis/replay/item-borrowed-motion-state-cold-field-and-byte-proof.log). |
@@ -83,8 +85,9 @@ replay loader alongside its constructor.
 3. For a viable change, `scripts/repo-python scripts/build-match-unit.py
    --unit UNIT` and the matching [comparator](TOOLS.md) cover the entire
    owner, including tables/tails and all fields. Pairing, equal extent or
-   normalized equality is not exact. Use `record-source.py` with the required
-   metadata only after strict proof. Regenerate progress only for ledger changes.
+   normalized equality is not exact. `record-source.py` can record a reviewed
+   source mapping without an exact claim; pass `--exact` only after strict
+   proof. Regenerate progress only for ledger changes.
 4. `scripts/repo-python scripts/wip/replay-consumers.py --list src/Changed.cpp`
    lists exact users and link groups. Include `.cpp` includers for changed
    headers; the script does not follow includes. Replay just those consumers;
@@ -107,8 +110,9 @@ listing alone cannot replay a build.
 
 The ignored [local handoff](../.analysis/HANDOFF.md), when present, indexes
 retained drafts, logs and diagnostic listings. Old knowledge-base links can
-point to pruned experiments. Trial images and the `whole.py` object cache are
-rebuildable; retain useful text/JSON and unique source drafts first. After
-pruning, rebuild a missing canonical context from its recipe, not by copying
-a shadow image into it. `build-match-unit.py` without `--unit` selects every
-recipe, which is not needed for routine handoff or restart.
+point to pruned experiments. After builds finish, `build/objcache/` (used by
+`whole.py`) and superseded trial images can be removed; keep useful text/JSON
+and unique source drafts. A fresh clone needs the private target and pinned
+toolchain, then can rebuild missing canonical contexts from their recipes.
+Don't copy a shadow image into a canonical directory. `build-match-unit.py`
+without `--unit` selects all recipes and is not needed for routine handoff.

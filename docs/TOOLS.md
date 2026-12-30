@@ -37,11 +37,17 @@ compiler or Capstone.
 
 Use the selected unit's full profile and support profiles when compiling;
 the probe example is a game-code `/GL` profile, not a replacement for every
-owner's recipe. In `replay-exact-units.py`, `--source` selects exact owners
-by primary source, not by included or linked dependencies. Name affected
-consumers explicitly with `--unit`. Omitting both selectors cold-replays all
-configured exact units. Record an exact claim only after its strict
-comparator has passed.
+owner's recipe. The linked comparator already emits JSON for byte verdicts;
+it does not take `--json`. A receipt, extent or field rejection is an error
+rather than a byte verdict.
+
+In `replay-exact-units.py`, `--source` selects exact owners by primary source,
+not by included or linked dependencies. For a changed `.cpp`, use
+`scripts/repo-python scripts/wip/replay-consumers.py --list src/Changed.cpp`
+to see affected exact units and shared link groups. Include the relevant
+`.cpp` includers for a changed header. `--unit` on `replay-exact-units.py`
+selects an explicit unit; omitting both selectors cold-replays all configured
+exact units. Record an exact claim only after its strict comparator has passed.
 
 Session recovery uses `verify-toolchain.py --check`. Use `--execute` for a
 bounded toolchain smoke when setup/tool changes require execution, rather
