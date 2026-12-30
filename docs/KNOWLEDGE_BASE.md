@@ -47298,6 +47298,26 @@ union decode for 52/73/74 with the checked instruction-word restore gives
 [Conversion controls](../.analysis/replay/ecl-encoded-conversion-input.log) ·
 [Maintained strict result](../.analysis/replay/ecl-encoded-conversion-maintained.json).
 
+### Borrowing the resume record restores one ECL integer-pop address
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+read the saved instruction and time through the same resume context and
+leave the final cursor publication on `stack`. The full cold owner is
+**7,453 B / 180 fields / 25 ordinary bytes**, down from 26. The only
+changed ordinary byte is `+0x483`, the left operand's tag in integer add
+(opcode 50): `CMP BYTE PTR [EBX+ECX+8], 'f'` now has the target SIB. The
+three return-arm loads and all branch edges are unchanged. Borrowing
+just one saved word is neutral; borrowing the final cursor publication
+as well gives 40 ordinary bytes despite retaining all 180 fields. A
+separate typed frame reader changes the extent (7,437–7,485 B). This is
+candidate codegen evidence, not proof of an original resume helper. All
+**42 affected exact units in 22 link groups** pass; no exact promotion.
+[Cold strict comparison](../.analysis/replay/ecl-run-resume-pair-cold-strict.json) ·
+[Residual sites by opcode](../.analysis/replay/ecl-run-resume-pair-code-map.log) ·
+[Resume controls](../.analysis/replay/ecl-return-resume-context-cohorts.log) ·
+[Typed frame controls](../.analysis/replay/ecl-return-typed-frame-words.log) ·
+[Exact consumers](../.analysis/replay/ecl-run-resume-pair-cold-consumers.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -47342,6 +47362,20 @@ helper or the member publisher. A common checked return write with that
 base borrow gives **681 B** even with the member root publisher. Do not
 carry the saved base across the empty timing and return words. No source
 retained. [Empty-frame controls](../.analysis/work/focus/ecl-call-sub-empty-frame-words.log).
+
+Selecting a pointer to the saved instruction word before a common push
+widens `CallSub` to **702 B**. Selecting the raw value instead shrinks it
+to **666 B** but moves the checked frame writes; neither restores the
+677 B owner. Resolving the integer through a separate inline reader
+reaches **676 B** but displaces its fields. Direct bit copies for the
+argument result are neutral at **678 B / 28 positions**; sharing the
+integer and converted float through one result slot is **679 B / 80
+positions**. Keep the existing decoder and checked stores. The later cold
+link with the `Run` resume pair reproduces the same `CallSub` listing
+and five fields.
+[Frame source controls](../.analysis/replay/ecl-call-sub-frame-source-view.log) ·
+[Integer reader controls](../.analysis/replay/ecl-call-sub-integer-source-return.log) ·
+[Argument word controls](../.analysis/replay/ecl-call-sub-integer-word-publication.log).
 
 ### A borrowed top test shares the wrong CardEffect length comparison
 

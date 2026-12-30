@@ -37,7 +37,9 @@ scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
 The last result validates the full 7,453 B owner and 180 fields but reports
-26 ordinary byte differences. The [C2 phase proof](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
+25 ordinary byte differences. Borrowing the instruction and clock through
+one resume context fixes the integer-add tag at `+0x483`; it does not fix
+the three return loads. The [C2 phase proof](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
 traces three role reversals in the return-word control to ordered address
 inputs already exchanged at `AddrModes` entry. The fourth (the saved-word
 load) is already reversed at `Lower` exit. Inspect the definitions feeding
@@ -55,7 +57,7 @@ differences; “ordinary bytes” means differences after strict field replay.
 
 | Unit | Last measured frontier and useful next question |
 | --- | --- |
-| `ecl-run-main` | **7,453 B / 180 replayed fields / 26 ordinary bytes, all scale-one SIB base/index exchanges.** Use the scalar float operand reader for both operands of equality and inequality; keep the tagged reader for 68/70/72. All branch edges agree. Replacing the frame pops or unifying all float comparisons regresses. [Strict result](../.analysis/replay/ecl-equality-encoded-operands-cold-strict.json) · [Remaining sites](../.analysis/replay/ecl-equality-encoded-operands-cold-sib-proof.log). |
+| `ecl-run-main` | **7,453 B / 180 replayed fields / 25 ordinary bytes, all scale-one SIB base/index exchanges.** Keep the resume context's instruction/clock pair, the scalar float reader for equality and inequality, and the tagged reader for 68/70/72. All branch edges agree. Replacing the frame pops or unifying all float comparisons regresses. [Strict result](../.analysis/replay/ecl-run-resume-pair-cold-strict.json) · [Resume controls](../.analysis/replay/ecl-return-resume-context-cohorts.log). |
 | `ecl-run-call-sub` | **678/677 B / 28 positions / five external identities.** The integer payload load at `+0xC4` now uses the target SIB. Keep that live cursor; the remaining extent drift is in the checked frame write, with `FindSub` and the error log each one byte late. [Field and pop proof](../.analysis/replay/ecl-call-sub-live-pop-cursor-cold-field-and-pop-proof.log). |
 | `card-effect-manager-update` | **4,540 B / 40 positions / 123 of 171 external fields positioned.** The sweep adds 13 bytes at entry, then folds the signed row tests, leaving a +5 shift through the five switch arms until the pulse list walk. A separate row scope removes the alignment but adds a result test and still fails field replay. Grid countdown and survivor count join the wrong existing stack homes; swapping the whole colors would break the earlier sweep. Preserve the matched rank/HUD suffix. [Fields](../.analysis/replay/card-sweep-hud-canonical-fields.log) · [Grid color proof](../.analysis/replay/card-grid-color-homes.log). |
 | `item-manager-calc` | **2,824 B / 31 positions / 113 field identities, 109 positioned.** Returning the upper-clamped power rank before checking the floor preserves the three Y additions and leaves only X in states 1/3 and Z in state 4. Kind 3 still joins kind 8 at `+0x5EA`; the lower clamp belongs after retirement. Both score award/popup pairs are positioned. [Cold listing](../.analysis/replay/item-power-ceiling-cold.list) · [Field and byte proof](../.analysis/replay/item-power-ceiling-cold-proof.log). |

@@ -402,9 +402,10 @@ int EclRunContext::Run(float deltaTime) {
                     curInstr = NULL;
                     return -1;
                 }
+                EclRunContext &resume = *this;
                 int newSp;
-                stack.Pop(&curInstr, 0);
-                stack.Pop(&time, 0);
+                resume.stack.Pop(&resume.curInstr, 0);
+                resume.stack.Pop(&resume.time, 0);
                 stack.Pop(&newSp, 0);
                 stack.sp = newSp;
                 if (curInstr == NULL) {
