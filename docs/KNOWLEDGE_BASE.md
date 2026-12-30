@@ -46841,6 +46841,13 @@ exact consumers in two contexts passed.
 [Controls](../.analysis/work/focus/curve-ex-line-volley-ownership.log) ·
 [Scoped replay](../.analysis/replay/curve-ex-line-volley-consumers.log).
 
+With the matched volley setup, exiting early when cancellation is absent
+and moving `default` immediately before the volley are neutral. The
+case-8 split with the same volley still grows to **2,016 B**: all 31
+external identities are present, but only one field is positioned. Keep
+working on the timed successor and dispatch, not the volley continuation.
+[Continuation and default controls](../.analysis/work/focus/curve-ex-volley-continuation-live.log).
+
 ### Switching on active contact restores BulletFrame's early center
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
