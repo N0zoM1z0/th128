@@ -2623,7 +2623,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00478460,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x004784AE,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x00478500,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
-0x00478533,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
+0x00478533,library,MsvcCRT,exclude,high,vc10-crt-gap-bindings
 0x0047853C,library,CRT,exclude,high,crt-band-library-review
 0x00478545,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0047855F,library,MsvcCRT,exclude,high,crt-tail-archive-multihit
@@ -2718,6 +2718,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0047D95B,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0047DB77,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0047DC6C,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
+0x0047DC77,library,MsvcCRT,exclude,high,vc10-crt-gap-bindings
 0x0047DDEB,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0047DE2D,library,CRT,exclude,high,crt-band-library-review
 0x0047DE3B,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
@@ -2923,8 +2924,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00486250,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x004862A0,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0048635C,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
+0x0048637A,library,MsvcCRT,exclude,high,vc10-crt-gap-bindings
 0x00486416,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0048644D,library,MsvcCRT,exclude,high,crt-tail-archive-multihit
+0x0048645A,library,MsvcCRT,exclude,high,vc10-crt-gap-bindings
+0x00486463,library,MsvcCRT,exclude,high,vc10-crt-gap-bindings
+0x0048646C,library,MsvcCRT,exclude,high,vc10-crt-gap-bindings
 0x004866AC,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0048684F,library,MsvcCRT,exclude,high,crt-tail-archive-multihit
 0x0048685E,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
@@ -2978,6 +2983,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00487D91,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x00487E18,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x00487EA3,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
+0x00487F3F,library,MsvcCRT,exclude,high,vc10-crt-gap-bindings
+0x00487FB9,library,MsvcCRT,exclude,high,vc10-crt-gap-bindings
+0x00488086,library,MsvcCRT,exclude,high,vc10-crt-gap-bindings
 0x0048815D,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x00488504,library,MsvcCRT,exclude,high,vc10-crt-archive-scan
 0x0048852D,library,MsvcCRT,exclude,high,vc10-crt-archive-scan

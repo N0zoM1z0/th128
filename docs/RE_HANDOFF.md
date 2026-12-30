@@ -7,7 +7,9 @@ the complete game's authored-code denominator is still unknown. The native
 Windows product has not been linked or runtime-validated. Diagnostic links
 are not playable builds. The two largest previously unowned `.text` spans
 are DirectInput tables plus padding and five VC10 `memcmp.obj` contributions,
-not missing game functions. [Gap evidence](KNOWLEDGE_BASE.md#the-two-largest-text-gaps-are-sdk-data-and-vc10-crt-code).
+not missing game functions. Four more CRT gaps contain eight contributions
+from the locale, signal and environment code, with all 113 code fields
+verified. [Gap evidence](KNOWLEDGE_BASE.md#the-two-largest-text-gaps-are-sdk-data-and-vc10-crt-code).
 
 ## Resume here
 

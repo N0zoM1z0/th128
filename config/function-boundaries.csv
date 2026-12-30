@@ -2623,7 +2623,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x00478460,0x004784AD,reviewed,high,vc10-crt-archive-scan,"Extent equals the __realloc_crt symbol extent in crtheap.obj (libcmt.lib), matched with relocations masked."
 0x004784AE,0x004784FF,reviewed,high,vc10-crt-archive-scan,"Extent equals the __recalloc_crt symbol extent in crtheap.obj (libcmt.lib), matched with relocations masked."
 0x00478500,0x00478532,reviewed,high,vc10-crt-archive-scan,"Extent equals the __msize symbol extent in msize.obj (libcmt.lib), matched with relocations masked."
-0x00478533,0x0047853B,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?_Sleep0@details@Concurrency@@YAXXZ symbol extent in utils.obj (libcmt.lib), matched with relocations masked."
+0x00478533,0x0047853B,reviewed,high,vc10-crt-gap-bindings,Full tidtable.obj __encoded_null contribution; its verified EncodePointer IAT field rules out Sleep0.
 0x0047853C,0x00478544,reviewed,high,bnew-referenced,"found by after-terminator,imm; start after-terminator; refs immx1; descent body 0x0047853C..0x00478544 (9 bytes) ends with ret; then adjacent-start 0x00478545"
 0x00478545,0x0047855E,reviewed,high,vc10-crt-archive-scan,"Extent equals the ___fls_getvalue@4 symbol extent in tidtable.obj (libcmt.lib), matched with relocations masked."
 0x0047855F,0x00478564,reviewed,high,bdesc-exact,start after-terminator; refs callx4; descent body 0x0047855F..0x00478564 (6 bytes) ends with ret; then adjacent-start 0x00478565
@@ -2718,6 +2718,7 @@ address,span_end,state,confidence,evidence_id,notes
 0x0047D95B,0x0047DB76,reviewed,high,vc10-crt-archive-scan,"Extent equals the __setlocale_nolock symbol extent in setlocal.obj (libcmt.lib), matched with relocations masked."
 0x0047DB77,0x0047DC6B,reviewed,high,vc10-crt-archive-scan,"Extent equals the __create_locale symbol extent in setlocal.obj (libcmt.lib), matched with relocations masked."
 0x0047DC6C,0x0047DC76,reviewed,high,vc10-crt-archive-scan,"Extent equals the ___create_locale symbol extent in setlocal.obj (libcmt.lib), matched with relocations masked."
+0x0047DC77,0x0047DDEA,reviewed,high,vc10-crt-gap-bindings,Complete 372-byte setlocal.obj _setlocale contribution with all 28 code fields and three scope destinations verified.
 0x0047DDEB,0x0047DE2C,reviewed,high,vc10-crt-archive-scan,"Extent equals the ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z symbol extent in unhandld.obj (libcmt.lib), matched with relocations masked."
 0x0047DE2D,0x0047DE3A,reviewed,high,bnew-referenced,"found by after-terminator,dataptr; start after-terminator; refs datax1; descent body 0x0047DE2D..0x0047DE3A (14 bytes) ends with ret; then adjacent-start 0x0047DE3B"
 0x0047DE3B,0x0047DE99,reviewed,high,vc10-crt-archive-scan,"Extent equals the __wincmdln symbol extent in wincmdln.obj (libcmt.lib), matched with relocations masked."
@@ -2923,8 +2924,12 @@ address,span_end,state,confidence,evidence_id,notes
 0x00486250,0x00486293,reviewed,high,vc10-crt-archive-scan,"Extent equals the __FindPESection symbol extent in pesect.obj (libcmt.lib), matched with relocations masked."
 0x004862A0,0x0048635B,reviewed,high,vc10-crt-archive-scan,"Extent equals the __IsNonwritableInCurrentImage symbol extent in pesect.obj (libcmt.lib), matched with relocations masked."
 0x0048635C,0x00486379,reviewed,high,vc10-crt-archive-scan,"Extent equals the __initp_misc_winsig symbol extent in winsig.obj (libcmt.lib), matched with relocations masked."
+0x0048637A,0x00486415,reviewed,high,vc10-crt-gap-bindings,Complete 156-byte winsig.obj console callback contribution with all 12 code fields and one scope destination verified.
 0x00486416,0x0048644C,reviewed,high,vc10-crt-archive-scan,"Extent equals the _siglookup symbol extent in winsig.obj (libcmt.lib), matched with relocations masked."
 0x0048644D,0x00486459,provisional,medium,bdesc-open,start after-terminator; refs callx1; descent body 0x0048644D..0x00486459 (13 bytes) ends with ret; then uncovered 0x0048645A; OPEN: followed by uncovered bytes at 0x0048645A
+0x0048645A,0x00486462,reviewed,high,vc10-crt-gap-bindings,Complete nine-byte winsig.obj ___fpecode contribution with its __getptd binding verified.
+0x00486463,0x0048646B,reviewed,high,vc10-crt-gap-bindings,Complete nine-byte winsig.obj ___pxcptinfoptrs contribution with its __getptd binding verified.
+0x0048646C,0x004866AB,reviewed,high,vc10-crt-gap-bindings,Complete 576-byte winsig.obj _signal contribution with all 37 code fields and one scope destination verified.
 0x004866AC,0x0048684E,reviewed,high,vc10-crt-archive-scan,"Extent equals the _raise symbol extent in winsig.obj (libcmt.lib), matched with relocations masked."
 0x0048684F,0x0048685D,reviewed,high,bdesc-exact,start after-terminator; refs callx1; descent body 0x0048684F..0x0048685D (15 bytes) ends with ret; then adjacent-start 0x0048685E
 0x0048685E,0x0048694D,reviewed,high,vc10-crt-archive-scan,"Extent equals the _rand_s symbol extent in rand_s.obj (libcmt.lib), matched with relocations masked."
@@ -2978,6 +2983,9 @@ address,span_end,state,confidence,evidence_id,notes
 0x00487D91,0x00487E17,reviewed,high,vc10-crt-archive-scan,"Extent equals the __getenv_helper_nolock symbol extent in getenv.obj (libcmt.lib), matched with relocations masked."
 0x00487E18,0x00487EA1,reviewed,medium,bdesc-exact-weak,"start after-terminator; refs none; descent body 0x00487E18..0x00487EA1 (138 bytes) ends with noreturn-call; then padding-then-start 0x00487EA3; WEAK: no call, jump, pointer or vtable reference found; call followed by int3 padding treated as no-return"
 0x00487EA3,0x00487F3D,provisional,low,bdesc-open,"start padding; refs none; descent body 0x00487EA3..0x00487F3D (155 bytes) ends with noreturn-call; then uncovered 0x00487F3F; OPEN: followed by uncovered bytes at 0x00487F3F; WEAK: no call, jump, pointer or vtable reference found; call followed by int3 padding treated as no-return"
+0x00487F3F,0x00487FB8,reviewed,high,vc10-crt-gap-bindings,Complete 122-byte getenv.obj _getenv contribution with all nine code fields and one scope destination verified; follows an INT3.
+0x00487FB9,0x00488085,reviewed,high,vc10-crt-gap-bindings,Complete 205-byte getenv.obj _getenv_s contribution with all 11 code fields and one scope destination verified.
+0x00488086,0x0048815C,reviewed,high,vc10-crt-gap-bindings,Complete 215-byte getenv.obj __dupenv_s contribution with all 14 code fields and one scope destination verified.
 0x0048815D,0x00488503,reviewed,high,vc10-crt-archive-scan,"Extent equals the ___init_ctype symbol extent in initctyp.obj (libcmt.lib), matched with relocations masked."
 0x00488504,0x0048852C,reviewed,high,vc10-crt-archive-scan,"Extent equals the ____mb_cur_max_func symbol extent in initctyp.obj (libcmt.lib), matched with relocations masked."
 0x0048852D,0x00488548,reviewed,high,vc10-crt-archive-scan,"Extent equals the ____mb_cur_max_l_func symbol extent in initctyp.obj (libcmt.lib), matched with relocations masked."

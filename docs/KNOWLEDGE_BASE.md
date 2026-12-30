@@ -59,6 +59,29 @@ functions:
 This closes only these two gap classifications; neither inventory closure
 nor the final authored-code denominator follows from it.
 
+### The next four CRT gaps account for 1,664 bytes of code
+
+JP TH128 v1.00a / pinned VC10 RTM `libcmt.lib`: the gaps below contain
+**eight complete code contributions**, and `0x00487F3E` is one `INT3`.
+All **113** code fields replay, as do eight SEH scope destinations in six
+tables. The binding check uses the PE imports, matched CRT callers and
+callees, locale and exception data, and the `winsig.obj` BSS layout.
+
+| Target extent | Archive member | Owners |
+| --- | --- | --- |
+| `0x0047DC77..0x0047DDEA` | `setlocal.obj` | `_setlocale` |
+| `0x0048637A..0x00486415` | `winsig.obj` | `_ctrlevent_capture@4` |
+| `0x0048645A..0x004866AB` | `winsig.obj` | `___fpecode`, `___pxcptinfoptrs`, `_signal` |
+| `0x00487F3F..0x0048815C` | `getenv.obj` | `_getenv`, `_getenv_s`, `__dupenv_s` |
+
+The `_strnlen` and `__getenv_helper_nolock` bindings distinguish `_getenv`
+from the otherwise fixed-byte-identical wide variant. The existing nine-byte
+entry at `0x00478533` is `tidtable.obj:__encoded_null`, not `Sleep0`: it
+calls the `EncodePointer` IAT slot, and both the console callback and
+`_raise` call it. These are library exclusions, not authored exact matches.
+[Extent census](../.analysis/replay/crt-next-text-gaps-archive-census.log) ·
+[Field replay](../.analysis/replay/crt-next-text-gap-binding-crosscheck.log).
+
 ## The line-laser reflection needs the complete segment intersection chain
 
 JP 1.00a / VC10 RTM `/GL`: `LaserReflect::Reflect` at `0x0042B2E0` owns
