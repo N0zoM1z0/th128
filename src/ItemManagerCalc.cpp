@@ -250,8 +250,8 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 case 8:
                     if (g_PlayerOptionGauge.GetRank() >= RunState().smallPowerCost) {
                         IlAddPowerClamped(100.0f);
-                        ShowNumericPopup(&item.position, 100, 0xFF40FF40u);
-                        g_SoundManager.PlaySfxWithPan(13, item.position.x);
+                        ShowNumericPopup(&slot->position, 100, 0xFF40FF40u);
+                        g_SoundManager.PlaySfxWithPan(13, slot->position.x);
                     }
                     if (GtAddGrazeOrPoints(RunState().smallPowerCost)) {
                         reinterpret_cast<PlayerStageResetState *>(PickupPlayer())->RebuildOptions();
@@ -270,8 +270,8 @@ __declspec(noinline) int __stdcall IlItemMgrCalc(IlItemMgr *manager) {
                 case 3:
                     if (g_PlayerOptionGauge.GetRank() >= RunState().smallPowerCost) {
                         IlAddPowerClamped(200.0f);
-                        ShowNumericPopup(&item.position, 200, 0xFF40FF40u);
-                        g_SoundManager.PlaySfxWithPan(13, item.position.x);
+                        ShowNumericPopup(&slot->position, 200, 0xFF40FF40u);
+                        g_SoundManager.PlaySfxWithPan(13, slot->position.x);
                     }
                     if (GtAddGrazeOrPoints(RunState().largePowerCost)) {
                         reinterpret_cast<PlayerStageResetState *>(PickupPlayer())->RebuildOptions();

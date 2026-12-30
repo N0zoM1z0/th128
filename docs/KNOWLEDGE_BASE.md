@@ -46685,6 +46685,32 @@ moves the lower clamp after retirement. No source retained.
 [Rank and popup controls](../.analysis/replay/item-power-award-continuation.log) ·
 [Live pan controls](../.analysis/replay/item-power-live-pan-lane.log).
 
+### Publishing both item awards through the live slot restores the three motion adds
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): use the
+live slot's position for the first popup and pan in **both** power award
+arms (kinds 8 and 3). The only changed ordinary bytes are `+0x15F..+0x167`,
+`+0x35D..+0x365` and `+0x43F..+0x447`: X in states 1 and 3 and Z in state 4
+now use the target's displacement-first x87 adds. The cold **2,824 B**
+owner improves **31 → 25** listing positions and **27 ordinary bytes**
+with none lost. All **113 fields**, including all ten local destinations,
+retain their offsets and bindings. All four affected exact consumers
+pass. The same four external fields still prevent strict replay; neither
+power arm's popup or pan call changes.
+[Cold byte and field proof](../.analysis/replay/item-live-award-slot-cold-proof.log) ·
+[Consumer replay](../.analysis/replay/item-live-award-slot-consumers.log) ·
+[Publication controls](../.analysis/replay/item-power-pan-publication.log).
+
+Moving the small-award floor store after its retirement exit in source
+keeps the **2,824 B** extent but does not move the four displaced fields.
+Routing both awards through a shared outlined floor test also ties the
+extent in one control but leaves just **10/103 external and 0/10 local**
+fields positioned. Preserve the existing rank join at `+0x5EA`. The
+large-award pan load still uses ECX where the target uses EDX. Capturing
+only the pan or factoring a shared popup/sound helper does not fix it.
+[Floor-store controls](../.analysis/replay/item-power-retirement-fallthrough.log) ·
+[Outlined-floor controls](../.analysis/replay/item-power-retirement-outlined-floor.log).
+
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
