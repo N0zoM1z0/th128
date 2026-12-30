@@ -78,6 +78,13 @@ lifetime and final VM lookup/publication still differ.
 **566 B / 43 fields / 12 ordinary bytes**, all the width/`GetSystemMetrics`
 register swap. [Strict window result](../.analysis/replay/create-window-linked-owner-strict.json).
 
+`sound-queue-update` now has a primary target-bound recipe for
+`SmwSoundMgr::Update` (`0x00458620`), including the eight-entry BGM table.
+The cold **1,352/1,356 B** candidate resolves all **84 external identities
+and addends**, 11 positioned, plus nine decoded local fields. The extent
+gate still rejects it. Work on the BGM command cursor and zero lifetime
+before retrying the pan tail. [Cold fields](../.analysis/replay/sound-queue-canonical-fields.log).
+
 `numeric-popup-draw` now has a primary **827 B** frontier linked through
 its real lifecycle. All 22 field identities resolve, 20 positioned; the
 two stacked vertex addresses and digit/alpha registers still differ.

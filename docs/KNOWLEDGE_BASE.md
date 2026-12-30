@@ -46026,6 +46026,24 @@ registers. Using a signed native cursor address is neutral. None clears
 the whole-owner gap; no source or recipe retained.
 [Pan and cursor controls](../.analysis/replay/sound-queue-pan-bank-word.log).
 
+The `sound-queue-update` frontier now records the full **1,356 B** target
+at `0x00458620`. The 93 selectors cover **23 REL32**, **61 external
+DIR32**, and **nine local DIR32** (table pointer and all eight case
+entries). The cold **1,352 B** primary contribution has all **84 external
+identities and addends in order**, 11 positioned. The 60.0 literal, fade
+format string, import slots, and table bounds were checked independently.
+The table starts at `+0x528` instead of `+0x52C`; the strict Oracle rejects
+extent. Using the shared typed count bank or a common stop/play latch
+retains the private **1,356 B** control but moves no external field into
+position. A local Boolean repeat latch drops two REL32 occurrences and
+shrinks it to **1,308 B** with the live pan count. The target uses EDI for
+the BGM command and ESI for the dispatch zero; the candidate diverges
+before the SFX loop. Keep the real stream providers and the canonical
+frontier, not the private source variants.
+[Cold fields](../.analysis/replay/sound-queue-canonical-fields.log) ·
+[Extent gate](../.analysis/replay/sound-queue-canonical-strict.stderr) ·
+[State-owner controls](../.analysis/replay/sound-queue-command-and-pan-owners.log).
+
 Borrowing the left-pop stack in ECL opcode 72, in 73, or across 72–74
 leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
 not redirect opcode 73's true paths to 72. `Push` and `GetIntArg` retain
