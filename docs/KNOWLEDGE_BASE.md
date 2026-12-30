@@ -19270,6 +19270,23 @@ window, and no variant was retained.
 [Direction controls](../.analysis/work/focus/player-movement-direction-and-focus-staging.log) ·
 [Interpolation controls](../.analysis/work/focus/player-movement-option-product-lifetimes.log).
 
+**Clamp the two published coordinates from independent snapshots.** In the
+JP v1.00a / VC10 RTM `/GL` `MoveFromInput` link, capture fixed X immediately
+after the X add and fixed Y after the Y add and step publication. The
+entire **104 B** between the X add and the first display conversion now
+agrees (candidate `+0x311`, target `+0x32B`), including the clamp branches
+with no field masking. The complete contribution improves from **1,649 to
+1,651/1,682 B**, **194 → 189** differing positions, and **358 → 362**
+paired instructions. All **38** field identities, types and addends are
+still present in order, with one positioned; the strict owner gate still
+rejects extent. The direct caller's canonical listing is unchanged at
+**2,896 B / 90 positions**, and all **three** exact consumers pass.
+Rewriting the later option translation to publish X/Y as a pair breaks
+its existing placement; keep the snapshot restricted to the player clamps.
+[Byte and field proof](../.analysis/replay/player-movement-committed-position-cold-byte-fields.log) ·
+[Scoped replay](../.analysis/replay/player-movement-committed-position-cold-consumers.log) ·
+[Option controls](../.analysis/work/focus/player-movement-option-coordinate-publication.log).
+
 Normalizing a snapshot of the two weighted offsets in place recovers
 extent (**1,673/1,682 B**) but worsens the body to 227 differing instruction
 positions (maintained: **1,649 B / 194**). Both multiplies precede the

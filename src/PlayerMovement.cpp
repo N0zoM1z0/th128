@@ -130,15 +130,17 @@ int PlayerUpdateState::MoveFromInput() {
     motion.step.x = (int)motion.delta.x;
     const int stepY = (int)motion.delta.y;
     fixedPosition.x += motion.step.x;
+    const int positionX = fixedPosition.x;
     fixedPosition.y += stepY;
     motion.step.y = stepY;
-    if (fixedPosition.x < -184 * 128)
+    const int positionY = fixedPosition.y;
+    if (positionX < -184 * 128)
         fixedPosition.x = -184 * 128;
-    else if (fixedPosition.x > 184 * 128)
+    else if (positionX > 184 * 128)
         fixedPosition.x = 184 * 128;
-    if (fixedPosition.y < 32 * 128)
+    if (positionY < 32 * 128)
         fixedPosition.y = 32 * 128;
-    else if (fixedPosition.y > 432 * 128)
+    else if (positionY > 432 * 128)
         fixedPosition.y = 432 * 128;
 
     const double pixel = 0.0078125;
