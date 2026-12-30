@@ -1441,6 +1441,14 @@ allocation still match all bytes and fields in the joined image.
 [Cold field and lifecycle proof](../.analysis/replay/numeric-popup-draw-field-proof.log) ·
 [Live player and glyph controls](../.analysis/replay/numeric-popup-draw-live-player.log).
 
+An inline opacity result and an unsigned opacity local are neutral. Early
+opacity capture, sharing a digit-run record, or writing alpha through the
+cached VM pointer preserves the same two displaced vertex bindings but
+worsens the digit-loop listing. Passing the corners as explicit helper
+parameters is neutral. The next change needs to recover the live loop
+alpha and digit register assignments, not a different alignment wrapper.
+[Opacity and cursor controls](../.analysis/replay/numeric-popup-alpha-and-cursor.log).
+
 ### The popup renderer's real registration and allocation pair
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the 230 B initializer at `0x00443970`
@@ -47581,3 +47589,13 @@ The age switch is neutral when the active graze switch is left intact:
 active continuation, not simply another switch in the function, that
 matters in these controls. No source retained.
 [Independent dispatch controls](../.analysis/work/focus/bullet-frame-separate-dispatch.log).
+
+A byte-sized collision-enable bitfield switch keeps the early center and
+correct graze `CMP`, narrowing that route to **1,808/1,804 B**. It still
+replaces `TEST AL,2` with `MOVZX; SHR; AND; DEC` and reloads the word for
+the shape tests. The same bitfield in an `if` with the original graze
+switch ties the **1,804 B / 63-field / one-byte** result. Narrowing the
+contact result instead ties extent but fails field positioning. A combined
+center/velocity/hitbox view with ordinary graze tests gives **1,824 B**
+without the early center; neither control is retained.
+[Bitfield and motion controls](../.analysis/replay/bullet-frame-native-contact-bits.log).
