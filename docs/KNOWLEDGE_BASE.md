@@ -1449,6 +1449,23 @@ parameters is neutral. The next change needs to recover the live loop
 alpha and digit register assignments, not a different alignment wrapper.
 [Opacity and cursor controls](../.analysis/replay/numeric-popup-alpha-and-cursor.log).
 
+A read-only relink of the maintained VC10 objects locates the remaining
+shape before `Schedule`: the candidate already reloads only the cursor
+at the loop header (into ECX) and reads alpha into DL after binding the
+UVs. The target reloads the cursor into EDX and alpha into ECX on the
+backedge. The candidate's first stacked corner address also starts after
+the width/flags setup before scheduling; scheduling moves it only across
+the width store. Taking the sprite from the panel restores `[EDI+0x440]`
+but loads it too early into EAX, with neither corner field fixed. Forcing
+the entire glyph selection into the inline draw or borrowing the digit
+byte leaves **827 B / 20 of 22 fields positioned / 32 differing
+instructions**. Reading UVs again from the published sprite folds the
+bindings to **690 B**; routing through the out-of-line pixel-aligned leaf
+instead emits **770 B / 17 fields**. Neither is a replacement.
+[Candidate phase order](../.analysis/replay/numeric-popup-draw-phase-order.log) ·
+[Glyph controls](../.analysis/replay/numeric-popup-glyph-ownership.log) ·
+[Sprite publication controls](../.analysis/replay/numeric-popup-sprite-publication.log).
+
 ### The popup renderer's real registration and allocation pair
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the 230 B initializer at `0x00443970`
