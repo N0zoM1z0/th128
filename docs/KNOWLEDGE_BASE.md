@@ -19405,6 +19405,19 @@ Separately naming X and Y does not change either factory form. Keep the
 current direct assignment until the result slot and wider layout agree.
 [Focus result controls](../.analysis/work/focus/player-movement-focus-factory-word.log).
 
+The target rechecks the previous horizontal speed after binding the
+left-release animation; facing scripts 3 and 4 share one bind at
+`0x0043B227`. Explicit source branches and a separate neutral-release
+entry still leave **1,657 B / 180 positions**. Capturing the direction
+copy predicate before publishing velocity does move its compare to the
+target side of the stores, but adds `SETNE; TEST` and grows to **1,662 B**.
+Publishing the same velocity in both direction paths duplicates the two
+scale fields and grows to **1,697 B**. Borrowing the predicate or reusing
+the axis words for velocity ties the maintained owner. No source retained.
+[Target facing sequence](../.analysis/replay/player-movement-facing-target.txt) ·
+[Facing controls](../.analysis/work/focus/player-movement-facing-live-branches.log) ·
+[Publication controls](../.analysis/replay/player-movement-direction-publish.log).
+
 Linking the five real `PlayerOptionPairCopy` operations across TUs leaves
 five literal calls the target does not have. Inlining their same bodies
 computes both products before either divide, but uses EBX for the weighted
@@ -45885,6 +45898,17 @@ from the bank widens the owner to **1,372 B**. Keep the current pointer
 walk and the existing support context. The ResetStream, preloaded loader
 and Supervisor caller diagnostic bodies remained unchanged.
 [Primary and signed-cursor controls](../.analysis/work/focus/sound-queue-primary-tail-index.log).
+
+In the primary sound queue link, reading the pan count again after the
+sum positions the `Zc12PlaySfxChannel` REL32 field at `+0x4E6` (was
+`+0x4E4`) and lowers the diagnostic count from 213 to 208, but the owner
+remains **1,352/1,356 B**. Clearing the queued ID before capturing the
+divisor, then checking the live count before dividing, restores a second
+register test and reaches **1,356 B / 93 decoded fields**. The play call is
+then two bytes late, and the queue cursor and divisor still use the wrong
+registers. Using a signed native cursor address is neutral. None clears
+the whole-owner gap; no source or recipe retained.
+[Pan and cursor controls](../.analysis/replay/sound-queue-pan-bank-word.log).
 
 Borrowing the left-pop stack in ECL opcode 72, in 73, or across 72–74
 leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
