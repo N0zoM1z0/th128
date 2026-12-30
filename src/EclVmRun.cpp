@@ -264,10 +264,9 @@ int EclRunContext::CallSub(EclRunContext *target, int argStartIndex) {
                         val = *(int *)EclRunLocalPtr(&stack, val);
                     } else if (val == -1) {
                         if (stack.sp - 4 >= 0) {
-                            const int wordOffset = stack.sp - 4;
-                            stack.sp = wordOffset;
+                            stack.sp -= 4;
                             union { int word; float real; } popped;
-                            memcpy(&popped.word, stack.data + wordOffset, sizeof(popped.word));
+                            memcpy(&popped.word, stack.data + stack.sp, sizeof(popped.word));
                             stack.sp -= 4;
                             val = stack.data[stack.sp] == 'f' ? static_cast<int>(popped.real) : popped.word;
                         }

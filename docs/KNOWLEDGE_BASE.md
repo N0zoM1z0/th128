@@ -46426,6 +46426,24 @@ Keeping separate encoded and decoded integer argument locals widens
 [Run controls](../.analysis/work/focus/ecl-run-dispatch-and-frame-cursor.log) ·
 [CallSub controls](../.analysis/work/focus/ecl-call-sub-source-and-return-words.log).
 
+### CallSub reads the popped payload through the committed stack cursor
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
+read the payload using `stack.sp` after decrementing it, not the saved
+pre-publication offset. The load at `+0xC4` now has the target's SIB;
+this is the only listing change (**29 → 28** positions). The full owner
+is still **678/677 B** with all five external identities and the last two
+fields one byte late. Sharing the final frame store via a bit copy widens
+the owner to **680–683 B**; factoring the integer publication is neutral,
+and calling the existing integer resolver loses the inlined pop path.
+The canonical `Run` result is unchanged at **7,453 B / 180 fields / 26
+ordinary bytes**. All **41 affected exact units in 22 link groups** passed;
+no exact credit for either frontier.
+[Field and pop proof](../.analysis/replay/ecl-call-sub-live-pop-cursor-cold-field-and-pop-proof.log) ·
+[Frame controls](../.analysis/work/focus/ecl-call-sub-checked-frame-paths.log) ·
+[Operand controls](../.analysis/work/focus/ecl-call-sub-pop-and-publication.log) ·
+[Consumer replay](../.analysis/replay/ecl-call-sub-live-pop-cursor-cold-consumers.log).
+
 ### A borrowed top test shares the wrong CardEffect length comparison
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `CardEffectCalcView::Update`
