@@ -24973,6 +24973,20 @@ float sum nor a position-borrowing helper changes the X add. Forcing a
 raw copy of either X component before the add grows the owner to 1,742 B.
 [Operand controls](../.analysis/work/focus/line-ex-operand-producers.log).
 
+The bounce mask reaches the target ECX if the decremented limit and mask
+are captured before writing the command. Both such forms emit a load,
+register decrement and writeback instead of the target's in-memory
+`DEC` then reload, growing to **1,735/1,734 B**. Capturing only the mask
+before the decrement keeps **1,734 B / 23 fields** but uses EAX and leaves
+41 ordinary differences. Capturing immediately before the limit reload
+still uses ESI (36 differences). Keep the in-memory decrement. In the
+volley, moving the default script store after the polar call keeps the
+extent but shifts that call before its reviewed field; using byte fill
+instead of `memset` shrinks the owner to 1,730 B without fixing ECX/EDX.
+No source retained.
+[Bounce lifetime controls](../.analysis/work/focus/line-ex-bounce-command-lifetime.log) ·
+[Packet controls](../.analysis/work/focus/line-ex-packet-initialization-boundary.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -46795,6 +46809,14 @@ from a checked tag/payload record gives 7,477 B. The size ties are not
 local SIB fixes. No source retained.
 [Checked-tail controls](../.analysis/work/focus/ecl-operand-prechecked-tail.log).
 
+Changing only the conditional-jump tag indices to unsigned is exactly
+neutral: **7,453 B / 180 replayed fields / the same 26 SIB differences**.
+Unsigned indexing for the arithmetic tags or for the branch payload and
+tag together keeps the extent but fails the field gate, as does indexing
+the one saved instruction word through an unsigned offset. Applying that
+last form to all three saved words grows to 7,469 B. No source retained.
+[Index-type controls](../.analysis/work/focus/ecl-buffer-index-types.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -46879,6 +46901,15 @@ other first-column forms, including the in-loop hit owner, also emit
 axis at entry. No source retained.
 [First-column controls](../.analysis/work/focus/card-sweep-column-entry.log) ·
 [Extra bindings](../.analysis/work/focus/card-sweep-column-entry-first-column-and-shared-row-with-single-advance-tail.fields).
+
+Making the two coordinate variables entirely local to the sample loop, or
+publishing the row to the caller slot only between the lower and upper
+checks, keeps **4,540 B** and the same field offsets (123 of 171 external
+fields positioned, no local fields positioned). VC10 still folds the
+signed row checks and retains the entry jump. The local variables worsen
+stack placement elsewhere (100 positions versus 40 maintained); the
+caller-slot variant leaves 83. No source retained.
+[Cell publication controls](../.analysis/work/focus/card-sweep-cell-publication.log).
 
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
@@ -47264,3 +47295,12 @@ before the hit gives **1,844 B**. The ordinary `if` with reordered flag
 test still loses the early center. Keep the current source.
 [Cold comparison](../.analysis/replay/bullet-frame-graze-dispatch-canonical-strict.json) ·
 [Dispatch controls](../.analysis/work/focus/bullet-frame-graze-dispatch-ownership.log).
+
+Adding an independent switch for elapsed age, scale completion, wrap mode
+or shadow enable does not keep the early center when graze is an `if`:
+each emits **1,840/1,804 B**. Switching the EX repeat latch grows to 1,868 B.
+The age switch is neutral when the active graze switch is left intact:
+**1,804 B / 63 fields / the same one ordinary byte**. It is the shape of the
+active continuation, not simply another switch in the function, that
+matters in these controls. No source retained.
+[Independent dispatch controls](../.analysis/work/focus/bullet-frame-separate-dispatch.log).
