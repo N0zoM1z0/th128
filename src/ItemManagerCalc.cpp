@@ -56,7 +56,10 @@ struct ItemCalcEntry {
     unsigned char unknownA2C[0x14];
 
     ZunVec3 Displacement(const float &rate) const {
-        const ZunVec3 delta = {velocity.x * rate, velocity.y * rate, velocityZ * rate};
+        const float dx = velocity.x * rate;
+        const float dy = velocity.y * rate;
+        const float dz = velocityZ * rate;
+        const ZunVec3 delta = {dx, dy, dz};
         return delta;
     }
 };

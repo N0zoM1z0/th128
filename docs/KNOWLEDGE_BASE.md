@@ -46550,6 +46550,17 @@ products retains extent but raises the diagnostic difference count to 49.
 [Prior value keys](../.analysis/replay/item-calc-motion-value-key-proof.log) ·
 [Displacement controls](../.analysis/replay/item-calc-kinematic-record.log).
 
+Naming the three binary32 displacement lanes individually before building
+that return value restores the state-3 X add at `+0x35D..+0x365`. It is the
+only cold byte change: **nine more ordinary bytes** match with none lost.
+The owner is **2,824 B / 33 positions / 109 of 113 fields positioned**;
+all four existing exact consumers still pass. The planar subrecord
+instead grows to 2,828 B, and reconstructing a separate time-scale
+value gives 2,848 B. Four add pairs and the rank/retirement layout
+remain. [Cold proof](../.analysis/replay/item-separate-displacement-lanes-cold-proof.log) ·
+[Consumers](../.analysis/replay/item-separate-displacement-lanes-consumers.log) ·
+[Planar controls](../.analysis/replay/item-slot-displacement-planar.log).
+
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
