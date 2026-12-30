@@ -46967,6 +46967,16 @@ subtraction alone gives 7,437 B. The maintained comparison is still
 [Right operand controls](../.analysis/work/focus/ecl-return-right-operands.log) ·
 [Maintained proof](../.analysis/replay/ecl-return-right-maintained-strict.json).
 
+A past-end pointer is not the target's saved-word producer. Computing
+`data + oldSp - 4` for the load while publishing `oldSp - 4` leaves two
+live offsets: VC10 generates `LEA ECX,[EAX-4]; TEST ECX,ECX` and loads from
+`[EAX+EBX+4]`, where target uses `ADD EAX,-4` and the committed offset
+in `[EBX+EAX+8]`. Using it for just the instruction or clock keeps
+**7,453 B** but fails the exhaustive field gate. Using it for all three
+saved words, using a checked array view, or reading before publishing
+the cursor each grows to **7,469 B**. Keep the committed-offset geometry.
+[Past-end controls](../.analysis/replay/ecl-return-past-end.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
