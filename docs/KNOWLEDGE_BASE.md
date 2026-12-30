@@ -46908,6 +46908,21 @@ keeps the fields but adds 12 differences in the replacement-run window.
 Keep the independent locals. No source retained.
 [Walk state controls](../.analysis/work/focus/line-box-walk-state.log).
 
+Using the live distance in a top-tested loop (with the sample increment
+in either the body or header) preserves 1,773 B but adds four mismatching
+instruction positions. Returning the initial count on the protected
+path changes more of the entry; using `long` or an unsigned mask index
+with signed run bounds is neutral. Neither changes the two stack homes.
+Accumulating the first sample on the copied world lanes individually is
+also neutral. Copying the whole origin record before adding the live
+half-steps gives 1,793 B; narrowing the addend before adding does recover
+the memory-form X addition, but inserts a store through `[esp+0xC]` and
+makes the owner 1,789 B. Keep the maintained **18-byte** residual, with
+all **34 fields** replayed. No source retained.
+[Strict replay](../.analysis/replay/line-box-resume27-strict.json) ·
+[Loop controls](../.analysis/replay/line-box-sample-loop-header.log) ·
+[World offset controls](../.analysis/replay/line-box-world-offset-add.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
