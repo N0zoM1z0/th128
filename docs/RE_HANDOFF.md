@@ -39,14 +39,6 @@ unit if its receipt is missing or stale;
 neither condition is a mismatch verdict. Private evidence links are local
 conveniences and are absent from a fresh clone.
 
-**Player checkpoint:** the working versions of `src/PlayerUpdate.cpp` and
-`src/SoundManager.cpp` pass the complete `player-update-state` and
-`player-option-beam-update` comparisons. Do not add exact rows yet: finish
-replaying the existing consumers of the two changed TUs. The scopes and
-successful runs are in [the same replay directory](../.analysis/replay/player-singleton-boundaries/)
-(`affected-units.list`, `affected-cold-replay.log`). Resume from the first
-group without a passing receipt rather than restarting the batch.
-
 ## Difficult open owners
 
 Sizes are candidate/target unless equal. “Positions” are diagnostic listing
@@ -57,7 +49,6 @@ differences; “ordinary bytes” means differences after strict field replay.
 | `ecl-run-main` | **7,453 B / 180 replayed fields / 26 ordinary bytes, all scale-one SIB base/index exchanges.** Use the scalar float operand reader for both operands of equality and inequality; keep the tagged reader for 68/70/72. All branch edges agree. Replacing the frame pops or unifying all float comparisons regresses. [Strict result](../.analysis/replay/ecl-equality-encoded-operands-cold-strict.json) · [Remaining sites](../.analysis/replay/ecl-equality-encoded-operands-cold-sib-proof.log). |
 | `ecl-run-call-sub` | **678/677 B / 28 positions / five external identities.** The integer payload load at `+0xC4` now uses the target SIB. Keep that live cursor; the remaining extent drift is in the checked frame write, with `FindSub` and the error log each one byte late. [Field and pop proof](../.analysis/replay/ecl-call-sub-live-pop-cursor-cold-field-and-pop-proof.log). |
 | `card-effect-manager-update` | **4,540 B / 40 positions / 123 of 171 external fields positioned.** The sweep adds 13 bytes at entry, then folds the signed row tests, leaving a +5 shift through the five switch arms until the pulse list walk. Separate result exits remove the transfer but add a result test. Grid countdown and survivor count join the wrong existing stack homes; swapping the whole colors would break the earlier sweep. Preserve the matched rank/HUD suffix. [Fields](../.analysis/replay/card-sweep-hud-canonical-fields.log) · [Grid color proof](../.analysis/replay/card-grid-color-homes.log). |
-| `player-update-state` | **Working candidate: 2,896 B / 102 fields / zero differences**. Keep the captured rank, native timer steps, and the distinct live-position reads in the bounds helper. The singleton receiver also closes `player-option-beam-update` (**328 B / 16 fields**). Acceptance pending the affected exact consumer batch above. [Player comparison](../.analysis/replay/player-singleton-boundaries/player-update-state.json) · [Beam comparison](../.analysis/replay/player-singleton-boundaries/player-option-beam-update.json). |
 | `item-manager-calc` | **2,824 B / 39 positions / 113 field identities, 109 positioned.** Borrowing the slot state gives seven remaining x87 operand pairs, down from eight. Kind 3 joins kind 8 at `+0x5EA`; the lower clamp belongs after retirement. Both score award/popup pairs are positioned. [Cold listing](../.analysis/replay/item-borrowed-motion-state-cold.list) · [Field and byte proof](../.analysis/replay/item-borrowed-motion-state-cold-field-and-byte-proof.log). |
 | `title-main-menu` | **2,816 B / 118 replayed fields / 8 ordinary bytes** in the last strict result. The entrance address/push order differs before machine scheduling. A value-first setter fixes it in isolation but breaks exact ANM, pause and dialogue owners; don't repeat scheduling-only trials. [Strict result](../.analysis/replay/title-main-pointer-first.json) · [Trace controls](../.analysis/work/focus/title-main-clock-scope.log). |
 | `laser-curve-run-ex` | **1,976 B / 105 positions / 29 of 31 external identities, three positioned.** Both **27 B** pre-append windows, the **38 B** hold tail and the complete **175 B** field-free volley setup agree at their respective offsets. Keep the live command cursor. Splitting the merged case-8 successor restores its polar call and terminal literal, but grows the owner. [Byte proof](../.analysis/replay/curve-ex-line-volley-byte-proof.log) · [Field census](../.analysis/replay/curve-ex-line-volley-fields.log). |
@@ -78,8 +69,11 @@ movement, line EX commands, reflection, sound queue, and curve cancellation.
 **566 B / 43 fields / 12 ordinary bytes**, all the width/`GetSystemMetrics`
 register swap. [Strict window result](../.analysis/replay/create-window-linked-owner-strict.json).
 
+`player-update-state` and `player-option-beam-update` now have canonical
+exact rows. The singleton `StopSfx` change passed all [146 affected exact
+consumers in 69 contexts](../.analysis/replay/player-singleton-boundaries/affected-cold-replay.log).
 `app-win-main`, `game-thread-shutdown`, `replay-load-slot`, `pause-replay-draw`,
-`laser-beam-frame` and `laser-infinite-frame` already have canonical exact rows.
+`laser-beam-frame` and `laser-infinite-frame` also have canonical exact rows.
 Don't reopen them based on an older diagnostic or on mismatches in their
 support copies. In particular, keep caller `/EHsc` for shutdown and the
 replay loader alongside its constructor.

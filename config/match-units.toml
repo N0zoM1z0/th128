@@ -39537,7 +39537,6 @@ linkages = [
 ]
 
 [units.player-update-state]
-frontier = true # Complete 2896B target owner; other private providers and codegen remain open
 artifact_kind = "linked-pe"
 source = "src/PlayerUpdate.cpp"
 support_sources = ["probes/player-update-callees-context.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp", "src/SupervisorPauseHelpers.cpp", "src/BulletSweep.cpp", "src/LaserMotherHelpers.cpp", "src/BombActivate.cpp", "src/GameThreadHelpers.cpp", "src/PlayerBombGauge.cpp", "src/ZeroCallMedium.cpp", "src/PlayerOptions.cpp", "src/AnmManager.cpp", "src/PlayerMovement.cpp", "src/PlayerDeath.cpp", "src/GuiDialogResult.cpp", "src/SoundManager.cpp", "src/BombEmission.cpp", "src/AnmVmScript.cpp", "src/AngleMath.cpp", "src/ZeroCallMedium8.cpp", "src/PlayerActiveSystem.cpp", "src/PlayerSharedSystem.cpp", "src/PlayerUpdateCallback.cpp", "src/AnmHelpers.cpp", "src/AnmVm.cpp", "src/AnmVmView.cpp", "src/AnmResource.cpp", "src/OpusWave02.cpp", "src/EnemyDeath.cpp", "src/Chain.cpp", "src/ZunTimer.cpp"]
@@ -43935,7 +43934,6 @@ linkages = [
 ]
 
 [units.player-option-beam-update]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerShotUpdate.cpp"
 inputs = ["src/PlayerShotUpdate.hpp"]

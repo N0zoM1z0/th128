@@ -175,17 +175,18 @@ void SoundManager::SetSfxPan(int id, float x)
 
 void SoundManager::StopSfx(int id)
 {
+    SoundManager &sound = g_SoundManager;
     if (id < 0)
     {
         for (int i = 0; i < 76; ++i)
         {
-            channels[i].wasPlaying = 0;
-            if (channels[i].buffer != NULL)
+            sound.channels[i].wasPlaying = 0;
+            if (sound.channels[i].buffer != NULL)
             {
                 DWORD status;
-                channels[i].buffer->GetStatus(&status);
-                channels[i].wasPlaying = (status & 1) != 0;
-                channels[i].buffer->Stop();
+                sound.channels[i].buffer->GetStatus(&status);
+                sound.channels[i].wasPlaying = (status & 1) != 0;
+                sound.channels[i].buffer->Stop();
             }
         }
         return;
@@ -193,20 +194,20 @@ void SoundManager::StopSfx(int id)
     int slot = 0;
     for (; slot < 12; ++slot)
     {
-        if (queuedIds[slot] < 0)
+        if (sound.queuedIds[slot] < 0)
         {
             break;
         }
-        if (queuedIds[slot] == id)
+        if (sound.queuedIds[slot] == id)
         {
-            queuedCounts[slot] = -1;
+            sound.queuedCounts[slot] = -1;
             return;
         }
     }
     if (slot < 12)
     {
-        queuedIds[slot] = id;
-        queuedCounts[slot] = -1;
+        sound.queuedIds[slot] = id;
+        sound.queuedCounts[slot] = -1;
     }
 }
 

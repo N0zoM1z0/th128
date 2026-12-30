@@ -30,15 +30,22 @@ static inline void AddPlayerTimer(ZunTimer &timer, float frames)
 }
 static inline void AdvancePlayerTimer(ZunTimer &timer)
 {
-    timer.previous = timer.current;
-    float *speed = timer.gameSpeed;
-    if (*speed > (double)0.99f && *speed < 1.01f) {
-        ++timer.current;
-        timer.currentF += 1.0f;
-    } else {
-        const float time = *speed + timer.currentF;
-        timer.currentF = time;
-        timer.current = (int)time;
+    int nextCurrent = timer.current;
+    float *const speed = timer.gameSpeed;
+    timer.previous = nextCurrent;
+    if (*speed > (double)0.99f && *speed < 1.01f)
+    {
+        float nextCurrentF = timer.currentF;
+        ++nextCurrent;
+        nextCurrentF += 1.0f;
+        timer.current = nextCurrent;
+        timer.currentF = nextCurrentF;
+    }
+    else
+    {
+        const float nextCurrentF = *speed + timer.currentF;
+        timer.currentF = nextCurrentF;
+        timer.current = (int)nextCurrentF;
     }
 }
 static __forceinline void AdvanceMotion(CoreMotionState &motion)
@@ -101,6 +108,20 @@ static inline void DeleteBlockedPlayerVm(AnmId *id)
                 node->vm->flags |= 0x20000000u;
     }
     id->id = 0;
+}
+
+static __forceinline void PublishPlayerBounds(PlayerUpdateState *player)
+{
+    const ZunVec3 &center = player->position;
+    player->primaryMin = PlayerSubtract(center, player->primaryExtent);
+    player->primaryMax = PlayerAdd(player->position, player->primaryExtent);
+    player->halfSecondaryMin = PlayerSubtract(center, PlayerScale(player->secondaryExtent, 0.5f));
+    player->halfSecondaryMax = PlayerAdd(center, PlayerScale(player->secondaryExtent, 0.5f));
+    player->tertiaryMin = PlayerSubtract(center, player->tertiaryExtent);
+    player->tertiaryMax = PlayerAdd(center, player->tertiaryExtent);
+    player->secondaryMin = PlayerSubtract(center, player->secondaryExtent);
+    const ZunVec3 &extent = player->secondaryExtent;
+    player->secondaryMax = PlayerVector(extent.x + center.x, player->position.y + extent.y, player->position.z + extent.z);
 }
 
 int __stdcall UpdatePlayerState(PlayerUpdateState *player)
@@ -224,23 +245,18 @@ int __stdcall UpdatePlayerState(PlayerUpdateState *player)
         Zc8AnmSetSprite(reinterpret_cast<Zc8AnmVm *>(&overlay),
             reinterpret_cast<Zc8AnmLoaded *>(overlay.resource), player->vms[0].anmFileIndex + 79);
 
-    player->primaryMin = PlayerSubtract(player->position, player->primaryExtent);
-    player->primaryMax = PlayerAdd(player->position, player->primaryExtent);
-    player->halfSecondaryMin = PlayerSubtract(player->position, PlayerScale(player->secondaryExtent, 0.5f));
-    player->halfSecondaryMax = PlayerAdd(player->position, PlayerScale(player->secondaryExtent, 0.5f));
-    player->tertiaryMin = PlayerSubtract(player->position, player->tertiaryExtent);
-    player->tertiaryMax = PlayerAdd(player->position, player->tertiaryExtent);
-    player->secondaryMin = PlayerSubtract(player->position, player->secondaryExtent);
-    player->secondaryMax = PlayerAdd(player->position, player->secondaryExtent);
+    PublishPlayerBounds(player);
     AdvancePlayerTimer(player->stateTimer);
     AdvancePlayerTimer(player->aliveTimer);
 
     PlayerUpdateStage *const stage = g_PlayerUpdateStage;
     if (g_PlayerUpdateGui->dialog == 0) {
         if (stage != 0 && stage->running != 0 && player->stateTimer.current % 60 == 0) {
-            ++g_PlayerUpdateGame.f70;
-            if (g_PlayerUpdateGame.f70 > 1024) g_PlayerUpdateGame.f70 = 1024;
-            else if (g_PlayerUpdateGame.f70 < -1024) g_PlayerUpdateGame.f70 = -1024;
+            int &rank = g_PlayerUpdateGame.f70;
+            const int next = rank + 1;
+            rank = next;
+            if (next > 1024) rank = 1024;
+            else if (next < -1024) rank = -1024;
         }
         if (g_PlayerUpdateGui->dialog == 0 && stage != 0 && stage->running != 0 &&
             (g_PlayerUpdateGui->flags & 8u) == 0) {

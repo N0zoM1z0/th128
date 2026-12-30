@@ -1161,6 +1161,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043B620,SpPlayer::SetFlag1AndZeroF64,22,exact,100.00,SpPlayer_SetFlag1AndZeroF64,Cold-replayed VC10 LTCG match via SupervisorPauseHelpersProbe
 0x0043B640,th128::ResetPlayerAuxiliaryVm,39,exact,100.00,small-reset-player-aux-vm,linked-pe cold replay exact match (39B)
 0x0043B670,th128::EmptyHook43B670,1,exact,100.00,empty-hook-43b670,Cold VC10 RTM /GL linked-PE comparison; complete 1B primary contribution and all fields replayed with zero differences
+0x0043B680,th128::UpdatePlayerState,2896,exact,100.00,player-update-state,"VC10 RTM /GL cold complete 2896B primary contribution; all 102 linked fields and dispatch table agree, zero byte differences. .analysis/replay/player-singleton-boundaries/player-update-state-final.json"
 0x0043C260,th128::PlayerUpdateCallback,7,exact,100.00,player-update-callback,"Canonical VC10 RTM /GL cold build; complete 7B PDB contribution, sole REL32 offset/type/call identity and all bytes exact with zero differences. .analysis/player-update/canonical-callback-compare.json"
 0x0043C270,th128::PlayerDrawCallback,10,exact,100.00,player-draw-callback,Canonical VC10 RTM /GL cold build with actual AnmDraw provider; full 10B primary PDB contribution and sole REL32 exact with zero differences. .analysis/player-draw/canonical-callback-compare.json
 0x0043C280,CbbStageLoader::Load,162,exact,100.00,cbb-stage-load,Cold VC10 LTCG /Ob1 /Oy- linked-PE exact match via CleanBatchBProbe (0 diffs)
@@ -1214,6 +1215,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043F760,th128::UpdatePlayerSharedSystem,1164,exact,100.00,player-shared-system,"Cold pinned VC10 RTM /GL replay: complete 1,164-byte primary-TU PDB contribution, physical switch table included, all 43 linked fields and zero differences."
 0x0043FFB0,th128::ClearShotTrackedTargetA,11,exact,100.00,player-shot-clear-tracked-target-a,Cold VC10 /GL full primary contribution and exhaustive fields match; callback-family ABI reviewed; all five family owners pass.
 0x004401E0,th128::ClearShotHeightAndPlayHit,35,exact,100.00,player-shot-clear-height-play-hit,Cold VC10 /GL primary-TU full 35B owner and both exhaustive fields match; callback ABI and table slot reviewed.
+0x00440210,th128::UpdateOptionBeamShot,328,exact,100.00,player-option-beam-update,VC10 RTM /GL cold complete 328B primary contribution; all 16 linked fields and zero byte differences. .analysis/replay/player-singleton-boundaries/player-option-beam-update-final.json
 0x00440360,th128::ClearShotTrackedTargetB,11,exact,100.00,player-shot-clear-tracked-target-b,Cold VC10 /GL full primary contribution and exhaustive fields match; callback-family ABI reviewed; all five family owners pass.
 0x004404A0,th128::ShotCallbackNoOp,5,exact,100.00,player-shot-callback-noop,Cold VC10 /GL full primary contribution and exhaustive fields match; callback-family ABI reviewed; all five family owners pass.
 0x004405F0,th128::SetShotVelocityYFromOptionVm,68,exact,100.00,player-shot-velocity-y-from-option-vm,Cold VC10 /GL full primary contribution and exhaustive fields match; callback-family ABI reviewed; all five family owners pass.

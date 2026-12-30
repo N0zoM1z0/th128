@@ -45476,11 +45476,12 @@ rather than through the borrowed center restores both. With the native
 timer steps, captured rank, and the singleton receiver in `StopSfx`, the
 canonical cold recipe returns **zero ordinary differences over 2,896 B
 and 102 fields**, including the five-entry table. The option-beam callback
-also passes **328 B / 16 fields** using the same receiver. The standalone
-stop routine and score destructor still pass. This evidence does not
-replace the scoped regression replay or update the ledger on its own.
-[Player comparison](../.analysis/replay/player-singleton-boundaries/player-update-state.json) ·
-[Beam comparison](../.analysis/replay/player-singleton-boundaries/player-option-beam-update.json) ·
+also passes **328 B / 16 fields** using the same receiver. Both units
+are canonical exact. The standalone stop routine and score destructor
+still pass, as do all **146 affected exact consumers in 69 contexts**.
+[Player comparison](../.analysis/replay/player-singleton-boundaries/player-update-state-final.json) ·
+[Beam comparison](../.analysis/replay/player-singleton-boundaries/player-option-beam-update-final.json) ·
+[Scoped regression replay](../.analysis/replay/player-singleton-boundaries/affected-cold-replay.log) ·
 [Exact compare controls](../.analysis/player-stop-current/player-secondary-bound-and-rank.log).
 
 The previous maintained cold recipe, without private return or ABI changes, also
