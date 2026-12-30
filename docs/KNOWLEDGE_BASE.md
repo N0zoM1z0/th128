@@ -19298,6 +19298,29 @@ to dividing its axes directly (**1,651 B / 203**). No source was retained.
 [In-place controls](../.analysis/work/focus/player-movement-normalized-weighted-offsets.log) ·
 [Multiply-order controls](../.analysis/work/focus/player-movement-multiply-order-and-snap-x.log).
 
+**The option loop shares the wrong stack lives, not the wrong frame size.**
+A read-only C2 relink and a `/Zi` diagnostic both reproduce the maintained
+**1,651 B** `MoveFromInput` listing. The PDB gives scaled Y at `[esp+0x10]`
+with the later loop countdown, and reuses `[esp+0x14..0x1B]` for the input
+axis pair and displayed XY. The target instead shares `[esp+0x18]` between
+the saved axis Y, scaled Y and countdown, and displays from `+0x1C/+0x20`.
+Explicitly reusing the input variables for velocity and borrowing the
+bounded option array leave the maintained listing unchanged.
+[Stack homes](../.analysis/replay/player-movement-option-stack-homes.log) ·
+[Source reuse controls](../.analysis/work/focus/player-movement-axis-reuse.log).
+
+Linking the five real `PlayerOptionPairCopy` operations across TUs leaves
+five literal calls the target does not have. Inlining their same bodies
+computes both products before either divide, but uses EBX for the weighted
+X or its quotient rather than the snap X value. Snapshotting X and
+publishing snap Y first yields **1,660/1,682 B / 186 positions**, but still
+spills the wrong operand and reverses the target's snap stores. A native
+advanced-position pair gives **1,647 B / 184 positions**, losing extent
+and not repairing the normalization or cold snap. Neither form is retained;
+preserve the verified 104 B clamp window.
+[Pair API controls](../.analysis/work/focus/player-movement-option-pair-api.log) ·
+[Native snap controls](../.analysis/work/focus/player-movement-option-snap-live-y.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
