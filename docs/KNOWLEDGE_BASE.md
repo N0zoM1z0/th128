@@ -46609,6 +46609,33 @@ positions. A release helper that also reloads the player state grows to
 2,940 B. These are not fixes for the state-4 depth add or rank floor.
 [Homing exit controls](../.analysis/replay/item-homing-exit-owners.log).
 
+### Publishing item gravity in a helper trades the two pairs of X additions
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`). Storing
+and returning the vertical speed in one inline helper restores the X adds
+in states 1 and 3 but reverses the matched X adds in states 2 and 4. It
+also moves both gravity spill/reload pairs from `ESP+0x10` to `ESP+0x14`.
+The full **2,824 B / 113-field** comparison worsens **103 → 107 ordinary
+bytes** with the same four displaced fields. A read-only relink reproduces
+that donor. At final peephole entry, state-1 X's position key drops from
+`0x14008` to `0x10008`; state-3 X still has the displacement first in both
+input tuples, even though the emitted loads exchange roles. The input
+tuple alone does not establish emitted order. Returning only the rounded
+sum and letting the caller store it is neutral; storing it without a
+result emits 2,816 B. Keep the maintained movement.
+[Byte and tuple proof](../.analysis/replay/item-gravity-direct-operand-proof.log) ·
+[Gravity controls](../.analysis/replay/item-gravity-publication-forms.log) ·
+[Retirement and rate cohorts](../.analysis/replay/item-vertical-update-cohorts.log).
+
+Returning a flag for the post-ceiling rank check is neutral when applied
+to either or both power awards; returning a value/flag record grows the
+owner to 2,828 B and moves fields. Borrowing the live X lane across both
+sound calls in one award kind leaves **33** positions, or **31** when
+applied to both kinds. Neither changes the large-award pan schedule or
+moves the lower clamp after retirement. No source retained.
+[Rank and popup controls](../.analysis/replay/item-power-award-continuation.log) ·
+[Live pan controls](../.analysis/replay/item-power-live-pan-lane.log).
+
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
