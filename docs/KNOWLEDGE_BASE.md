@@ -7742,6 +7742,18 @@ interpreter unchanged. No source or ledger change.
 [Wait controls](../.analysis/work/focus/ending-wait-held-input-projections.log) ·
 [Text controls](../.analysis/work/focus/ending-formatted-line-render-proof.log).
 
+A cold first-line control shares the existing stale-ID handling `TextVm`
+with the clear loop. That puts the queried ID in ECX and the draw color in
+EDX, as in the target, but still reloads the slot address from the stack
+instead of preserving it in EBX across `DrawTextAt`. Both draw bodies
+preserve EBX. Moving the interrupt call to the caller gives 69 diagnostic
+positions; sharing just the lookup gives 64. Both keep the **1,696 B**
+extent and **44/69 external and 16/19 local fields** positioned, as in the
+62-position baseline. Splitting resolution from the rendering inputs
+moves fields without eliminating the reload. Copying the interrupt ID as
+a word is neutral. No source change.
+[Cold slot and field controls](../.analysis/work/focus/ending-line-slot-after-clear.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
@@ -24952,6 +24964,14 @@ Using `memset`'s returned pointer changes the whole owner to **1,677 B**.
 Neither a typed resource borrow nor capturing the rebind variant before
 its table lookup repairs the **1,733 B** layout after an early turn-mode
 read. [Packet and rebind controls](../.analysis/work/focus/line-ex-live-packet-and-frame.log).
+
+Reading turn mode before both duration and repeat preserves the full
+**1,734 B / 23-field** geometry, but puts the mode in EAX and adds
+ordinary differences (**22 → 39**). Capturing before just the count reset
+instead uses ESI and loses a byte. Neither source operand order for the
+float sum nor a position-borrowing helper changes the X add. Forcing a
+raw copy of either X component before the add grows the owner to 1,742 B.
+[Operand controls](../.analysis/work/focus/line-ex-operand-producers.log).
 
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
@@ -46669,6 +46689,13 @@ that record only to the float comparisons still grows the owner to
 neutral (**7,453 B / 180 fields / 26 ordinary bytes**); keep the existing
 writer and physical joins.
 [Publisher controls](../.analysis/work/focus/ecl-run-live-publisher-record.log).
+
+Returning an integer or boolean from a separate conditional-jump pop
+never fixes the two branch tags at `+0x22A` and `+0x278`. The full **7,453 B
+/ 180-field** controls introduce one to three other SIB differences;
+sharing just the borrow of the jump instruction is byte-neutral. Reading
+the jump offset before publishing the clock instead fails the field gate.
+[Branch operand controls](../.analysis/work/focus/ecl-branch-condition-ownership.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
