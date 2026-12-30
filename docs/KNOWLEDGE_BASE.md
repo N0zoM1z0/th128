@@ -46520,6 +46520,17 @@ positions). Applying the checked pointer store on both paths is **681 B**.
 Keep the committed cursor and the maintained frame write.
 [Resume record controls](../.analysis/work/focus/ecl-call-sub-resume-record.log).
 
+Restoring the historical checked common return-word store on today's
+source joins the final store but grows `CallSub` to **682 B**. Combining
+it with the member `Push` for the initial root base yields **679 B** and
+preserves the first three external field positions. It still consumes the known
+zero directly at the root store instead of reading the saved-base slot,
+and changes the cursor/save sequence before the return record. Changing
+only the initial root store is neutral at **678 B**. Reusing `GetIntVar`
+leaves an out-of-line call instead of the inline decoder. Do not backport
+that old suffix alone; the maintained 678/677 B frontier is unchanged.
+[Return publication controls](../.analysis/work/focus/ecl-call-sub-return-publication.log).
+
 ### A borrowed top test shares the wrong CardEffect length comparison
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `CardEffectCalcView::Update`
@@ -46573,6 +46584,19 @@ retained.
 [Color and PDB proof](../.analysis/replay/card-grid-color-homes.log) ·
 [Progress controls](../.analysis/work/focus/card-grid-row-and-survivor-record.log) ·
 [Countdown controls](../.analysis/work/focus/card-grid-row-countdown-colors.log).
+
+Handling the entire successful hit **inside** the sample loop restores
+all five grid accesses to the target homes (`+0x18` countdown, `+0x1C`
+survivors) without rewriting the grid. It also restores the signed row
+`TEST; JS` and upper `CMP; JGE`. But the loop-entry jump remains, the pulse
+walk and rank/HUD move, and the owner grows to **4,556/4,540 B**. Factoring
+just one of the two hit kinds keeps those effects; moving only the contact
+sound inside or branching to the whole handler outside loses the grid
+homes again. In the factored pulse trial all **177 fields** decode, but
+only **42 of 171** external fields are positioned. This is evidence that
+earlier control flow determines the grid coalescing, not a frontier to
+retain. [Hit-continuation controls](../.analysis/work/focus/card-sweep-hit-continuation.log) ·
+[Pulse variant field census](../.analysis/replay/card-sweep-in-loop-pulse-field-control.log).
 
 ### Moving the item rank floor in source does not move the compiled cold block
 
