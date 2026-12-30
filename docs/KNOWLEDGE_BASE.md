@@ -24935,6 +24935,17 @@ word instead does not recover the same schedule.
 [Strict comparison](../.analysis/replay/line-ex-lookahead-flag-word-canonical-strict.json) ·
 [Window audit](../.analysis/replay/line-ex-lookahead-flag-word-canonical-windows.log).
 
+**Translate X immediately after the polar call.** This puts the x87 load
+before the packed-command read, recovering the byte at `+0x48E` without
+altering the rest of the owner or its 23 fields (**22 ordinary bytes
+remain**). The load and add still use the opposite operands. Capturing
+or promoting X as a value does not help; borrowing the whole origin
+reaches the same frontier. In this context, early turn-mode snapshots
+still disturb the rebind layout and bounce-mask word copies are neutral.
+[Strict comparison](../.analysis/replay/line-ex-early-x-canonical-strict.json) ·
+[X and packet controls](../.analysis/work/focus/line-ex-volley-x-and-zeroing.log) ·
+[Turn and bounce controls](../.analysis/work/focus/line-ex-mode-mask-command-words.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
