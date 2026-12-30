@@ -197,10 +197,10 @@ int SmwSoundMgr::Update() {
             goto inc_state;
         case 5: {
             SoundDebugLog("Sound : Fade Out Stage %d\r\n", cmd->param);
-            float secs = (float)cmd->param;
             CStreamingSound *bgm = ActiveStream(sound);
             if (bgm != 0) {
                 bgm->fadeMode = 1;
+                const float secs = (float)cmd->param;
                 int frames = (int)((double)secs * 60.0);
                 bgm->fadeRemaining = frames;
                 bgm->fadeTotal = frames;
@@ -238,8 +238,9 @@ int SmwSoundMgr::Update() {
             if (cmd->type == 0) {
                 break;
             }
-            *cmd = cmd[1];
+            SmwBgmCommand *destination = cmd;
             ++cmd;
+            *destination = *cmd;
         }
     } while (repeat != 0);
 
@@ -276,7 +277,7 @@ int SmwSoundMgr::Update() {
                         sum += *p++;
                         --n;
                     } while (n != 0);
-                    if (cnt > 0) {
+                    if (*count > 0) {
                         sum /= cnt;
                     }
                 }

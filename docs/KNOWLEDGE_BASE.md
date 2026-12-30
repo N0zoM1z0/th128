@@ -46095,6 +46095,30 @@ frontier, not the private source variants.
 [Extent gate](../.analysis/replay/sound-queue-canonical-strict.stderr) ·
 [State-owner controls](../.analysis/replay/sound-queue-command-and-pan-owners.log).
 
+### Splitting the command copy and narrowing the fade scope position 24 queue fields
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `SmwSoundMgr::Update` (`0x00458620`).
+Save the dequeue destination, advance the cursor to the source, then
+copy the full command. This alone moves two fields into position but
+leaves the owner at 1,352 B. Convert the fade duration only on the path
+that consumes it, and check the live pan count after summing while still
+dividing by the original positive count. No changes to the stream
+providers are needed.
+
+The cold primary owner now covers **1,356/1,356 B**, down from **211 to
+153 diagnostic instruction positions**. All **84 external identities and
+addends** survive in order; **11 → 35** fields are positioned, with none
+lost. The play-path `Zc12PlaySfxChannel` field is at `+0x4E6`, and the
+eight table words are at `+0x52C`, but their destinations still differ.
+The dispatch cursor still uses EBX instead of EDI, and the fade conversion
+no longer precedes the stream check as the target does. The new full
+extent passes ownership; strict comparison still rejects exhaustive
+field placement. All **five existing exact consumers in four contexts**
+passed. No exact credit for the queue.
+[Cold fields](../.analysis/replay/sound-queue-command-and-fade-cold-fields.log) ·
+[Field movement](../.analysis/replay/sound-queue-command-and-fade-field-movement.log) ·
+[Consumer replay](../.analysis/replay/sound-queue-command-and-fade-consumers.log).
+
 Borrowing the left-pop stack in ECL opcode 72, in 73, or across 72–74
 leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
 not redirect opcode 73's true paths to 72. `Push` and `GetIntArg` retain
