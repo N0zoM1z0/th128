@@ -810,8 +810,8 @@ void Ow20LaserTwoVm::Slot01()
         case 0x100:
             active |= type;
             subs[11].timer.SetInt(command.operand[0]);
-            ++commandIndex594;
             StoreCurveWord(subs[12].width, command.operand[1]);
+            ++commandIndex594;
             break;
         case 0x200:
         {
@@ -857,18 +857,20 @@ void Ow20LaserTwoVm::Slot01()
             const unsigned int color = lanes[1];
             shooter.position.z = 0.0f;
             shooter.type = bulletType;
-            shooter.color = color;
+            const short ways = (short)command.operand[1];
             shooter.speed1 = command.r;
-            const int &waysWord = command.operand[1];
             shooter.speed2 = command.s;
             ++commandIndex594;
+            shooter.color = color;
             const EnemyShooterCommand &lookahead = *(&command + 1);
-            shooter.flags36C = lookahead.operand[1];
+            const int flags = lookahead.operand[1];
             shooter.angle1 = lookahead.r;
             shooter.field378 = packed & 0xFF;
-            const short layers = (short)lookahead.operand[0];
+            short layers;
+            memcpy(&layers, &lookahead.operand[0], sizeof(layers));
             shooter.angle2 = lookahead.s;
-            shooter.ways = (short)waysWord;
+            shooter.flags36C = flags;
+            shooter.ways = ways;
             shooter.layers = layers;
             memcpy(shooter.commands, state.commands, sizeof(shooter.commands));
             ShootEnemyVolley(&shooter);

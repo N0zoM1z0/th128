@@ -46624,6 +46624,34 @@ through an inline helper does not restore this operand order.
 [Operand controls](../.analysis/work/focus/curve-ex-timed-x87-values.log) ·
 [Scoped replay](../.analysis/replay/curve-ex-timed-x87-consumers.log).
 
+### Curve EX hold matches its output tail and the volley retains both counts
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
+write the hold width before advancing the cursor in source. VC10 places
+its load before the increment and the store after it, recovering **nine
+bytes** and closing the **38 B** tail at the respective case offsets.
+In the volley, publish color after the first cursor advance, capture ways
+before reading the speeds, and delay the lookahead flags store. Copy the
+lookahead's low layer word into the count. The field-free **175 B** window
+between the volley polar call and the shoot call goes **46 → 29** ordinary
+differences: 21 recovered, four displaced, with a **73 B** exact prefix
+and a **50 B** exact suffix after rebasing. Casting both counts instead
+looks better in the listing but loses one byte overall, so use the narrow
+layer copy.
+
+The full **1,976 B** extent and all **36 emitted fields** are unchanged;
+only the hold tail and volley window change ordinary bytes. The diagnostic
+count falls **119 → 113**, but the merged case-8 successor still loses
+one polar call and one terminal literal, with **29 of 31** external fields
+present and three positioned. The initializer is byte- and field-neutral.
+All **five exact consumers in two contexts** pass. Sampling the incoming
+cursor for command 1 restores `DEC ECX` at dispatch and the immediate
+mode-1 write, but replaces the live memory increment with an index write
+and disturbs the later arms; keep the live cursor.
+[Full byte and field proof](../.analysis/replay/curve-ex-lookahead-hold-byte-proof.log) ·
+[Entry controls](../.analysis/work/focus/curve-ex-case-entry-values.log) ·
+[Scoped replay](../.analysis/replay/curve-ex-lookahead-hold-consumers.log).
+
 ### Switching on active contact restores BulletFrame's early center
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
