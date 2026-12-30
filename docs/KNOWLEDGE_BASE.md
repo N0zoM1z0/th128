@@ -128,10 +128,15 @@ after the successful path's manager reload. A single guarded allocator
 that returns or updates the current manager gives **1,465 B**, but keeps
 the separate x87 landing and changes both bottom and left allocator code.
 Capturing manager and coordinates for the left test and separating polar
-displacement from the world endpoint also fail. Keep the maintained
-source and investigate which earlier pass inserts the two coordinate
-reloads; changing the final schedule is not the next source hypothesis.
-[Tuple order and parity](../.analysis/laser-reflect-current/reflect-reload-phase-proof.log) ·
+displacement from the world endpoint also fail. At `Globregs` entry the
+append call has no immediate reload sequence; at `Color` exit the success
+edge already has **Y, X, manager**, and the reject has separate loads of
+the **same symbols in X, Y order**. Later x87 lowering preserves both
+orders. Capturing endpoint X/Y before the bottom test gives **1,472 B**,
+but loses pairing instead of unifying the reloads. Keep the maintained
+source and investigate the input that gives the two edges different x87
+load order, not the final machine scheduler.
+[Tuple order and parity](../.analysis/laser-reflect-current/reflect-reload-global-proof.log) ·
 [Allocator and endpoint controls](../.analysis/laser-reflect-current/reflect-bottom-allocator-join.log).
 
 ## Beam laser update is exact with a separate inline origin move
