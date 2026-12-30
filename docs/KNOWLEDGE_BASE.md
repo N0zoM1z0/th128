@@ -46437,6 +46437,31 @@ group shrinks the owner to 7,437 B. These were diagnostic relinks only;
 keep the 26-byte strict frontier and the existing generic reader.
 [Tag slot controls](../.analysis/work/focus/ecl-run-tag-slot-record.log).
 
+### ECL Run's SIB order is fixed before machine scheduling
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+a read-only C2 trace pairs all **26** residual SIBs with their address
+tuples. The base/index roles are already selected at the exit of `Color`.
+At the first three loads the context is still ESI there, later renamed to
+EBX without changing its role. All 26 register pairs agree at `Schedule`
+entry, exit and `Encode`. Both traced links reproduce their own complete
+**7,453 B** contributions and **180** decoded fields, whose bindings agree
+across the two donors. This is candidate phase evidence, not evidence of
+the target's source or compiler internals.
+
+Copying **only** the saved instruction word from the committed offset
+recovers `+0x7F` but reverses the previously matched tag operands at
+`+0x4E8`, `+0x1260` and `+0x12B6` (opcodes 52, 73 and 74). All four role
+changes are visible at `Color` exit, not introduced by scheduling or SIB
+emission. Copying only the saved cursor recovers `+0xAE` at the cost of
+two already positioned tags. Copying any two of the frame words shrinks
+`Run` to **7,437 B** and moves other code; copying all three recovers the
+three SIBs but grows it to **7,469 B**. Keep the 26-byte frontier. Next
+inspect which address definitions get folded into the three swapped tag
+operands, rather than retrying scheduler order or another whole-frame copy.
+[Phase parity and four exchanges](../.analysis/replay/ecl-run-sib-color-phase-proof.log) ·
+[Frame word controls](../.analysis/work/focus/ecl-run-return-word-route.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -46454,6 +46479,14 @@ no exact credit for either frontier.
 [Frame controls](../.analysis/work/focus/ecl-call-sub-checked-frame-paths.log) ·
 [Operand controls](../.analysis/work/focus/ecl-call-sub-pop-and-publication.log) ·
 [Consumer replay](../.analysis/replay/ecl-call-sub-live-pop-cursor-cold-consumers.log).
+
+An empty resume record with a `float` clock restores `TEST ECX, ECX`
+but adds `FLDZ` and a stack round trip, widening CallSub to **686 B**.
+Using the encoded integer clock, borrowing the nonroot record, or typing
+only the root return store as a checked pointer is neutral (**678/677 B**, 28
+positions). Applying the checked pointer store on both paths is **681 B**.
+Keep the committed cursor and the maintained frame write.
+[Resume record controls](../.analysis/work/focus/ecl-call-sub-resume-record.log).
 
 ### A borrowed top test shares the wrong CardEffect length comparison
 

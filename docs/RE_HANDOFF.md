@@ -28,9 +28,12 @@ scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
 The last result validates the full 7,453 B owner and 180 fields but reports
-26 ordinary byte differences. Its recipe uses `EclRunMainUnalignedCaller`;
-`EclRunMainCaller` is the comparison context for `ecl-run-call-sub`, not
-`Run`. Build only the selected unit if its receipt is missing or stale;
+26 ordinary byte differences. [C2 phase parity](../.analysis/replay/ecl-run-sib-color-phase-proof.log)
+places all 26 base/index choices before machine scheduling. Inspect address
+formation and definition folding around `Color`, not scheduler order.
+The recipe uses `EclRunMainUnalignedCaller`; `EclRunMainCaller` is the
+comparison context for `ecl-run-call-sub`, not `Run`. Build only the selected
+unit if its receipt is missing or stale;
 neither condition is a mismatch verdict. Private evidence links are local
 conveniences and are absent from a fresh clone.
 
