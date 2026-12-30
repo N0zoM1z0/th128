@@ -723,8 +723,10 @@ void Ow20LaserTwoVm::Slot01()
             interval->accelerationAngle = command.s;
             if (command.operand[0] >= 0)
             {
+                double end = command.operand[1];
+                end += command.operand[0];
                 interval = reinterpret_cast<Ow20CurveInterval *>(curve->AppendNode(
-                    interval->end = (float)((double)command.operand[1] + command.operand[0])));
+                    interval->end = (float)end));
                 interval->motion = 0;
                 const Ow20CurveInterval *previous = interval->previous;
                 previous->Sample(&interval->origin, &interval->speed, &interval->angle, previous->end);
@@ -750,8 +752,10 @@ void Ow20LaserTwoVm::Slot01()
             interval->accelerationAngle = command.s;
             if (command.operand[0] >= 0)
             {
+                double end = command.operand[1];
+                end += command.operand[0];
                 interval = reinterpret_cast<Ow20CurveInterval *>(curve->AppendNode(
-                    interval->end = (float)((double)command.operand[1] + command.operand[0])));
+                    interval->end = (float)end));
                 interval->motion = 0;
                 const Ow20CurveInterval *previous = interval->previous;
                 previous->Sample(&interval->origin, &interval->speed, &interval->angle, previous->end);

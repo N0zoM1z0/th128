@@ -46609,6 +46609,21 @@ exact consumers in two contexts** passed.
 [Target timed arms](../.analysis/replay/curve-ex-attested-timed-cases.txt) ·
 [Exact consumers](../.analysis/replay/curve-ex-timed-end-consumers.log).
 
+Seed a `double` with the scheduled start, then add the duration with `+=`
+before that same end assignment. This changes the x87 operand order to
+`FILD [start]` then `FIADD [duration]`, without losing either rounded-end
+stack home. Each **27 B** window before the successor `AppendNode` agrees
+at the respective case offset. The next cold owner changes exactly **20
+ordinary bytes**, all gains in those windows, and goes **127 → 119**
+positions. The complete **1,976 B**, tables and 36 emitted fields stay in
+scope. All five exact consumers pass again; the initializer is byte- and
+field-neutral. The missing case-8 polar and terminal literal remain the
+field-gate rejection. Borrowing the start word or routing the addition
+through an inline helper does not restore this operand order.
+[Window and field proof](../.analysis/replay/curve-ex-timed-x87-byte-proof.log) ·
+[Operand controls](../.analysis/work/focus/curve-ex-timed-x87-values.log) ·
+[Scoped replay](../.analysis/replay/curve-ex-timed-x87-consumers.log).
+
 ### Switching on active contact restores BulletFrame's early center
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
