@@ -67,6 +67,11 @@ differences; “ordinary bytes” means differences after strict field replay.
 
 The [knowledge base](KNOWLEDGE_BASE.md) also covers player initialization and
 movement, line EX commands, reflection, sound queue, and curve cancellation.
+`player-shot-emit` is **998/1,023 B / 42 external identities, 13 positioned**.
+The ordered `1000.0` jitter test now matches its rebased opcode pair and
+both RNG windows remain exact. Keep both real callers; the late origin/ESI
+lifetime and final VM lookup/publication still differ.
+[Paired cold proof](../.analysis/replay/player-shot-ordered-angle-proof.log).
 `CreateGameWindow` has a primary linked recipe with the real `WinMain` caller:
 **566 B / 43 fields / 12 ordinary bytes**, all the width/`GetSystemMetrics`
 register swap. [Strict window result](../.analysis/replay/create-window-linked-owner-strict.json).

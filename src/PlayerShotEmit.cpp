@@ -72,7 +72,7 @@ int __stdcall SpawnPlayerShot(const ZunVec3 *origin, PlayerUpdateState *player,
     } else {
         const PlayerOptionOrbitState &start =
             reinterpret_cast<const PlayerOptionOrbitState &>(positionOwner->options[option - 1]);
-        if (!(definition->angle < 1000.0)) {
+        if (definition->angle >= 1000.0) {
             const float heading = start.heading;
             const float jitter = SignedShotRandom(g_AnmEffectRng.GetU32());
             const float angle = (float)(jitter * kPi / 12.0 + heading);

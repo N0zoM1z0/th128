@@ -19720,6 +19720,37 @@ separate signed-byte test left a 999 B owner with none positioned.
 [Provider parity](../.analysis/player-shot-emit-g43/refined-cold-peers.log) ·
 [Opening controls](../.analysis/player-shot-emit-g43/opening-proof.log).
 
+#### The jitter threshold is an ordered comparison
+
+JP v1.00a / VC10 RTM `/GL`, `player-shot-emit`: use `angle >= 1000.0`,
+not `!(angle < 1000.0)`. At target `+0x13E`, `TEST AH,1; JNE` sends an
+unordered angle to the second threshold test, not to the jitter draws.
+The cold candidate emits the same test and branch at `+0x148`; only the
+mask and branch opcode changed from the prior build. The heading retest
+still lands on the definition-angle load. The complete owner remains
+**998/1,023 B**; all **42** field identities, addends and offsets are
+unchanged, with **13** positioned. Both positioned RNG windows still
+match (**83 B / nine fields** and **27 B / three fields**), and the only
+exact consumer, `player-shot-burst-polar`, passes. The emitter still fails
+the strict extent gate.
+
+A raw origin copy alone emits integer transfers but displaces twelve
+previously positioned bindings. Direct slot motion accesses and heading
+loads at each angle branch reach **1,017 B / six fields positioned**;
+putting initialization inside the pool scan keeps that extent but leaves
+only one positioned. Capturing the registration result word as an
+expression moves the load before unlock, but into EDI instead of target
+ESI (**1,001 B**); a named value or reference leaves the original code.
+A separate early-return lookup helper keeps the two list scans but
+shrinks the body to **945 B**; the real `GetVmById` call also adds a field.
+None is a substitute for the current link. The entry still keeps the origin
+in ESI too early; investigate the caller/slot lifetime before revisiting
+the origin copy or lookup suffix.
+[Target threshold](../.analysis/replay/player-shot-ordered-threshold-target.txt) ·
+[Cold whole-owner delta](../.analysis/replay/player-shot-ordered-angle-proof.log) ·
+[Slot controls](../.analysis/replay/player-shot-emit-slot-origin.log) ·
+[VM controls](../.analysis/replay/player-shot-emit-vm-publication.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a
