@@ -46899,6 +46899,15 @@ An independent maximum-bounds owner keeps the extent but moves four
 more positions. No source retained.
 [Loader and bounds controls](../.analysis/work/focus/player-init-loader-owner.log).
 
+Using the character accessor for the cache miss, or using a byte offset
+into the shot path table, leaves the same one-byte load/setup gap. A
+raw copy into a named two-word selector is neutral at **1,485 B / 35
+positions**. Separate integer/fraction fields in the clock's value record
+widen the owner to **1,545 B** without fixing the seed registers. Keep
+the copied selector and investigate the timer and preset lifetimes
+before trying more shot table spellings.
+[Selector and clock controls](../.analysis/work/focus/player-init-live-selection-and-clocks.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
@@ -47407,6 +47416,19 @@ when investigating the remaining tag byte addresses.
 [Context tag trials](../.analysis/replay/ecl-run-context-operand-tags.log) ·
 [Committed-cursor control](../.analysis/replay/ecl-run-committed-context-tag.list) ·
 [Reader cohorts](../.analysis/replay/ecl-run-context-tag-ordered-cohorts.log).
+
+Making the ordered comparison or OR result joins explicit while using
+context-relative tags does not preserve the owner. Sharing both truth
+values between `>=` and `>` grows to **7,537/7,453 B**; sharing just the
+true result between OR and float-zero grows to **7,569 B**. Using one
+context view for **both** tag and payload still gives **7,453 B / 180
+fields**, recovering seven SIBs but adding the same eight branch bytes.
+The zero-only context view with a common templated reader fits the extent
+but fails field positioning. Substituting the raw pop for one saved word
+shrinks the owner to 7,421 B, so it is not a local SIB substitution. The
+maintained receipt still gives **24 ordinary differences**.
+[Result and decoder controls](../.analysis/work/focus/ecl-run-shared-comparison-results.log) ·
+[Maintained comparison](../.analysis/replay/ecl-run-main-verified-frontier.json).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
@@ -48046,3 +48068,11 @@ the **one-byte** strict frontier; investigate the uses reaching the
 coloring pass rather than moving the center declaration again.
 [Trace and strict proof](../.analysis/replay/bullet-frame-center-phase-proof.log) ·
 [Admission controls](../.analysis/replay/bullet-frame-active-motion-admission.log).
+
+Selecting a nullable graze center before testing it still places the
+center `LEA` at the graze call rather than before displacement. Both
+pointer-selection forms emit **1,852/1,804 B**. Separating the hit exit
+and limiting the graze exits to a local scope gives **1,840 B**, also
+with the late `LEA`. All three emit the desired `CMP`, so the pointer
+selection does not address the coloring failure. No source retained.
+[Center selection controls](../.analysis/work/focus/bullet-frame-graze-center-selection.log).
