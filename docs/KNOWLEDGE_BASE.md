@@ -47964,6 +47964,31 @@ before the read is neutral. Resolving the script first retains size but
 moves more instructions away from target. No source retained.
 [Handoff and rebind controls](../.analysis/work/focus/curve-ex-interval-handoff-and-rebind.log).
 
+The extra case-4 store in that split comes from a transfer tuple already
+present at `AddrModes` entry. The separate staging store and reload for
+`Sample` appear by `Color` exit. Narrowing the duration scope or factoring
+just the successor sampler does not remove the transfer (**2,008 B / 31
+external identities / eight positioned**). Separating the base script and
+resource reads in the maintained owner is neutral; the pool/type/resource
+control reproduces every ordinary byte and all 36 emitted bindings.
+[Transfer trace](../.analysis/replay/curve-ex-split-copy-phase.log) ·
+[Duration and rebind controls](../.analysis/work/focus/curve-ex-successor-duration-scope.log) ·
+[Maintained parity](../.analysis/replay/curve-ex-rebind-middle-read-parity.log).
+
+Selecting the terminal `end` lvalue without copying the successor pointer
+removes the extra four-byte transfer in a private **2,004 B** split with
+an explicit out-of-line `AppendNode` control. It resolves all **31**
+external fields and positions **nine**, including the first terminal
+constant. The **67 B** rebind through `BindVmScript` agrees at a +2 B rebase
+with all four bindings checked, and the **175 B** volley setup still
+agrees at +4 B. The 119 B case-4 first interval regresses by three bytes,
+and the final write requires a separate address calculation. Removing the
+call boundary inlines one append; sharing the delay/default latch grows
+this candidate to **2,016 B** and displaces the first interval. Neither the
+split nor the provider change was retained.
+[Rebased window proof](../.analysis/replay/curve-ex-terminal-end-rebased-proof.log) ·
+[Call and latch controls](../.analysis/work/focus/curve-ex-successor-duration-scope-append-boundary.log).
+
 ### Moving the item rank floor in source does not move the compiled cold block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): with one
