@@ -47818,6 +47818,21 @@ checked copy shrinks to 7,437 B. No source or exact row changed.
 [Explicit joins](../.analysis/replay/ecl-run-ordered-tag-joins.log) ·
 [Resume destinations](../.analysis/replay/ecl-run-frame-destinations.log).
 
+For case 10, passing the payload array separately from the live stack
+cursor recovers all three resume load encodings, as does the context view.
+Both grow the owner to **7,469 B**. Taking only one word through that
+array keeps **7,453 B** but moves external fields; taking two gives
+**7,437 B**. A typed destination and a four-byte temporary without the
+independent array both keep the swapped SIBs. Separately, swapping the
+two ordered-float cases after adopting the context tag reads ties the
+extent but changes a local dispatch destination. Moving the integer
+not-equal or OR arms near their intended result predecessors also loses
+fields or extent. Keep the canonical **180 fields / 23 ordinary bytes**;
+neither the resume transfer interface nor the case order is a local fix.
+[Frame views](../.analysis/replay/ecl-resume-frame-transfer-views.log) ·
+[Partial array reads](../.analysis/replay/ecl-resume-separate-payload-cohorts.log) ·
+[Case order](../.analysis/replay/ecl-ordered-publication-cohorts.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
