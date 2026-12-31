@@ -47317,6 +47317,15 @@ question is why the cache-miss register allocation chooses EAX, not how
 the table index is spelled.
 [Loader and bounds controls](../.analysis/replay/player-init-bounds-and-loader-ownership.log).
 
+A compound addition seeded from either primary X operand, with the sum
+promoted to `double`, leaves the same four first-upper-X differences and
+reopens the next X pair. Using separate float accumulators for all three
+coordinates is neutral when shared and worse when used only for the
+primary bound. Whole-vector accumulation changes extent. The maintained
+**1,484/1,485 B** owner still binds all 43 fields in order; none of these
+controls exchanges the first X load and add.
+[Axis controls](../.analysis/replay/player-init-upper-bound-axis.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
@@ -48050,6 +48059,20 @@ promotion.
 [Address and extent controls](../.analysis/replay/ecl-predicate-shared-decoder.log) ·
 [Exact consumers](../.analysis/replay/ecl-predicate-committed-cold-consumers.log).
 
+Deriving the local operand's tag from the checked payload pointer or
+its containing tagged entry instead of `stack.sp` gives **7,501 B** for
+OR's right operand and **7,485 B** for both OR operands. The same local
+reader in individual arithmetic and comparison arms also grows the
+owner to 7,485–7,501 B. That reader does not preserve the branch layout.
+Independently, the related `GetIntArg0Ptr` still emits the same two ADDs
+in reverse order at `+0x1A` and `+0x1C` within its **48 B** extent.
+Reparenthesizing pointer/offset arithmetic in integer or byte-pointer
+form does not change those bytes; borrowing an explicit base record
+instead emits **51 B**. Neither finding warrants changing the shared
+local-address helper or the maintained **21-difference** Run.
+[Operand-view controls](../.analysis/replay/ecl-run-pop-word-view.log) ·
+[Address controls](../.analysis/replay/ecl-local-address-values.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -48116,6 +48139,15 @@ and five fields.
 [Frame source controls](../.analysis/replay/ecl-call-sub-frame-source-view.log) ·
 [Integer reader controls](../.analysis/replay/ecl-call-sub-integer-source-return.log) ·
 [Argument word controls](../.analysis/replay/ecl-call-sub-integer-word-publication.log).
+
+Giving the literal and resolved value separate integer locals does not
+recover the target's late conversion-slot store. It grows to **688–691 B**
+and displaces all five calls, including the first conversion. Updating
+the converted payload in place instead is neutral at **678 B / 28
+listing positions**. Combining the separate locals with the legacy
+resume writer gives **695 B**, so neither controls the prefix well
+enough to use the exact rebased suffix. Keep the live payload read.
+[Resolved-word controls](../.analysis/replay/ecl-call-sub-resolved-word-join.log).
 
 ### CallSub's legacy resume suffix still matches independently of its operand loop
 
