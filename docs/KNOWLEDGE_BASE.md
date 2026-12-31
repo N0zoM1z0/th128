@@ -1432,6 +1432,18 @@ The byte-equivalent C2 traces show the swapped parent-X inputs already
 at allocation exit, not just in final scheduling.
 [Allocation trace](../.analysis/anm-update-g256/mode0-trace-proof.log).
 
+The current diagnostic Mode0 link, using `AnmDrawLeafProbe`, decodes the
+full **1,209 B** and replays the same **three fields** with **30 ordinary
+differences**, all in four swapped x87 input pairs. Recomputing the
+parent translation through a fresh reference at each corner lowers the
+count to 25 but replaces 18 previously matching bytes. Changing the
+result type from `ViewVector` to the native aggregate instead gives
+**986 B**. Neither is retained. This is a
+selected diagnostic link; it does not refresh the absent canonical
+receipt or the Mode23 measurement.
+[Current listing](../.analysis/replay/anm-view-mode0-lanes-baseline.list) ·
+[Translation controls](../.analysis/work/focus/anm-view-mode0-lanes.log).
+
 ## The seventh Mode0 call is in the numeric popup draw owner
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the **827 B** owner at `0x00443CB0`,
@@ -47568,6 +47580,17 @@ Keep the maintained readers; an individual branch tag match is not a
 whole-owner improvement.
 [Frame and conditional branches](../.analysis/work/focus/ecl-run-frame-and-branch-word.log).
 
+Borrowing the stack only for the left operand of integer multiply or
+divide exchanges one wrong tag SIB for one wrong payload SIB in the same
+pop (`+0x5B3 → +0x5A6`, `+0x672 → +0x665`). Doing both adds the float
+`<=` tag at `+0x1063`, leaving **24** ordinary differences. A context-relative
+right tag in `<=` recovers three SIBs across the owner but adds eight
+ordinary branch displacement bytes; it does not preserve the comparison
+and OR joins. These controls still replay all **180 fields at 7,453 B**.
+Keep separate payload and tag producers as the working hypothesis, not a
+blanket stack borrow or a switch to the specialized decoder.
+[Arithmetic and comparison controls](../.analysis/work/focus/ecl-run-integer-arithmetic-addresses.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -47750,6 +47773,15 @@ layout without improving placement (**4,540 B / 122 positioned**).
 Keep the maintained code and investigate which entry values require the
 register split, separately from the null-result and row tests.
 [Coordinate and result controls](../.analysis/work/focus/card-sweep-coordinate-scope-and-result.log).
+
+A top-tested sweep with both cell indices scoped to the laser sample
+positions all **six local fields and destinations**, but drops external
+field placement from **123 to 69 of 171** at the same **4,540 B**.
+The compiler still emits the initial jump and padding. A typed column
+array and a borrowed column with indexed rows are neutral. Stepping
+through cells by pointer moves the row countdown to `+0x18` but puts
+survivors at `+0xC`, not target `+0x1C`, and grows to **4,556 B**.
+[Sample and grid controls](../.analysis/work/focus/card-sweep-sample-grid-ownership.log).
 
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
