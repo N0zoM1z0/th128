@@ -1,9 +1,10 @@
 # TH128 reconstruction handoff
 
-**Resume with one large owner.** The latest player movement checkpoint
-positions 14 of 38 fields, with a 311-byte exact entry window. It has no
-exact row. [PROGRESS.md](PROGRESS.md) reports 2,047 accepted owners, of
-which 2,001 have confirmed authored origin.
+**Resume with one large owner.** The latest player initialization
+checkpoint leaves one short loader byte and four ordinary bytes in the
+rebased post-load suffix. Player movement now has a 311-byte exact entry
+window. Neither owner is exact. [PROGRESS.md](PROGRESS.md) reports 2,047
+accepted owners, of which 2,001 have confirmed authored origin.
 The full authored denominator is still unknown. The native Windows product
 has not been linked or runtime-validated; diagnostic images are not playable
 builds. The reviewed [CRT gaps](KNOWLEDGE_BASE.md#seven-neighboring-crt-gaps-contain-1199-bytes-of-library-code)
@@ -52,6 +53,7 @@ bytes” means bytes remaining after the strict field replay succeeds.
 | `gui-overlay-draw` | **1,750 B / 78 of 86 fields positioned**. Preserve the in-place **345 B / 21-field** window from `+0x45F` to `+0x5B8`. Six displaced fields are in the two score rows; the chance input and boss Y literal are the other two. The early best-time row has separate ordinary differences. [Byte and field windows](../.analysis/replay/gui-overlay-residual-windows.log). |
 | `laser-line-commands` | **1,734 B / 23 replayed fields / 22 ordinary bytes**. Preserve the positioned volley suffix. The early turn-mode snapshot can fix the increment position and affect the distant zeroing register, but worsens the full owner. [Strict baseline](../.analysis/replay/line-ex-early-x-canonical-strict.json) · [Control results](../.analysis/replay/line-ex-local-publication-ownership.log). |
 | `player-move-from-input` | **1,667/1,682 B / 141 listing positions / 14 of 38 fields positioned**. The first **311 B / five fields** agree and the **104 B** clamps match rebased. Keep the early right-facing branch, named focus ID and XYZ display anchor. Recover the saved Y and factory stack homes, then the shared third bind. [Cold proof](../.analysis/replay/player-movement-facing-bind-cold-proof.log) · [Controls](../.analysis/replay/player-movement-facing-bind-join.log). |
+| `player-initialize` | **1,484/1,485 B / 43 field identities / eight positioned**. Rebase the **1,358 B** post-load suffix by one byte: **31** field bindings agree and only four X-add operand bytes differ. The cache-miss character setup uses `EAX/ECX` instead of target `ECX/EDX`; keep the live preset reads and the shot-clock order. [Cold suffix proof](../.analysis/replay/player-init-preset-tail-cold-proof.log). |
 | `sound-queue-update` | **1,356 B / 35 of 84 external fields positioned**. The signed SFX bank latch is now byte-identical at `+0x4FA`; its source change left all 93 bindings unchanged and passed all five exact consumers. The eight dispatch words are positioned but their destinations still differ. Work on command successor edges before revisiting the bank walk. [Latch proof](../.analysis/replay/sound-queue-signed-tail-byte-proof.log) · [Field census](../.analysis/replay/sound-queue-signed-tail-fields.log). |
 | `anm-vm-view-corners-mode0-linked` | **1,209 B / three replayed fields / 30 ordinary bytes** in the `AnmDrawLeafProbe` diagnostic and four existing caller support images. The standalone canonical family was absent at handoff; the 1,107 B popup support copy lacks local realignment. Fix operand order, not frame alignment. Read [the Mode0 notes](KNOWLEDGE_BASE.md#explicit-corner-translation-restores-one-mode0-x87-pair) before more per-corner variants. |
 

@@ -47276,6 +47276,28 @@ the copied selector and investigate the timer and preset lifetimes
 before trying more shot table spellings.
 [Selector and clock controls](../.analysis/work/focus/player-init-live-selection-and-clocks.log).
 
+**Live preset selection narrows the initializer's post-load suffix to one sum.**
+JP TH128 v1.00a / VC10 RTM `/GL`, `EbaInitPlayer` (`0x0043A550`): use the
+`SetCurrent` write order for the charge and cooldown clocks. Borrow the
+live character for the shot presets and tertiary extent, leaving the
+secondary extent's independent word read. Cold owner **1,484/1,485 B**
+was **1,485/1,485 B**; listing differences fall **35 → 11**. All **43**
+field identities, kinds and addends agree in order, with eight positioned
+(was nine). The full comparison still rejects the extent.
+
+The **1,358 B** suffix after the loader (`+0x7E` candidate, `+0x7F` target)
+replays all **31** fields at that rebase; internal branch bytes agree
+without retargeting. The only four ordinary differences are at
+`+0x324`, `+0x325`, `+0x32A`, `+0x32B`, where the first upper-bound X sum
+swaps `FLD` and `FADD` operands. A planar/depth formulation is neutral;
+a primary-X snapshot adds a field. The unresolved loader setup is one
+byte short (`EAX/ECX` loads instead of `ECX/EDX`). The direct loader and
+preload provider listings still agree in this link; no existing exact
+unit compiles the changed TU.
+[Cold field and suffix proof](../.analysis/replay/player-init-preset-tail-cold-proof.log) ·
+[Provider listings](../.analysis/replay/player-init-preset-tail-cold-providers.log) ·
+[Clock, preset and loader controls](../.analysis/replay/player-init-live-timer-publication.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read

@@ -73,6 +73,14 @@ inline void InitializePlayerIdleVm(AnmResource *resource, AnmVm *vm) {
     resource->BindVmScript(vm, 0);
 }
 
+inline void InitializeShotClock(ZunTimer &timer, int tick)
+{
+    timer.Initialize();
+    timer.current = tick;
+    timer.previous = tick - 1;
+    timer.currentF = (float)tick;
+}
+
 inline void SetPlayerProtection(ZunTimer &timer, int duration) {
     timer.Initialize();
     timer.current = duration;
@@ -137,25 +145,20 @@ int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
         powerPerLevel * ReadPlayerShotWord(player, offsetof(PlayerShotSettings, powerLevelCount));
     g_PlayerOptionGame.powerDivisor78 = ReadPlayerShotWord(player, offsetof(PlayerShotSettings, powerPerLevel));
 
-    player->chargeTimer.Initialize();
-    player->chargeTimer.currentF = -1.0f;
-    player->chargeTimer.current = -1;
-    player->chargeTimer.previous = -2;
-    player->cooldown.Initialize();
-    player->cooldown.currentF = 0.0f;
-    player->cooldown.current = 0;
-    player->cooldown.previous = -1;
+    InitializeShotClock(player->chargeTimer, -1);
+    InitializeShotClock(player->cooldown, 0);
 
-    ShotSettings(player)->moveSpeed = g_PlayerMoveSpeed[PlayerCharacter()];
-    ShotSettings(player)->collectionSize = g_PlayerCollectionSize[PlayerCharacter()];
-    ShotSettings(player)->focusSpeed = g_PlayerFocusSpeed[PlayerCharacter()];
+    const int &character = g_PlayerOptionGame.character;
+    ShotSettings(player)->moveSpeed = g_PlayerMoveSpeed[character];
+    ShotSettings(player)->collectionSize = g_PlayerCollectionSize[character];
+    ShotSettings(player)->focusSpeed = g_PlayerFocusSpeed[character];
     player->primaryExtent.x = player->primaryExtent.y = (float)(ShotSettings(player)->moveSpeed * 0.5);
     player->primaryExtent.z = 5.0f;
     player->secondaryExtent.x = player->secondaryExtent.y =
         (float)(g_PlayerCollectionSize[PlayerCharacter()] * 0.5);
     player->secondaryExtent.z = 5.0f;
     player->tertiaryExtent.x = player->tertiaryExtent.y =
-        (float)(g_PlayerAttractionSize[PlayerCharacter()] * 0.5);
+        (float)(g_PlayerAttractionSize[character] * 0.5);
     player->tertiaryExtent.z = 5.0f;
 
     SetPlayerBounds(player->primaryMin, player->primaryMax, player->position, player->primaryExtent);
