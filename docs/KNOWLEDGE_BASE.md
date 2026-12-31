@@ -46477,6 +46477,14 @@ assignment. Keep the 35-field source; no source retained from these
 controls. [Relink proof](../.analysis/replay/sound-queue-dispatch-fade-phase-proof.log) ·
 [Pan controls](../.analysis/replay/sound-queue-pan-mean-ownership.log).
 
+Carrying the rounded fade duration as a copied word across the stream
+check gives **1,372/1,356 B** with either the stream or the duration
+sampled first. Giving the pan sum a top-tested countdown or a separate
+return likewise misses extent. A past-end pan sample pointer gives
+**1,352 B** with all 84 external identities, but only 31 positioned
+instead of 35. Keep the live bank tail and the existing queue geometry.
+[Fade and pan controls](../.analysis/replay/sound-queue-published-fade-and-pan.log).
+
 Borrowing the left-pop stack in ECL opcode 72, in 73, or across 72–74
 leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
 not redirect opcode 73's true paths to 72. `Push` and `GetIntArg` retain
@@ -47298,6 +47306,17 @@ unit compiles the changed TU.
 [Provider listings](../.analysis/replay/player-init-preset-tail-cold-providers.log) ·
 [Clock, preset and loader controls](../.analysis/replay/player-init-live-timer-publication.log).
 
+The two-column table view, a borrowed path row and an inline loader that
+returns the load status preserve the **1,484 B** extent and the same four
+rebased suffix differences. Copying the complete selector as a 64-bit
+word instead adds ten suffix differences. The shared bounds record is
+also neutral in the suffix; sampling the first half-width by value
+moves code, and a named width across the original stores reopens matching
+X sums later in the owner. Keep the maintained source. The next useful
+question is why the cache-miss register allocation chooses EAX, not how
+the table index is spelled.
+[Loader and bounds controls](../.analysis/replay/player-init-bounds-and-loader-ownership.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
@@ -47449,6 +47468,15 @@ origin copy in that helper retains all **28 fields** at **1,570 B** but
 increases ordinary differences to 46. The maintained 22-byte frontier
 is unchanged.
 [Start-offset controls](../.analysis/work/focus/curve-init-start-offset-records.log).
+
+Capturing Y and Z as separate words while borrowing X stays at **1,570 B /
+28 replayed fields**. Six bytes recover, but eight new bytes differ
+because the depth store moves past `FNSTSW AX` and argument cleanup. A
+borrowed X/Z record with a copied Y gives the same **24-byte** residual.
+Moving that record before sample allocation publication widens the owner
+to **1,580 B**. Neither fixes the early Y read or the compare's placement.
+The maintained raw copy still replays all fields with **22** differences.
+[Planar copy controls](../.analysis/replay/curve-init-planar-copy-owner.log).
 
 ### Publishing line-box X directly removes the target's first-sample copy
 
@@ -48401,6 +48429,16 @@ flow determines the grid coalescing, not a frontier to retain.
 [Hit-continuation controls](../.analysis/work/focus/card-sweep-hit-continuation.log) ·
 [Rebased grid proof](../.analysis/replay/card-sweep-in-loop-grid-byte-proof.log) ·
 [Pulse variant field census](../.analysis/replay/card-sweep-in-loop-pulse-field-control.log).
+
+Walking the grid through the live area type, borrowing a typed cell or
+column, or making the next node the loop latch leaves the same **4,540 B**
+and **123 of 171** external fields positioned. The grid/HUD suffix still
+has all **74** fields positioned and precisely the same five stack
+bytes different. Advancing the node before the update, or counting it
+through an early survivor continuation, moves the prefix and loses field
+placement. These controls do not replace the sample-loop lifetime lead.
+[Grid cursor controls](../.analysis/replay/card-grid-live-node-cursor.log).
+
 The nine independent hit exits and the explicit last-probe fallthrough
 leave the entry jump. Capturing the list head before publication, or
 capturing the successor before advancing the live cursor, is neutral
