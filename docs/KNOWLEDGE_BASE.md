@@ -47462,6 +47462,28 @@ maintained receipt still gives **24 ordinary differences**.
 [Result and decoder controls](../.analysis/work/focus/ecl-run-shared-comparison-results.log) ·
 [Maintained comparison](../.analysis/replay/ecl-run-main-verified-frontier.json).
 
+### The unary float pop uses the committed context-relative tag
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+use the committed cursor for the unary zero test's tag, and keep both OR
+operands and their result on the same context. The cold **7,453 B** owner
+replays the same **180 fields** and recovers the SIB at **`+0x11CE`**.
+The residual is **24 → 23 ordinary bytes**, with no new differences. All
+23 are scale-one base/index exchanges. Neither comparison result family
+moves.
+
+Changing the unary read alone reintroduces the OR tag at `+0x1221`.
+Borrowing only one OR operand or only its stack is insufficient. The
+binary and unary readers share the packed word type and borrow the raw
+word and tag for float conversion. Sharing the cursor update or passing
+the conversion words by value instead redirects comparison joins. Keep
+the distinct address producers. All **42 exact consumers in 22 link
+contexts** pass. No exact promotion.
+[Cold result](../.analysis/replay/ecl-run-unary-context-cold-strict.json) ·
+[Remaining addresses](../.analysis/replay/ecl-run-unary-context-sib-proof.log) ·
+[Exact consumers](../.analysis/replay/ecl-run-unary-context-exact-consumers.log) ·
+[Reader and OR controls](../.analysis/work/focus/ecl-run-unary-tag-owner.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -47506,6 +47528,14 @@ helper or the member publisher. A common checked return write with that
 base borrow gives **681 B** even with the member root publisher. Do not
 carry the saved base across the empty timing and return words. No source
 retained. [Empty-frame controls](../.analysis/work/focus/ecl-call-sub-empty-frame-words.log).
+
+A typed `EclRunInstr *` for the shared checked write emits **683 B**,
+or **680 B** with the member publisher for the root base. Returning on
+lookup success before the error arm preserves **678 B** but worsens
+instruction pairing. The unary-reader change in `Run` leaves the full
+`CallSub` diagnostic listing unchanged after the real-caller link.
+[Typed frame controls](../.analysis/work/focus/ecl-call-sub-typed-frame-words.log) ·
+[Rebuilt listing](../.analysis/replay/ecl-call-sub-after-unary-context.list).
 
 Selecting a pointer to the saved instruction word before a common push
 widens `CallSub` to **702 B**. Selecting the raw value instead shrinks it

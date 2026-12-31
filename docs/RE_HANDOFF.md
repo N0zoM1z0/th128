@@ -23,24 +23,25 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-The latest work is in `src/ItemManagerCalc.cpp`. To resume that owner:
+The latest source change is in `src/EclVmRun.cpp`. To resume the main
+interpreter:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
-Use `ItemManagerCalcFrontier`, not the incidental `ItemManagerCalc` support
-copy. The shared rank updater preserves the **2,824 B / 113-field** cold
-owner. Expect `exhaustive linked fields differ from manifest`: four fields
-move with the retirement and lower-floor blocks. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
-is diagnostic only. Broad floor-exit rewrites and the real callback link did
-not improve the layout; keep the motion and score/popup windows.
-
-For a change of owner, resume ECL's address producers or the CardEffect sweep.
-ECL's [C2 control](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
+Use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
+The unary float zero test now recovers the tag SIB at `+0x11CE`; keep the
+neighboring OR context borrow to preserve `+0x1221`. The [C2 control](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
 locates candidate tag-role changes by `AddrModes` entry and a saved-word role
-change by `Lower` exit. It is not a trace of the target compiler. Use
-`EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
+change by `Lower` exit; it is not a trace of the target compiler.
+
+For ItemManager, use `ItemManagerCalcFrontier`, not the incidental
+`ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
+accounts for the four displaced fields; preserve the movement and score windows.
+For CardEffect, the [loop label trace](../.analysis/replay/card-sweep-airlock-details.trace)
+shows the unpadded control transfers its early mark during `Color`. The
+remaining distinction is the split-register entry and null-result path.
 
 Build only the selected unit when its receipt is missing or stale; neither
 error is a mismatch verdict. The measurements below are checkpoints, not
@@ -55,7 +56,7 @@ differences; “ordinary bytes” means differences after strict field replay.
 
 | Unit | Last measured frontier and useful next question |
 | --- | --- |
-| `ecl-run-main` | **7,453 B / 180 replayed fields / 24 ordinary bytes, all scale-one SIB base/index exchanges.** Keep the two context borrows and the existing comparison readers. The context-relative tag control restores eight SIBs but changes `>=` and OR join edges; preserve both comparison-result families. [Strict result](../.analysis/replay/ecl-run-zero-context-cold-strict.json) · [Tag controls](../.analysis/replay/ecl-run-context-tag-ordered-cohorts.log). |
+| `ecl-run-main` | **7,453 B / 180 replayed fields / 23 ordinary bytes, all scale-one SIB base/index exchanges.** Keep the resume, unary-test and OR context borrows. Applying the context-relative tag read to the ordered binary comparisons changes `>=` and OR join edges; preserve both result families. [Strict result](../.analysis/replay/ecl-run-unary-context-cold-strict.json) · [Remaining SIBs](../.analysis/replay/ecl-run-unary-context-sib-proof.log). |
 | `ecl-run-call-sub` | **678/677 B / 28 positions / five external identities.** The integer payload load at `+0xC4` now uses the target SIB. Keep that live cursor; the remaining extent drift is in the checked frame write, with `FindSub` and the error log each one byte late. [Field and pop proof](../.analysis/replay/ecl-call-sub-live-pop-cursor-cold-field-and-pop-proof.log). |
 | `card-effect-manager-update` | **4,540 B / 40 positions / 123 of 171 external fields positioned.** The sweep adds 13 bytes at entry, then folds the signed row tests, leaving a +5 shift through the five switch arms until the pulse list walk. A separate row scope removes the alignment but adds a result test and still fails field replay. Grid countdown and survivor count join the wrong existing stack homes; swapping the whole colors would break the earlier sweep. Preserve the matched rank/HUD suffix. [Fields](../.analysis/replay/card-sweep-hud-canonical-fields.log) · [Grid color proof](../.analysis/replay/card-grid-color-homes.log). |
 | `item-manager-calc` | **2,824 B / 25 positions / 113 field identities, 109 positioned.** Keep both live-slot awards and the shared rank updater. The rank join at `+0x5EA`, motion adds and score/popup calls agree. Retirement rebases `+0x613 → +0x600` and the floor block `+0x602 → +0x63E`; the large-award pan order/register also differs. [Cold snapshot](../.analysis/replay/item-rank-shared-update-cold.json) · [Rebased block proof](../.analysis/replay/item-retirement-layout-proof.log). |

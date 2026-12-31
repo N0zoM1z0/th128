@@ -367,6 +367,18 @@ static __forceinline int PopEclFloatOperand(EclRunStack &stack, float *out)
 
 // The ordered comparisons and float zero test read the tag and payload from
 // the same eight-byte operand. The payload is the top word on the stack.
+struct TaggedFloatWord {
+    char tag;
+    unsigned char reserved[3];
+    int word;
+};
+
+static __forceinline void DecodeEclTaggedFloat(float &value, const int &word, const char &tag)
+{
+    if (tag != 'f' && tag == 'i')
+        value = (float)word;
+}
+
 static __forceinline int PopEclTaggedFloat(EclRunStack &stack, float *out)
 {
     if (stack.sp - 4 < 0)
@@ -374,18 +386,31 @@ static __forceinline int PopEclTaggedFloat(EclRunStack &stack, float *out)
     stack.sp -= 4;
     float &value = *out;
     int &word = reinterpret_cast<int &>(value);
-    struct TaggedFloatWord {
-        char tag;
-        unsigned char reserved[3];
-        int word;
-    };
     const int tagOffset = stack.sp - 4;
     const TaggedFloatWord &entry = *reinterpret_cast<const TaggedFloatWord *>(stack.data + tagOffset);
     word = entry.word;
     stack.sp = tagOffset;
     const char &tag = entry.tag;
-    if (tag != 'f' && tag == 'i')
-        value = (float)word;
+    DecodeEclTaggedFloat(value, word, tag);
+    return 0;
+}
+
+// The unary zero-test path reads the committed tag through the enclosing
+// context. This form recovers the VC10 tag address encoding at Run +0x11CC.
+static __forceinline int PopEclTaggedFloat(EclRunContext &context, float *out)
+{
+    EclRunStack &stack = context.stack;
+    if (stack.sp - 4 < 0)
+        return -1;
+    stack.sp -= 4;
+    float &value = *out;
+    int &word = reinterpret_cast<int &>(value);
+    const int tagOffset = stack.sp - 4;
+    const TaggedFloatWord &entry = *reinterpret_cast<const TaggedFloatWord *>(stack.data + tagOffset);
+    word = entry.word;
+    stack.sp = tagOffset;
+    const char &tag = *(reinterpret_cast<const char *>(&context) + offsetof(EclRunContext, stack) + stack.sp);
+    DecodeEclTaggedFloat(value, word, tag);
     return 0;
 }
 
@@ -699,17 +724,18 @@ int EclRunContext::Run(float deltaTime) {
             case 72: {
                 float a;
                 EclRunContext &context = *this;
-                PopEclTaggedFloat(context.stack, &a);
+                PopEclTaggedFloat(context, &a);
                 int r = (a == 0.0f) ? 1 : 0;
                 PublishEclInteger(context.stack, &r);
                 break;
             }
             case 73: {
+                EclRunContext &context = *this;
                 int b, a;
-                stack.Pop(&b, 'i');
-                stack.Pop(&a, 'i');
+                context.stack.Pop(&b, 'i');
+                context.stack.Pop(&a, 'i');
                 int r = (a || b) ? 1 : 0;
-                PublishEclInteger(stack, &r);
+                PublishEclInteger(context.stack, &r);
                 break;
             }
             case 74: {
