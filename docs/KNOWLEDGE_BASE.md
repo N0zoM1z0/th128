@@ -47833,6 +47833,39 @@ and five fields.
 [Integer reader controls](../.analysis/replay/ecl-call-sub-integer-source-return.log) ·
 [Argument word controls](../.analysis/replay/ecl-call-sub-integer-word-publication.log).
 
+### CallSub's legacy resume suffix still matches independently of its operand loop
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
+replaying the legacy owner and legacy inline `Push` in the current caller
+recipe reproduces the **208 B** suffix at `+0x1D8` against target `+0x1D5`.
+Both calls bind and the relative branch bytes agree. The legacy owner is
+**680/677 B** and has no exact credit. On the maintained **678 B** owner,
+the first three fields are positioned, but the other two are one byte late;
+the prefix alone has 109 differing byte positions, mostly from the root
+base-store shift and the late integer-slot store. The one-byte extent gap
+is not a one-byte instruction difference.
+
+The historical common checked store plus the current frame-local getter
+widens to **682 B**. Changing the update clause or the committed Pop cursor
+independently does not remove the three-byte deficit in the legacy donor.
+An untagged address-based push (load only after checking capacity) behaves
+like the legacy member push, not like the maintained form; separate native
+types for the empty time and instruction widen to **686 B**. A zero/default
+switch keeps the respective old layouts. Keep the live integer Pop cursor
+and do not transplant the legacy suffix by itself.
+[Full extent, bindings and rebased suffix](../.analysis/replay/ecl-call-sub-post-point-frame-proof.log) ·
+[Publisher and operand-loop controls](../.analysis/replay/ecl-call-sub-frame-publishers.log).
+
+In the larger `Run`, keeping both runtime conversion tags in an inline
+OR reader preserves the **7,453 B / 180-field** geometry with the packed
+integer predicates, but the normalized body is identical to that control
+with the original OR call. Dispatching by input or output tag, or reading
+the committed tag directly from the context, still reopens `+0x1221`.
+The specialized integer-only OR reader still displaces fields. No source
+retained; the canonical owner stays at 23 ordinary differences.
+[OR body and binding parity](../.analysis/replay/ecl-run-or-split-addresses-parity.log) ·
+[OR controls](../.analysis/replay/ecl-run-or-split-addresses.log).
+
 ### A borrowed top test shares the wrong CardEffect length comparison
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `CardEffectCalcView::Update`
