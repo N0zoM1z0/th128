@@ -48086,6 +48086,35 @@ inverting the caller's guard. No source retained.
 [Whole-owner parity](../.analysis/replay/card-sweep-null-continuation-parity.log) ·
 [Miss controls](../.analysis/work/focus/card-sweep-miss-ownership.log).
 
+### CardEffect's relocated hit body needs only the outgoing branches rejoined
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `card-effect-manager-update`. In the
+current **4,540 B** owner, the **458 B** normal-hit and volley window
+(`+0x6C1..+0x88B`, exclusive) lands **five bytes late**. At that rebase,
+all **22** fields agree (21 external identities and the local pointer to
+`+0x11A8`). Only two ordinary bytes differ: the displacements of the
+branches to the shared clear at `+0x96F`, which itself has not moved.
+The next **112 B** pulse window likewise has both external fields resolved
+and only four ordinary branch-displacement differences. The **154 B**
+window starting at the UI list loop `+0x900` agrees at its **original**
+offset, with two replayed fields. Keep the hit-handler source and recover
+the entry and miss edges; rebased windows are not an owner match.
+[Window proof](../.analysis/replay/card-sweep-rebased-handler-proof.log) ·
+[Current field positions](../.analysis/replay/card-sweep-current-fields.log).
+
+Grouping the persistent distance with **either** the sample or its step
+restores the later grid countdown home at `+0x18`, but sends the survivor
+count to `+0x14`, relocates the sample stack lanes, and leaves the same
+123 of 171 external fields positioned. Grouping just the two vectors or
+wrapping just the distance does not move either grid home. With the
+unpadded row-scope control, an inline advance method is neutral for field
+placement whether it takes the live length, takes the laser, or returns
+the new distance. Allowing it to remain a call instead shrinks the owner
+to 4,492 B and changes the field set. No source retained.
+[Persistent state controls](../.analysis/replay/card-sweep-planar-state-split.log) ·
+[Single-distance control](../.analysis/replay/card-sweep-distance-owner.log) ·
+[Inline advance controls](../.analysis/replay/card-sweep-next-position-inline.log).
+
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.

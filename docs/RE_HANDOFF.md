@@ -61,7 +61,9 @@ For CardEffect, the unpadded row-scope control transfers its early mark
 during `Color`. The [scoped value proof](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log)
 identifies the split values as sample X and distance. Preserve their
 lifetimes and isolate the extra null-result path; returning a sample
-pointer alone still pads the entry.
+pointer alone still pads the entry. Preserve the [rebased hit body](../.analysis/replay/card-sweep-rebased-handler-proof.log):
+the 458 B volley window differs only in two exits to the unmoved clear;
+the 154 B UI loop suffix already agrees at its original offset.
 
 If a receipt is missing or stale, run `scripts/repo-python
 scripts/build-match-unit.py --unit UNIT` and compare again. A receipt error
