@@ -48157,6 +48157,28 @@ split nor the provider change was retained.
 [Rebased window proof](../.analysis/replay/curve-ex-terminal-end-rebased-proof.log) ·
 [Call and latch controls](../.analysis/work/focus/curve-ex-successor-duration-scope-append-boundary.log).
 
+### Calc's rank-floor placement predates register coloring and final flow
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): the
+2,824 B cold primary still has **109 of 113** fields positioned. The
+read-only relink reproduces its full contribution, and 722 encoder
+emissions cover every ordinary byte. Tracing those tuples back shows
+ceiling, join jump, floor, then retirement already in early `FgFlowOpts`.
+`Color`, branch prediction and final flow preserve that order; late flow
+retargets the branches but does not move the floor past retirement.
+
+Reordering the switch arms moves code outside the intended window.
+Giving only the small payment and retirement their own inline scope is
+neutral; moving the entire small award there grows the function to
+2,840 B. Turning the body into an inline slot tick with early returns
+keeps the extent and field positions, but worsens the listing from 25 to
+29 or 35 positions. Neither slot ownership nor those later flow passes
+explain the placement. In this same Calc link `ShowNumericPopup`
+(210 B / two fields) and `PlaySfxWithPan` (168 B / 13 fields) both replay
+with zero differences; the large pan gap remains at the call site.
+[Placement trace and provider checks](../.analysis/replay/item-calc-current-rank-placement-proof.log) ·
+[Source controls](../.analysis/replay/item-rank-placement-controls.log).
+
 ### Moving the item rank floor in source does not move the compiled cold block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): with one

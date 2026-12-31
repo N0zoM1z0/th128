@@ -29,8 +29,8 @@ setup order without changing the shared setter. All
 [eight affected exact units](../.analysis/replay/title-main-returning-clock-exact-consumers.log)
 passed. See the [cold comparison](../.analysis/replay/title-main-returning-clock-cold-strict.json)
 and [phase proof](../.analysis/replay/title-main-returning-clock-phase-proof.log).
-The current ItemManager comparison is in the real `CollectPoint` link.
-Rebuild the primary Calc context only when returning to that owner.
+The primary `ItemManagerCalcFrontier` receipt was cold-refreshed after
+`CollectPoint`; it reproduces the 2,824 B frontier.
 
 For ECL, use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
 Keep the unary float tag at `+0x11CE` and the neighboring OR context borrow
@@ -43,8 +43,10 @@ separate payload and tag producers rather than borrowing the whole stack
 again. The canonical comparison still has 23 differences.
 
 For ItemManager, use `ItemManagerCalcFrontier`, not the incidental
-`ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
-accounts for the four displaced fields; preserve the movement and score windows.
+`ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-calc-post-point-retirement-layout.log)
+accounts for the four displaced fields. The [placement trace](../.analysis/replay/item-calc-current-rank-placement-proof.log)
+finds the floor ahead of retirement before `Color` or final flow. Keep the
+movement and score windows; avoid more late layout and slot-boundary controls.
 `item-collect-point` now matches all **231 B and 19 fields** with the
 real kind-1 Calc caller and the existing PlayerOptions entry.
 [Cold replay](../.analysis/replay/item-collect-point-joined-options-cold-strict.json) ·
