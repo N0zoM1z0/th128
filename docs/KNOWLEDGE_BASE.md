@@ -47408,6 +47408,25 @@ positions**. No source retained.
 [Score controls](../.analysis/work/focus/gui-overlay-score-result-and-anchor.log) ·
 [Chance row controls](../.analysis/work/focus/gui-overlay-chance-source-lanes.log).
 
+The current **1,750 B** owner has a byte-exact in-place window from
+`+0x45F` to `+0x5B8` (exclusive): **345 B and 21 field bindings**, from
+just after the conditional chance draw to the boss setup. Six of the
+eight displaced fields are in the two score rows; the others are the
+chance input and boss Y literal. The early best-time row has ordinary
+byte differences despite its fields being positioned. This window proof
+uses the canonical receipt and checks all 86 field identities; the
+complete owner still fails the field gate.
+
+Treating the continue digit as a separately copied destination for the
+high/current score does not change those field positions. Reading both
+high-score inputs as copied words adds a byte; moving the chance value
+read into a depth-copy helper keeps all 78 positioned fields but adds ten
+listing differences. Moving the best-time decode into its style helper
+also adds a byte and displaces the later fields. No source retained.
+[Byte and field windows](../.analysis/replay/gui-overlay-residual-windows.log) ·
+[Number staging controls](../.analysis/replay/gui-overlay-number-word-staging.log) ·
+[Time decode controls](../.analysis/replay/gui-overlay-best-time-decode-owner.log).
+
 Putting the current-score calculation inside its row publisher does not
 resolve the score field offsets. With color before the position copy,
 whole-vector and independent-word variants all position **75 of 86**
