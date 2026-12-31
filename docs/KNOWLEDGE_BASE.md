@@ -47799,6 +47799,26 @@ through cells by pointer moves the row countdown to `+0x18` but puts
 survivors at `+0xC`, not target `+0x1C`, and grows to **4,556 B**.
 [Sample and grid controls](../.analysis/work/focus/card-sweep-sample-grid-ownership.log).
 
+Combining the separate row scope with a success-only continuation is not
+an unpadded solution. With normal inlining, VC10 outlines the timer reset,
+VM search and random-roll wrapper; the resulting **4,380 B / 173 fields**
+is not the same call graph. Restoring all three in that control recovers
+all **177 fields** in **4,556 B** (47 of 171 external fields positioned).
+The `JS` and `JGE` both reach the laser cursor, but the first sample still
+jumps to `+0x4F0`. Giving the RNG word, angle or volley its own inline
+owner is neutral on that result.
+
+Leaving only the random-roll wrapper to be outlined gives **4,524 B /
+173 fields** and a much shorter sample entry. A read-only C2 relink of
+both controls reproduces each donor's entire owner and field set. Both
+have 17 early marks; the sample label reaches the encoder at `+0x4E3`
+with the RNG inlined and at `+0x4DF` without it. The latter inserts one
+byte at that mark and begins at `+0x4E0`; it did not lose the mark during
+coloring. Do not mistake the short entry for the unmarked row-scope
+control. The maintained **4,540 B / 123 positioned external fields**
+remains preferable. [Continuation controls](../.analysis/work/focus/card-sweep-scoped-hit-continuation.log) ·
+[Trace byte and field parity](../.analysis/replay/card-sweep-rng-inline-mark-proof.log).
+
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.
