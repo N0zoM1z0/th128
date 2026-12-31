@@ -25275,6 +25275,13 @@ preserves **1,734 B / 23 fields / the same 22 ordinary differences**.
 Keep the live increment and the already-decoded command reference.
 [Cursor and packed-word controls](../.analysis/work/focus/line-ex-command-index-publication.log).
 
+Accumulating volley X in a named `double`, with either component as the
+seed, or translating both components through their own live references
+leaves the same **22 ordinary differences**, unlike the start-time
+accumulator in Curve EX. Borrowing the bounce operand array or mask
+output is also neutral at **1,734 B / 23 replayed fields**.
+[Receiver and planar controls](../.analysis/work/focus/line-ex-receiver-and-planar-translation.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -47810,6 +47817,17 @@ five. Do not change the shared append provider for this result.
 [Phase order](../.analysis/replay/curve-ex-split-tail-phase-order.log) ·
 [Default controls](../.analysis/replay/curve-ex-default-and-index-ownership.log) ·
 [Call-boundary controls](../.analysis/replay/curve-ex-preserve-append-boundary.log).
+
+Reading case 4's successor through the returned node view or the committed
+rounded end is neutral at **2,008 B / eight positioned fields**. Moving
+the end write into a helper or handing off the successor by reference
+inlines an append, growing to **2,056 B** and losing that binding.
+Checking the loop bound before entering a `do` loop instead puts a timer
+set out of line: **1,940 B** on the split, with only one positioned field.
+For rebind, capturing both script words or borrowing the bullet pool
+before the read is neutral. Resolving the script first retains size but
+moves more instructions away from target. No source retained.
+[Handoff and rebind controls](../.analysis/work/focus/curve-ex-interval-handoff-and-rebind.log).
 
 ### Moving the item rank floor in source does not move the compiled cold block
 
