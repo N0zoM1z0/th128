@@ -11,6 +11,16 @@ extern const PlayerOptionFixedPosition g_PlayerMoveDirections[9] = {
 };
 
 namespace {
+struct PlayerInputMotionState {
+    int previousX, previousY, directionIndex;
+};
+static_assert(offsetof(PlayerUpdateState, unknownF64) == 0xF64 &&
+    offsetof(PlayerInputMotionState, directionIndex) == 8, "player input motion view");
+
+inline PlayerInputMotionState &PlayerInputMotion(PlayerUpdateState &player) {
+    return *reinterpret_cast<PlayerInputMotionState *>(player.unknownF64);
+}
+
 inline AnmVm *FindMovingOptionVm(AnmId id) {
     if (id.id != 0) {
         AnmManager *manager = g_AnmManager;
@@ -77,7 +87,7 @@ int PlayerUpdateState::MoveFromInput() {
     else if ((signed char)buttons < 0)
         directionIndex = 4;
     else
-        directionIndex = 0;
+        PlayerInputMotion(*this).directionIndex = 0;
 
     int &focused = reinterpret_cast<PlayerStageResetState *>(this)->focused;
     int &blend = PlayerOptionBlendPercent(*this);
@@ -109,8 +119,9 @@ int PlayerUpdateState::MoveFromInput() {
     }
     vx = (int)(vx * speed);
     vy = (int)(vy * speed);
-    int &previousX = *reinterpret_cast<int *>(unknownF64);
-    int &previousY = *reinterpret_cast<int *>(unknownF64 + 4);
+    PlayerInputMotionState &inputMotion = PlayerInputMotion(*this);
+    int &previousX = inputMotion.previousX;
+    int &previousY = inputMotion.previousY;
     if (vx < 0 && previousX >= 0)
         resource->BindVmScript(&vms[0], 1);
     int rightScript = 0;

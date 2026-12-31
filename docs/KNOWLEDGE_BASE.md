@@ -19531,6 +19531,27 @@ Separately naming X and Y does not change either factory form. Keep the
 current direct assignment until the result slot and wider layout agree.
 [Focus result controls](../.analysis/work/focus/player-movement-focus-factory-word.log).
 
+Reset neutral direction through the input motion state, which also owns
+both prior velocity words. This keeps the separate `JNS` and zero store
+instead of folding right/neutral to `SETNS; DEC; AND`. The cold owner moves
+from **1,657 to 1,666/1,682 B**, with **180 → 169** diagnostic positions
+and **1 → 6** of the same **38** fields positioned. `CreateVmByScript` and
+both direction-table bindings now land at their target offsets. The
+**37 B** lookup is exact at `+0x113`; the **104 B** clamp stays exact
+rebased at `+0x320`. After rebasing the entire suffix by nine bytes and
+checking every field identity, only nine ordinary bytes change: two in
+the factory result address/push and seven in the option X add. The stage
+load is still one byte early: the target keeps 4 in ECX across right
+movement and the age test. Naming the factory result on top of this
+positions 13 fields, but shrinks the frame from the target `0x20` to `0x18`
+and changes later stack homes, so keep the direct factory assignment.
+All five affected exact consumers passed; the movement owner still
+fails the extent gate.
+[Full field and window comparison](../.analysis/replay/player-movement-idle-input-view-proof.log) ·
+[Cold listing](../.analysis/replay/player-movement-idle-input-view.list) ·
+[Exact consumers](../.analysis/replay/player-movement-idle-input-view-consumers.log) ·
+[Input and result controls](../.analysis/work/focus/player-movement-right-input-and-focus-slot.log).
+
 The target rechecks the previous horizontal speed after binding the
 left-release animation; facing scripts 3 and 4 share one bind at
 `0x0043B227`. Explicit source branches and a separate neutral-release

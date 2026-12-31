@@ -23,14 +23,17 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-The latest source change is in `src/EclVmRun.cpp`. To resume the main
-interpreter:
+The latest source change is in `src/PlayerMovement.cpp`. The neutral
+input state keeps a separate right-direction branch and positions the
+focus factory call; the complete movement owner still fails extent.
+Start with its [cold proof](../.analysis/replay/player-movement-idle-input-view-proof.log)
+or check the current receipt:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
+scripts/repo-python scripts/compare-linked-function.py --unit player-move-from-input
 ```
 
-Use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
+For ECL, use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
 The unary float zero test now recovers the tag SIB at `+0x11CE`; keep the
 neighboring OR context borrow to preserve `+0x1221`. The [C2 control](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
 locates candidate tag-role changes by `AddrModes` entry and a saved-word role
@@ -70,7 +73,7 @@ differences; “ordinary bytes” means differences after strict field replay.
 | `gui-overlay-draw` | **1,750 B / 47 positions / 86 field identities, 78 positioned.** Keep the live high-score alpha/score reads and raw coordinate writes. The first percentage row's X/Z stores agree; its Y/depth schedule, score publication and boss-timer setup remain. [Cold listing](../.analysis/replay/gui-overlay-percent-coordinate-words-canonical.list) · [Fields](../.analysis/replay/gui-overlay-percent-coordinate-words-fields.log). |
 | `laser-line-commands` | **1,734 B / 23 replayed fields / 22 ordinary bytes.** Copy the lookahead flags as a raw word, keep color across the live cursor advance and translate X before reading the packet. The 170 B volley tail through `ShootEnemyVolley` and the rebind window agree. Only the turn mode load, bounce mask register, volley zeroing pointer and X operand order remain. [Strict result](../.analysis/replay/line-ex-early-x-canonical-strict.json) · [Window audit](../.analysis/replay/line-ex-lookahead-flag-word-canonical-windows.log). |
 | `ending-script-run` | **1,696 B / 62 positions / 44 of 69 external fields positioned.** Wait-6's sound, timer reset and global clear agree. The dispatch EAX choice and two-instruction ID reload after the first draw already exist before scheduling. Shared held-key gates regress; the narrow `DrawTextAt` width does not change this caller. [Cold listing](../.analysis/replay/ending-wait-owned-cleanup-canonical.list) · [Fields](../.analysis/replay/ending-wait-owned-cleanup-canonical-fields.log) · [Tuple pairing](../.analysis/replay/ending-dispatch-and-slot-schedule.log). |
-| `player-move-from-input` | **1,657/1,682 B / 180 positions / 38 external identities, one positioned.** Byte-index the direction table and copy the pair for a matched **37 B** rebased window. The **104 B** clamp window is still exact. Next recover the right-button/focus entry and the focus factory's result slot; the factory is nine bytes early. Preserve the eight-option loop and post-return tail. [Cold window proof](../.analysis/replay/player-movement-byte-index-proof.log) · [Stack homes](../.analysis/replay/player-movement-option-stack-homes.log). |
+| `player-move-from-input` | **1,666/1,682 B / 169 positions / 38 external identities, six positioned.** The neutral reset keeps the right-button branch; the **37 B** direction lookup and focus factory field are now positioned. The **104 B** clamp window is still exact rebased. Next recover the shared ECX age threshold and factory result slot without shrinking the `0x20` frame. [Cold proof](../.analysis/replay/player-movement-idle-input-view-proof.log) · [Stack homes](../.analysis/replay/player-movement-option-stack-homes.log). |
 | `laser-curve-initialize` | **1,570 B / 28 replayed fields / 22 ordinary bytes.** Only `+0x191..+0x1A6` remains. A complete word snapshot recovers the early Y load and `FUCOMPP`, but moves Z and the stores; keep the current copy. [Strict result](../.analysis/replay/curve-init-independent-end-strict.json) · [Snapshot controls](../.analysis/work/focus/curve-init-position-snapshot-and-allocation.log). |
 | `laser-reflect` | **1,484/1,469 B / 39 external identities / 385 of 386 target instructions paired.** At `Color` exit the bottom success loads Y/X then the manager; the separate capacity reject loads X/Y. Keep the real angle and intersection providers; inspect why the two edges reload the coordinates in opposite order. [Phase proof](../.analysis/laser-reflect-current/reflect-reload-global-proof.log). |
 | `player-active-system` | **1,444/1,454 B / 79 positions / 12 of 64 external fields positioned.** Three extra `PlaySfx` receiver loads remain; the `StopSfx` receivers are gone but the private ID register still differs. The 213 B HUD window agrees at a −10 B rebase. A private real-menu link with singleton `PlaySfx`, live charge reads and `/Ob1` reaches **1,454 B / 64 replayed fields / 40 ordinary bytes**, all in VM retirement and style. It is not a replacement for the exact Player Update link. [Cold fields](../.analysis/replay/player-singleton-boundaries/player-active-system-fields.log) · [Real-menu controls](../.analysis/work/focus/player-active-real-sound-menu-context.log). |
