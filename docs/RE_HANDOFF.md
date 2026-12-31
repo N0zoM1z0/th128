@@ -32,7 +32,7 @@ and [phase proof](../.analysis/replay/title-main-returning-clock-phase-proof.log
 On the next open owner, start with its current receipt:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit card-effect-manager-update
+scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
 ```
 
 For ECL, use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
@@ -48,6 +48,9 @@ again. The canonical comparison still has 23 differences.
 For ItemManager, use `ItemManagerCalcFrontier`, not the incidental
 `ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
 accounts for the four displaced fields; preserve the movement and score windows.
+The [object-swap proof](../.analysis/replay/item-collect-point-cross-object-parity.log)
+shows that the `CollectPoint` prologue follows its link context, not its
+per-file profile. Keep the real item caller and compare its providers.
 For CardEffect, the unpadded row-scope control transfers its early mark
 during `Color`. The [scoped value proof](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log)
 identifies the split values as sample X and distance. Preserve their

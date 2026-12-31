@@ -36379,6 +36379,21 @@ frontiers; do not substitute the support copy for the primary.
 [Primary fields](../.analysis/replay/item-collect-point-cold-fields.log) ·
 [Frozen-support controls](../.analysis/work/focus/item-collect-point-provider.log).
 
+The 235/231 B split follows the **link context**, not the different
+`ItemWave1.cpp` profiles. Swap just the receipt-attested LTCG object
+between the real `ItemCollectPoint` recipe and `EnemyExtensionDispatch`;
+each relink keeps its own complete body after field replay, with the
+same 19 field positions, types, identities and addends. The primary
+keeps its extra stack word; the enemy support copy still restores EDI
+before the upper-rank store and only positions 18 fields. Changing the
+power helper's return to `bool` also reaches 231 B in the primary, but
+by shortening the division decision rather than recovering the frame:
+none of the 19 fields is positioned. Preserve both recipes and compare
+the actual callee providers and caller constraints rather than changing
+the per-file profile to borrow the support result.
+[Cross-object parity](../.analysis/replay/item-collect-point-cross-object-parity.log) ·
+[Primary threshold controls](../.analysis/work/focus/item-collect-point-live-threshold.log).
+
 Independently, the popup's canonical 206/210 B body has matching
 ordinary instructions across the header, digit loop, common suffix
 and sentinel store, after two verified fields and accounting for flow
@@ -46905,6 +46920,16 @@ destinations. None of these controls is retained.
 [Gate controls](../.analysis/work/focus/item-large-award-gate-ownership.log) ·
 [Provider controls](../.analysis/work/focus/item-option-animation-profiles.log) ·
 [Rank bindings](../.analysis/work/focus/item-rank-storage-binding.log).
+
+Returning the large popup's live X value, X reference or position
+reference directly into the sound call keeps the **2,824 B / 113-field**
+layout and the same large pan. Applying the X return to both popups
+instead loses placement at **2,812 B**. Having the helper own the power
+increment as well widens the owner to **2,840 B / 115 fields**; making
+each rank clamp arm retire independently duplicates retirement calls.
+Keep the two live-slot awards and focus on the linked flow around the
+shared retirement block.
+[Popup result controls](../.analysis/work/focus/item-power-popup-pan-result.log).
 
 The latest read-only C2 relink reproduces all 2,824 bytes and all 113 fields
 of its own donor. The ceiling branch still leads to the floor tuple, and the
