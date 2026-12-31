@@ -48759,3 +48759,13 @@ residual, which a fresh diagnostic link reproduces at `+0x516`. Keep the
 current motion expression and look at contact continuation liveness at
 `Color` rather than rewriting scaling.
 [Motion output controls](../.analysis/work/focus/bullet-frame-live-motion-output.log).
+
+With the ordinary graze comparison, extracting just the scaled rectangle
+into an inline shape query reaches **1,820 B**, versus **1,840 B** with
+inline circle/rectangle forwarding. The scaled helper changes the shape
+block itself; neither form retains the early center `LEA`, and both still
+rebuild the center at graze registration. Borrowing the player receiver
+before shape selection gives **1,864 B** and also leaves the center late.
+Do not use the smaller shape block as evidence for a recovered register
+lifetime. The receipt-backed **1,804 B / 63-field / one-byte** source was
+not changed. [Shape-query controls](../.analysis/replay/bullet-frame-split-shape-query.log).
