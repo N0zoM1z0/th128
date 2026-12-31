@@ -241,6 +241,13 @@ load order, not the final machine scheduler.
 [Tuple order and parity](../.analysis/laser-reflect-current/reflect-reload-global-proof.log) ·
 [Allocator and endpoint controls](../.analysis/laser-reflect-current/reflect-bottom-allocator-join.log).
 
+A fresh diagnostic link still gives **1,484/1,469 B** and **385 of 386**
+paired instructions. Making opposite walls mutually exclusive in source
+shrinks the owner to **1,414 B** (vertical), **1,392 B** (horizontal), or
+**1,320 B** (both); none recovers the shared post-bottom landing. Keep the
+independent wall tests. The stale canonical family was not used as proof.
+[Opposite-wall controls](../.analysis/replay/laser-reflect-opposite-wall-edges.log).
+
 ## Beam laser update is exact with a separate inline origin move
 
 JP 1.00a / VC10 RTM `/GL`: `LaserBeamFrame::Update` (`0x00432260`) is
@@ -47442,6 +47449,13 @@ all **34 fields** replayed. No source retained.
 [Loop controls](../.analysis/replay/line-box-sample-loop-header.log) ·
 [World offset controls](../.analysis/replay/line-box-world-offset-add.log).
 
+A record containing only the mask and its sample count gives **1,772 B**
+in either field order and changes the scan and split code. A by-value
+translation helper retains **1,773 B / 34 fields** but repairs none of the
+18 residual bytes and adds 12 in the leading-cut path. Keep the separate
+mask and count and the current half-step lifetimes.
+[Mask extent and translation controls](../.analysis/replay/line-box-mask-extent-and-step-translation.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
@@ -48234,6 +48248,16 @@ positioning. Keep the matched prefix and the late survivor initialization.
 [In-place windows](../.analysis/replay/card-sweep-residual-windows.log) ·
 [Typed sample controls](../.analysis/replay/card-sweep-typed-sample-result.log) ·
 [Survivor initialization controls](../.analysis/replay/card-grid-survivor-initialization.log).
+
+Giving each of the nine overlap probes its own jump to the hit handler emits
+**4,556 B**, with the same **47 of 171** external positions as the scoped
+success-continuation control. The ordinary and split row scopes tie. Returning
+only each successful probe's pointer from the lookup instead gives **4,524 B**
+and disperses the offsets; both forms resolve all 171 external identities,
+but no local field matches its position and destination. Keep the shared
+lookup and investigate the length and rejection paths before changing the
+probe chain again.
+[Probe success edge controls](../.analysis/replay/card-sweep-probe-success-edges.log).
 
 Grouping the persistent distance with **either** the sample or its step
 restores the later grid countdown home at `+0x18`, but sends the survivor
