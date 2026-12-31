@@ -47599,6 +47599,30 @@ lead is the changed exit graph, not adding or removing alignment bytes.
 [Exit controls](../.analysis/replay/card-sweep-scoped-row-edges.log) ·
 [Result-pointer controls](../.analysis/replay/card-sweep-bool-hit-output.log).
 
+The scoped sample loop **is** marked early. In the maintained link,
+`LgFindLoops` marks label 113 and the encoder pads that same label at
+provisional `+0x4E3`. In the scoped link it marks the sample label with ID
+0. During `Color`, `GrgAirlockEnterloads` inserts a split-register entry
+block and transfers the mark to label 284. Neither sample label is marked
+at encode time. A separate label transfer from `X87MapGFxToSTx` is on the
+outer length-test path, not the sample header. Both traced relinks reproduce
+all **4,540 bytes and 177 decoded fields** of their respective donors.
+This distinguishes a moved loop mark from a different loop discovery rule;
+it does not determine why the target emits no padding at this site.
+[Parity](../.analysis/replay/card-sweep-loop-origin-parity.log) ·
+[Maintained trace](../.analysis/replay/card-sweep-loop-origin-baseline.trace) ·
+[Scoped register edge](../.analysis/replay/card-sweep-airlock-details.trace).
+
+Separating only the column or only the row between the bullet and laser
+sweeps preserves **123/171 positioned external fields**, but moves the
+survivor count to a third stack home. Returning directly on a failed seed
+or tying the overlap result to valid probes restores the padding in the
+scoped control. A distinct next-distance value keeps the no-padding
+layout without improving placement (**4,540 B / 122 positioned**).
+Keep the maintained code and investigate which entry values require the
+register split, separately from the null-result and row tests.
+[Coordinate and result controls](../.analysis/work/focus/card-sweep-coordinate-scope-and-result.log).
+
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.
