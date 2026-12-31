@@ -19419,6 +19419,21 @@ offsets, and there are no extras. This is still a frontier.
 [Cold listing](../.analysis/work/focus/player-init-shared-cost-owner-cold.list) ·
 [Gate controls](../.analysis/work/focus/player-init-load-gates.log).
 
+The maintained **1,485 B** initializer resolves all **43** field identities
+but positions only nine. After the saved-data path, the original uses
+`LEA EAX,[EDX+ECX*2]` for the shot selector. The maintained character load
+uses the one-byte-shorter absolute EAX encoding, shifting the shot table
+and the first following fields by −1 B. A mode-first expression and a
+helper borrowing both selector words keep the 35 listing differences;
+request and table-slot borrows move two more. Neither bound-vector
+translation preserves the existing x87 schedule (**1,503 B**). Deriving
+cooldown's previous tick from the charge timer reduces the listing count
+to 30 but grows to **1,488 B** and loses another positioned field. Keep
+the existing shot and clock regions until both extent and fields agree.
+[Current listing](../.analysis/replay/player-init-continuation-current.list) ·
+[Shot selector controls](../.analysis/replay/player-init-shot-path-owner-cohort.log) ·
+[Bounds and clock controls](../.analysis/replay/player-init-bounds-and-cooldown-lanes.log).
+
 ### Player movement keeps the eight-option loop and its post-return tail
 
 JP v1.00a / VC10 RTM `/GL`, `player-move-from-input`: the actual
@@ -47891,6 +47906,13 @@ neither the resume transfer interface nor the case order is a local fix.
 [Frame views](../.analysis/replay/ecl-resume-frame-transfer-views.log) ·
 [Partial array reads](../.analysis/replay/ecl-resume-separate-payload-cohorts.log) ·
 [Case order](../.analysis/replay/ecl-ordered-publication-cohorts.log).
+
+Reusing the existing raw word pop for case 10's saved cursor shrinks Run to
+**7,437 B**; reusing it for all three resume words grows Run to **7,569 B**.
+Reading just the saved cursor through its checked offset keeps **7,453 B**
+but fails field placement. None restores a resume SIB. Keep the array-view
+donor for the three address encodings; the shared raw pop is not a shortcut.
+[Raw word controls](../.analysis/replay/ecl-run-resume-raw-helper.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
