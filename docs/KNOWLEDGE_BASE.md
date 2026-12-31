@@ -48330,6 +48330,17 @@ retirement entry and cold floor. No source retained.
 [Cold fields](../.analysis/replay/item-calc-resume-fields.log) ·
 [Publication controls](../.analysis/replay/item-calc-vector-and-bound-publication.log).
 
+Returning a ceiling-clamped flag from an inline small-award helper and
+consuming it in either a short-circuit floor test or an explicit retirement
+branch gives the same complete normalized **2,824 B / 25-position** listing
+as `ItemManagerCalcFrontier`. Both still fail exhaustive field replay. With
+ordinary `inline`, VC10 leaves a new call and produces **2,852 B**. A plain
+`break` from kind 8 puts retirement after the pickup arms instead of near
+kind 8 (**2,820 B / 103 positions**). Keep the separate kind-8 exit; it puts
+retirement closer to the required location. No source retained.
+[Inlined controls](../.analysis/replay/item-rank-payment-outcomes-inline.log) ·
+[Call and switch-exit controls](../.analysis/replay/item-rank-payment-outcomes.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
