@@ -48483,6 +48483,29 @@ external identities are present, but only one field is positioned. Keep
 working on the timed successor and dispatch, not the volley continuation.
 [Continuation and default controls](../.analysis/work/focus/curve-ex-volley-continuation-live.log).
 
+### A shared cursor latch closes most of the Curve EX split's extent gap
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `laser-curve-run-ex`. Let ordinary
+handlers and the canceled-volley exit share a post-switch live increment.
+This gives **1,984/1,976 B / all 31 external identities** without changing
+`AppendNode`. Leaving either timed arm's increment on its original edge
+shrinks the split to **1,980 B**. Using the sampled cursor for case 1 then
+restores the timer field position: **80 listing positions**, **two** external
+fields positioned. It replaces target's single memory increment with an
+EDI increment and store, leaving case 4 one byte late. Do not promote this
+shape merely because its extent is closer than the 2,008 B split.
+
+Publishing a typed sampling interface for either or both timed arms keeps
+the **2,008 B / 31 identities / eight positioned** donor. Wrapping an entire
+timed arm instead inlines both appends. In the selected-end variant, typed
+node allocation or a borrowed list link leaves the real 67 B `AppendNode`
+provider byte-equivalent after its allocator field is replayed, but does
+not stop LTCG from inlining one append. No source or recipe was retained.
+[Latch cohorts](../.analysis/replay/curve-ex-post-dispatch-cohorts.log) ·
+[Case-1 controls](../.analysis/replay/curve-ex-latch-entry-controls.log) ·
+[Sampling controls](../.analysis/replay/curve-ex-timed-interval-owner.log) ·
+[Provider controls](../.analysis/replay/curve-ex-append-source-controls.log).
+
 ### Switching on active contact restores BulletFrame's early center
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
