@@ -7896,6 +7896,15 @@ interpreter unchanged. No source or ledger change.
 [Wait controls](../.analysis/work/focus/ending-wait-held-input-projections.log) ·
 [Text controls](../.analysis/work/focus/ending-formatted-line-render-proof.log).
 
+Borrowing both wait initializer instructions moves opcode 6's first
+compare back to the state base, but it still uses EDI for zero and
+reorders the preceding `LEA`/`XOR`. Extent and positioned fields stay
+at **1,696 B / 44 external / 16 local**; neither encoding closes the
+window. Moving first-line clearing and drawing under one page helper,
+or naming the decoded pointer only for dispatch, exactly repeats the
+maintained diagnostic listing.
+[Wait and page controls](../.analysis/work/focus/ending-live-wait-entry-and-line-scope.log).
+
 An inline wait-6 handler returning retry versus completion emits
 **1,700/1,696 B / 89 fields**; only 10 external fields and no local fields
 stay positioned. Keeping the original branches but separating the signed
@@ -19577,6 +19586,15 @@ preserve the verified 104 B clamp window.
 [Pair API controls](../.analysis/work/focus/player-movement-option-pair-api.log) ·
 [Native snap controls](../.analysis/work/focus/player-movement-option-snap-live-y.log).
 
+On the current right-branch source, constructing the option target as a
+complete translated pair recovers EBX for the selected offset and puts
+both coordinate stores after both adds. It still loads world Y after the X
+add and shifts later code (**1,664/1,682 B / 194 positions**). A separate
+planar/depth projection of the focus effect recovers the factory's
+`LEA EAX,[ESP+0x24]` but shrinks the frame to **0x18**, or **0x10**
+with a named factory result. Keep the direct result and the `0x20` frame.
+[Option and focus controls](../.analysis/work/focus/player-movement-option-target-and-focus-homes.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
@@ -26956,6 +26974,14 @@ publishing Y first returns to the three-byte frontier. Sharing the expanded
 graze extent shrinks the owner to **622 B**; factoring the two identical
 bounds predicates ties extent but fails field positioning. No source retained.
 [Rotation and overlap controls](../.analysis/work/focus/enemy-box-live-overlap-state.log).
+
+Seeding a promoted Y accumulator with either offset component or the
+cosine falls to **594 B**, losing the target frame in this same link.
+A native float accumulator grows to **660 B**. Borrowing the trig
+returns preserves all **644 B / seven replayed fields** and the same
+three mismatches. The diagnostic baseline independently confirmed those
+three bytes; no source retained.
+[Accumulator controls](../.analysis/work/focus/enemy-box-rotation-accumulators.log).
 
 ### Historical provider review
 
@@ -47110,6 +47136,15 @@ with the offset branch does not improve it. Keep the current copy.
 [Tuple pairing](../.analysis/replay/curve-init-copy-vs-depth-schedule.log) ·
 [Native copy controls](../.analysis/work/focus/curve-init-native-launch-views.log) ·
 [Origin owners](../.analysis/work/focus/curve-init-whole-origin-owners.log).
+
+A record holding the rounded Y word and the distance gives **1,573 B**
+with the load still late; capturing it before publishing the allocation
+is **1,575–1,583 B**. Having the allocator own both the early Y read and
+the fused offset test gives **1,580 B**, whereas using the complete
+origin copy in that helper retains all **28 fields** at **1,570 B** but
+increases ordinary differences to 46. The maintained 22-byte frontier
+is unchanged.
+[Start-offset controls](../.analysis/work/focus/curve-init-start-offset-records.log).
 
 ### Publishing line-box X directly removes the target's first-sample copy
 
