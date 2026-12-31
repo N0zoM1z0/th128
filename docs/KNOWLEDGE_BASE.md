@@ -47003,6 +47003,15 @@ or passing the live style outputs individually still gives **1,751 B**;
 the independent outputs do not restore the complete row schedule.
 [Best-time controls](../.analysis/work/focus/gui-overlay-time-row-style.log).
 
+Borrowing the ANM manager at the bonus or timer lookup, or copying the
+bonus VM's native alpha byte by value, gives the same **1,750 B / 47**
+listing. Borrowing that alpha by reference instead changes the lifetime
+and gives **1,753 B / 75**. Publishing Y from a planar anchor before
+initializing depth loses six bytes. Capturing Y as a word, then sampling
+the chance and publishing Y before setting depth, keeps 1,750 B but
+adds one diagnostic difference. Neither approach fixes the field layout.
+[VM and coordinate controls](../.analysis/work/focus/gui-overlay-vm-and-position-owners.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
@@ -47483,6 +47492,18 @@ contexts** pass. No exact promotion.
 [Remaining addresses](../.analysis/replay/ecl-run-unary-context-sib-proof.log) ·
 [Exact consumers](../.analysis/replay/ecl-run-unary-context-exact-consumers.log) ·
 [Reader and OR controls](../.analysis/work/focus/ecl-run-unary-tag-owner.log).
+
+For conditional jumps 13 and 14, changing either arm alone to read the
+committed context tag preserves **7,453 B and all 180 fields**, but trades
+`+0x278` or `+0x22A` for the previously matched OR tag at `+0x1221`.
+Changing both arms relocates blocks in the later comparison family and
+fails field replay. The branch-14 control combined with a different OR
+reader, one-operand stack borrow, or different OR result publication also
+fails the field or extent gate. Using context-relative raw reads for the
+resume words yields **7,437–7,469 B** rather than an isolated SIB change.
+Keep the maintained readers; an individual branch tag match is not a
+whole-owner improvement.
+[Frame and conditional branches](../.analysis/work/focus/ecl-run-frame-and-branch-word.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
@@ -48163,3 +48184,11 @@ and limiting the graze exits to a local scope gives **1,840 B**, also
 with the late `LEA`. All three emit the desired `CMP`, so the pointer
 selection does not address the coloring failure. No source retained.
 [Center selection controls](../.analysis/work/focus/bullet-frame-graze-center-selection.log).
+
+Putting a separate collision policy switch around the ordinary graze
+comparison also leaves the center late (**1,848–1,852 B**). Changing the
+preceding EX loop's repeat-count lifetime, initialization, signedness,
+or initial flag sample changes that loop but does not restore the
+active center (**1,840–1,868 B**). Keep the maintained repeat loop and
+look for a different center lifetime within the active contact path.
+[Policy and EX-loop controls](../.analysis/work/focus/bullet-frame-collision-policy-dispatch.log).

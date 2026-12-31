@@ -34,7 +34,10 @@ Use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
 The unary float zero test now recovers the tag SIB at `+0x11CE`; keep the
 neighboring OR context borrow to preserve `+0x1221`. The [C2 control](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
 locates candidate tag-role changes by `AddrModes` entry and a saved-word role
-change by `Lower` exit; it is not a trace of the target compiler.
+change by `Lower` exit; it is not a trace of the target compiler. A
+[branch-only context read](../.analysis/work/focus/ecl-run-frame-and-branch-word.log)
+fixes either opcode 13 or 14 but regresses the same OR tag; neither is a
+strict advance.
 
 For ItemManager, use `ItemManagerCalcFrontier`, not the incidental
 `ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
