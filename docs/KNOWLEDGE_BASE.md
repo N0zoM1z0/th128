@@ -36330,6 +36330,21 @@ fields. The item helper is source-mapped, not exact.
 [Item comparison](../.analysis/enemy-extension-opcodes/popup-provider-cut/maintained-item-231-audit.txt),
 [consumer parity](../.analysis/enemy-extension-opcodes/popup-provider-cut/shutdown-item-field-parity.txt).
 
+`item-collect-point` now has a primary recipe using the real kind-1 caller
+at `0x00428C63`. The target's **231 B** contribution has **19** fields
+(five calls and 14 absolute operands). The cold primary keeps the EBX
+receiver but emits **235 B**: an extra `PUSH ECX` at entry and an extra
+`POP ECX` at each of three returns. Apart from that stack word and rebased
+fields/branches, its remaining instruction difference is the EDX store at
+`+0x61` (target ECX at `+0x5F`). In this context the upper-rank store precedes
+`POP EDI`, as in the target. The **231 B** `EnemyExtensionDispatch` support
+copy puts that pop first; alternative power-publication and explicit
+upper-return spellings do not fix both distinctions. Both contexts remain
+frontiers; do not substitute the support copy for the primary.
+[Target fields](../.analysis/replay/item-collect-point-target-fields.log) ·
+[Primary fields](../.analysis/replay/item-collect-point-cold-fields.log) ·
+[Frozen-support controls](../.analysis/work/focus/item-collect-point-provider.log).
+
 Independently, the popup's canonical 206/210 B body has matching
 ordinary instructions across the header, digit loop, common suffix
 and sentinel store, after two verified fields and accounting for flow
@@ -46839,6 +46854,23 @@ through the real calc callback reproduces the same **2,824 B / 113 bindings /
 109 positioned** diagnostic owner; it does not move these blocks.
 [Rebased windows and edges](../.analysis/replay/item-retirement-layout-proof.log) ·
 [Real calc callback control](../.analysis/replay/item-real-calc-hook-fields.log).
+
+A read-only C2 relink of the maintained ItemManager context reproduces the
+whole **2,824 B / 113-field** donor. At `Color` exit both first-award pan
+windows already place the stack reservation before the register copy and
+load; this order survives `Schedule`. The scheduler only exchanges the
+sound-ID load and x87 store in those windows. An early large-award rejection
+or a sibling payment guard keeps the same pan and all 109 positioned fields.
+Giving the award and both notices one inline owner widens the body to
+**2,840 B**. Adding the real angle provider and animation profiles from
+`player-options-rebuild` leaves the pan and field positions unchanged.
+Binding the 19 rank references to the reviewed scalar or live run-state
+alias instead gives **2,812 B** with only ten positioned fields and no local
+destinations. None of these controls is retained.
+[Pan phases and parity](../.analysis/replay/item-large-award-pan-phase-proof.log) ·
+[Gate controls](../.analysis/work/focus/item-large-award-gate-ownership.log) ·
+[Provider controls](../.analysis/work/focus/item-option-animation-profiles.log) ·
+[Rank bindings](../.analysis/work/focus/item-rank-storage-binding.log).
 
 The latest read-only C2 relink reproduces all 2,824 bytes and all 113 fields
 of its own donor. The ceiling branch still leads to the floor tuple, and the

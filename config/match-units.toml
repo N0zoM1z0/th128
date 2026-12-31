@@ -19431,6 +19431,42 @@ linkages = [
   { offset = 0xb04, type = "DIR32", local = true, target = 0x428ed0 },
 ]
 
+[units.item-collect-point]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/ItemWave1.cpp"
+inputs = ["src/ItemWave1.hpp"]
+support_sources = ["probes/item-manager-calc-context.cpp", "src/ItemLaserHelpers.cpp", "src/ItemManagerCalc.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/AnmResource.cpp", "src/AnmManager.cpp", "src/OpusWave07.cpp", "src/OpusWave02.cpp", "src/OpusWave08.cpp", "src/GuiBombPieces.cpp", "src/GuiScoreRewards.cpp", "src/PlayerOptions.cpp", "src/SoundManager.cpp", "src/CardInfActions.cpp", "src/MotionPopupHelpers.cpp", "src/GameThreadHelpers.cpp", "src/PopupNotifications.cpp", "src/AnmHelpers.cpp"]
+support_profiles = { "src/ItemLaserHelpers.cpp" = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/ItemCollectPoint"
+profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "ItemManagerCalcProbe@12"
+functions = ["th128::Iw1Item::CollectPoint"]
+symbol = "?CollectPoint@Iw1Item@th128@@QAEXXZ"
+target_address = 0x00429120
+size = 231
+linkages = [
+  { offset = 0x03, type = "DIR32", symbol = "?g_PlayerOptionGauge@th128@@3UOw2Gauge@1@A", target = 0x004B4CC0 },
+  { offset = 0x08, type = "REL32", symbol = "?GetRank@Ow2Gauge@th128@@QAEHXZ", target = 0x004271C0 },
+  { offset = 0x0e, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 0x74 },
+  { offset = 0x17, type = "DIR32", symbol = "?g_Score@@3HA", target = 0x004B4CC4 },
+  { offset = 0x1d, type = "DIR32", symbol = "?g_Score@@3HA", target = 0x004B4CC4 },
+  { offset = 0x2a, type = "DIR32", symbol = "?g_Score@@3HA", target = 0x004B4CC4 },
+  { offset = 0x3d, type = "REL32", symbol = "?ShowNumericPopup@th128@@YGXPBUZunVec3@@HH@Z", target = 0x00444010 },
+  { offset = 0x46, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 8 },
+  { offset = 0x55, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 8 },
+  { offset = 0x61, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 8 },
+  { offset = 0x67, type = "DIR32", symbol = "?g_PlayerOptionGame@th128@@3UPlayerOptionGameState@1@A", target = 0x004B4CC0, addend = 0x78 },
+  { offset = 0x87, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x004B8A80 },
+  { offset = 0x8c, type = "REL32", symbol = "?RebuildOptions@PlayerStageResetState@th128@@QAEXXZ", target = 0x0043D380 },
+  { offset = 0x9e, type = "REL32", symbol = "?ShowNumericPopup@th128@@YGXPBUZunVec3@@HH@Z", target = 0x00444010 },
+  { offset = 0xae, type = "REL32", symbol = "?PlaySfxWithPan@SoundManager@@QAEXHM@Z", target = 0x004584A0 },
+  { offset = 0xb3, type = "DIR32", symbol = "?g_Em4B4D30@@3HA", target = 0x004B4D30 },
+  { offset = 0xbb, type = "DIR32", symbol = "?g_Em4B4D30@@3HA", target = 0x004B4D30 },
+  { offset = 0xc8, type = "DIR32", symbol = "?g_Em4B4D30@@3HA", target = 0x004B4D30 },
+  { offset = 0xdc, type = "DIR32", symbol = "?g_Em4B4D30@@3HA", target = 0x004B4D30 },
+]
+
 [units.enemy-item-velocity-from-angle]
 artifact_kind = "linked-pe"
 source = "src/ItemManagerCalc.cpp"
