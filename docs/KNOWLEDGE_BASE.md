@@ -48506,6 +48506,18 @@ retirement closer to the required location. No source retained.
 [Inlined controls](../.analysis/replay/item-rank-payment-outcomes-inline.log) ·
 [Call and switch-exit controls](../.analysis/replay/item-rank-payment-outcomes.log).
 
+Making retirement a scope exit (for kind 8 only, for the entire pickup
+switch, or for both paths separately) leaves the floor **before** retirement.
+All three VC10 RTM `/GL` controls still have **2,824 B / 113 decoded
+fields**, but only **10 of 103** external positions and none of the ten
+local positions agree. The earlier motion fields move too. A separate
+horizontal-axis reader or a shared popup/pan position view is byte- and
+field-neutral. Holding the live pan as a `double` preserves all 113 candidate
+bindings but adds 68 ordinary differences; it does not restore the load
+before the pan argument's stack reservation. Keep the explicit retirement
+and live `float` position; no executable inputs changed.
+[Scope and pan controls](../.analysis/replay/item-calc-retirement-scope-and-pan.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
