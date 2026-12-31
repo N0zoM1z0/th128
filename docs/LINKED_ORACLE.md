@@ -1,9 +1,9 @@
 # VC10 linked-function Oracle
 
 This lane compares complete public code contributions from the primary
-maintained translation unit in a cold VC10 `/GL` link. It was ported from the
-TH11 VC9 linked Oracle, whose design and synthetic controls carry over
-unchanged; the TH128 linked units are listed in `config/match-units.toml`
+maintained translation unit in a cold VC10 `/GL` link. It follows the design
+of the TH11 VC9 linked Oracle but uses TH128's target, toolchain and recipes.
+The TH128 linked units are listed in `config/match-units.toml`
 (`artifact_kind = "linked-pe"`). It does not establish the
 original TU partition, original normal-COFF/LTCG ownership, complete data
 ownership or a native game build. Owner-qualified compiler-generated EH
@@ -77,8 +77,8 @@ relocations, never a masked exactness score.
 
 Run the synthetic tests when changing Oracle/receipt/build infrastructure.
 They are not per-function or per-documentation checkpoint requirements.
-Twenty-seven public synthetic tests use generated PE32/MSF7/PDB fixtures,
-without game bytes or the historical compiler. They cover complete positive
+The public synthetic tests use generated PE32/MSF7/PDB fixtures, without
+game bytes or the historical compiler. They cover complete positive
 replay, final-byte corruption, cropped/overlapping contributions, wrong
 owners, interior entries, MAP/PDB identity conflicts, undeclared fields, wrong
 symbols and local offsets, malformed selectors, incomplete decoding,

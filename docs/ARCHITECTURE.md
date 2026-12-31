@@ -44,22 +44,27 @@ mode dialog (fullscreen 640×480, window 640×480, 960×720, 1280×960).
 The current source mappings and signatures are in
 [functions.csv](../config/functions.csv), exact acceptance is in
 [matches.csv](../config/matches.csv), and build/comparison recipes are in
-[match-units.toml](../config/match-units.toml). These ledgers supersede older
-per-file totals. [PROGRESS.md](PROGRESS.md) is the generated aggregate.
-The handoff carries the current work and next command; the knowledge base
-retains target/compiler findings and failed hypotheses.
+[match-units.toml](../config/match-units.toml). For a target address, find its
+[mapped source](../config/functions.csv) and [reviewed extent](../config/function-boundaries.csv),
+then check whether `matches.csv` accepts that address. Use the recipe's
+`source` and `output_dir`, not a copy emitted as support by another link.
+[Progress](PROGRESS.md) is generated from the ledgers. The [handoff](RE_HANDOFF.md)
+carries the next command; the [knowledge base](KNOWLEDGE_BASE.md) records
+findings and failed hypotheses.
 
 Source families for navigation:
 
 | Source family | Scope and status |
 | --- | --- |
-| `AppMain.cpp`, `AppDevice.cpp`, `AppImageChecksum.cpp` | WinMain and the image checksum are frontiers. Device initialization and the 99 B startup viewport are exact, the latter in the linked context that retains the actual renderer receiver. |
+| `AppMain.cpp`, `AppDevice.cpp`, `AppImageChecksum.cpp` | Process startup and device setup. `WinMain` is exact in `app-win-main`; that does not establish exactness for its support owners or a runnable product. |
 | `ReplayLoad.cpp`, `FileSystem.cpp`, `PbgFile.cpp`, `PbgArchive.cpp`, `PbgArchivePaths.cpp` | `RibReplayMgr::LoadReplay`, `Pbg::File::Read` and `Pbg::ReadFromPath` are exact; `pbg-archive-read-header` and `pbg-archive-read-entry` are frontiers. FileSystem uses `DebugLog46C320` (`0x0046C320`), while Archive uses `DebugPrint` (`0x0044FD30`). The [OpenPath lifetime trials](OPEN_PATH_LIFETIMES.md) describe a private joined model, not the canonical boundary. |
 | `EnemyFrame.cpp/.hpp`, `EnemyFrameAdapter.cpp`, `EnemyFrameMotion.cpp`, `EclRunMath.cpp` | The 4,609 B frame update, 11 B adapter, 162 B direction-animation factory, and position-composition helper shared with Dispatch are exact. Pair interpolation and the ANM-shared `InterpolateVector` remain frontiers. |
 | `EnemyExtension.cpp/.hpp`, `EnemyDeath.cpp` | The 18,784 B `EnemyExtensionData::Dispatch` is exact. The counted drop emitter, its 53 B wrapper, 32 B `EnemyDropPosition::SetEllipseOffset`, `UpdateBossesAfterDialog` (374 B) and the 613 B rotated-box enemy query are separate exact owners. Script-group retirement, volley shooting, box retirement and the three "nearby bullets" helpers are open. |
 | `BulletCommands.cpp`, `BulletFrame.cpp`, `BulletFrameEx.cpp`, `BulletTurnSteps.cpp`, `BulletPolarVelocity.cpp` | `ShootSingleEnemyBullet` (2,196 B, both physical tables), EX dispatch, the pool update, the XY polar helper and the initial-speed and angular-acceleration EX steps are exact. Immediate cancellation, the frame update and the three turn modes remain frontiers. |
 | `EnemyGetIntVar.cpp`, `EnemyGetFloatVar.cpp`, `ZeroCallMedium.cpp` | Enemy variable interface: the integer and float getters and both lvalue lookups are exact in their canonical contexts; XY distance remains a frontier. |
-| `CardEffectUpdate.cpp`, `FreezeManagerGrid.cpp`, `FreezeBulletVm.cpp` | Freeze-manager update is a 4,540 B target frontier. The grid overlap and ANM bullet clone have separate exact owners. |
+| `CardEffectUpdate.cpp`, `FreezeManagerGrid.cpp`, `FreezeBulletVm.cpp` | Card-effect sweep and pulse, freeze-grid traversal, and bullet ANM cloning. The update, grid helpers and clone have separate owners. |
+| `PlayerInitialization.cpp`, `PlayerMovement.cpp`, `PlayerUpdate.cpp`, `PlayerOptions.cpp` | Player startup, input/motion, state update, and option handling. `player-move-from-input` is separate from the exact `player-update-state` context that consumes it. |
+| `ItemManagerCalc.cpp`, `GuiOverlay.cpp` | Item pickup/retirement and the in-game score, freeze percentage and boss overlay. Start with `item-manager-calc` and `gui-overlay-draw`. |
 | `EclVmRun.cpp/.hpp`, `probes/ecl-run-caller-context.cpp` | The 7,453 B target interpreter, scheduler and `CallSub` remain frontiers. The 150 B integer-argument getter and 145 B async allocator are exact in the real caller context. |
 | `AnmVmScript.cpp`, `AnmManager.cpp`, `AnmVm.cpp`, `AnmVmCtor.cpp`, `AnmResource.cpp` | The complete 13,604 B [`AnmVm::Update`](KNOWLEDGE_BASE.md#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms) is exact (`anm-vm-update-frame`, 460 linked fields). The 364 B `AnmResource::CreateVmByScript`, pool allocation, reuse reset, VM construction and child-VM spawn have separate exact recipes. |
 | `GuiStageReset.cpp`, `GameThreadStartup.cpp` | `RebuildFrameGui` (1,708 B) and `RunGameThreadStartup` (1,467 B) are exact in their linked recipes. Neither match proves the original TU boundaries or a runnable startup path. |

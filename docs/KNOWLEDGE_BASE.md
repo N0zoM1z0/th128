@@ -17,7 +17,7 @@ evidence, others to pruned experiments (see
 **Entry points:** [codegen profile and subsystem map](#vc10-whole-binary-codegen-profile-and-subsystem-map-2026-11-25),
 [unmapped source](#unmapped-source-is-common-scan-for-it-before-writing-new-code-2026-12-22),
 [primary source and unwind frames](#the-units-primary-source-can-decide-an-unwind-frame-2026-12-22),
-[open functions](RE_HANDOFF.md#open-functions),
+[difficult open owners](RE_HANDOFF.md#difficult-open-owners),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
 **How VC10 behaves, by symptom** (2026-12-24 to 2026-12-27):
@@ -46503,6 +46503,14 @@ rounded results grows the owner to **1,811 B**. None restores the initial
 `FLD ST(0)` / memory `FADD` pairs.
 [Inline transform controls](../.analysis/work/focus/line-box-inline-transform-and-axis-results.log) ·
 [World record controls](../.analysis/work/focus/line-box-sampling-world-records.log).
+
+Returning the rotated box point by value grows the owner to
+**1,827–1,869 B**, depending on the angle input. A native basis constructor
+emits **1,781 B**; moving count initialization after the first sample
+emits **1,769 B**. These controls fail the extent gate and were not
+retained. The maintained source's [strict comparison](../.analysis/replay/line-box-independent-world-axes-strict.json)
+measured **1,773 B / 34 fields / 18 ordinary differences**.
+[Rotation and count controls](../.analysis/work/focus/line-box-rotation-and-count-homes.log).
 
 ### ECL binary float comparisons: keep the popped tag offset separate
 

@@ -3,8 +3,9 @@
 > Current workflow: follow the **Highest priority** section in `AGENTS.md`.
 
 Read `AGENTS.md` and `RE_HANDOFF.md` and inspect dirty work before touching
-it. Verify target and toolchain identity once on resume. Query the target
-through `scripts/ghidra.py` only.
+it. Verify target and toolchain identity once on resume. For Ghidra queries,
+use `scripts/repo-python scripts/ghidra.py`; its target attestation and
+analyzer hypotheses do not replace the byte and field comparison.
 
 For each coherent subsystem:
 
