@@ -47616,6 +47616,23 @@ contexts** pass. No exact promotion.
 [Exact consumers](../.analysis/replay/ecl-run-unary-context-exact-consumers.log) ·
 [Reader and OR controls](../.analysis/work/focus/ecl-run-unary-tag-owner.log).
 
+For integer `>=` (left operand) and integer zero, copying the packed
+payload but reading the committed context-relative tag fixes `+0xDBE`
+and `+0xE15` while reopening the unchanged OR tag `+0x1221`. The private
+control strictly replays **7,453 B and all 180 fields**, with **23 → 22**
+ordinary differences. The two repaired compares have a direct memory
+operand at `AddrModes` exit instead of an intermediate byte load. OR
+still uses an intermediate load, but its address inputs are reversed
+before allocation. Both read-only relinks reproduce their donors and
+show no subsequent reversal from `Color` through the encoder. Reading
+both members of the packed record fails to recover the two tags. Changing
+only OR's right read can restore its tag at the cost of the payload SIB
+in the zero-only variant; with both predicates changed it loses field
+placement. Keep the maintained source until OR's payload and tag both
+survive.
+[Phase proof](../.analysis/replay/ecl-run-int-predicate-phase-proof.log) ·
+[Controls](../.analysis/work/focus/ecl-run-integer-predicate-tag-source.log).
+
 For conditional jumps 13 and 14, changing either arm alone to read the
 committed context tag preserves **7,453 B and all 180 fields**, but trades
 `+0x278` or `+0x22A` for the previously matched OR tag at `+0x1221`.

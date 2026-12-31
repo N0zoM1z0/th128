@@ -39,11 +39,11 @@ For ECL, use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `C
 Keep the unary float tag at `+0x11CE` and the neighboring OR context borrow
 at `+0x1221`. The [C2 trace](../.analysis/replay/ecl-run-sib-addrmode-input-proof.log)
 is candidate evidence, not an observation of the original compiler run.
-Recent [branch](../.analysis/work/focus/ecl-run-frame-and-branch-word.log) and
-[arithmetic](../.analysis/work/focus/ecl-run-integer-arithmetic-addresses.log)
-controls trade tag matches for payload/OR mismatches or move result joins.
-Follow the separate payload and tag producers rather than borrowing the
-whole stack again.
+The [integer predicate control](../.analysis/replay/ecl-run-int-predicate-phase-proof.log)
+reaches 22 differences by repairing two tag SIBs and reopening OR's tag.
+The reversal is present at address formation, not scheduling. Follow OR's
+separate payload and tag producers rather than borrowing the whole stack
+again. The canonical comparison still has 23 differences.
 
 For ItemManager, use `ItemManagerCalcFrontier`, not the incidental
 `ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
