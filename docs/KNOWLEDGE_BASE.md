@@ -27063,6 +27063,15 @@ three mismatches. The diagnostic baseline independently confirmed those
 three bytes; no source retained.
 [Accumulator controls](../.analysis/work/focus/enemy-box-rotation-accumulators.log).
 
+Explicitly rounding the relative Y alone, both displacement lanes, or
+Y through a scalar helper all reproduce the **644 B / seven-field**
+result with the same three ordinary differences. Computing Y first in an
+in-place rotation gives the same nine differences with scalar references
+or the whole-vector reference; neither exchanges the two loads. Widening
+the cosine result in the rotation loses the target frame (**584 B**).
+These are diagnostic links: the canonical receipt was stale and was not
+refreshed for unchanged source. [Coordinate lifetime controls](../.analysis/replay/enemy-box-rotation-coordinate-lifetime.log).
+
 ### Historical provider review
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
