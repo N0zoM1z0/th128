@@ -25412,6 +25412,18 @@ retain the original 22 differences. No source or recipe retained.
 [Packet preparation](../.analysis/replay/line-ex-command-publication-record.log) ·
 [Frame link](../.analysis/replay/line-ex-real-frame-context-strict.log).
 
+Sampling duration and mode together moves the turn increment's six
+bytes into place; it still misses the mode load. It also changes the
+volley packet's zeroing register, but not the x87 X sum. This is still
+**1,734 B / 23 fields**, with **104** ordinary differences overall, not a
+compatible donor. Publishing all turn counters with one raw copy grows
+to **1,736 B**. Resetting the bounce count before consuming the limit
+keeps the extent and fields but leaves **36** ordinary differences.
+A single vector addition for the volley is byte-neutral; forming a
+separate local polar vector and publishing its XY lanes leaves **60**
+ordinary differences. No source retained; the primary stays at **22**.
+[Whole-owner controls](../.analysis/replay/line-ex-local-publication-ownership.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -47503,6 +47515,17 @@ fields in **1,750 B**, down from 78. Preserve the existing style and
 copy sequence; don't carry these variants into the boss-timer work.
 [Score and position controls](../.analysis/work/focus/gui-overlay-score-publication-edges.log).
 
+Borrowing the high-score continue as the stage state's word at `+0x6C`
+instead of as a separately bound global keeps the **1,750 B / 78 of 86**
+result, with that one field's binding reviewed against the same target
+address. Copying it by value adds a byte. A chance label carrying both
+its value and anchor does not position `+0x415`. Capturing the boss color
+before constructing the anchor positions the Y literal at `+0x5E4` but
+reopens the X literal at `+0x5CF`; the total remains 78 positioned fields
+and ordinary scheduling is worse. Keep the current order; no source
+retained.
+[Row input and literal controls](../.analysis/replay/gui-overlay-row-value-ownership.log).
+
 ### One float-word publisher restores all six remaining ECL Run branches
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
@@ -48967,3 +48990,12 @@ before shape selection gives **1,864 B** and also leaves the center late.
 Do not use the smaller shape block as evidence for a recovered register
 lifetime. The receipt-backed **1,804 B / 63-field / one-byte** source was
 not changed. [Shape-query controls](../.analysis/replay/bullet-frame-split-shape-query.log).
+
+Returning the active contact result together with the center pointer
+keeps the **0x20** frame and emits `CMP EAX,2`, but it still computes the
+center at the graze call, **1,836/1,804 B**. Separately borrowing the
+active animation across the hit test gives **1,840 B** with the same late
+center. Putting hit in the graze switch's default also fails the extent
+gate. The unchanged source relink compares all **1,804 B and 63 fields**
+with only `+0x516` different; no source retained.
+[Contact sample controls](../.analysis/replay/bullet-contact-sample-owner.log).

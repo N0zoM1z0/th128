@@ -1,8 +1,10 @@
 # TH128 reconstruction handoff
 
 **Resume with one large owner.** The latest ECL Run checkpoint narrows the
-7,453-byte owner to 21 ordinary differences; it does not add an exact row. [PROGRESS.md](PROGRESS.md) reports ledger-derived
-counts: 2,047 accepted owners, of which 2,001 have confirmed authored origin.
+7,453-byte owner to 21 ordinary differences. Subsequent BulletFrame,
+GUI overlay and line EX controls did not improve their maintained sources.
+[PROGRESS.md](PROGRESS.md) reports 2,047 accepted owners, of which 2,001
+have confirmed authored origin.
 The full authored denominator is still unknown. The native Windows product
 has not been linked or runtime-validated; diagnostic images are not playable
 builds. The reviewed [CRT gaps](KNOWLEDGE_BASE.md#seven-neighboring-crt-gaps-contain-1199-bytes-of-library-code)
@@ -49,6 +51,7 @@ bytes” means bytes remaining after the strict field replay succeeds.
 | `laser-curve-run-ex` | Maintained **1,976 B / 29 of 31 external identities / 3 positioned**, missing the case-8 polar call and a terminal literal. Keep the **175 B** volley setup and both **27 B** pre-append windows. The private split **2,008 B / 31 identities / 8 positioned** is the better local donor for the timed arms. A common post-dispatch latch reaches **1,980 B / 31 identities / 2 positioned** with a sampled case-1 cursor, but that alters the target's live increment; do not mistake it for a replacement. [Maintained windows](../.analysis/replay/curve-ex-line-volley-byte-proof.log) · [Split proof](../.analysis/replay/curve-ex-split-owner-window-proof.log) · [Latch controls](../.analysis/replay/curve-ex-latch-entry-controls.log). |
 | `bullet-frame-update` | **1,804 B / 63 replayed fields / one ordinary byte** at `+0x516` (`SUB` vs. `CMP`). An ordinary graze `if` fixes the opcode but loses the early center in register splitting. Keep the `0x20` frame and same-expression VM handoff; the nonzero enable switch widens the bit test. [Strict result](../.analysis/replay/bullet-frame-post-ecl-cold-strict.json) · [Split proof](../.analysis/replay/bullet-frame-split-center-proof.log). |
 | `gui-overlay-draw` | **1,750 B / 78 of 86 fields positioned**. Preserve the in-place **345 B / 21-field** window from `+0x45F` to `+0x5B8`. Six displaced fields are in the two score rows; the chance input and boss Y literal are the other two. The early best-time row has separate ordinary differences. [Byte and field windows](../.analysis/replay/gui-overlay-residual-windows.log). |
+| `laser-line-commands` | **1,734 B / 23 replayed fields / 22 ordinary bytes**. Preserve the positioned volley suffix. The early turn-mode snapshot can fix the increment position and affect the distant zeroing register, but worsens the full owner. [Strict baseline](../.analysis/replay/line-ex-early-x-canonical-strict.json) · [Control results](../.analysis/replay/line-ex-local-publication-ownership.log). |
 | `sound-queue-update` | **1,356 B / 35 of 84 external fields positioned**. The signed SFX bank latch is now byte-identical at `+0x4FA`; its source change left all 93 bindings unchanged and passed all five exact consumers. The eight dispatch words are positioned but their destinations still differ. Work on command successor edges before revisiting the bank walk. [Latch proof](../.analysis/replay/sound-queue-signed-tail-byte-proof.log) · [Field census](../.analysis/replay/sound-queue-signed-tail-fields.log). |
 | `anm-vm-view-corners-mode0-linked` | **1,209 B / three replayed fields / 30 ordinary bytes** in the `AnmDrawLeafProbe` diagnostic and four existing caller support images. The standalone canonical family was absent at handoff; the 1,107 B popup support copy lacks local realignment. Fix operand order, not frame alignment. Read [the Mode0 notes](KNOWLEDGE_BASE.md#explicit-corner-translation-restores-one-mode0-x87-pair) before more per-corner variants. |
 
