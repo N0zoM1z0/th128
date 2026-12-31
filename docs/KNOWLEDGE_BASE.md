@@ -48545,6 +48545,16 @@ maintained source; a shorter split alone is not an improvement.
 [Range and order controls](../.analysis/work/focus/curve-ex-opcode-range-dispatch.log) ·
 [Line laser controls](../.analysis/work/focus/curve-ex-line-command-idioms.log).
 
+The split-interval donor still produces **2,008 B / 31 external identities /
+eight positioned** in a fresh diagnostic link. In the animation mode command,
+reading or writing the flags through the live member, the same physical
+word used by the line laser, or the embedded VM view all produce the same
+**2,012 B / 31 identities / one positioned**. A separate cursor reference
+or earlier mode input does not recover the layout. Keep the split donor's
+flag stores and investigate the high-opcode branch joins separately.
+[Donor confirmation](../.analysis/replay/curve-ex-vm-mode-donor.log) ·
+[Flag publication controls](../.analysis/replay/curve-ex-vm-mode-publication.log).
+
 ### The line laser's lookahead ownership closes Curve EX's volley setup
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
