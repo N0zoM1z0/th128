@@ -365,9 +365,8 @@ static __forceinline int PopEclFloatOperand(EclRunStack &stack, float *out)
     return 0;
 }
 
-// The ordered comparisons and float zero test read the tag and payload from
-// the same eight-byte operand. The payload is the top word on the stack.
-struct TaggedFloatWord {
+// A typed stack operand has a four-byte tag slot below its payload word.
+struct EclTaggedOperand {
     char tag;
     unsigned char reserved[3];
     int word;
@@ -387,7 +386,7 @@ static __forceinline int PopEclTaggedFloat(EclRunStack &stack, float *out)
     float &value = *out;
     int &word = reinterpret_cast<int &>(value);
     const int tagOffset = stack.sp - 4;
-    const TaggedFloatWord &entry = *reinterpret_cast<const TaggedFloatWord *>(stack.data + tagOffset);
+    const EclTaggedOperand &entry = *reinterpret_cast<const EclTaggedOperand *>(stack.data + tagOffset);
     word = entry.word;
     stack.sp = tagOffset;
     const char &tag = entry.tag;
@@ -395,8 +394,7 @@ static __forceinline int PopEclTaggedFloat(EclRunStack &stack, float *out)
     return 0;
 }
 
-// The unary zero-test path reads the committed tag through the enclosing
-// context. This form recovers the VC10 tag address encoding at Run +0x11CC.
+// Some predicates read the tag through the context after committing the cursor.
 static __forceinline int PopEclTaggedFloat(EclRunContext &context, float *out)
 {
     EclRunStack &stack = context.stack;
@@ -406,11 +404,27 @@ static __forceinline int PopEclTaggedFloat(EclRunContext &context, float *out)
     float &value = *out;
     int &word = reinterpret_cast<int &>(value);
     const int tagOffset = stack.sp - 4;
-    const TaggedFloatWord &entry = *reinterpret_cast<const TaggedFloatWord *>(stack.data + tagOffset);
+    const EclTaggedOperand &entry = *reinterpret_cast<const EclTaggedOperand *>(stack.data + tagOffset);
     word = entry.word;
     stack.sp = tagOffset;
     const char &tag = *(reinterpret_cast<const char *>(&context) + offsetof(EclRunContext, stack) + stack.sp);
     DecodeEclTaggedFloat(value, word, tag);
+    return 0;
+}
+
+static __forceinline int PopEclPredicateInteger(EclRunContext &context, int &out)
+{
+    EclRunStack &stack = context.stack;
+    if (stack.sp - 4 < 0)
+        return -1;
+    stack.sp -= 4;
+    const int tagOffset = stack.sp - 4;
+    const EclTaggedOperand &entry = *reinterpret_cast<const EclTaggedOperand *>(stack.data + tagOffset);
+    out = entry.word;
+    stack.sp = tagOffset;
+    const char &tag = *(reinterpret_cast<const char *>(&context) + offsetof(EclRunContext, stack) + stack.sp);
+    if (tag == 'f')
+        out = static_cast<int>(reinterpret_cast<const float &>(out));
     return 0;
 }
 
@@ -651,18 +665,18 @@ int EclRunContext::Run(float deltaTime) {
                 break;
             }
             case 69: {
+                EclRunContext &context = *this;
                 int b, a;
                 stack.Pop(&b, 'i');
-                EclRunStack &operands = stack;
-                operands.Pop(&a, 'i');
+                PopEclPredicateInteger(context, a);
                 int r = (a >= b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
             }
             case 71: {
+                EclRunContext &context = *this;
                 int a;
-                EclRunStack &operands = stack;
-                operands.Pop(&a, 'i');
+                PopEclPredicateInteger(context, a);
                 int r = (a == 0) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;
@@ -706,8 +720,7 @@ int EclRunContext::Run(float deltaTime) {
             case 68: {
                 float b, a;
                 PopEclTaggedFloat(stack, &b);
-                EclRunStack &operands = stack;
-                PopEclTaggedFloat(operands, &a);
+                PopEclTaggedFloat(*this, &a);
                 int r = (a > b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
                 break;

@@ -47928,6 +47928,32 @@ but fails field placement. None restores a resume SIB. Keep the array-view
 donor for the three address encodings; the shared raw pop is not a shortcut.
 [Raw word controls](../.analysis/replay/ecl-run-resume-raw-helper.log).
 
+### Committed predicate tags restore three ECL reads without moving the result branches
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`),
+`EclRunMainUnalignedCaller`. Use the same encoded stack-word layout for
+integer and float predicates. Read the committed context-relative tag for
+the left operands of integer `>=` and float `>`, and for integer zero.
+The cold **7,453 B** owner replays the same **180 fields**; only four
+ordinary bytes change. `+0xDBE`, `+0xE15` and `+0x10EE` now agree, but the
+right OR tag at `+0x1221` reopens. The residual falls **23 → 21**, all
+scale-one SIB exchanges; the four shared result edges stay in place.
+
+With the two integer reads retained, the right operand of either float
+comparison works instead of the chosen float `>` left operand, also at
+**21 bytes**. Two or three of these float changes together grow the owner
+to **7,473 B**; using all four keeps the extent but loses field positions.
+The float `>=` left operand alone still changes the result edges. Sharing
+the entire committed pop through a templated conversion adds the earlier
+integer add SIB at `+0x483`; sharing just the eight-byte record avoids that
+regression. Reusing the integer reader for the right OR operand moves
+fields. All **42 exact consumers in 22 link contexts** pass; no exact
+promotion.
+[Cold comparison](../.analysis/replay/ecl-predicate-committed-cold-strict.json) ·
+[Residual SIBs](../.analysis/replay/ecl-predicate-committed-cold-sib-proof.log) ·
+[Address and extent controls](../.analysis/replay/ecl-predicate-shared-decoder.log) ·
+[Exact consumers](../.analysis/replay/ecl-predicate-committed-cold-consumers.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
