@@ -1444,6 +1444,24 @@ receipt or the Mode23 measurement.
 [Current listing](../.analysis/replay/anm-view-mode0-lanes-baseline.list) ·
 [Translation controls](../.analysis/work/focus/anm-view-mode0-lanes.log).
 
+The available real-caller images separate frame selection from operand
+order. The Mode0 support bodies in `AnmCore`, `AnmDraw`,
+`AnmDrawLeafFamilyAnmDrawWorld` and `PlayerShotTick` all have the target's
+local 64-byte alignment, full **1,209 B** extent and three positioned
+bindings, but all leave **30 ordinary differences**. `NumericPopupDraw`
+and `AnmVmViewDispatch` instead emit **1,107 B** with an EBP-relative
+`0x28` frame; do not substitute those copies for the primary owner.
+Borrowing individual corners' parent translations does not isolate a
+local correction: the right-column control leaves 42 differences.
+Changing only the X update to `+=` moves a six-byte Z pair mismatch from
+one corner to another, without changing the total. Constructing parent
+sums from two vector arguments or assigning a returned translated corner
+changes extent. No source or canonical receipt changed.
+[Existing caller images](../.analysis/replay/anm-view-mode0-caller-support-observations.log) ·
+[Frames](../.analysis/replay/anm-view-mode0-support-frame.log) ·
+[Corner controls](../.analysis/replay/anm-view-corner-local-origins.log) ·
+[Axis controls](../.analysis/replay/anm-view-corner-coordinate-owners.log).
+
 ## The seventh Mode0 call is in the numeric popup draw owner
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the **827 B** owner at `0x00443CB0`,
@@ -48274,6 +48292,15 @@ explain the placement. In this same Calc link `ShowNumericPopup`
 with zero differences; the large pan gap remains at the call site.
 [Placement trace and provider checks](../.analysis/replay/item-calc-current-rank-placement-proof.log) ·
 [Source controls](../.analysis/replay/item-rank-placement-controls.log).
+
+Returning the live marker ID from retirement before calling
+`StopVmById` does not move the floor. Changing either retirement keeps
+**2,824 B / 109 positioned fields** but worsens from 25 to 41 listing
+positions; changing both gives 2,812 B. A raw copy of the large award's X
+word moves the read before the sound call's stack reservation, but adds an
+integer copy and stack spill/reload (**2,832 B**). Borrowing the shared
+position pointer is neutral. Keep both live-slot awards and the current
+retirement sequence. [Controls](../.analysis/replay/item-pickup-retired-marker-controls.log).
 
 ### Moving the item rank floor in source does not move the compiled cold block
 
