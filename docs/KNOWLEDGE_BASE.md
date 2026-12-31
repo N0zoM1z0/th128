@@ -19681,6 +19681,29 @@ planar/depth projection of the focus effect recovers the factory's
 with a named factory result. Keep the direct result and the `0x20` frame.
 [Option and focus controls](../.analysis/work/focus/player-movement-option-target-and-focus-homes.log).
 
+**Right-facing startup restores the entry register allocation.** JP TH128
+v1.00a, VC10 RTM `/GL`, `MoveFromInput` at `0x0043AF80`: start the
+right-facing animation on its own path and join the motion commit. C2
+still shares the right-facing binding call. This gives `4` to ECX across
+direction selection and the lifetime check, positioning a **313 B**
+in-place entry in the diagnostic link. Sharing the result in source with
+an explicit script number or bind label instead keeps the earlier entry.
+
+Name the focus factory's ID to recover the stack read, and keep the
+option's display anchor as XYZ so both VMs read the same depth. Naming
+the ID alone shrinks the local frame to `0x18`; with the anchor it stays at
+`0x20`. The cold owner moves from **1,666 → 1,667/1,682 B**, **169 → 141**
+listing positions, and **6 → 14 of 38** fields positioned. The first
+**311 B / five fields** agree in place, through the direction table up to
+the saved Y displacement. The **104 B** fixed-point clamp remains exact
+rebased. The saved Y word and factory result are still in the wrong stack
+homes; two bind calls are positioned but the shared third one is ten bytes
+early. The whole owner still fails the extent gate. All **five** directly
+affected exact units pass in their five link contexts.
+[Cold proof](../.analysis/replay/player-movement-facing-bind-cold-proof.log) ·
+[Facing, factory and anchor controls](../.analysis/replay/player-movement-facing-bind-join.log) ·
+[Exact consumers](../.analysis/replay/player-movement-facing-bind-consumers.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.

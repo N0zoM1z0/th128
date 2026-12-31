@@ -106,8 +106,10 @@ int PlayerUpdateState::MoveFromInput() {
     PlayerMovementData &motion = PlayerMovement(*this);
     int vx, vy;
     if (focused) {
-        if (effectId.id == 0)
-            effectId = g_CardEffectResources->resource->CreateVmByScript(0x50, 0, 12, 0);
+        if (effectId.id == 0) {
+            const AnmId created = g_CardEffectResources->resource->CreateVmByScript(0x50, 0, 12, 0);
+            effectId = created;
+        }
         vx = (directionIndex >= 5 ? motion.focusedDiagonalSpeed : motion.focusedSpeed) * axis.x;
         vy = (directionIndex >= 5 ? motion.focusedDiagonalSpeed : motion.focusedSpeed) * axis.y;
     } else {
@@ -124,18 +126,19 @@ int PlayerUpdateState::MoveFromInput() {
     int &previousY = inputMotion.previousY;
     if (vx < 0 && previousX >= 0)
         resource->BindVmScript(&vms[0], 1);
-    int rightScript = 0;
     if (vx > 0) {
-        if (previousX <= 0)
-            rightScript = 3;
-    } else if (vx == 0) {
+        if (previousX <= 0) {
+            resource->BindVmScript(&vms[0], 3);
+            goto commitMotion;
+        }
+    }
+    if (vx == 0) {
         if (previousX < 0)
             resource->BindVmScript(&vms[0], 2);
         if (previousX > 0)
-            rightScript = 4;
+            resource->BindVmScript(&vms[0], 4);
     }
-    if (rightScript != 0)
-        resource->BindVmScript(&vms[0], rightScript);
+commitMotion:
     previousX = vx;
     previousY = vy;
 
@@ -195,19 +198,19 @@ int PlayerUpdateState::MoveFromInput() {
             option.previousPosition = option.position;
         }
 
-        const PlayerOptionFloatPosition xy = {(float)(option.previousPosition.x * pixel),
-            (float)(option.previousPosition.y * pixel)};
+        const ZunVec3 xy = {(float)(option.previousPosition.x * pixel),
+            (float)(option.previousPosition.y * pixel), 0.0f};
         AnmVm *primary = FindMovingOptionVm(option.primaryVm);
         if (primary != 0) {
             primary->position.x = (float)(128.0 + xy.x + 192.0);
             primary->position.y = (float)(xy.y + 16.0);
-            primary->position.z = 0.0f;
+            primary->position.z = xy.z;
         }
         AnmVm *indicator = FindMovingOptionVm(option.indicatorVm);
         if (indicator != 0) {
             indicator->position.x = (float)(xy.x + 128.0 + 192.0);
             indicator->position.y = (float)(xy.y + 16.0);
-            indicator->position.z = 0.0f;
+            indicator->position.z = xy.z;
         }
     }
     return 0;
