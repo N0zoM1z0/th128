@@ -48,9 +48,11 @@ again. The canonical comparison still has 23 differences.
 For ItemManager, use `ItemManagerCalcFrontier`, not the incidental
 `ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
 accounts for the four displaced fields; preserve the movement and score windows.
-For CardEffect, the [loop label trace](../.analysis/replay/card-sweep-airlock-details.trace)
-shows the unpadded control transfers its early mark during `Color`. The
-remaining distinction is the split-register entry and null-result path.
+For CardEffect, the unpadded row-scope control transfers its early mark
+during `Color`. The [scoped value proof](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log)
+identifies the split values as sample X and distance. Preserve their
+lifetimes and isolate the extra null-result path; returning a sample
+pointer alone still pads the entry.
 
 If a receipt is missing or stale, run `scripts/repo-python
 scripts/build-match-unit.py --unit UNIT` and compare again. A receipt error

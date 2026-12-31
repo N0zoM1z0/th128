@@ -47913,6 +47913,36 @@ control. The maintained **4,540 B / 123 positioned external fields**
 remains preferable. [Continuation controls](../.analysis/work/focus/card-sweep-scoped-hit-continuation.log) ·
 [Trace byte and field parity](../.analysis/replay/card-sweep-rng-inline-mark-proof.log).
 
+Returning the next sample pointer from the seed or latch keeps both
+length tests but does not split the sample entry. The **4,540 B**
+control repeats all **177** candidate field positions and destinations
+(123 of 171 external fields positioned against the target), while moving
+the first sample's X stack read from `+0x28` to `+0x5C`. A read-only
+relink reproduces the whole donor: C2 coalesces the initial sample mark
+122 into 266 and then 269. The encoder still pads it at `+0x4E3`; there
+is no sample-entry register airlock. This is distinct from the row-scope
+control that transfers the mark to an unencoded register-split entry.
+Returning the overlap and its pan coordinate together is neutral.
+Giving the nine probes a separate inline hit-return helper keeps all
+171 external identities but shifts the suffix and retains the entry
+jump (4,508–4,524 B). Keep the maintained sweep.
+[Point-returning proof](../.analysis/replay/card-sweep-point-returning-phase-proof.log) ·
+[Hit-result controls](../.analysis/work/focus/card-sweep-hit-result-paths.log).
+
+The scoped row entry's two split values are **sample X and distance**,
+not the hit pointer or the integer row. In a relink of the complete
+**4,540 B / 177-field** donor, pair the `GrgAirlockEnterloads` symbols
+with their `Color` and encoder tuples. Symbol `0x140` feeds X in the
+seed, grid conversion, advance and pan. Symbol `0x2DB` feeds distance
+in the 32-unit increment and the live-length latch. The encoder agrees
+with the relink outside the address fields for all 1,222 emissions.
+Naming both next values keeps the extent but loses two matches in the
+ordered external field comparison; publishing them together as a record
+grows the owner. Follow the X and distance lifetimes through
+entry and the back edge rather than changing the whole result owner.
+[Scoped value proof](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log) ·
+[Advance controls](../.analysis/work/focus/card-sweep-x-distance-publication.log).
+
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.
