@@ -36366,15 +36366,13 @@ fields. The item helper is source-mapped, not exact.
 
 `item-collect-point` now has a primary recipe using the real kind-1 caller
 at `0x00428C63`. The target's **231 B** contribution has **19** fields
-(five calls and 14 absolute operands). The cold primary keeps the EBX
-receiver but emits **235 B**: an extra `PUSH ECX` at entry and an extra
-`POP ECX` at each of three returns. Apart from that stack word and rebased
-fields/branches, its remaining instruction difference is the EDX store at
-`+0x61` (target ECX at `+0x5F`). In this context the upper-rank store precedes
-`POP EDI`, as in the target. The **231 B** `EnemyExtensionDispatch` support
-copy puts that pop first; alternative power-publication and explicit
-upper-return spellings do not fix both distinctions. Both contexts remain
-frontiers; do not substitute the support copy for the primary.
+(five calls and 14 absolute operands). The prior cold primary kept the
+EBX receiver but emitted **235 B**: an extra `PUSH ECX` at entry and an
+extra `POP ECX` at each of three returns, plus an EDX store at `+0x61`
+(target ECX at `+0x5F`). Its upper-rank store precedes `POP EDI`, as in
+the target. The **231 B** `EnemyExtensionDispatch` support copy puts that
+pop first. Both contexts remain frontiers; do not substitute the support
+copy for the primary.
 [Target fields](../.analysis/replay/item-collect-point-target-fields.log) ·
 [Primary fields](../.analysis/replay/item-collect-point-cold-fields.log) ·
 [Frozen-support controls](../.analysis/work/focus/item-collect-point-provider.log).
@@ -36393,6 +36391,30 @@ the actual callee providers and caller constraints rather than changing
 the per-file profile to borrow the support result.
 [Cross-object parity](../.analysis/replay/item-collect-point-cross-object-parity.log) ·
 [Primary threshold controls](../.analysis/work/focus/item-collect-point-live-threshold.log).
+
+The extra word in the real-caller link is **late alignment padding**,
+not a local variable. The point helper requests a zero-byte frame;
+`MdmFixFrameAlignment` inserts a four-byte adjustment for an eight-byte
+alignment requirement and a 12-byte return/saved-register depth. A
+read-only relink reproduces both complete point and Calc donors, with
+all 19 and 113 fields. Removing Calc produces a **224 B / 18-field**
+point body with a different receiver. Adding the same Calc object to the
+enemy context preserves its **231 B / 19-field** point body: there Calc
+has no eight-byte prologue alignment, whereas the canonical Calc and the
+target both align to eight. Adding the real actor-enable or startup
+`RebuildOptions` caller to the item context leaves the 235 B body.
+[Frame proof](../.analysis/replay/item-collect-point-frame-proof.log) ·
+[Caller edges](../.analysis/replay/item-collect-point-caller-edge.log) ·
+[Option callers](../.analysis/replay/item-collect-point-option-callers.log).
+
+Updating the live power word through an `int &` restores the cap store
+from ECX. In the cold **235 B / 19-field** primary, only byte `+0x62`
+changes; the extent still fails. The complete **2,824 B / 113-field**
+Calc contribution in the same real link is unchanged. The enemy support
+copy now also stores ECX and still has its upper-rank pop before the
+store. All **ten affected exact units in five contexts** pass.
+[Cold byte and field proof](../.analysis/replay/item-collect-point-live-cap-cold-proof.log) ·
+[Exact consumers](../.analysis/replay/item-collect-point-live-cap-exact-consumers.log).
 
 Independently, the popup's canonical 206/210 B body has matching
 ordinary instructions across the header, digit loop, common suffix

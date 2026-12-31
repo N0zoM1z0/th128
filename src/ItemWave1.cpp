@@ -103,16 +103,13 @@ Iw1ItemManager::~Iw1ItemManager() {
 
 static __forceinline int AddOneItemPower() {
     const int limit = g_PlayerOptionGame.rankThreshold74;
-    int power = g_PlayerOptionGame.power;
+    int &power = g_PlayerOptionGame.power;
     if (power >= limit)
         return 0;
 
     ++power;
-    g_PlayerOptionGame.power = power;
-    if (power > limit) {
+    if (power > limit)
         power = limit;
-        g_PlayerOptionGame.power = power;
-    }
     const int step = g_PlayerOptionGame.powerDivisor78;
     return (power - 1) / step != power / step;
 }

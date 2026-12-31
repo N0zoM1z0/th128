@@ -29,11 +29,8 @@ setup order without changing the shared setter. All
 [eight affected exact units](../.analysis/replay/title-main-returning-clock-exact-consumers.log)
 passed. See the [cold comparison](../.analysis/replay/title-main-returning-clock-cold-strict.json)
 and [phase proof](../.analysis/replay/title-main-returning-clock-phase-proof.log).
-On the next open owner, start with its current receipt:
-
-```bash
-scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
-```
+The current ItemManager comparison is in the real `CollectPoint` link.
+Rebuild the primary Calc context only when returning to that owner.
 
 For ECL, use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
 Keep the unary float tag at `+0x11CE` and the neighboring OR context borrow
@@ -48,9 +45,15 @@ again. The canonical comparison still has 23 differences.
 For ItemManager, use `ItemManagerCalcFrontier`, not the incidental
 `ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
 accounts for the four displaced fields; preserve the movement and score windows.
-The [object-swap proof](../.analysis/replay/item-collect-point-cross-object-parity.log)
-shows that the `CollectPoint` prologue follows its link context, not its
-per-file profile. Keep the real item caller and compare its providers.
+`CollectPoint` now writes capped power from ECX with the target's store.
+The [cold comparison](../.analysis/replay/item-collect-point-live-cap-cold-proof.log)
+changes one byte, keeps its 19 fields, and preserves the complete joined
+Calc. All [ten affected exact units](../.analysis/replay/item-collect-point-live-cap-exact-consumers.log)
+passed. The remaining **235/231 B** difference is
+[late eight-byte alignment padding](../.analysis/replay/item-collect-point-frame-proof.log),
+not an allocated local. The [object swap](../.analysis/replay/item-collect-point-cross-object-parity.log)
+ruled out the per-file profile difference. Keep the real Calc caller;
+compare the alignment graph rather than changing the power expression again.
 For CardEffect, the unpadded row-scope control transfers its early mark
 during `Color`. The [scoped value proof](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log)
 identifies the split values as sample X and distance. Preserve their
