@@ -4065,6 +4065,23 @@ leave the shared signature unchanged.
 [Parity](../.analysis/replay/title-main-clock-schedule-parity.log) ·
 [Caller controls](../.analysis/work/focus/title-main-clock-scope.log).
 
+The exact `UpdatePlayerState` call at `0x0043B8FD` reaches the same
+`0x00403280` setter with literal `60` and the **pointer-first source
+signature**, yet already orders receiver address before the value at
+`AddrModes` entry. The maintained title call at `0x00445F7E` enters with
+the opposite order. Both VC10 RTM `/GL` relinks reproduce the complete
+donor contributions (**2,896 B / 102 fields**, **2,816 B / 118 fields**)
+and neither reverses the pair after address formation. The title pair
+follows an explicit VM-lookup join label while the player pair follows
+a fallthrough; the evidence does not yet show whether that is causal.
+The signature does not have to change. The first-found VM local, shared
+manager view and separate ready-clock continuation all leave the same
+eight ordinary differences. The `ZunTimer` predicate overloads change
+the field layout. Follow the early call setup in the two real blocks,
+not another binding of the timer pointer.
+[Paired phase proof](../.analysis/replay/title-main-ready-clock-phase-proof.log) ·
+[Scoped title controls](../.analysis/work/focus/title-main-entrance-ready-owner.log).
+
 ## Title label refreshes need both slot 1 and slot 2 callers
 
 JP TH128 v1.00a, VC10 RTM `/GL`: `title-option-labels` (`0x00446CB0`,
