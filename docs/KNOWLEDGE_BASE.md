@@ -25346,6 +25346,14 @@ accumulator in Curve EX. Borrowing the bounce operand array or mask
 output is also neutral at **1,734 B / 23 replayed fields**.
 [Receiver and planar controls](../.analysis/work/focus/line-ex-receiver-and-planar-translation.log).
 
+An unsigned bounce wall mask is byte-neutral (with either a cast or a
+raw copy); sampling it before clearing the count worsens the bounce
+window. A case-local volley packet constructor that clears the packet
+and sets the script sentinel, and a translation helper taking the two X
+components by reference, each leave the same **1,734 B / 23 fields / 22
+ordinary differences**. Keep the existing packet initialization.
+[Value-kind controls](../.analysis/replay/line-ex-published-value-kinds.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -47765,6 +47773,32 @@ and OR joins. These controls still replay all **180 fields at 7,453 B**.
 Keep separate payload and tag producers as the working hypothesis, not a
 blanket stack borrow or a switch to the specialized decoder.
 [Arithmetic and comparison controls](../.analysis/work/focus/ecl-run-integer-arithmetic-addresses.log).
+
+### A single ordered float tag read reroutes four ECL result branches
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `ecl-run-main` in
+`EclRunMainUnalignedCaller`. Using the established context-relative reader
+for any **one** input to `>` or `>=` fixes that tag's SIB and two other
+addresses (`+0xAE`, `+0x444`). All four single-input controls nevertheless
+reroute the **same four branches**: `>=` now shares `+0x128F` and `+0x5E2`
+instead of `+0xED8` and `+0xB6F`, and both OR success edges use `>=`'s
+`+0x11A4` instead of the float-zero success at `+0x11F7`. The OR tag read
+itself stays correct. Reading all four tags that way fixes all four SIBs,
+but leaves **25 ordinary bytes** instead of the canonical 23; both owners
+are **7,453 B / 180 replayed fields**. The issue is shared result selection,
+not ordering between the two operand reads.
+
+A typed integer publisher and the live stack receiver are neutral in that
+control. Explicitly sharing `>=`'s publication with integer inequality,
+or OR's true continuation with float zero, changes the extent. Keep the
+maintained joins. In the independent resume arm, passing the instruction
+and time destinations as pointer-to-member arguments also fails: the
+ordinary `Pop` wrapper keeps size but loses field positions; the direct
+checked copy shrinks to 7,437 B. No source or exact row changed.
+[Tag lanes](../.analysis/replay/ecl-run-ordered-tag-lanes.log) ·
+[Branch destinations](../.analysis/replay/ecl-run-ordered-tag-lanes-last.list) ·
+[Explicit joins](../.analysis/replay/ecl-run-ordered-tag-joins.log) ·
+[Resume destinations](../.analysis/replay/ecl-run-frame-destinations.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 

@@ -38,10 +38,12 @@ at `+0x1221`. The [C2 trace](../.analysis/replay/ecl-run-sib-addrmode-input-proo
 is candidate evidence, not an observation of the original compiler run.
 The [integer predicate control](../.analysis/replay/ecl-run-int-predicate-phase-proof.log)
 reaches 22 differences by repairing two tag SIBs and reopening OR's tag.
-The reversal is present at address formation, not scheduling. A generic
-inline OR reader with both conversion tags emits the same body as the
-packed control with the original OR call; changing where that reader
-borrows the tag is neutral. The canonical comparison still has 23 differences.
+The reversal is present at address formation, not scheduling. In the
+[split-lane control](../.analysis/replay/ecl-run-ordered-tag-lanes.log),
+changing even one tag read in `>` or `>=` reroutes the same four branches;
+changing all four restores their SIBs but leaves 25 differences. Result
+publisher substitutions did not recover the original joins. Keep the
+canonical 23-byte frontier.
 
 For ItemManager, use `ItemManagerCalcFrontier`, not the incidental
 `ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-calc-post-point-retirement-layout.log)
