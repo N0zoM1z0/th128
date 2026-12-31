@@ -249,6 +249,7 @@ int SmwSoundMgr::Update() {
     if (g_SubSup.sfxEnabled != 0) {
         int (*pan)[128] = sound.sfxQueuePan;
         int *count = sound.playQueue20 + SfxQueueCapacity;
+        // The i386 queue orders the native bank addresses as signed words.
         do {
             int &queuedId = count[-SfxQueueCapacity];
             int id = queuedId;
@@ -287,7 +288,8 @@ int SmwSoundMgr::Update() {
             }
             ++pan;
             ++count;
-        } while (count < sound.playQueue20 + 2 * SfxQueueCapacity);
+        } while (reinterpret_cast<LONG_PTR>(count) <
+                 reinterpret_cast<LONG_PTR>(sound.playQueue20 + 2 * SfxQueueCapacity));
     }
 
     if (g_SubSup.supFlags & 0x8000) {

@@ -46393,6 +46393,19 @@ scoping the front pointer separately leaves 1,356 B / 153 positions.
 [Playback edge controls](../.analysis/replay/sound-queue-playback-latch.log) ·
 [Cursor controls](../.analysis/replay/sound-queue-dispatch-cursor-lifetime.log).
 
+The SFX latch compares the native bank addresses as signed words. In the
+maintained **1,356 B** owner, writing the comparison with `LONG_PTR`
+changes only **`+0x4FB`** (`JB` to the target's `JL`), with the branch
+end and destination unchanged. All **93** decoded fields preserve their
+positions, types, identities, addends and local destinations. The full
+field gate still rejects the owner: **35 of 84** external fields are
+positioned, and the table destinations remain open. All **five** existing
+exact consumers pass across the **four** affected build contexts. An
+explicit signed slot index grows the body; keep the native address walk.
+[Cold byte proof](../.analysis/replay/sound-queue-signed-tail-byte-proof.log) ·
+[Field census](../.analysis/replay/sound-queue-signed-tail-fields.log) ·
+[Consumer replay](../.analysis/replay/sound-queue-signed-tail-consumers.log).
+
 A read-only C2 relink of the maintained owner and the early-fade control
 reproduces both complete **1,356 B / 93-field** donors. Both already use
 EBX for the BGM type load at `Color` exit and an immediate repeat-zero
