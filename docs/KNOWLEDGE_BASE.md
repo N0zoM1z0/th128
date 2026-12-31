@@ -47633,6 +47633,17 @@ survive.
 [Phase proof](../.analysis/replay/ecl-run-int-predicate-phase-proof.log) ·
 [Controls](../.analysis/work/focus/ecl-run-integer-predicate-tag-source.log).
 
+The explicit OR right reader with a byte-addressed payload keeps both
+payload SIBs and the left tag, but still misses `+0x1221`. At the same
+7,453 B extent it displaces integer arms 63/65/67 by −53 B, leaving
+**108 of 114** external fields positioned; all identities and selector
+bytes remain. Splitting the predicate decoder into a helper, changing
+its tag signedness, or spelling conversion as a switch preserves the
+22-byte trade rather than resolving it. Don't repeat OR-local decoder
+rewrites without accounting for the displaced integer arms.
+[Table and field proof](../.analysis/replay/ecl-run-or-layout-proof.log) ·
+[OR reader tests](../.analysis/work/focus/ecl-run-or-operand-producer.log).
+
 For conditional jumps 13 and 14, changing either arm alone to read the
 committed context tag preserves **7,453 B and all 180 fields**, but trades
 `+0x278` or `+0x22A` for the previously matched OR tag at `+0x1221`.
