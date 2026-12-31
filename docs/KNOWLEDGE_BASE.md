@@ -47943,6 +47943,17 @@ entry and the back edge rather than changing the whole result owner.
 [Scoped value proof](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log) ·
 [Advance controls](../.analysis/work/focus/card-sweep-x-distance-publication.log).
 
+An explicit null guard in the scoped caller (`goto nextLaser` instead
+of entering the hit body only on success) reproduces every byte and
+field of the 4,540 B row-scope control, still **122 of 171** external
+fields positioned. Returning the last failed query from the length
+latch restores the padded entry. Reporting outside, miss, and hit as
+separate results retains all 171 external identities but emits **4,556–4,572 B**.
+The extra null-result path in the unpadded control is not changed by
+inverting the caller's guard. No source retained.
+[Whole-owner parity](../.analysis/replay/card-sweep-null-continuation-parity.log) ·
+[Miss controls](../.analysis/work/focus/card-sweep-miss-ownership.log).
+
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.
