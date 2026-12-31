@@ -23,16 +23,16 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-The last retained source checkpoint is `4ac3d1f8` (`src/PlayerMovement.cpp`).
-The neutral input reset keeps the right-direction branch and positions the
-focus factory call. The owner still fails extent (**1,666/1,682 B**), but
-all [five affected exact consumers](../.analysis/replay/player-movement-idle-input-view-consumers.log)
-passed. Later ECL, freeze-grid, laser, and corner trials did not change
-maintained source. Start with the [movement proof](../.analysis/replay/player-movement-idle-input-view-proof.log)
-or compare the retained build:
+`title-main-menu` is now **exact: 2,816 B / 118 linked fields**. Returning
+the entrance clock directly from each VM lookup path recovers the timer
+setup order without changing the shared setter. All
+[eight affected exact units](../.analysis/replay/title-main-returning-clock-exact-consumers.log)
+passed. See the [cold comparison](../.analysis/replay/title-main-returning-clock-cold-strict.json)
+and [phase proof](../.analysis/replay/title-main-returning-clock-phase-proof.log).
+On the next open owner, start with its current receipt:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit player-move-from-input
+scripts/repo-python scripts/compare-linked-function.py --unit card-effect-manager-update
 ```
 
 For ECL, use `EclRunMainUnalignedCaller` for `Run`; `EclRunMainCaller` is for `CallSub`.
@@ -71,7 +71,6 @@ differences; “ordinary bytes” means differences after strict field replay.
 | `ecl-run-call-sub` | **678/677 B / 28 positions / five external identities.** The integer payload load at `+0xC4` now uses the target SIB. Keep that live cursor; the remaining extent drift is in the checked frame write, with `FindSub` and the error log each one byte late. [Field and pop proof](../.analysis/replay/ecl-call-sub-live-pop-cursor-cold-field-and-pop-proof.log). |
 | `card-effect-manager-update` | **4,540 B / 40 positions / 123 of 171 external fields positioned.** The sweep adds 13 bytes at entry, then folds the signed row tests, leaving a +5 shift through the five switch arms until the pulse list walk. A separate row scope removes the alignment but adds a result test and still fails field replay. Grid countdown and survivor count join the wrong existing stack homes; swapping the whole colors would break the earlier sweep. Preserve the matched rank/HUD suffix. [Fields](../.analysis/replay/card-sweep-hud-canonical-fields.log) · [Grid color proof](../.analysis/replay/card-grid-color-homes.log). |
 | `item-manager-calc` | **2,824 B / 25 positions / 113 field identities, 109 positioned.** Keep both live-slot awards and the shared rank updater. The rank join at `+0x5EA`, motion adds and score/popup calls agree. Retirement rebases `+0x613 → +0x600` and the floor block `+0x602 → +0x63E`; the large-award pan order/register also differs. [Cold snapshot](../.analysis/replay/item-rank-shared-update-cold.json) · [Rebased block proof](../.analysis/replay/item-retirement-layout-proof.log). |
-| `title-main-menu` | **2,816 B / 118 replayed fields / 8 ordinary bytes.** The exact `player-update-state` call proves the same pointer-first setter can put the receiver before literal 60. The order already differs at `AddrModes` entry; compare the title's VM-lookup join with the player's fallthrough. Keep the setter signature. [Strict result](../.analysis/replay/title-main-pointer-first.json) · [Paired phase proof](../.analysis/replay/title-main-ready-clock-phase-proof.log). |
 | `laser-curve-run-ex` | **1,976 B / 105 positions / 29 of 31 external identities, three positioned.** Both **27 B** pre-append windows, the **38 B** hold tail and the complete **175 B** field-free volley setup agree at their respective offsets. Keep the live command cursor. The private split reaches **2,008 B / 31 identities, eight positioned** and matches case 4's **119 B** first interval at its target offset. A **2,004 B** end-lvalue control keeps all 31 identities and restores the rebased **67 B** rebind, but regresses three first-interval bytes and needs a diagnostic call boundary. Neither split passes extent. [Maintained windows](../.analysis/replay/curve-ex-line-volley-byte-proof.log) · [Split proof](../.analysis/replay/curve-ex-split-owner-window-proof.log) · [End-lvalue proof](../.analysis/replay/curve-ex-terminal-end-rebased-proof.log). |
 | `bullet-frame-update` | **1,804 B / 63 replayed fields / one ordinary byte.** Capture delayed-effect age by value to restore all six Y/Z x87 add pairs. The graze `SUB` versus `CMP` starts at `+0x515`; the differing byte is `+0x516`. An ordinary graze `if` loses the early center; switching on the nonzero collision-enable bit keeps the center and graze `CMP` but widens the enable test. Keep the `0x20` frame and same-expression factory-to-resolver handoff. [Strict result](../.analysis/replay/bullet-frame-delayed-age-snapshot-cold-strict.json) · [Value keys](../.analysis/replay/bullet-frame-motion-value-keys.log) · [Enable controls](../.analysis/work/focus/bullet-frame-collision-enable-dispatch.log). |
 | `laser-line-cancel-box` | **1,773 B / 34 replayed fields / 18 ordinary bytes.** Keep raw origin and live promoted half-steps. The leading-cut sums and both short branches agree. The exchanged count and rotation/effect scratch colors tie at five uses; the first-sample world loads precede the half-step locals in the final peephole trace. [Strict result](../.analysis/replay/line-box-independent-world-axes-strict.json) · [Color and operand proof](../.analysis/replay/line-box-current-color-and-operands.log). |

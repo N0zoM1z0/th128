@@ -131,6 +131,18 @@ __declspec(noinline) void CreateTitleMenuVm(TitleFrameView *owner, int script)
     title->anmIds[script] = id;
 }
 
+// Reuse either live entrance VM before creating its fallback.
+static __forceinline ZunTimer &EnsureMainMenuEntranceClock(TitleFrameView *owner, MainMenuTitle &title)
+{
+    AnmManager *manager = g_AnmManager;
+    if (manager->GetVmById(title.anmIds[0x65]) != 0)
+        return title.timer;
+    if (manager->GetVmById(title.anmIds[0x66]) != 0)
+        return title.timer;
+    CreateTitleMenuVm(owner, 0x66);
+    return title.timer;
+}
+
 // 0x00445E50: title mode 1, from startup through the chosen page handoff.
 int UpdateTitleMode1(TitleFrameView *owner)
 {
@@ -166,13 +178,7 @@ int UpdateTitleMode1(TitleFrameView *owner)
             }
             if (title->previousMode != 3 && title->previousMode != 16)
                 g_AnmManager->SetInterruptAndUpdate(title->anmIds[0x61], 2);
-            AnmManager *manager = g_AnmManager;
-            if (manager->GetVmById(title->anmIds[0x65]) == 0 &&
-                manager->GetVmById(title->anmIds[0x66]) == 0)
-            {
-                CreateTitleMenuVm(owner, 0x66);
-            }
-            SetUpdateTimerCurrent(&title->timer, 60);
+            SetUpdateTimerCurrent(&EnsureMainMenuEntranceClock(owner, *title), 60);
         }
         // The first step falls through to the entrance animation.
     case 1:

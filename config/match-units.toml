@@ -44127,7 +44127,6 @@ linkages = [
 ]
 
 [units.title-main-menu]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/TitleMainMenu.cpp"
 support_sources = ["probes/title-difficulty-context.cpp", "src/TitleFrame.cpp", "src/TitleDifficultySelect.cpp", "src/TitleHelpPage.cpp", "src/TitleMusicRoom.cpp", "src/HelpInf.cpp", "src/TitleBatch1.cpp", "src/CleanBatchE.cpp", "src/OpusWave13.cpp", "src/OpusWave01.cpp", "src/OpusWave08.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmLoading.cpp", "src/AnmHelpers.cpp", "src/AnmText.cpp", "src/FileSystem.cpp", "src/TitleArchiveHelpers.cpp", "src/CleanSmallWaveB.cpp", "src/MenuCursor.cpp", "src/ZunTimer.cpp", "src/SoundManager.cpp", "src/CardIceHelpers.cpp", "src/ZeroCallMedium11.cpp", "src/InputBatch1.cpp", "src/AnmVmScript.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "probes/title-batch1-context.cpp", "src/TitleOptionsMenu.cpp", "src/TitleChildVm.cpp", "src/ZeroCallMedium8.cpp", "src/TitleKeyConfig.cpp", "src/TwoCallBatch1.cpp", "probes/two-call-batch1-context.cpp", "src/CleanBatchL.cpp", "probes/clean-batch-l-context.cpp", "src/CoreInputCollision.cpp", "src/TitleOptionLabels.cpp", "src/EffectBitmapHelpers.cpp", "src/TitleReplaySelect.cpp", "src/ReplayInitBatch.cpp", "src/TitleRouteMenu.cpp", "src/OpusWave06.cpp", "src/PauseVmCreation.cpp", "src/ScreenEffectFactory.cpp", "src/OpusWave10.cpp", "src/TitleRouteSelect.cpp", "src/ChainCallbackAdapters.cpp", "src/ThreadInf.cpp", "src/Chain.cpp", "src/ReplayManagerLifetime.cpp", "src/PlayerReplayHelpers.cpp", "src/EndingScript.cpp"]

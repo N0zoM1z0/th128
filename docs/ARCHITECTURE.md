@@ -77,7 +77,7 @@ Source families for navigation:
 | `TextImageLifetime.cpp`, `TextImageHelpers.cpp`, `GdiFont.cpp`, `AnmText.cpp`, `TextTexture.cpp` | Font lifetime and most surface copies are exact; the outlined text draw, the alpha blend and the texture writers are open. The [writer ABI comparison](KNOWLEDGE_BASE.md#rectangle-first-writer-declarations-recover-the-exact-sprite-renderer) records the renderer checkpoint; consult the ledger in this checkout for acceptance. |
 | `CardInf.cpp`, `CardInfActions.cpp`, `AsciiInf.cpp`, `PopupNotifications.cpp` | Lifecycle and drawing are exact, as is the 1,496 B `CardInfActions::Start`. Open: `CardInfActions::Finish`, `PopupNotifications::Show` and three ASCII draw functions. |
 | Supervisor frame/Present/screenshot/surface/device owners | The three Present variants, screenshot capture and write, and camera initialization are exact; `HandleScreenshot` and other whole-frame owners are open. |
-| `Title*.cpp` | Title dispatch, menu modes and record views. The main menu (`UpdateTitleMode1`) remains a frontier: a private timer-ABI control matches it but regresses exact consumers. Consult the ledger for other modes. |
+| `Title*.cpp` | Title dispatch, menu modes and record views. The main menu (`UpdateTitleMode1`) matches its complete linked contribution, including the three dispatch tables, with the shared pointer-first timer setter. Consult the ledger for other modes. |
 
 This is a navigation map. Source presence and an exact subset do not prove
 native product closure or runtime behavior. Historical phase totals and

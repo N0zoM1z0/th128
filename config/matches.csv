@@ -1357,6 +1357,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00445C10,th128::TitleDrawState::Draw,108,exact,100.00,title-draw-dispatch,"compare-linked-function.py --unit title-draw-dispatch: complete 108 B, zero differences."
 0x00445C80,CbeCb445c80,10,exact,100.00,title-frame-callback,"Cold pinned VC10 RTM /GL through the real title registrar and frame body; complete 10B primary PDB contribution, one REL32, zero differences."
 0x00445C90,CbeCb445c90,112,exact,100.00,title-draw-callback,"compare-linked-function.py --unit title-draw-callback: complete 112 B, zero differences."
+0x00445E50,th128::UpdateTitleMode1,2816,exact,100.00,title-main-menu,"Cold VC10 RTM /GL linked-PE comparison; complete 2,816-byte primary contribution, three owned jump tables and all 118 linked fields replayed with zero differences."
 0x00446950,th128::UpdateTitleMode3,864,exact,100.00,title-options-menu,"Cold VC10 RTM /GL linked-PE comparison; complete 864B primary contribution, owned jump tables and all linked fields replayed with zero differences."
 0x00446CB0,th128::UpdateTitleOptionLabels,3816,exact,100.00,title-option-labels,"Cold pinned VC10 RTM /GL with the real option and key menu callers; complete 3816-byte primary PDB contribution, all 50 linked fields, zero differences."
 0x00447BA0,Tb1UpdateOptionsVolume,3712,exact,100.00,tb1-update-options-volume,linked-pe VC10 /GL exact 3712B

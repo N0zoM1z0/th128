@@ -4014,9 +4014,28 @@ contexts before changing the result declaration again.
 [Join controls](../.analysis/title-main-menu-g62/create-vm-joins.log) ·
 [Release order](../.analysis/title-main-menu-g62/resource-word-publish.norm).
 
-### Reordering the real timer parameters fixes the main menu in isolation
+### Returning the entrance clock from each lookup path matches the main menu
 
-JP TH128 v1.00a, VC10 RTM `/GL`: spelling the shared setter as
+JP TH128 v1.00a, VC10 RTM `/GL`: `UpdateTitleMode1` (`0x00445E50`) is
+**exact: 2,816 B, three owned jump tables and 118 linked fields**. Each
+successful entrance VM lookup returns the title's clock directly. The
+fallback creates script `0x66` and returns that same clock. The caller
+passes the returned reference to the unchanged pointer-first setter.
+Returning once after the combined lookup condition, even through the
+same inline helper, leaves the previous eight-byte difference.
+
+The matching relink puts the timer LEA before the join mark at `AddrModes`
+entry and `Color` exit. By scheduler entry the mark is before the LEA,
+followed by `PUSH 60` and the same call. The old form entered all three
+phases with the mark, push, then LEA. All **eight affected exact units in
+seven contexts** pass. The setter and its other source callers are unchanged.
+[Cold comparison](../.analysis/replay/title-main-returning-clock-cold-strict.json) ·
+[Phase proof](../.analysis/replay/title-main-returning-clock-phase-proof.log) ·
+[Scoped replays](../.analysis/replay/title-main-returning-clock-exact-consumers.log).
+
+#### Earlier timer setup controls
+
+Spelling the shared setter as
 `SetUpdateTimerCurrent(int value, ZunTimer *timer)` instead of pointer-first
 puts `lea eax,[edi+0x2b4]` before `push 0x3c` at the title entrance. A cold
 `title-main-menu` build in the work copy matched the complete **2,816 B** and
@@ -4034,8 +4053,8 @@ still gave 22 stage-clear differences. The signature experiment would affect
 replaying the whole set against an already failing candidate. Do not promote
 this result or infer the original source declaration from the isolated match.
 
-The maintained pointer-first recipe independently cold-replays all **118**
-fields of the **2,816 B** menu. The only ordinary differences are the eight
+The prior pointer-first source independently cold-replayed all **118**
+fields of the **2,816 B** menu. The only ordinary differences were the eight
 bytes at `+0x126..+0x12D` (the exchanged `PUSH 60` and `LEA EAX,[EDI+0x2B4]`);
 the real setter call still starts at `+0x12E`. Splitting the entrance VM
 lookup, or giving the lookup and clock update one inline owner, leaves those
@@ -4044,9 +4063,8 @@ the clock address before switch dispatch, changing the frame and unrelated
 timer accesses. Neither a pointer nor a reference in a local clock request
 restores just the two instructions. A real `ZunTimer` member for the second
 setter keeps the setter's 61-byte listing but still generates the same two
-reversed instructions in this caller. Keep the pointer-first ABI unless a
-candidate also preserves the affected exact caller families.
-[Strict maintained result](../.analysis/replay/title-main-pointer-first.json) ·
+reversed instructions in this caller.
+[Prior strict result](../.analysis/replay/title-main-pointer-first.json) ·
 [Owner controls](../.analysis/work/focus/title-entrance-clock-owner.log) ·
 [Clock request controls](../.analysis/work/focus/title-entrance-timer-request.log).
 
@@ -4068,7 +4086,7 @@ leave the shared signature unchanged.
 The exact `UpdatePlayerState` call at `0x0043B8FD` reaches the same
 `0x00403280` setter with literal `60` and the **pointer-first source
 signature**, yet already orders receiver address before the value at
-`AddrModes` entry. The maintained title call at `0x00445F7E` enters with
+`AddrModes` entry. The earlier title call at `0x00445F7E` entered with
 the opposite order. Both VC10 RTM `/GL` relinks reproduce the complete
 donor contributions (**2,896 B / 102 fields**, **2,816 B / 118 fields**)
 and neither reverses the pair after address formation. The title pair
@@ -4077,8 +4095,7 @@ a fallthrough; the evidence does not yet show whether that is causal.
 The signature does not have to change. The first-found VM local, shared
 manager view and separate ready-clock continuation all leave the same
 eight ordinary differences. The `ZunTimer` predicate overloads change
-the field layout. Follow the early call setup in the two real blocks,
-not another binding of the timer pointer.
+the field layout.
 [Paired phase proof](../.analysis/replay/title-main-ready-clock-phase-proof.log) ·
 [Scoped title controls](../.analysis/work/focus/title-main-entrance-ready-owner.log).
 
