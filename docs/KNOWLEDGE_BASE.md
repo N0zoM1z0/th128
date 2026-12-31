@@ -25372,6 +25372,24 @@ components by reference, each leave the same **1,734 B / 23 fields / 22
 ordinary differences**. Keep the existing packet initialization.
 [Value-kind controls](../.analysis/replay/line-ex-published-value-kinds.log).
 
+The current primary receipt still replays **1,734 B / 23 fields / 22
+ordinary differences**. A typed view spanning the line command
+bank and cursor keeps the late turn-mode read and grows the owner to
+1,735 B. Capturing the mode before advancing that cursor moves the load
+before the increment, but puts it in ESI and displaces linked fields.
+Capturing all three turn operands together preserves extent and fields
+but leaves 38 ordinary differences; capturing only repeat and mode leaves
+96. A live borrow of that pair is neutral. For the volley, aliases formed
+before the polar call, a native point reference returned from packet
+preparation, and the real line frame/base definitions in the link all
+retain the original 22 differences. No source or recipe retained.
+[Current strict result](../.analysis/replay/line-ex-continuation-check.json) ·
+[Program view](../.analysis/replay/line-ex-program-view.log) ·
+[Turn record](../.analysis/replay/line-ex-turn-tail-record.log) ·
+[Polar views](../.analysis/replay/line-ex-planar-launch-view.log) ·
+[Packet preparation](../.analysis/replay/line-ex-command-publication-record.log) ·
+[Frame link](../.analysis/replay/line-ex-real-frame-context-strict.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
