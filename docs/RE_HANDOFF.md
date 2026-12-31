@@ -45,15 +45,13 @@ again. The canonical comparison still has 23 differences.
 For ItemManager, use `ItemManagerCalcFrontier`, not the incidental
 `ItemManagerCalc` support copy. The [rebased block proof](../.analysis/replay/item-retirement-layout-proof.log)
 accounts for the four displaced fields; preserve the movement and score windows.
-`CollectPoint` now writes capped power from ECX with the target's store.
-The [cold comparison](../.analysis/replay/item-collect-point-live-cap-cold-proof.log)
-changes one byte, keeps its 19 fields, and preserves the complete joined
-Calc. All [ten affected exact units](../.analysis/replay/item-collect-point-live-cap-exact-consumers.log)
-passed. The remaining **235/231 B** difference is
-[late eight-byte alignment padding](../.analysis/replay/item-collect-point-frame-proof.log),
-not an allocated local. The [object swap](../.analysis/replay/item-collect-point-cross-object-parity.log)
-ruled out the per-file profile difference. Keep the real Calc caller;
-compare the alignment graph rather than changing the power expression again.
+`item-collect-point` now matches all **231 B and 19 fields** with the
+real kind-1 Calc caller and the existing PlayerOptions entry.
+[Cold replay](../.analysis/replay/item-collect-point-joined-options-cold-strict.json) ·
+[Joined proof](../.analysis/replay/item-collect-point-joined-options-proof.log).
+`RebuildOptions` aligns locally in this context, removing the point
+helper's outgoing alignment pad while retaining Calc's incoming edge.
+The complete joined Calc is unchanged and remains a frontier.
 For CardEffect, the unpadded row-scope control transfers its early mark
 during `Color`. The [scoped value proof](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log)
 identifies the split values as sample X and distance. Preserve their

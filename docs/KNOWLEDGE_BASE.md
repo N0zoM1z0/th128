@@ -36364,15 +36364,33 @@ fields. The item helper is source-mapped, not exact.
 [Item comparison](../.analysis/enemy-extension-opcodes/popup-provider-cut/maintained-item-231-audit.txt),
 [consumer parity](../.analysis/enemy-extension-opcodes/popup-provider-cut/shutdown-item-field-parity.txt).
 
-`item-collect-point` now has a primary recipe using the real kind-1 caller
-at `0x00428C63`. The target's **231 B** contribution has **19** fields
-(five calls and 14 absolute operands). The prior cold primary kept the
+### Letting RebuildOptions align locally closes CollectPoint
+
+JP TH128 v1.00a, VC10 RTM `/GL`: `Iw1Item::CollectPoint` (`0x00429120`)
+is **exact, 231 B and 19 linked fields**. Use the existing
+`PlayerOptionsProbe@36` entry and keep the real kind-1 Calc caller at the
+reviewed `+0x653` (target `0x00428C63`). A cold primary link and the C2
+relink agree on the complete point, Calc and Options contributions.
+The joined `RebuildOptions` also replays **2,168 B and 68 fields** with
+zero differences. Calc keeps the exact same ordinary bytes and all 113
+candidate bindings, including its four still-displaced fields.
+
+`CgNewDoubleAlignDecision` still marks the Calc-to-point edge, but the
+added Options entry supplies an unaligned caller to `RebuildOptions`.
+Options aligns itself and the point-to-Options edge loses its alignment
+mark before `CgHoistForceAlign`. The point's graph bits change from
+`0x300110` to `0x200110`: incoming alignment remains, outgoing does not,
+so the late stage no longer inserts the push and three pops. The target's
+19 fields include five calls and 14 absolute operands.
+[Cold point replay](../.analysis/replay/item-collect-point-joined-options-cold-strict.json) ·
+[Joined fields and graph](../.analysis/replay/item-collect-point-joined-options-proof.log).
+
+The prior `ItemManagerCalcProbe@12` cold primary kept the
 EBX receiver but emitted **235 B**: an extra `PUSH ECX` at entry and an
 extra `POP ECX` at each of three returns, plus an EDX store at `+0x61`
 (target ECX at `+0x5F`). Its upper-rank store precedes `POP EDI`, as in
 the target. The **231 B** `EnemyExtensionDispatch` support copy puts that
-pop first. Both contexts remain frontiers; do not substitute the support
-copy for the primary.
+pop first. Neither earlier image is the accepted primary context.
 [Target fields](../.analysis/replay/item-collect-point-target-fields.log) ·
 [Primary fields](../.analysis/replay/item-collect-point-cold-fields.log) ·
 [Frozen-support controls](../.analysis/work/focus/item-collect-point-provider.log).
