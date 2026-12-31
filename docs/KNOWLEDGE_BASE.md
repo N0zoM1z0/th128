@@ -26978,6 +26978,14 @@ instead loses realignment (594 B), and projecting X through the same dot
 product with negated sine grows to 646 B. No source retained.
 [Projection controls](../.analysis/work/focus/enemy-box-rotation-dot.log).
 
+Declaring the cosine or the whole basis before the displacement, then
+assigning it after computing the displacement in the caller, gives **594 B**
+in the same link for scalar and record bases. Reading a separate Y value
+inside the original rotate helper after borrowing the cosine instead holds
+**644 B / seven fields** but leaves all three differences. These controls
+neither keep realignment with caller-owned trig nor exchange the operands
+with a late Y read. [Basis lifetime controls](../.analysis/work/focus/enemy-box-basis-lifetime.log).
+
 The adjacent TH11 source suggests an axis-specific difference helper and
 computing X before Y. The difference helper is neutral here; writing X
 first leaves the same two swapped loads and adds other rotation differences
@@ -48306,3 +48314,16 @@ or initial flag sample changes that loop but does not restore the
 active center (**1,840–1,868 B**). Keep the maintained repeat loop and
 look for a different center lifetime within the active contact path.
 [Policy and EX-loop controls](../.analysis/work/focus/bullet-frame-collision-policy-dispatch.log).
+
+An output-reference scale helper (a hypothesis from TH11's move path) does
+not keep the early center with the ordinary graze comparison: **1,840 B**,
+still with the delayed `LEA`. Making that helper own the three coordinate
+updates instead emits **1,768 B** without the target's staged motion in the
+owner, and still computes the center late. A conditional expression for the
+unscaled shape query gives the same **1,840 B / 41-position** plain layout.
+With the maintained graze switch, the output-reference form replays all
+**63 fields** in **1,804 B**, but adds 12 x87 differences to the one-byte
+residual, which a fresh diagnostic link reproduces at `+0x516`. Keep the
+current motion expression and look at contact continuation liveness at
+`Color` rather than rewriting scaling.
+[Motion output controls](../.analysis/work/focus/bullet-frame-live-motion-output.log).
