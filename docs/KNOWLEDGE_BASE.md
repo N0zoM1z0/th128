@@ -48566,6 +48566,25 @@ coloring pass rather than moving the center declaration again.
 [Trace and strict proof](../.analysis/replay/bullet-frame-center-phase-proof.log) ·
 [Admission controls](../.analysis/replay/bullet-frame-active-motion-admission.log).
 
+Paired C2 snapshots narrow that loss to the general-register splitting
+rounds of `Color`. The plain candidate's early `LEA` survives the second
+`ColProcessSplitGlobregs` call and its following `SpillObvious`, but is
+absent at the third split call's entry. The late graze `LEA` already
+exists at that point, before `RewriteAsReal`. The switch candidate retains
+its early `LEA` through every sampled split. Each read-only relink
+reproduces its full donor, with **63 fields and 493 encoder emissions**.
+
+Testing graze before hit reaches **1,836 B** but shifts the dispatch;
+naming the movement or moving graze to a state-tail label does not
+restore the early center. Borrowing both hitboxes through the position
+geometry reaches **1,832 B**, still using the object base for movement
+and rebuilding the center at the graze call. No source retained. The new
+cold canonical receipt reproduces **1,804 B / 63 fields / one byte**.
+[Split proof](../.analysis/replay/bullet-frame-split-center-proof.log) ·
+[Strict result](../.analysis/replay/bullet-frame-post-ecl-cold-strict.json) ·
+[Branch controls](../.analysis/replay/bullet-frame-graze-order-controls.log) ·
+[Geometry controls](../.analysis/replay/bullet-frame-contact-geometry.log).
+
 Selecting a nullable graze center before testing it still places the
 center `LEA` at the graze call rather than before displacement. Both
 pointer-selection forms emit **1,852/1,804 B**. Separating the hit exit
