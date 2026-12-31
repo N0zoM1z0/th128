@@ -23526,6 +23526,19 @@ clock in isolation.
 [Clock](../.analysis/work/focus/curve-cancel-trim-clock.log) ·
 [Effect lifetime](../.analysis/work/focus/curve-cancel-box-sample-owner.log).
 
+The shared `ResolveVmIdPtr` is not a drop-in replacement in this link:
+it reduces the box cancel owner to **1,031/1,065 B** and changes the live
+sample index and effect call window. A post-tested sample loop leaves
+**1,053 B** without restoring the saved argument homes. Moving mask release
+into a destructor shortens the owner to **1,037 B** and disrupts cleanup.
+Factoring the curve remainder spawner with the common append helper and
+copying the three sample words explicitly are both listing-neutral at
+**1,057 B / 175 positions**. Keep the current scan and cleanup. The target
+reloads the sample index into EBX just after the geometry call, then
+reuses the index's spill slot for the ANM return pointer. Diagnose that
+lifetime split before changing the factory again.
+[Live scan controls](../.analysis/work/focus/curve-cancel-box-live-scan-phase.log).
+
 The current factory at `0x0042A400` is **248/244B**. The target has no
 EBP frame; allowing omission and linking the real base and subclasses
 brings a private factory to **244/244B**, but only the initial manager
@@ -47603,9 +47616,10 @@ The scoped sample loop **is** marked early. In the maintained link,
 `LgFindLoops` marks label 113 and the encoder pads that same label at
 provisional `+0x4E3`. In the scoped link it marks the sample label with ID
 0. During `Color`, `GrgAirlockEnterloads` inserts a split-register entry
-block and transfers the mark to label 284. Neither sample label is marked
-at encode time. A separate label transfer from `X87MapGFxToSTx` is on the
-outer length-test path, not the sample header. Both traced relinks reproduce
+block and transfers the mark to label 284. Neither sample label appears
+in the encoder's marked-label trace. A separate transfer from
+`X87MapGFxToSTx` is on the outer length-test path, not the sample header.
+Both traced relinks reproduce
 all **4,540 bytes and 177 decoded fields** of their respective donors.
 This distinguishes a moved loop mark from a different loop discovery rule;
 it does not determine why the target emits no padding at this site.
