@@ -48154,6 +48154,25 @@ the entry and miss edges; rebased windows are not an owner match.
 [Window proof](../.analysis/replay/card-sweep-rebased-handler-proof.log) ·
 [Current field positions](../.analysis/replay/card-sweep-current-fields.log).
 
+The canonical receipt separates three in-place regions: the **1,251 B**
+prefix through the first length guard (`+0x000..+0x4E3`, exclusive) agrees
+with **47** fields replayed, the **154 B** UI loop agrees with two, and
+`+0x99A..+0x11A8` replays **74** fields across **2,062 B** with only the
+five grid stack displacements differing. Internal branches were compared
+as emitted. This leaves the sample entry through the pulse-list join and
+the physical dispatch table as the main layout problem; the grid and HUD
+need no wholesale rewrite.
+
+Returning an aggregate of the hit pointer and full sample position grows
+the owner to **4,588–4,604 B**, with all 171 external identities but only
+46 positioned. Returning a projected cell value keeps **4,540 B** yet
+retains only the previous 123 positioned fields and moves stack homes.
+Seeding the survivor count before the laser phase likewise loses field
+positioning. Keep the matched prefix and the late survivor initialization.
+[In-place windows](../.analysis/replay/card-sweep-residual-windows.log) ·
+[Typed sample controls](../.analysis/replay/card-sweep-typed-sample-result.log) ·
+[Survivor initialization controls](../.analysis/replay/card-grid-survivor-initialization.log).
+
 Grouping the persistent distance with **either** the sample or its step
 restores the later grid countdown home at `+0x18`, but sends the survivor
 count to `+0x14`, relocates the sample stack lanes, and leaves the same
