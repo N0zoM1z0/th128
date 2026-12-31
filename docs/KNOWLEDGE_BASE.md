@@ -25231,6 +25231,16 @@ at **22** differences. Keep the case-local packet and existing busy
 publication order.
 [Publication controls](../.analysis/replay/line-ex-live-command-publication.log).
 
+Using `commandIndex++` to select the turn or bounce operand regenerates
+`index * 0x2C` instead of using the decoded command pointer. The owners
+grow to **1,747 B** and **1,750 B**, respectively. Advancing from the
+saved dispatch index instead replaces the target memory increment with
+register increment and store. Copying the two turn duration/repeat words
+together, or reading the volley control word through a raw copy, each
+preserves **1,734 B / 23 fields / the same 22 ordinary differences**.
+Keep the live increment and the already-decoded command reference.
+[Cursor and packed-word controls](../.analysis/work/focus/line-ex-command-index-publication.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -26896,6 +26906,15 @@ fields**, differences at `+0x5F`, `+0x65`, and `+0x81`. The axis record
 instead loses realignment (594 B), and projecting X through the same dot
 product with negated sine grows to 646 B. No source retained.
 [Projection controls](../.analysis/work/focus/enemy-box-rotation-dot.log).
+
+The adjacent TH11 source suggests an axis-specific difference helper and
+computing X before Y. The difference helper is neutral here; writing X
+first leaves the same two swapped loads and adds other rotation differences
+(**644 B / seven fields / eight ordinary bytes**). Calculating X first but
+publishing Y first returns to the three-byte frontier. Sharing the expanded
+graze extent shrinks the owner to **622 B**; factoring the two identical
+bounds predicates ties extent but fails field positioning. No source retained.
+[Rotation and overlap controls](../.analysis/work/focus/enemy-box-live-overlap-state.log).
 
 ### Historical provider review
 
