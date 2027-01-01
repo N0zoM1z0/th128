@@ -47611,6 +47611,18 @@ some changes reopen previously matched X sums. No additional source kept.
 [Transfer controls](../.analysis/replay/player-init-shot-selector-transfer.log) ·
 [Cache controls](../.analysis/replay/player-init-cache-and-loader-owner.log).
 
+Sending a cache hit explicitly to callback registration, sharing a player
+reference, or giving callback registration and both idle VM binds one inline
+owner is neutral. Each retains **1,484 B / 43 field identities / eight
+positioned** and the zero-difference rebased suffix. Passing the table
+expression directly to `Load` instead reopens 12 suffix bytes without
+fixing the selector; constructing the choice from separate live reads
+reopens eight. Separate success branches to registration and a shared
+out-of-scope failure label both alter the entry layout. Keep the named path
+and the paired word transfer. No source retained.
+[Registration edges](../.analysis/replay/player-init-selector-and-registration-continuations.log) ·
+[Receiver and choice controls](../.analysis/replay/player-init-registration-and-shot-choice-owner.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
