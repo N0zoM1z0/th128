@@ -49411,6 +49411,16 @@ Keep the raw-frame donor as evidence, not a source replacement.
 [Raw and typed routes](../.analysis/replay/ecl-run-context-word-routes.log) ·
 [Predicate controls](../.analysis/replay/ecl-run-context-word-and-equality-controls.log).
 
+The generic context converter on the right operand of float `<=` fixes
+`+0x102D` but reopens both OR tags, `+0x1221` and `+0x1260`. Keeping
+that converter and changing either or both OR readers (context byte,
+saved offset, typed slot or arithmetic input) leaves **7,453 B** but
+fails the exhaustive field check. A compile-time expected-tag converter
+or a separate float-only converter for `<` or `<=` also fails that check
+at the same extent. Leave the eight-byte checkpoint unchanged.
+[OR controls](../.analysis/replay/ecl-run-ordered-and-logical-tag-routes.log) ·
+[Ordered operand controls](../.analysis/replay/ecl-run-ordered-operand-contract.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -49976,6 +49986,19 @@ the dispatch. The private **2,008 B** source still fails extent; keep the
 maintained owner and its exact consumers unchanged.
 [Window and field proof](../.analysis/replay/curve-ex-split-owner-window-proof.log) ·
 [Advance and successor controls](../.analysis/replay/curve-ex-advance-owner-cohorts.log).
+
+On the private timed split only, sampling the high-bit timeout duration
+once before the guard reduces the full contribution from **2,008 to
+2,004 B**. It preserves all **31 external bindings**, the **16** in-place
+bindings, both **119 B** interval windows and the **175 B** volley setup
+at a +5 rebase. It replaces the target's memory compare and later reload
+with a load, spill and register test before the guard, and does not fix
+the two cursor exits. Sharing the unknown and timeout misses instead gives
+**1,992 B** but only one in-place field. The maintained **1,976 B** owner
+also regresses with the duration snapshot (three positioned fields to
+one). Keep the snapshot as a private size control.
+[Timeout capture proof](../.analysis/replay/curve-ex-timeout-duration-snapshot-proof.log) ·
+[Duration and reject controls](../.analysis/replay/curve-ex-duration-and-reject-edges.log).
 
 The split relink under the debugger reproduces all **2,008 B** of its
 VC10 donor. The extra case-4 `MOV [ESP+0x14],EDX` at `+0x1C1` already
