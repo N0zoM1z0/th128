@@ -48735,6 +48735,14 @@ result joins from generic Pop; do not substitute these controls for the
 maintained owner.
 [Current generic Pop controls](../.analysis/replay/ecl-run-current-pop-output-cohorts.log).
 
+Separating the untagged branch inside generic `Pop` does not isolate
+resume either. The existing raw helper yields **7,469 B**; copied or
+reborrowed frame words yield **7,425–7,437 B**. Reading the committed stack
+member directly preserves **7,453 B / 180 fields** and restores the first
+seven SIBs, but leaves **51** ordinary bytes with result branches and
+other tags reopened. No source retained.
+[Untagged route controls](../.analysis/replay/ecl-run-untagged-pop-route.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
