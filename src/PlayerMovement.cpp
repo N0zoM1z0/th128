@@ -17,6 +17,14 @@ struct PlayerInputMotionState {
 static_assert(offsetof(PlayerUpdateState, unknownF64) == 0xF64 &&
     offsetof(PlayerInputMotionState, directionIndex) == 8, "player input motion view");
 
+struct PlayerMovementInputView {
+    PlayerMovementData motion;
+    unsigned char betweenMotionAndInput[0xF64 - 0xEE0 - sizeof(PlayerMovementData)];
+    PlayerInputMotionState input;
+};
+static_assert(offsetof(PlayerMovementInputView, input) == 0xF64 - 0xEE0,
+    "movement and input offsets in the player");
+
 inline PlayerInputMotionState &PlayerInputMotion(PlayerUpdateState &player) {
     return *reinterpret_cast<PlayerInputMotionState *>(player.unknownF64);
 }
@@ -122,9 +130,7 @@ int PlayerUpdateState::MoveFromInput() {
     }
     vx = (int)(vx * speed);
     vy = (int)(vy * speed);
-    PlayerInputMotionState &inputMotion = PlayerInputMotion(*this);
-    int &previousX = inputMotion.previousX;
-    int &previousY = inputMotion.previousY;
+    int &previousX = PlayerInputMotion(*this).previousX;
     int rightScript;
     if (vx < 0 && previousX >= 0) {
         resource->BindVmScript(&vms[0], 1);
@@ -149,13 +155,14 @@ releaseRight:
 bindRight:
     resource->BindVmScript(&vms[0], rightScript);
 commitMotion:
-    previousX = vx;
-    previousY = vy;
+    PlayerMovementInputView &views = *reinterpret_cast<PlayerMovementInputView *>(unknownEE0);
+    views.input.previousX = vx;
+    views.input.previousY = vy;
 
-    motion.delta.x = (float)vx * g_TimeScale;
-    motion.delta.y = (float)vy * g_TimeScale;
-    if (directionIndex != 0)
-        motion.direction = motion.delta;
+    views.motion.delta.x = (float)vx * g_TimeScale;
+    views.motion.delta.y = (float)vy * g_TimeScale;
+    if (views.input.directionIndex != 0)
+        views.motion.direction = views.motion.delta;
     motion.step.x = (int)motion.delta.x;
     const int stepY = (int)motion.delta.y;
     fixedPosition.x += motion.step.x;

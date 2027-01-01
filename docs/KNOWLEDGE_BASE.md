@@ -19775,6 +19775,32 @@ not an extent fix. A velocity pair, an independently advanced cursor and
 an unfocused-only Y snapshot likewise do not fix the stack homes.
 [Frame sharing controls](../.analysis/replay/player-movement-frame-sharing.log).
 
+### The native motion-input range positions both player time-scale reads
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `MoveFromInput` (`0x0043AF80`). Publish
+previous velocity, the new delta and the optional direction copy through
+one player view covering the motion fields at `+0xEE0` and the input record
+at `+0xF64`. With these ranges under one receiver, the compiler moves the
+direction compare before the x87 stores without materializing a boolean.
+The cold **1,677/1,682 B** owner preserves all **38** bindings. Both time-scale
+fields move seven bytes later to target `+0x2CD` and `+0x2DD`, increasing
+positioned fields **25 → 27**. Every ordinary byte outside
+`+0x2B0..+0x30D` stays unchanged. The **416 B** facing-through-focus window
+now misses only `+0x2BE` and `+0x2DA`: the vertical value uses `ESP+0x10`
+rather than `ESP+0x18`. The owner still fails the extent gate.
+
+Borrowing the direction from that view while keeping separate motion
+stores does not move the compare. Copying the base coordinate pair into
+the option translation helps the local register choices but shrinks the
+full owner to 1,674 B. Borrowing the live blend produces both weighted
+products before the divides but restores no in-place bytes, and taking
+only the snap-X snapshot still does not match the spill homes. Retain the
+native motion-input view, not those option variants.
+[Cold phase-window proof](../.analysis/replay/player-movement-native-commit-cold-proof.log) ·
+[Range controls](../.analysis/replay/player-movement-direction-native-range.log) ·
+[Scoped consumers](../.analysis/replay/player-movement-native-commit-consumers.log) ·
+[Option products](../.analysis/replay/player-movement-option-snap-x-liveness.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
