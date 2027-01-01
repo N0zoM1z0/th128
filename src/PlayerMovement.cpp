@@ -82,10 +82,22 @@ struct OptionTranslation {
     }
 };
 
+struct OptionBlendNumerators {
+    int x, y;
+
+    __forceinline OptionBlendNumerators(const PlayerOptionFixedPosition &target, const PlayerOptionFixedPosition &current, int blend)
+        : x(target.x - current.x), y(target.y - current.y)
+    {
+        y *= blend;
+        x *= blend;
+    }
+};
+
 static __forceinline void SmoothOptionPosition(PlayerOptionFixedPosition &current, const PlayerOptionFixedPosition &target, int blend) {
     if (blend >= 30) {
-        const int x = (target.x - current.x) * blend / 100;
-        const int y = (target.y - current.y) * blend / 100;
+        const OptionBlendNumerators weighted(target, current, blend);
+        const int x = weighted.x / 100;
+        const int y = weighted.y / 100;
         if (x != 0 || y != 0) {
             current.x += x;
             current.y += y;

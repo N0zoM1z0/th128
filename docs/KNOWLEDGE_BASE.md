@@ -19923,6 +19923,21 @@ the scoped translation and separate snap stores, not the wider donor.
 [Reset and snap controls](../.analysis/replay/player-movement-option-pair-reset-order.log) ·
 [Pair controls](../.analysis/replay/player-movement-option-pair-snap-cohorts.log).
 
+**Prepare both option blend numerators before dividing.** In the cold
+VC10 RTM `/GL` owner, `OptionBlendNumerators` moves both signed products
+before the first division, reducing listing differences **83 → 78**. Only
+candidate `+0x4B0..+0x4E6` changes: three bytes recover and two reopen at
+original offsets. The **1,677/1,682 B** extent, all **38** field records
+(**27** in place) and the rebased **25 B** collapse and **18 B** reset
+blocks are unchanged. The target still keeps the unweighted X in EBX
+for the snap and divides from stack homes; this source leaves the
+weighted values in registers. Retaining the target X in the numerator
+record does not recover the target layout. Variants that initialize Y
+first or start the record from an unweighted target point can place 30
+fields but grow to **1,685 B**; keep those experimental.
+[Cold byte audit and affected replay](../.analysis/replay/player-movement-numerators-cold.log) ·
+[Numerator controls](../.analysis/replay/player-movement-option-numerator-lifetimes.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
