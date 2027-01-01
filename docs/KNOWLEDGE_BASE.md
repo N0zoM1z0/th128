@@ -49499,6 +49499,19 @@ boundary preserves the two timed windows while closing the extent gap.
 [Terminal receiver controls](../.analysis/replay/curve-ex-terminal-conditional-receiver.log) ·
 [Cursor edge controls](../.analysis/replay/curve-ex-two-cursor-edges.log).
 
+On the 16-position split, returning the oriented receiver, publishing it
+before clearing its depth, or combining the final cap with cursor advance
+keeps **2,008 B / 31 identities / 16 positioned**. None removes the extra
+four-byte receiver store immediately before the angular cap. Giving the
+unknown opcode the sampled rather than live index is also neutral. Routing
+it through the ID command's advance expands to 2,020 B; adding the
+nonpositive timeout to that continuation shrinks to **1,992 B**, but both
+lose all positions except the cookie. Sharing the live advance for the
+VM-mode and positive-timeout paths similarly shrinks to 2,000 B at the
+expense of the timed field positions. No source retained.
+[Angular publication](../.analysis/replay/curve-ex-angular-result-publication.log) ·
+[Unknown opcode controls](../.analysis/replay/curve-ex-unknown-command-continuation.log).
+
 ### Calc's rank-floor placement predates register coloring and final flow
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): the
