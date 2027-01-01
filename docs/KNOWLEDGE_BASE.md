@@ -47038,6 +47038,18 @@ to the shared timer is neutral and does not recover the lost mode-1 site.
 No source or recipe retained.
 [Demo and restart controls](../.analysis/replay/title-frame-demo-state-words.log).
 
+The title-frame link needed the real `src/TitleOptionLabels.cpp` provider,
+which the exact main-menu recipe already used. Adding it at its established
+profile removes the unresolved options/key-label bindings. The canonical
+cold frame now emits **1,164/1,180 B** with all **79** external identities;
+both mode-1 calls take EAX. The complete main-menu support copy agrees
+across **2,816 B and 118 fields**, independently of its existing exact
+primary recipe. The frame still has only 23 external fields positioned
+and fails the extent gate. Keep the real provider while correcting the
+idle-demo and route layout.
+[Cold listing](../.analysis/replay/title-frame-label-provider-cold.list) ·
+[Field proof](../.analysis/replay/title-frame-label-provider-field-proof.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:
