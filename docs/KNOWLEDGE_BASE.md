@@ -48865,6 +48865,14 @@ before the pan argument's stack reservation. Keep the explicit retirement
 and live `float` position; no executable inputs changed.
 [Scope and pan controls](../.analysis/replay/item-calc-retirement-scope-and-pan.log).
 
+Inlining only the kind-8 clamp at its call site emits **2,812 B** and
+loses all ten positioned local fields. Explicit retirement on each clamp
+edge duplicates the tail (2,948–2,952 B). A single inline owner of both the
+rank update and retirement grows to **2,996 B**, even when called through
+the live pool slot. Preserve the existing separate clamp and retirement:
+the diagnostic baseline is still **2,824 B / 109 of 113 positioned fields**.
+[Bound and retirement controls](../.analysis/replay/item-calc-bounded-rank-and-retirement-owner.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
