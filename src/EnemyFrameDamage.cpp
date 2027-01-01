@@ -10,6 +10,7 @@
 #include "PlayerReplayHelpers.hpp"
 #include "SoundManager.hpp"
 #include <math.h>
+#include <string.h>
 
 namespace th128 {
 struct DamagePlayerView;
@@ -120,6 +121,14 @@ int DamageShot::CollectHit(const IbVec2 *minimum, const IbVec2 *maximum,
     return amount;
 }
 
+static __forceinline int ReadDamageIceGauge()
+{
+    int gauge;
+    const unsigned char *const stage = reinterpret_cast<const unsigned char *>(&g_Ow9Game);
+    memcpy(&gauge, stage + offsetof(Ow9GameGlobals, iceGauge), sizeof(gauge));
+    return gauge;
+}
+
 int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
     const float *hitbox, int *special) {
     DamagePlayerView *player = reinterpret_cast<DamagePlayerView *>(g_EnemyFramePlayer);
@@ -145,14 +154,15 @@ int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
         g_Ow9Game.iceGauge += g_EnemyMgrMini->field6B218 != 0 ? 10 : 100;
         if (g_Ow9Game.iceGauge > 10000) g_Ow9Game.iceGauge = 10000;
         if (old < 10000 && g_Ow9Game.iceGauge >= 10000) g_SoundManager.PlaySfx(0x4A);
-        if (old < 3000 && g_Ow9Game.iceGauge >= 3000) g_SoundManager.PlaySfx(0x49);
+        if (old < 3000 && ReadDamageIceGauge() >= 3000) g_SoundManager.PlaySfx(0x49);
     }
     if (total >= 160) total = 160;
     DamageArea *area = player->areas;
     remaining = 2000;
     do {
-        if ((area->flags & 1U) && (area->timer.current == area->timer.previous ||
-            area->timer.current % area->interval != 0)) {
+        const ZunTimer &timer = area->timer;
+        if ((area->flags & 1U) && (timer.current == timer.previous ||
+            timer.current % area->interval != 0)) {
             bool overlaps;
             if (!(area->flags & 2U)) {
                 if (area->angle == 0.0f) {
@@ -164,14 +174,16 @@ int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
                     const float dx = current->x - area->position.x;
                     const float dy = current->y - area->position.y;
                     const float negativeAngle = -area->angle;
-                    const float sine = (float)sin((double)negativeAngle);
-                    const float cosine = (float)cos((double)negativeAngle);
+                    const float sine = sinf(negativeAngle);
+                    const float cosine = cosf(negativeAngle);
                     const float rotatedY = cosine * dy + sine * dx;
                     const float rotatedX = cosine * dx - sine * dy;
-                    overlaps = !((double)rotatedX + (double)hitbox[0] * 0.5 < -(double)area->width * 0.5 ||
-                        (double)rotatedX - (double)hitbox[0] * 0.5 > (double)area->width * 0.5 ||
-                        (double)rotatedY + (double)hitbox[1] * 0.5 < -(double)area->height * 0.5 ||
-                        (double)rotatedY - (double)hitbox[1] * 0.5 > (double)area->height * 0.5);
+                    const float negativeWidth = -area->width;
+                    const float negativeHeight = -area->height;
+                    overlaps = !((double)negativeWidth * 0.5 > (double)rotatedX + (double)hitbox[0] * 0.5 ||
+                        (double)area->width * 0.5 < (double)rotatedX - (double)hitbox[0] * 0.5 ||
+                        (double)negativeHeight * 0.5 > (double)rotatedY + (double)hitbox[1] * 0.5 ||
+                        (double)area->height * 0.5 < (double)rotatedY - (double)hitbox[1] * 0.5);
                 }
             } else {
                 const float distanceSquared =

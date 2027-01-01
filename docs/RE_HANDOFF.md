@@ -60,6 +60,12 @@ bytes” means bytes remaining after the strict field replay succeeds.
 | `sound-queue-update` | **1,356 B / 35 of 84 external fields positioned**. The signed SFX bank latch is now byte-identical at `+0x4FA`; its source change left all 93 bindings unchanged and passed all five exact consumers. The eight dispatch words are positioned but their destinations still differ. Work on command successor edges before revisiting the bank walk. [Latch proof](../.analysis/replay/sound-queue-signed-tail-byte-proof.log) · [Field census](../.analysis/replay/sound-queue-signed-tail-fields.log). |
 | `anm-vm-view-corners-mode0-linked` | **1,209 B / three replayed fields / 30 ordinary bytes** in the `AnmDrawLeafProbe` diagnostic and four existing caller support images. The standalone canonical family was absent at handoff; the 1,107 B popup support copy lacks local realignment. Fix operand order, not frame alignment. Read [the Mode0 notes](KNOWLEDGE_BASE.md#explicit-corner-translation-restores-one-mode0-x87-pair) before more per-corner variants. |
 
+`enemy-frame-collect-damage` is now **922/959 B / 19 target linkage
+identities / 142 listing positions**. All field offsets still differ. Recover
+its aligned `0x44` stack frame before more box-order variants; retain the
+native float trig wrappers, timer cursor and gauge reread.
+[Cold fields](../.analysis/replay/enemy-frame-damage-area-and-gauge-cold-fields.log).
+
 Other hard paths are indexed by unit, symbol or address in the
 [knowledge base](KNOWLEDGE_BASE.md) and the source/recipe ledgers. For
 `ecl-run-call-sub`, use `EclRunMainCaller`, not the Run probe; the legacy

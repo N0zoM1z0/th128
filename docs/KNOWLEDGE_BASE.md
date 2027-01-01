@@ -26463,6 +26463,29 @@ in scope. No tool, compiler profile, ECL source, exact ledger or progress total
 changed, and the preexisting dirty probe and 186 untracked drafts remain.
 
 
+### Enemy damage collection recovers the ice gauge reload and rotated box inputs
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `CollectEnemyFrameDamage` (`0x0043FBF0`).
+Read the live gauge word again for the lower threshold after the first
+sound may have played. The additional `g_Ow9Game + 0xAC` load now appears
+between the two sound calls. Use the float sine/cosine wrappers and
+negate each box span before converting and multiplying by the positive
+half. This recovers the target's trig result store/reload sequence and
+both `FCHS` operations without introducing the extra `-0.5` binding.
+Borrowing the area timer gives the target's biased timer cursor (`+0x50`)
+for admission and damage publication. The ordered comparisons still pass
+unordered coordinates to the same paths as before.
+
+The cold whole owner moves **914 → 922/959 B** and **241 → 142** differing
+listing positions. All **19** linkage identities resolve, but none is yet
+at the target offset. The frame is still unaligned (`sub esp, 0x30` versus
+`and esp, -8; sub esp, 0x44`); naming half extents or using a local rotated
+vector did not restore it. The 563-byte shot-hit listing in this link has
+no diagnostic changes. All **13** exact consumers passed in seven builds.
+[Cold fields](../.analysis/replay/enemy-frame-damage-area-and-gauge-cold-fields.log) ·
+[Cold listing](../.analysis/replay/enemy-frame-damage-area-and-gauge-cold.list) ·
+[Scoped replay](../.analysis/replay/enemy-frame-damage-area-and-gauge-consumers.log).
+
 ## Damage providers in the real enemy caller context
 
 Target: original JP TH128 v1.00a; compiler: VC10 RTM `/GL`. The complete
