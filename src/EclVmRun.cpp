@@ -492,6 +492,35 @@ static __forceinline int PopEclEqualityOperand(EclRunStack &stack, int &result)
     return 0;
 }
 
+// Conditional jumps resolve the operand tag through the context after
+// publishing the new stack cursor.
+static __forceinline int PopEclJumpOperand(EclRunContext &context, void *outVal, char expectedType) {
+    EclRunStack &stack = context.stack;
+    int *out = (int *)outVal;
+    if (stack.sp - 4 < 0) {
+        return -1;
+    }
+    stack.sp -= 4;
+    *out = *(int *)&stack.data[stack.sp];
+    if (expectedType != 0) {
+        stack.sp -= 4;
+        const char tag = *(reinterpret_cast<const char *>(&context) + offsetof(EclRunContext, stack) + stack.sp);
+        switch (tag) {
+        case 'f':
+            if (expectedType == 'i') {
+                *out = (int)(*(float *)outVal);
+            }
+            break;
+        case 'i':
+            if (expectedType == 'f') {
+                *(float *)outVal = (float)(*(int *)outVal);
+            }
+            break;
+        }
+    }
+    return 0;
+}
+
 int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
@@ -565,7 +594,7 @@ int EclRunContext::Run(float deltaTime) {
                 continue;
             case 14: {
                 int v;
-                stack.Pop(&v, 'i');
+                PopEclJumpOperand(*this, &v, 'i');
                 if (v != 0) {
                     goto do_jmp;
                 }
@@ -573,7 +602,7 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 13: {
                 int v;
-                stack.Pop(&v, 'i');
+                PopEclJumpOperand(*this, &v, 'i');
                 if (v != 0) {
                     break;
                 }

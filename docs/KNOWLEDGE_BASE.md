@@ -49322,6 +49322,28 @@ ordinary bytes**. A separately captured committed offset moves fields.
 [Equality listing](../.analysis/replay/ecl-run-tagged-word-destination-equality-delta.list) ·
 [Publisher controls](../.analysis/replay/ecl-run-tagged-word-publisher-controls.log).
 
+### A context-relative tag closes the two conditional jumps in Run
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`),
+`EclRunMainUnalignedCaller`. Keep the generic Pop sequence for the integer
+condition word, but read the tag relative to the context after committing
+the stack cursor in opcodes 13 and 14. The cold **7,453 B** owner replays
+all **180** fields unchanged, including both tables and local destinations.
+The only changed ordinary bytes are `+0x22A` and `+0x278`; both match the
+target, closing both jump arms and reducing the residual **13 → 11**.
+
+Copying the tag byte or using the typed tag view through the stack alone
+is neutral. The integer-only specialization emits **7,437 B**; using the
+context reader for either add operand alone is neutral, but using it for
+both emits **7,473 B**. Keep the new reader scoped to the two jumps.
+Retyping all three resume destinations emits **7,485 B**, and splitting
+the cursor commit between null and live resume paths still moves fields.
+All 45 affected exact units passed in 24 build contexts; no exact promotion.
+[Cold proof](../.analysis/replay/ecl-run-context-jumps-cold-byte-proof.log) ·
+[Residual SIBs](../.analysis/replay/ecl-run-context-jumps-sib-proof.log) ·
+[Context reader controls](../.analysis/replay/ecl-run-context-jump-tag-cohorts.log) ·
+[Scoped replay](../.analysis/replay/ecl-run-context-jumps-exact-consumers.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
