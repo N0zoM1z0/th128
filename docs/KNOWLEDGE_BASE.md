@@ -48288,6 +48288,23 @@ Returning the hit count or both counts from an inline scan changes extent.
 [Axis and cut controls](../.analysis/replay/line-box-borrowed-axis-cut-combinations.log) ·
 [Scan controls](../.analysis/replay/line-box-sample-scan-lifetimes.log).
 
+After that change, a read-only C2 relink still shows the two ordered
+four-byte colors tied at five weighted references. The relink reproduces
+all **1,773 B** outside the **34** verified address fields. All ten
+residual bytes decode as stack displacements: five count accesses are
+four bytes low and five sine/heading/effect accesses are four bytes high,
+accounting for argument pushes. No XY operand differences remain.
+
+A separate sample counter with an `Advance` method is neutral. Combining
+both counters in one result record fixes the last comparison displacement
+but gives **36–39** ordinary differences. Borrowing the angle for a
+combined rotation and box-step helper emits **1,781 B**, as does declaring
+the rotation basis before or after the counters. None is a replacement
+for the maintained source.
+[Relink and displacement proof](../.analysis/replay/line-box-axis-pair-slot-parity.log) ·
+[Count record controls](../.analysis/replay/line-box-scan-counters-and-basis.log) ·
+[Basis controls](../.analysis/replay/line-box-early-basis-ownership.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
