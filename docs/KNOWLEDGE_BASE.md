@@ -47696,6 +47696,20 @@ and the paired word transfer. No source retained.
 [Registration edges](../.analysis/replay/player-init-selector-and-registration-continuations.log) ·
 [Receiver and choice controls](../.analysis/replay/player-init-registration-and-shot-choice-owner.log).
 
+A second read-only relink pairs 323 encoder emissions with the full
+**1,484 B / 43-field** donor. The selector `LEA` result takes a local
+EAX rotation pick; its two inputs already carry their colors at `Color`
+exit. The relevant difference is therefore in those input definitions,
+not the choice of register for the result. A copied typed selector and
+by-value index helper preserve the rebased suffix without closing the
+selector. Reading the preload character directly reaches **1,485 B /
+25 positioned fields**, but shifts the path work to ECX and reopens the
+registration and bounds suffix. Packing the selector in that trial still
+leaves 18 listing differences. Keep the committed 31-field suffix and
+avoid promoting the equal-extent donor.
+[Pick/encode parity](../.analysis/replay/player-init-selector-pick-encode-proof.log) ·
+[Paired-read controls](../.analysis/replay/player-init-selector-paired-read.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
