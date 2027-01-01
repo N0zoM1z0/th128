@@ -47898,6 +47898,30 @@ also adds a byte and displaces the later fields. No source retained.
 [Number staging controls](../.analysis/replay/gui-overlay-number-word-staging.log) ·
 [Time decode controls](../.analysis/replay/gui-overlay-best-time-decode-owner.log).
 
+The best-time row still needs its original position and two scalar decode
+outputs. A dedicated anchor adds **5–6 B**; an aggregate result keeps
+**1,750 B** but adds 33 ordinary differences to the otherwise matching
+percentage window. A lexical output scope is neutral. A shared boss
+seconds/style helper shrinks the owner to **1,744 B** without retaining
+the target's scale loads; sharing only the two print calls is neutral.
+Interleaving score arithmetic with the three raw coordinate copies is
+not neutral: all three orders move percentage fields and worsen the
+listing to 132 positions. Keep live scalar inputs and separate call sites.
+[Best-time controls](../.analysis/replay/gui-overlay-best-time-row-ownership.log) ·
+[Call receivers](../.analysis/replay/gui-overlay-bonus-and-boss-call-receivers.log) ·
+[Score lanes and chance call](../.analysis/replay/gui-overlay-score-lanes-and-chance-call.log).
+
+A read-only VC10 relink reproduces all **1,750 B / 86 fields** and its
+423 encoder emissions. In the candidate, the first high-score continue
+load is already materialized after the factor-five `LEA` at `Color` exit
+and remains there through scheduling. For the boss row, `Lower` puts the
+X and Y literals before the color load, but scheduling moves the color
+load ahead of Y without changing its EAX assignment. For best time, the
+alpha byte read is after both scale stores from `Lower` through encoding.
+These are candidate constraints, not evidence of the original compiler's
+phase decisions.
+[Phase and byte proof](../.analysis/replay/gui-overlay-owner-phase-proof.log).
+
 Publishing the chance Y word before sampling its numerator in an inline
 helper doubles the residual in that window (9 to 18 differing non-field
 bytes), without moving the chance input to its target offset. On the boss
