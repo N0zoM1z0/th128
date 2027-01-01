@@ -25903,6 +25903,17 @@ neutral, as are publishing X through the native packet member and
 clearing through a byte-array reference. No source retained.
 [Mode and volley setup controls](../.analysis/replay/line-ex-live-parameters-and-volley-head.log).
 
+Passing the live cursor, output field and mode to one inline publication
+operation still leaves the turn owner one byte short (**1,733 B**).
+Copying both timing inputs first restores extent, but the resulting
+**24** differences include a displaced repeat read. The bounce-only
+operation is neutral; adding the count reset to it increases differences
+to **30**. The separate borrowed endpoint translation that fixed
+`laser-reflect` is byte-neutral on the volley X sum, including when
+paired with a separate packet-clear helper. Keep the **22-byte** baseline.
+[Timed output controls](../.analysis/replay/line-ex-timed-tail-publish.log) ·
+[Endpoint controls](../.analysis/replay/line-ex-borrowed-endpoint-translation.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -48558,6 +48569,16 @@ inside the mask write ties the extent but loses field placement. These
 controls do not break the stack-color tie.
 [Count ownership controls](../.analysis/replay/line-box-sample-count-ownership.log).
 
+A local record owning the mask and sample count emits **1,772 B** in
+both member orders, including with an inline constructor. Moving count
+initialization past the mask clear keeps **1,773 B** but moves fields.
+A separate inline hit-effect dispatch borrowing the whole line retains
+all **34** fields but adds six ordinary differences elsewhere; passing
+the individual shape/color values loses one field and emits **1,740 B**.
+None resolves the color tie; no source retained.
+[Mask/count controls](../.analysis/replay/line-box-mask-and-count-record.log) ·
+[Effect dispatch controls](../.analysis/replay/line-box-hit-effect-dispatch.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
@@ -49935,6 +49956,13 @@ a setup object preserves extent but adds **39** ordinary differences to
 the maintained prefix and takes the grid/HUD suffix from five to 32.
 [Column controls](../.analysis/replay/card-grid-column-phase.log) ·
 [Setup controls](../.analysis/replay/card-sweep-initial-point-owner.log).
+
+Separating only the seeded endpoint translation from `SetPolar`, as in
+`laser-reflect`, is also neutral: the maintained, inclusive-row, and
+signed-row layouts keep **123**, **133**, and **122** external positions
+respectively. The maintained **1,251 B** prefix still agrees, but the
+separate translation does not change the sample or miss entry shape.
+[Endpoint controls](../.analysis/replay/card-sweep-endpoint-translation.log).
 
 The nine independent hit exits and the explicit last-probe fallthrough
 leave the entry jump. Capturing the list head before publication, or
