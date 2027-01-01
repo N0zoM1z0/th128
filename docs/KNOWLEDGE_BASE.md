@@ -49883,6 +49883,19 @@ fields at the same extent. No tracked source changed.
 [Branch controls](../.analysis/replay/curve-ex-terminal-branch-join.log) ·
 [Continuation controls](../.analysis/replay/curve-ex-mixed-outputs-and-continuations.log).
 
+Separating only timed case 4 restores both missing external identities
+but grows the VC10 `/GL` owner to **2,016 B** and positions just one field.
+Separating only case 8 with native speed and angle members reaches
+**2,008 B / 30 of 31 identities / eight positioned**. An early VM-mode
+exit on the case-4-only split reaches **2,008 B / 31 identities / 13
+positioned**, still behind the two-arm split. The typed hold operand view
+is neutral on both maintained and split owners; advancing before storing
+hold width worsens the listing at unchanged extent and positioned-field
+count. No source or exact rows changed.
+[Single-arm controls](../.analysis/replay/curve-ex-single-split-and-short-mode.log) ·
+[Mode and hold controls](../.analysis/replay/curve-ex-mode-and-live-dispatch-commit.log) ·
+[Split hold controls](../.analysis/replay/curve-ex-split-live-dispatch-tail.log).
+
 ### Calc's rank-floor placement predates register coloring and final flow
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): the
