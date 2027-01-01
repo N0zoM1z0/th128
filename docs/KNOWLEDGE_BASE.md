@@ -246,6 +246,20 @@ paired instructions. Making opposite walls mutually exclusive in source
 shrinks the owner to **1,414 B** (vertical), **1,392 B** (horizontal), or
 **1,320 B** (both); none recovers the shared post-bottom landing. Keep the
 independent wall tests. The stale canonical family was not used as proof.
+
+A new cold canonical link reproduces **1,484/1,469 B / 31 listing positions**.
+Making the bottom capacity rejection jump directly to the wall-hit flag
+still leaves a separate x87 landing (**1,482 B**); refreshing a borrowed
+left-wall manager from that allocation emits **1,465 B**. Sharing the
+bottom packet's depth, angle and speed in an inline owner reaches
+**1,470 B**, but changes the frame from `0x10` to `0x14`, disrupts the
+allocator, and retains the separate capacity landing. Separate endpoint
+samples and explicit hit/miss edges for the walls are neutral. Keep the
+current packet writes and allocator; no source retained.
+[Cold canonical listing](../.analysis/replay/laser-reflect-resume13-canonical.list) ·
+[Capacity and wall joins](../.analysis/replay/laser-reflect-bottom-allocation-and-wall-continuations.log) ·
+[Packet controls](../.analysis/replay/laser-reflect-bottom-packet-and-endpoint-sample.log) ·
+[Admission controls](../.analysis/replay/laser-reflect-wall-admission-edges.log).
 [Opposite-wall controls](../.analysis/replay/laser-reflect-opposite-wall-edges.log).
 
 ## Beam laser update is exact with a separate inline origin move
