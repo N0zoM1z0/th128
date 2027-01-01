@@ -47050,6 +47050,42 @@ idle-demo and route layout.
 [Cold listing](../.analysis/replay/title-frame-label-provider-cold.list) ·
 [Field proof](../.analysis/replay/title-frame-label-provider-field-proof.log).
 
+Computing the nonempty cursor's selection in a local before publishing it
+brings the frame to **1,176/1,180 B** and positions **35 of 79** external
+fields without losing any of the previous 23. The twelve recovered fields
+include both mode-1 calls, all three associated mode changes, and the
+mode-14 entry. The complete main-menu support copy still agrees. Splitting
+this shape onto only one route gives 1,172 B; the pair is needed to
+preserve the better overall layout. The frame is still not exact, and the
+mode-11 clamp and out-of-range route successor still differ. The mode-1
+table entry points into the second call path instead of the first. The
+**146 B / six-field** timer and both returns already agree at a three-byte
+rebase; the adjacent pad also differs by one byte. Work on the route joins
+before changing the timer.
+[Cold field proof](../.analysis/replay/title-frame-local-clamp-cold-field-proof.log) ·
+[Field deltas](../.analysis/replay/title-frame-local-clamp-field-delta.log) ·
+[Route controls](../.analysis/replay/title-frame-route-clamp-continuations.log) ·
+[Timer and table proof](../.analysis/replay/title-frame-local-clamp-timer-proof.log).
+All **22 affected exact units in 17 builds** passed; the post-consumer
+frame comparison reproduces the cold field census and extent rejection.
+[Scoped replay](../.analysis/replay/title-frame-local-clamp-consumers.log).
+
+Selecting the nonempty cursor value on **separate count edges**, rather
+than initializing it and only overriding the upper clip, yields a private
+**1,180 B** donor with **56/79 external and 17/18 local fields positioned**.
+The **325 B** suffix `+0x313..+0x458` agrees in place with all 21 bindings,
+including the mode-11 clamp, remaining page calls, timer and return paths.
+The mode-1 table entry at `+0x45C` and the fallback still point to the
+second call path, and the route-zero store remains displaced. The largest
+remaining window is the idle-demo setup through the replay destructor.
+Changing lexical labels, the startup flag receiver, the idle input view,
+or a signed quotient with an unsigned index sum did not improve it. Keep
+the donor private rather than repeating consumer cold builds for another
+incomplete transition.
+[Full donor window proof](../.analysis/replay/title-frame-sparse-clamp-byte-proof.log) ·
+[Route controls](../.analysis/replay/title-frame-sparse-mode-transitions.log) ·
+[Idle-state controls](../.analysis/replay/title-frame-idle-and-input-owner.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:
@@ -49614,6 +49650,14 @@ emits **2,844–2,864 B**. Keep the call sites and movement in place; no source
 retained. [Cold clamp controls](../.analysis/work/focus/item-power-clamp-cold-continuation.log) ·
 [Motion lanes](../.analysis/work/focus/item-motion-lane-interfaces.log) ·
 [Power notice controls](../.analysis/work/focus/item-power-award-position-owner.log).
+
+Returning whether the upper clamp left a live, unclipped rank and testing
+the floor through that run-state reference keeps **2,824 B / 109 positioned
+fields**, but regresses from 25 to 41 listing positions. Negating the
+upper gate emits **2,848 B**; selecting either bound as one value before
+a conditional store emits **2,872 B**. None recovers the floor/retirement
+layout verified in the target. No source retained.
+[Small-credit correction controls](../.analysis/replay/item-small-rank-correction-result.log).
 
 A scoped cold build in `ItemManagerCalcFrontier` reproduces **2,824 B /
 39 positions / 99 of 103 external and all ten local fields positioned**.

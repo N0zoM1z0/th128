@@ -61,12 +61,14 @@ extern int g_TitleStartupRoute;
 namespace {
 __forceinline void ClampInitialCursor(MenuCursor &cursor, int index)
 {
-    if (!cursor.count)
+    if (cursor.count != 0) {
+        int selection = index;
+        if (selection >= cursor.count)
+            selection = cursor.count - 1;
+        cursor.value = selection;
+    } else {
         cursor.value = index;
-    else if (index >= cursor.count)
-        cursor.value = cursor.count - 1;
-    else
-        cursor.value = index;
+    }
 }
 
 __forceinline void PublishDemoStage(int first, RibGameState &state, int &currentStage,
