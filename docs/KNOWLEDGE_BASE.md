@@ -49369,6 +49369,19 @@ in 24 linked contexts; no exact promotion.
 [Scope controls](../.analysis/replay/ecl-run-eight-byte-followup.log) ·
 [Scoped replay](../.analysis/replay/ecl-run-context-float-exact-consumers.log).
 
+On the eight-byte checkpoint, copying all three resume fields from
+checked context-relative addresses restores all three load encodings but
+emits **7,469 B**. Sharing the context reader between raw resume and both
+integer-add operands also restores both add tags at **7,453 B / 180
+fields**. That donor still has **22** ordinary differences: the `>`/`>=`
+and OR result edges reroute, and other tags reopen. Four source spellings
+of the left equality tag are neutral at eight differences; separate sum
+publication or reversed float relations change extent or field geometry.
+Keep the raw-frame donor as evidence, not a source replacement.
+[Resume load controls](../.analysis/replay/ecl-run-live-frame-result-fields.log) ·
+[Raw and typed routes](../.analysis/replay/ecl-run-context-word-routes.log) ·
+[Predicate controls](../.analysis/replay/ecl-run-context-word-and-equality-controls.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
