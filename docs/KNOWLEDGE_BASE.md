@@ -48243,6 +48243,14 @@ between the two style flags positions Y but displaces X.
 [Score and boss controls](../.analysis/replay/gui-overlay-score-layout-tail.log) ·
 [VM controls](../.analysis/replay/gui-overlay-id-and-alpha-reframing.log).
 
+Splitting the current score depth copy into a word load and a later
+store does not change the emitted schedule, regardless of whether the
+load is placed between X and Y, after Y, or after the live digit read.
+A local digit/depth record is also neutral; moving that operation into
+a score-row object grows the owner from **1,750 to 1,775 B**. Keep the
+current source and look beyond the spelling of the isolated copy.
+[Depth transfer controls](../.analysis/replay/gui-overlay-score-depth-transfer.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
@@ -49847,6 +49855,20 @@ donor changes its suffix in the same way, without improving its 122
 positioned external fields. Keep the shared scalar X and Y and the late
 survivor count; no source retained.
 [Coordinate lifetime controls](../.analysis/replay/card-sweep-bullet-and-laser-coordinate-lifetimes.log).
+
+Moving one column's ten-row scan into an inline helper with the live
+survivor count by reference preserves the maintained listing and all
+five grid stack differences. Returning a column subtotal or walking a
+column with a post-tested countdown grows the owner to **4,556 B**;
+borrowing the old sweep coordinate for that countdown does not recover
+the layout. In the laser sweep, inline helpers for the first point or
+for the point, step and clock together leave both the maintained and
+inclusive row layouts unchanged. Returning the length admission from
+setup grows both to **4,556 B**. Keeping step and distance together in
+a setup object preserves extent but adds **39** ordinary differences to
+the maintained prefix and takes the grid/HUD suffix from five to 32.
+[Column controls](../.analysis/replay/card-grid-column-phase.log) ·
+[Setup controls](../.analysis/replay/card-sweep-initial-point-owner.log).
 
 The nine independent hit exits and the explicit last-probe fallthrough
 leave the entry jump. Capturing the list head before publication, or
