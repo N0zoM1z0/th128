@@ -25615,6 +25615,16 @@ Keep the existing call sites and no source from these controls.
 [Mode and cursor](../.analysis/replay/line-ex-published-cursor-and-motion-owner.log) ·
 [Complete handlers](../.analysis/replay/line-ex-full-turn-and-bounce-handlers.log).
 
+Copying duration and repeat as a timing pair, then sampling the turn mode
+separately, restores the load-before-increment edge at **1,734 B / 23
+fields**. It still uses ESI for the store, and hoists the repeat load
+before duration publication: **24 ordinary differences** instead of 22.
+Copying all three fields reopens more of the turn block; copying only one
+timing word with the early mode reopens parts of rebind and volley.
+Borrowing the whole turn record is neutral, and borrowing or copying the
+bounce limit and mask as a record does not restore ECX. No source retained.
+[Timed command controls](../.analysis/replay/line-ex-timed-command-field-packets.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
