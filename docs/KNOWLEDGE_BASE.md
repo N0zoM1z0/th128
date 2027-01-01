@@ -48685,6 +48685,15 @@ their stack reader. No source retained.
 [Resume word controls](../.analysis/replay/ecl-run-live-resume-stack-view.log) ·
 [Integer operand controls](../.analysis/replay/ecl-run-predicate-address-cohorts.log).
 
+Reapplying the generic Pop output view on the 14-byte checkpoint
+recovers six SIBs, including all three resume loads and both add tags.
+It still changes shared result edges, leaving **28** ordinary bytes at
+**7,453 B / 180 fields**. A bit copy gives 21 without output reuse and
+31 with it. The newer committed float reader does not isolate the
+result joins from generic Pop; do not substitute these controls for the
+maintained owner.
+[Current generic Pop controls](../.analysis/replay/ecl-run-current-pop-output-cohorts.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
