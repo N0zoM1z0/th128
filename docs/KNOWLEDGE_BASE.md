@@ -19863,6 +19863,21 @@ slot. Keep the explicit factory result and current option walk.
 [Scoped consumers](../.analysis/replay/player-movement-native-commit-consumers.log) ·
 [Option products](../.analysis/replay/player-movement-option-snap-x-liveness.log).
 
+Giving the option receiver a displacement pair and a separate weighted
+pair produces **1,685/1,682 B**, with all **38** field identities in order
+and **30 positioned**. It recovers both retirement calls (`+0x53F`,
+`+0x548`) and the following scale field (`+0x54E`); none of the previous
+27 positions move. The target's retirement receiver sequence is restored,
+but four previously matching X stack displacements in the facing window
+change, and the display loop starts three bytes late. Three fields are
+not enough to retain this shape. Keep the donor private. A scalar product
+split returns to **1,677 B / 27 positioned** and improves the aligned
+listing without fixing any baseline byte in place. Selecting a projected
+option pair or splitting reset stores does not close the donor's extent.
+[Field and window proof](../.analysis/replay/player-movement-weighted-option-field-proof.log) ·
+[Product controls](../.analysis/replay/player-movement-weighted-product-owner.log) ·
+[Scalar byte check](../.analysis/replay/player-movement-weighted-products-byte-proof.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
