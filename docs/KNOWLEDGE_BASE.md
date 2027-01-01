@@ -23804,6 +23804,27 @@ boundaries rather than adopting those smaller loops.
 [Curve EX field census](../.analysis/replay/curve-draw-support-ex-fields.log) ·
 [Loop controls](../.analysis/replay/curve-draw-texture-latch-and-index.log).
 
+**Blend into the current strip bearing.** Keeping the normalized bearing
+and the blend result in one value restores the current-angle home at
+`[ebp-4]` and both compare-stack load orders. In the **863 B** cold owner,
+all **39** diagnostic field offsets and identities are unchanged, including
+**11** positioned fields. The listing drops **94 → 84** differences. The
+byte audit finds six corrected bytes and no regressions in equal-length
+gaps between rebased bindings (near **+1**, far **−6**); no fixed-position
+ordinary byte changes status. The **130 B** in-place submission and endpoint
+suffix still matches with its seven fields; strict replay still fails.
+
+Capturing the initial count before reading the cursors does not improve
+entry. Naming the first-side predicates is neutral; advancing both cursors
+before the far-edge commit moves fields or loses extent. Computing the
+unblended bearing before the first-sample test shrinks to **849 B** and
+loses all positioned fields. Keep the bearing update, but investigate the
+first-sample branch orientation and the sample cursor spill separately.
+[Cold byte audit](../.analysis/replay/curve-draw-mutable-bearing-cold-byte-audit.log) ·
+[Exact consumers](../.analysis/replay/curve-draw-mutable-bearing-consumers-final.log) ·
+[Entry and tail controls](../.analysis/replay/curve-draw-live-entry-and-tail.log) ·
+[Blend controls](../.analysis/replay/curve-draw-blend-publication.log).
+
 ### Strip-laser renderer has one outstanding world-Y addition pair
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserStripDraw::Draw` (`0x004327F0`).
@@ -50262,6 +50283,15 @@ and emits **2,852 B**. An inverted high test emits **2,848 B** with one
 extra decoded field. None fixes the retirement layout; keep the live pan and
 both bounds in the rank helper.
 [Rank and pan controls](../.analysis/replay/item-calc-rank-and-live-pan-edge.log).
+
+Sending the ceiling branch straight to the kind-8 retirement is neutral
+at **2,824 B / 109 of 113 positioned fields**. Sending the floor there
+instead grows to **2,848 B**. Routing either bound to the common switch
+completion grows to **2,840–2,868 B** and loses all ten positioned local
+fields. Returning the live item slot from the paid clamp gives **2,960 B**.
+These successors do not move the isolated floor behind retirement in
+an otherwise matching owner. No item source retained.
+[Bound successor controls](../.analysis/replay/item-calc-rank-bound-successors.log).
 
 ### Curve EX volley separates type and color reads from their stores
 

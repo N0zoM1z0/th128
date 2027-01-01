@@ -294,24 +294,24 @@ int Ow20LaserTwoVm::Slot05()
         vertices[0].rhw = 1.0f;
         vertices[0].u = progress.u;
         vertices[0].v = this->vm0.textureRect[0][1];
-        float blended0;
+        float bearing0;
         if (progress.index == 0)
-            blended0 = (float)(sample->angle + kHalfPi);
+            bearing0 = (float)(sample->angle + kHalfPi);
         else
         {
-            const float angle = NormalizeAngle((float)(sample->angle + kHalfPi));
+            bearing0 = NormalizeAngle((float)(sample->angle + kHalfPi));
             const float previous = NormalizeAngle((float)(sample[-1].angle + kHalfPi));
             float delta;
-            if (previous - angle > kPi)
-                delta = (float)(previous - (angle + kTwoPi));
-            else if (angle - previous > kPi)
-                delta = (float)(previous - (angle - kTwoPi));
+            if (previous - bearing0 > kPi)
+                delta = (float)(previous - (bearing0 + kTwoPi));
+            else if (bearing0 - previous > kPi)
+                delta = (float)(previous - (bearing0 - kTwoPi));
             else
-                delta = previous - angle;
+                delta = previous - bearing0;
             const float half = (float)(NormalizeAngle(delta) * 0.5);
-            blended0 = angle + NormalizeAngle(half);
+            bearing0 += NormalizeAngle(half);
         }
-        const float direction0 = NormalizeAngle(blended0);
+        const float direction0 = NormalizeAngle(bearing0);
         const float radius0 = (float)(this->state.value340 * 0.5);
         vertices[0].position.SetPolarXY(direction0, radius0);
         vertices[0].position.x += sample->position.x;
@@ -324,24 +324,24 @@ int Ow20LaserTwoVm::Slot05()
         vertices[1].rhw = 1.0f;
         vertices[1].u = progress.u;
         vertices[1].v = this->vm0.textureRect[1][1];
-        float blended1;
+        float bearing1;
         if (progress.index == 0)
-            blended1 = (float)(sample->angle - kHalfPi);
+            bearing1 = (float)(sample->angle - kHalfPi);
         else
         {
-            const float angle = NormalizeAngle((float)(sample->angle - kHalfPi));
+            bearing1 = NormalizeAngle((float)(sample->angle - kHalfPi));
             const float previous = NormalizeAngle((float)(sample[-1].angle - kHalfPi));
             float delta;
-            if (previous - angle > kPi)
-                delta = (float)(previous - (angle + kTwoPi));
-            else if (angle - previous > kPi)
-                delta = (float)(previous - (angle - kTwoPi));
+            if (previous - bearing1 > kPi)
+                delta = (float)(previous - (bearing1 + kTwoPi));
+            else if (bearing1 - previous > kPi)
+                delta = (float)(previous - (bearing1 - kTwoPi));
             else
-                delta = previous - angle;
+                delta = previous - bearing1;
             const float half = (float)(NormalizeAngle(delta) * 0.5);
-            blended1 = angle + NormalizeAngle(half);
+            bearing1 += NormalizeAngle(half);
         }
-        const float direction1 = NormalizeAngle(blended1);
+        const float direction1 = NormalizeAngle(bearing1);
         const float radius1 = (float)(this->state.value340 * 0.5);
         vertices[1].position.SetPolarXY(direction1, radius1);
         vertices[1].position.x += sample->position.x;

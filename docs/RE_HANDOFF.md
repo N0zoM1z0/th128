@@ -1,9 +1,10 @@
 # TH128 reconstruction handoff
 
-**Resume with one large owner.** The curve strip draw now has the full
-**863 B** extent and an in-place **130 B / seven-field** submission and
-endpoint suffix. Preserve that suffix while tackling its first-sample
-paths. For larger owners, use `ecl-run-main`, `card-effect-manager-update`
+**Resume with one large owner.** The curve strip draw now keeps the
+blended heading in the current bearing, correcting six rebased bytes
+while preserving its **863 B** extent and **130 B / seven-field** submission
+and endpoint suffix. Its first-sample branches and cursor spill remain
+open. For larger owners, use `ecl-run-main`, `card-effect-manager-update`
 or the related `laser-curve-run-ex` below.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
