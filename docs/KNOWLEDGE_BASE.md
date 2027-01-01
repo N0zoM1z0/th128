@@ -49763,6 +49763,16 @@ join, not the hit handler's arithmetic.
 [Result lifetime controls](../.analysis/replay/card-sweep-admitted-miss-result-lifetime.log) ·
 [In-loop handler controls](../.analysis/replay/card-sweep-contact-pan-and-leaves.log).
 
+Returning success separately from the contact pointer avoids a nullable
+result in the caller but emits **4,556 B** with either row-bound spelling.
+Publishing into the output slot on each probe instead of only after a hit
+also emits **4,556 B**. All three forms preserve **171** external identities
+and position only the prefix's 47; giving the center probe its own success
+exit shrinks to **4,508 B** with the same 47 positions. Neither the early
+result initialization nor the duplicate result test can be removed this
+way while preserving the full owner. No source retained.
+[Contact outcome controls](../.analysis/replay/card-sweep-contact-outcome.log).
+
 ### Curve EX's split successor stays oversized with the verified volley source
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
