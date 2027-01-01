@@ -966,6 +966,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0042E200,LaserInfiniteFreeze::CountInBox,1135,exact,100.00,laser-infinite-count-in-box,"compare-linked-function.py --unit laser-infinite-count-in-box: complete 1135 B, zero differences."
 0x0042E670,LaserInfiniteCancel::CancelInCircle,1414,exact,100.00,laser-infinite-cancel-circle,Cold pinned VC10 RTM /GL linked-PE replay in LaserCancel; the complete 1414-byte primary PDB contribution and all 30 linked fields match with zero differences.
 0x0042ED90,th128::LaserInfiniteTouch::Touches,278,exact,100.00,laser-infinite-touch,linked-pe cold replay exact match (278B)
+0x0042F100,th128::Ow20LaserTwoVm::Slot03,1570,exact,100.00,laser-curve-initialize,Cold VC10 RTM /GL complete primary owner and 28 replayed fields; zero differences.
 0x0042F730,LmCopyCurveNode,89,exact,100.00,LmCopyCurveNode,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F790,LmLaserCurve::Cleanup,96,exact,100.00,LmLaserCurve_Cleanup,Cold-replayed VC10 LTCG match via LaserMotherHelpersProbe
 0x0042F7F0,th128::Ow20LaserTwoVm::Slot04,1411,exact,100.00,laser-curve-update,"compare-linked-function.py --unit laser-curve-update: complete 1411 B, zero differences."

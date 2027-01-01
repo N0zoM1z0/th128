@@ -46442,6 +46442,21 @@ start-position write expands the initializer to 1,603 B. Keep the single
 word copy and the independent interval output references.
 [Allocation and compare controls](../.analysis/work/focus/curve-init-allocation-and-offset-owners.log).
 
+### One curve receiver closes the initializer
+
+JP TH128 v1.00a, VC10 RTM `/GL /Ob1`, `Ow20LaserTwoVm::Slot03`
+(`0x0042F100`). Give the origin-copy helper the curve object, not independent
+position and packet references. The compiler now loads the Y word and
+compares the distance before publishing the sample buffer, then loads Z
+before storing Y. The complete **1,570 B** owner and **28 linked fields**
+agree. Passing distance separately also matches if both copy addresses
+still come from the same object. Moving allocation into that helper fixes
+the origin window but reopens four sample-loop bytes; keep the two
+allocations in the caller. All five exact consumers passed in two builds.
+[Strict comparison](../.analysis/replay/curve-init-owner-origin-ledger-strict.json) ·
+[Source controls](../.analysis/replay/curve-init-allocation-size-and-origin.log) ·
+[Consumer replay](../.analysis/replay/curve-init-owner-origin-consumers.log).
+
 ## Infinite beam enters shrink on the frame the hold completes
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `LaserInfiniteFrame::Update`

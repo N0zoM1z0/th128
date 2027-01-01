@@ -42748,7 +42748,6 @@ linkages = [
 ]
 
 [units.laser-curve-initialize]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserCurveInit.cpp"
 support_sources = ["src/EnemyExtension.cpp", "probes/enemy-extension-context.cpp", "src/EclArgDecode.cpp", "src/EnemyDropHelpers.cpp", "src/EnemyDeath.cpp", "src/EclVmHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyScriptArgs.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/EnemySpawn.cpp", "src/AnmManager.cpp", "src/AnmVmScript.cpp", "src/PlayerOptions.cpp", "src/AnmHelpers.cpp", "src/EnemyMgrMathHelpers.cpp", "src/OpusWave07.cpp", "src/SoundManager.cpp", "src/GuiLaserWave.cpp", "src/OpusWave20.cpp", "src/LowFpuWaveB.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/AnmBindPrepared.cpp", "src/LaserPoint.cpp", "src/AngleMath.cpp", "src/EnemyCollision.cpp", "src/ItemLaserHelpers.cpp", "src/CoreMathHelpers.cpp", "src/EnemyFrameMotion.cpp", "src/EnemyShooterPolar.cpp"]

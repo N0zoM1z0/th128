@@ -1,11 +1,10 @@
 # TH128 reconstruction handoff
 
-**Resume with one large owner.** The latest player initialization
-checkpoint leaves one short loader byte and four ordinary bytes in the
-rebased post-load suffix. Player movement now has three in-place matching
-windows, including all three facing bind calls, and the focus-effect
-binding and copy registers. Neither owner is exact. [PROGRESS.md](PROGRESS.md)
-reports 2,047 accepted owners, of which 2,001 have confirmed authored origin.
+**Resume with one large owner.** Curve-laser initialization is now exact
+at **1,570 B / 28 fields**. Keep the single curve receiver for the origin
+copy and distance test. The curve command interpreter is still open.
+[PROGRESS.md](PROGRESS.md) reports 2,048 accepted owners, of which 2,002
+have confirmed authored origin.
 The full authored denominator is still unknown. The native Windows product
 has not been linked or runtime-validated; diagnostic images are not playable
 builds. The reviewed [CRT gaps](KNOWLEDGE_BASE.md#seven-neighboring-crt-gaps-contain-1199-bytes-of-library-code)
@@ -27,11 +26,12 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-The last exact additions were `item-collect-point` (**231 B / 19 fields**)
-and `title-main-menu` (**2,816 B / 118 fields**). Keep the point helper's
-real kind-1 Calc caller and PlayerOptions entry, and keep the title entrance
-clock returned directly from each VM lookup. Their evidence is in
-[matches.csv](../config/matches.csv); the enclosing item Calc is not exact.
+The recent exact additions are `laser-curve-initialize`, `item-collect-point`
+(**231 B / 19 fields**) and `title-main-menu` (**2,816 B / 118 fields**).
+Keep the point helper's real kind-1 Calc caller and PlayerOptions entry,
+and keep the title entrance clock returned directly from each VM lookup.
+Their evidence is in [matches.csv](../config/matches.csv); the enclosing
+item Calc is not exact.
 Do not reopen exact `player-update-state`, `player-option-beam-update`,
 `app-win-main`, `game-thread-shutdown`, `replay-load-slot`,
 `pause-replay-draw`, `laser-beam-frame`, or `laser-infinite-frame` based on
@@ -62,9 +62,8 @@ bytes” means bytes remaining after the strict field replay succeeds.
 Other hard paths are indexed by unit, symbol or address in the
 [knowledge base](KNOWLEDGE_BASE.md) and the source/recipe ledgers. For
 `ecl-run-call-sub`, use `EclRunMainCaller`, not the Run probe; the legacy
-208 B resume suffix matches only rebased. For `laser-curve-initialize`, keep
-the fused distance test: the strict **1,570 B / 28-field** frontier differs
-only at `+0x191..+0x1A6`. For `enemy-collision-box`, compare `EnemyCollisionBox`:
+208 B resume suffix matches only rebased. [Curve initialization evidence](KNOWLEDGE_BASE.md#one-curve-receiver-closes-the-initializer)
+is separate from the open Curve EX command arms. For `enemy-collision-box`, compare `EnemyCollisionBox`:
 **644 B / seven fields / three ordinary bytes**; the 594 B `EnemyCollision`
 copy does not have the target frame. `enemy-collision-circle` is already exact.
 

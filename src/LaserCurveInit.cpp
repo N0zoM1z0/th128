@@ -149,10 +149,10 @@ static inline void PublishAdjustedCurveStart(EnemyShooterPosition &start, float 
     WriteCurveCoordinate(start.z, newZ);
 }
 
-static __forceinline bool LoadCurveStart(ZunVec3 &position, const EnemyShooterPosition &start, double distance)
+static __forceinline bool LoadCurveStart(Ow20LaserTwoVm &curve)
 {
-    memcpy(&position, &start, sizeof(position));
-    return distance != 0.0;
+    memcpy(&curve.subs[0].position, &curve.state.start, sizeof(curve.subs[0].position));
+    return (double)curve.state.distance != 0.0;
 }
 }
 
@@ -197,7 +197,7 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
     samples = static_cast<Ow20CurveSample *>(malloc(count * sizeof(Ow20CurveSample)));
 
     LfbLaserSub &motion = subs[0];
-    if (LoadCurveStart(motion.position, state.start, state.distance))
+    if (LoadCurveStart(*this))
     {
         ZunVec3 offset;
         offset.SetPolarXY(state.angle, state.distance);
