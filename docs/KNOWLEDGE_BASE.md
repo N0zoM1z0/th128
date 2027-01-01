@@ -48847,6 +48847,15 @@ Keep the maintained code and investigate which entry values require the
 register split, separately from the null-result and row tests.
 [Coordinate and result controls](../.analysis/work/focus/card-sweep-coordinate-scope-and-result.log).
 
+Publishing a separate seed point into the live sample grows either
+entry shape to **4,572 B**. On the unpadded row-scope control, capturing
+the current axes or projecting the cell in one inline helper preserves
+**4,540 B / 122 positioned fields / 74 listing differences**. Borrowing
+the live point raises the listing differences to 113 with the same 122
+positioned fields. Neither boundary fixes the first-entry/next-sample
+skew; keep the 123-field maintained owner.
+[First and next point controls](../.analysis/replay/card-sweep-first-and-next-point.log).
+
 A top-tested sweep with both cell indices scoped to the laser sample
 positions all **six local fields and destinations**, but drops external
 field placement from **123 to 69 of 171** at the same **4,540 B**.
