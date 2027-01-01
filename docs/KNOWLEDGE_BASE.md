@@ -20162,6 +20162,17 @@ the origin copy or lookup suffix.
 [Slot controls](../.analysis/replay/player-shot-emit-slot-origin.log) ·
 [VM controls](../.analysis/replay/player-shot-emit-vm-publication.log).
 
+A typed 256-slot pool view before the kind gate leaves the maintained
+**998/1,023 B / 42 identities / 13 positioned fields** unchanged. With
+publication inside the scan it reaches **1,017 B / 122 listing positions**
+but only one field is positioned. Splitting the kind and option guards
+is neutral there. Borrowing the origin early or at the valid-definition
+edge does not change the emitter; the late borrow also reproduces the
+complete **76 B / three-field / six ordinary byte** cadence donor. The
+existing callers still do not establish the target's origin register in
+the current link. No source retained.
+[Allocation and cadence controls](../.analysis/replay/player-shot-emit-allocation-and-cadence.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a
