@@ -46785,6 +46785,18 @@ return likewise misses extent. A past-end pan sample pointer gives
 instead of 35. Keep the live bank tail and the existing queue geometry.
 [Fade and pan controls](../.analysis/replay/sound-queue-published-fade-and-pan.log).
 
+Capturing the SFX count before checking the ID restores ESI for the ID
+and EBX for the count. The listing drops to **140 of 371 positions**, but
+this trades seven fixed bytes for seven regressions within
+`+0x460..+0x500`; all **93 bindings** are unchanged. The target tests
+ESI before loading the count. With the early capture, VC10 instead
+loads EBX before that test. The captured count in the second average guard
+shrinks the owner to **1,352 B**; a nonzero count for the sum keeps the
+extent but worsens the window. Keep the existing admission order and
+live guard; no source retained.
+[Bank receiver controls](../.analysis/replay/sound-queue-typed-sfx-bank-head.log) ·
+[Byte delta](../.analysis/replay/sound-queue-matched-bank-inputs.log).
+
 Borrowing the left-pop stack in ECL opcode 72, in 73, or across 72–74
 leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
 not redirect opcode 73's true paths to 72. `Push` and `GetIntArg` retain
