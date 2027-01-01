@@ -23760,6 +23760,15 @@ No source or exact credit added.
 [Vertical translation controls](../.analysis/replay/laser-strip-vertical-start.log) ·
 [Lifetime controls](../.analysis/replay/laser-strip-origin-and-sample-lifetimes.log).
 
+Promoting one addend or staging the translated Y in a float lane leaves
+both differences. An accumulated `double` local instead expands to 695 B.
+A whole-triplet bit copy is neutral, whereas copying only Y separately
+shortens the owner to 633 B. Giving the inline renderer the live laser
+and base preserves **636 B / 32 fields / two bytes**; passing independent
+lane or render inputs grows it to 638 B. None changes the maintained source.
+[Y lane controls](../.analysis/replay/laser-strip-y-lane-composition.log) ·
+[Renderer controls](../.analysis/replay/laser-strip-renderer-world-owner.log).
+
 ### Curve samplers: materialize the observed float vector stages
 
 JP v1.00a / VC10 RTM `/GL`: the curve samplers round intermediate
@@ -25738,6 +25747,15 @@ timing word with the early mode reopens parts of rebind and volley.
 Borrowing the whole turn record is neutral, and borrowing or copying the
 bounce limit and mask as a record does not restore ECX. No source retained.
 [Timed command controls](../.analysis/replay/line-ex-timed-command-field-packets.log).
+
+Phasing the volley X rounding around the command decode does not repair
+the input order. Rounding after the packed read loses the existing byte
+at `+0x48E`; rounding after type publication, a planar snapshot and a raw
+result copy are all neutral. Capturing turn mode between the two timing
+writes emits **1,733 B**. Copying adjacent turn or bounce state outputs
+as a record emits **1,736 B**. The maintained comparison remains
+**1,734 B / 23 fields / 22 ordinary bytes**.
+[Staged output controls](../.analysis/replay/line-ex-staged-polar-and-motion-outputs.log).
 
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
