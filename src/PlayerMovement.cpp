@@ -124,20 +124,29 @@ int PlayerUpdateState::MoveFromInput() {
     PlayerInputMotionState &inputMotion = PlayerInputMotion(*this);
     int &previousX = inputMotion.previousX;
     int &previousY = inputMotion.previousY;
-    if (vx < 0 && previousX >= 0)
+    int rightScript;
+    if (vx < 0 && previousX >= 0) {
         resource->BindVmScript(&vms[0], 1);
-    if (vx > 0) {
-        if (previousX <= 0) {
-            resource->BindVmScript(&vms[0], 3);
-            goto commitMotion;
-        }
+        goto startRight;
     }
     if (vx == 0) {
         if (previousX < 0)
             resource->BindVmScript(&vms[0], 2);
-        if (previousX > 0)
-            resource->BindVmScript(&vms[0], 4);
+        goto releaseRight;
     }
+startRight:
+    if (vx > 0 && previousX <= 0) {
+        rightScript = 3;
+        goto bindRight;
+    }
+    if (vx != 0)
+        goto commitMotion;
+releaseRight:
+    if (previousX <= 0)
+        goto commitMotion;
+    rightScript = 4;
+bindRight:
+    resource->BindVmScript(&vms[0], rightScript);
 commitMotion:
     previousX = vx;
     previousY = vy;

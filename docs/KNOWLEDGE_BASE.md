@@ -19704,6 +19704,29 @@ affected exact units pass in their five link contexts.
 [Facing, factory and anchor controls](../.analysis/replay/player-movement-facing-bind-join.log) ·
 [Exact consumers](../.analysis/replay/player-movement-facing-bind-consumers.log).
 
+**Separate neutral and active facing entries recover the shared third bind.**
+JP TH128 v1.00a, VC10 RTM `/GL`, `MoveFromInput` (`0x0043AF80`): a
+left-start transition rejoins the active-right test after binding; a neutral
+input handles left release before joining right release. Right startup and
+right release pass scripts 3 and 4 into one bind. This retains the entry
+register allocation and every facing branch displacement. The cold primary
+moves **1,667 → 1,677/1,682 B**, **141 → 103** listing positions, and
+**14 → 25 of 38** positioned fields. All 38 fields decode and bind by
+identity, type, width and addend. The **311 B / five-field** entry remains
+in place and the **121 B / three-field** facing sequence (`+0x237`) and
+**202 B / five-field** clamp/focus window (`+0x30D`) now agree in place.
+All five exact consumers passed in their own link contexts. No exact credit.
+
+The remaining direction test executes after the delta stores instead of
+before them. Sampling it as a boolean does move it early, but introduces
+`SETNE; TEST` and displaces the matching clamp window. Its **1,682 B**
+extent is therefore not an improvement over the shorter layout. The saved
+Y and factory output still use different stack homes from the target.
+[Cold field and byte proof](../.analysis/replay/player-movement-facing-entry-cold-proof.log) ·
+[Facing joins](../.analysis/replay/player-movement-facing-entry-joins.log) ·
+[Direction and Y controls](../.analysis/replay/player-movement-facing-direction-gate.log) ·
+[Scoped replay](../.analysis/replay/player-movement-facing-entry-exact-consumers.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
