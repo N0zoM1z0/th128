@@ -49083,6 +49083,19 @@ not an independent pan fix.
 [Paid-rank controls](../.analysis/replay/item-calc-paid-rank-and-retirement-split.log) ·
 [Contact-view controls](../.analysis/replay/item-calc-pickup-contact-view.log).
 
+Changing the *slot* continuation rather than the clamp join does not
+recover the small-reward floor. A direct edge from only one of the two
+retirement sites to the loop latch duplicates retirement (**2,916 B**).
+Sending both sites to the latch emits **2,820 B** and loses all ten local
+positions. A direct failed-payment edge to the existing retirement and
+early return from the upper clamp instead reproduce the **2,824 B /
+25-position / 109 positioned-field** frontier. An inline owner of the
+large award's gate and publication emits **2,840 B** whether it borrows
+an item, a slot pointer or a position. A three-leaf rank publication
+shrinks the extent by removing stores the target keeps. No source retained.
+[Slot continuations](../.analysis/replay/item-calc-retirement-and-slot-latch.log) ·
+[Gate and rank controls](../.analysis/replay/item-calc-rank-and-large-award-scope.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
