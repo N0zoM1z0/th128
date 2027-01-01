@@ -19849,6 +19849,15 @@ how the axes are transported alone does not produce that lifetime sharing.
 [Axis transport controls](../.analysis/replay/player-movement-axis-transport-and-native-view.log) ·
 [Stack-color trace](../.analysis/replay/player-movement-native-commit-stack-colors.log).
 
+Naming separate scaled coordinates leaves the **1,677 B / 27 positioned**
+checkpoint unchanged. A post-increment option cursor with a bottom-tested
+countdown grows to **1,705 B** and loses a binding. Assigning the factory
+result directly shrinks to **1,675 B / seven positioned**; computing the
+option's Y destination before publishing X also yields **1,675 B**, but
+preserves all **27** positioned fields. Neither restores the shared Y
+slot. Keep the explicit factory result and current option walk.
+[Scoped lifetime controls](../.analysis/replay/player-movement-lifetime-owners.log).
+
 [Cold phase-window proof](../.analysis/replay/player-movement-native-commit-cold-proof.log) ·
 [Range controls](../.analysis/replay/player-movement-direction-native-range.log) ·
 [Scoped consumers](../.analysis/replay/player-movement-native-commit-consumers.log) ·
