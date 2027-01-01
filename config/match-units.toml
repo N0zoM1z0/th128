@@ -37217,7 +37217,6 @@ linkages = [
 ]
 
 [units.bullet-frame-update]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/BulletFrame.cpp"
 inputs = ["src/BulletFrame.hpp", "src/PlayerGraze.hpp"]

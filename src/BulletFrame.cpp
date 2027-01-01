@@ -121,7 +121,9 @@ int BulletFrameOwner::Update() {
             } while (repeat != 0);
         }
         position += ScaleBulletVector(velocity, g_TimeScale);
-        if (flags & 2U) {
+        if (!(flags & 2U))
+            goto activeStateDone;
+        {
             int collision;
             if (!(flags & 0x40U)) {
                 if (!(flags & 0x10U)) {
@@ -153,15 +155,9 @@ int BulletFrameOwner::Update() {
                     Zc11InitBulletTimer(reinterpret_cast<Zc11BulletObj *>(effect),
                         30, 6, &g_Zc11CamPos, reinterpret_cast<const Zc11Float3 *>(&movement));
                 }
-            } else {
-                switch (collision) {
-                case 2:
-                    if (!(flags & 4U)) {
-                        RegisterPlayerGraze(reinterpret_cast<const CoreFloat3 *>(&position));
-                        flags |= 4U;
-                    }
-                    break;
-                }
+            } else if (collision == 2 && !(flags & 4U)) {
+                RegisterPlayerGraze(reinterpret_cast<const CoreFloat3 *>(&position));
+                flags |= 4U;
             }
         }
         break;
@@ -187,6 +183,7 @@ int BulletFrameOwner::Update() {
         position += ScaleBulletVector(ScaleBulletVector(velocity, g_TimeScale), 0.5f);
         break;
     }
+activeStateDone:
     if (animation.anmFileEntry != NULL) {
         if (exFlags & 0x1000U) reinterpret_cast<Ow9Bullet *>(this)->WrapAround();
         if (!(exFlags & 0x100U) && boundsGrace < 1) {

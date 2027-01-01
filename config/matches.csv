@@ -227,6 +227,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00408540,th128::DestroyDebugBullets,29,exact,100.00,debug-pool-release-bullets,"Cold VC10 RTM /GL complete primary PDB owner and exhaustive DIR32/REL32 comparison, zero byte differences (.analysis/pool-global-release/canonical-results.json)."
 0x00408560,BulletBoundsCheck::IsOutOfBoundsTall,106,exact,100.00,bullet-bounds-tall,exact VC10 /GL linked-PE match via replay-exact-units.py
 0x004085D0,BulletBoundsCheck::IsOutOfBounds,106,exact,100.00,bullet-bounds-normal,exact VC10 /GL linked-PE match via replay-exact-units.py
+0x00408640,th128::BulletFrameOwner::Update,1804,exact,100.00,bullet-frame-update,Cold VC10 RTM /GL complete primary owner and all 63 linked fields; zero differences including the physical dispatch tail.
 0x00408D50,th128::BulletPoolFrame::Update,281,exact,100.00,bullet-pool-update,Cold VC10 RTM /GL complete primary PDB owner and six linked fields; zero differences.
 0x004091A0,th128::Ow22BulletCalc,40,exact,100.00,bullet-pool-calc,Cold VC10 RTM /GL complete primary PDB owner and two linked fields; zero differences.
 0x004091D0,th128::Ow22BulletDraw,29,exact,100.00,bullet-pool-draw-callback,Cold VC10 RTM /GL complete primary PDB owner and two linked fields; zero differences.

@@ -49622,3 +49622,30 @@ bounds pointee or an early exit for the graze bit leaves **1,840 B**. An
 unsigned contact selector in the existing switch is strictly neutral.
 [Receiver controls](../.analysis/replay/bullet-frame-live-contact-and-bounds-receivers.log) ·
 [Fresh strict result](../.analysis/replay/bullet-frame-update-resume-current.json).
+
+### The active-state exit closes BulletFrame's last graze byte
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `BulletFrameOwner::Update` at
+`0x00408640`. When active collision is disabled, jump directly to the
+common post-state bounds and animation work. Leave the hit, graze, or
+no-contact outcomes in the active state and use an ordinary equality
+for graze. That direct edge has the same source behavior as an early
+`break` but preserves the target's early center `LEA`; the ordinary
+equality now emits `CMP EAX,2` at `+0x515` instead of `SUB EAX,2`.
+Keep both factory result temporaries and the delayed-age sample.
+
+The cold **1,804 B** contribution replays all **63** fields, including
+its five dispatch words and local table base, with **zero differences**.
+Post-ledger strict replay agrees, and all **13 exact consumers in eight
+contexts** pass. An early `break` with the same comparison emits **1,840 B** and loses
+the early center. Redirecting only the impact or non-graze exit with the
+old switch keeps **1,804 B** but still emits `SUB`. Moving the graze
+switch before impact keeps the early center in one form but displaces
+fields at the same extent. Selecting the circle radius once shrinks the
+plain-compare diagnostic to **1,828 B** without matching the extent.
+The distinguishable input is the disabled-collision edge to the common
+state continuation, not the spelling of the graze expression alone.
+[Cold strict comparison](../.analysis/replay/bullet-frame-active-state-continuation-cold-strict.json) ·
+[Exit and geometry controls](../.analysis/replay/bullet-frame-geometry-and-join-scope.log) ·
+[Switch controls](../.analysis/replay/bullet-frame-active-switch-continuations.log) ·
+[Scoped consumers](../.analysis/replay/bullet-frame-active-state-continuation-consumers.log).
