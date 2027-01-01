@@ -49280,6 +49280,18 @@ retained; keep the timed windows and original dispatch table.
 [Polar and end controls](../.analysis/replay/curve-ex-terminal-polar-and-flag-receivers.log) ·
 [Cursor and timeout controls](../.analysis/replay/curve-ex-command-cursor-handoff.log).
 
+Continuing directly after arming the high-bit timeout is neutral in both
+maintained and split sources. A named latch shared by timeout, delay and
+VM mode changes the append call bindings and grows the owners to
+**2,088 B** and **2,196 B**, respectively. Sharing just the sampled ID
+exit with the nonpositive timeout leaves all 31 identities in **2,016 B**
+but only one positioned. On the lower arms, a typed bounce triplet and
+an operand view for turn are neutral; moving the bounce mask read after
+advance or capturing the decremented count drops the maintained positions
+from three to one. Keep the existing distinct live and sampled edges.
+[High-opcode continuations](../.analysis/replay/curve-ex-high-opcode-live-and-sampled-continuations.log) ·
+[Lower operand controls](../.analysis/replay/curve-ex-early-command-and-bounce-owner.log).
+
 ### A shared cursor latch closes most of the Curve EX split's extent gap
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `laser-curve-run-ex`. Let ordinary
