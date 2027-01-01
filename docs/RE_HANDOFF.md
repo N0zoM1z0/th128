@@ -61,6 +61,13 @@ bytes” means bytes remaining after the strict field replay succeeds.
 | `sound-queue-update` | **1,356 B / 35 of 84 external fields positioned**. The signed SFX bank latch is now byte-identical at `+0x4FA`; its source change left all 93 bindings unchanged and passed all five exact consumers. The eight dispatch words are positioned but their destinations still differ. Work on command successor edges before revisiting the bank walk. [Latch proof](../.analysis/replay/sound-queue-signed-tail-byte-proof.log) · [Field census](../.analysis/replay/sound-queue-signed-tail-fields.log). |
 | `anm-vm-view-corners-mode0-linked` | Canonical **1,209 B / three replayed fields / 30 ordinary bytes**. All four swapped x87 input pairs have their current order at `Lower` exit. The 1,107 B popup support copy lacks local realignment and is not a substitute. Fix the operand producers, not frame alignment. [Strict result](../.analysis/replay/anm-view-mode0-resume16-strict.json) · [Phase proof](../.analysis/replay/anm-view-mode0-resume16-phase-proof.log). |
 
+Mode23 (`0x0045F610`) is **1,020 B / one field / 26 ordinary bytes**
+in the maintained recipe. A private per-corner translation helper cuts that
+to **10**; three operand pairs still differ at `Lower` exit. Keep the
+[uniform donor](KNOWLEDGE_BASE.md#one-corner-owner-reduces-mode23-to-three-x87-pairs)
+private until the remaining pairs are resolved rather than replaying the
+shared ANM consumers for another partial change.
+
 `enemy-damage-shot-collect-hit` remains a **563 B / 0 of 16 fields
 positioned** frontier. Use its `EnemyFrameDamage` caller context. A private
 three-lane corner trial recovered the `0x24` frame and `EBP-4` result home,
