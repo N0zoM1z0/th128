@@ -23959,6 +23959,21 @@ and loses a field position. No source retained.
 [Factory-result borrows](../.analysis/replay/curve-cancel-box-factory-result-borrow.log) ·
 [Scan and compaction controls](../.analysis/replay/curve-cancel-box-site-and-head-cohort.log).
 
+A cold replay after the Curve Init changes still emits **1,057/1,065 B**
+with all **18** external identities, one positioned. Passing the bounds as
+pointers or references to an inline wrapper is neutral, including a real
+cross-TU template instantiation confirmed by the MAP. The real outlined
+wrapper emits **1,025 B** and replaces the expected predicate call; the
+**1,041 B** four-position result instead called an unresolved anchor and
+cannot establish an inlining or parameter-copy fix. Taking the mask index
+unconditionally after the predicate is neutral by itself. With a direct
+ANM result address it recovers the EBX reload and the modulo sequence but
+reaches **1,073 B / two positioned**. Keep the current frame and real
+segment caller rather than the private control's extra wrapper.
+[Cold field census](../.analysis/replay/curve-box-resume38-fields.log) ·
+[Sample and effect controls](../.analysis/replay/curve-box-sample-and-probe-receiver.log) ·
+[Resolved linkage controls](../.analysis/replay/curve-box-real-separated-probe.log).
+
 The current factory at `0x0042A400` is **248/244B**. The target has no
 EBP frame; allowing omission and linking the real base and subclasses
 brings a private factory to **244/244B**, but only the initial manager
@@ -25778,6 +25793,14 @@ writes emits **1,733 B**. Copying adjacent turn or bounce state outputs
 as a record emits **1,736 B**. The maintained comparison remains
 **1,734 B / 23 fields / 22 ordinary bytes**.
 [Staged output controls](../.analysis/replay/line-ex-staged-polar-and-motion-outputs.log).
+
+Returning the turn mode from the cursor advance still emits **1,733 B**;
+using the same helper for the bounce mask is neutral at **1,734 B / 23
+fields / 22 ordinary bytes**. A binary32 record for the volley X sum and
+launch word grows to **1,742 B**; keeping the sum in `double` instead is
+neutral, as are publishing X through the native packet member and
+clearing through a byte-array reference. No source retained.
+[Mode and volley setup controls](../.analysis/replay/line-ex-live-parameters-and-volley-head.log).
 
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
