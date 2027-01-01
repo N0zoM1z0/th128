@@ -27421,6 +27421,15 @@ the cosine result in the rotation loses the target frame (**584 B**).
 These are diagnostic links: the canonical receipt was stale and was not
 refreshed for unchanged source. [Coordinate lifetime controls](../.analysis/replay/enemy-box-rotation-coordinate-lifetime.log).
 
+A fresh canonical link again replays **644 B / seven fields / three
+ordinary differences**. Returning a two-lane rotated plane or a basis
+record, or changing the input displacement to a constructed two-lane
+record, loses realignment (**594 B**). Borrowing the native input axes
+separately or sampling both after the trig calls keeps realignment but
+leaves the same three bytes. No source retained.
+[Current strict result](../.analysis/replay/enemy-collision-box-resume17-strict.json) ·
+[Plane and basis controls](../.analysis/replay/enemy-box-rotation-plane-owner-retry.log).
+
 ### Historical provider review
 
 JP TH128 v1.00a / VC10 RTM `/GL`: circle **0x0043C570 / 232B** and
