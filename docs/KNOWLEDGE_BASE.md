@@ -47836,6 +47836,17 @@ axis references and the current **18-byte** strict residual.
 [Lane controls](../.analysis/work/focus/line-box-world-lane-projections.log) ·
 [Mask controls](../.analysis/work/focus/line-box-mask-run-count-ownership.log).
 
+Putting the rotation input and relative heading in short lexical scopes
+does not affect either stack color. An aggregate first point initialized
+from both live half-steps preserves the extent and 34 fields, but adds
+14 ordinary bytes to the sample-entry differences. Reordering the existing
+world inputs and point/stride outputs, or splitting only the stride outputs
+into scalar references, reproduces the original **18-byte** strict
+residual. Initializing the count just after clearing the mask instead
+loses field positioning. No source retained.
+[Setup scopes](../.analysis/replay/line-box-setup-and-sample-lifetimes.log) ·
+[Input/output controls](../.analysis/replay/line-box-axis-input-and-stride-output.log).
+
 Grouping the sampled position with both counters preserves **1,773 B /
 34 fields**, but changes other stack homes and leaves **55–73 ordinary
 bytes**. Putting the cancellation mask in that same record drops the
