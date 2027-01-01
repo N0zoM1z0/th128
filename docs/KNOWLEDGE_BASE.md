@@ -46557,6 +46557,15 @@ canonical exact consumers passed.
 [Cold byte proof](../.analysis/replay/player-active-indicator-lookup-byte-proof.log) ·
 [Private-context controls](../.analysis/replay/player-active-retirement-and-shared-gauge-owner.log).
 
+A fresh canonical build still rejects the **1,444/1,454 B** extent.
+Reusing the manager sampled at lookup or naming the lookup result leaves
+all **67** bindings and every emitted ordinary byte unchanged. Copying
+stop's `AnmId` by aggregate or `memcpy` instead shortens the owner to
+**1,441 B**. Reusing the HUD gauge reader and copying the blend-mode
+flag word are neutral, both for the ready arms and for all three styles.
+The stop argument must still be sampled live; no source retained.
+[Indicator transport controls](../.analysis/replay/player-active-stop-id-transport.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now
