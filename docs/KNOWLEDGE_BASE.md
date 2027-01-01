@@ -47326,6 +47326,15 @@ primary bound. Whole-vector accumulation changes extent. The maintained
 controls exchanges the first X load and add.
 [Axis controls](../.analysis/replay/player-init-upper-bound-axis.log).
 
+Moving the path index into the copied selector's `PathIndex()` is neutral.
+A typed path row passed with the variant still leaves the cache-miss setup
+one byte short, and reopens two later X sums. Checking the cache-miss arm
+first also moves the prefix (**1,482 B / three of 43 fields positioned**).
+Neither consistent vector addition order exchanges the first upper X pair;
+a constructed corner also changes the Y and Z pairs. The unchanged
+1,358-byte rebased suffix remains the useful constraint.
+[Path and corner controls](../.analysis/replay/player-init-profile-path-and-bounds.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
@@ -48072,6 +48081,16 @@ instead emits **51 B**. Neither finding warrants changing the shared
 local-address helper or the maintained **21-difference** Run.
 [Operand-view controls](../.analysis/replay/ecl-run-pop-word-view.log) ·
 [Address controls](../.analysis/replay/ecl-local-address-values.log).
+
+Applying the committed integer reader to the first pop of opcode 61
+fixes its payload SIB at `+0xAFD` but not its tag at `+0xB0A`. The
+**7,453 B / 180-field** link reopens `+0x483` and `+0x1260` (**21 → 22**
+ordinary bytes). Borrowing the stack for both pops or just the first
+moves fields instead. The committed right-tag reader in any one of
+float opcodes 60, 62, 64 or 66 grows the current owner to **7,473 B**.
+Do not extend the reader substitution across the dispatch by analogy.
+[Integer field replay](../.analysis/replay/ecl-run-dispatch-integer-field-proof.log) ·
+[Float extent controls](../.analysis/replay/ecl-run-dispatch-operand-lanes.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
@@ -49114,3 +49133,11 @@ center. Putting hit in the graze switch's default also fails the extent
 gate. The unchanged source relink compares all **1,804 B and 63 fields**
 with only `+0x516` different; no source retained.
 [Contact sample controls](../.analysis/replay/bullet-contact-sample-owner.log).
+
+Using the same inline graze rule in both creating and active states
+does not carry the early center across the active path. Sharing the
+complete rule, the one-shot action, or just the predicate produces the
+same **1,840 B / 41-position** plain-comparison listing. Sharing a center
+within both unscaled shape selections shrinks it to **1,832 B**, but
+still leaves the active center late. The one-byte frontier is unchanged.
+[Shared contact rules](../.analysis/replay/bullet-frame-shared-contact-rules.log).
