@@ -25568,6 +25568,26 @@ separate local polar vector and publishing its XY lanes leaves **60**
 ordinary differences. No source retained; the primary stays at **22**.
 [Whole-owner controls](../.analysis/replay/line-ex-local-publication-ownership.log).
 
+A read-only VC10 relink ties all **386 emissions** to the complete
+**1,734 B / 23-field** owner. The turn increment already precedes its
+mode load at `Lower` exit. `Color` allocates ESI for the bounce mask
+and ECX for the packet clear address; neither changes during scheduling.
+The volley X load/add input order is also already present at `Lower` exit.
+The target instead loads the mode first, uses ECX/EDX for those two
+addresses or values, and loads the local polar X for the sum.
+[Phase and byte proof](../.analysis/replay/line-ex-owner-phase-proof.log).
+
+An explicit common turn/bounce latch is neutral. Capturing mode in a
+cursor handoff or in the forced-inline turn helper still emits **1,733 B**;
+borrowing the mode by reference leaves the original late read. Ordinary
+inlining can outline the turn handler; forcing it inline with the original
+late mode read reproduces the **22**-difference frontier. Using the
+pointer returned by the clear changes the volley substantially (**1,677 B**).
+Keep the existing call sites and no source from these controls.
+[Latch and clear](../.analysis/replay/line-ex-command-latch-and-clear-receiver.log) ·
+[Mode and cursor](../.analysis/replay/line-ex-published-cursor-and-motion-owner.log) ·
+[Complete handlers](../.analysis/replay/line-ex-full-turn-and-bounce-handlers.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
