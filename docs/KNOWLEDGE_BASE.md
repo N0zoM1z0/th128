@@ -49372,6 +49372,16 @@ The misplaced default cannot be recovered by adopting those shorter
 continuations. Keep the split only as a timed-arm donor.
 [Tail controls](../.analysis/replay/curve-ex-positioned-timed-tail.log).
 
+On the same 16-field split, letting the case-8 conditional select a helper's
+terminal pointer, reference, or end field grows to **2,048 B / 12
+positioned**. Borrowing the existing polar lanes separately is neutral.
+Keeping the positive timeout on the live delay advance and joining the
+inactive timeout to the ID command's sampled advance shrinks the body to
+**1,988 B**, but only the cookie field remains positioned. Neither
+boundary preserves the two timed windows while closing the extent gap.
+[Terminal receiver controls](../.analysis/replay/curve-ex-terminal-conditional-receiver.log) ·
+[Cursor edge controls](../.analysis/replay/curve-ex-two-cursor-edges.log).
+
 ### Calc's rank-floor placement predates register coloring and final flow
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): the
