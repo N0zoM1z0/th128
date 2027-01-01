@@ -48062,6 +48062,16 @@ run without repairing either stack color. Keep the current source.
 [Scratch storage controls](../.analysis/replay/line-box-sine-heading-and-effect-storage.log) ·
 [Axis and mask controls](../.analysis/replay/line-box-step-publish-and-mask-index.log).
 
+Passing the live line receiver for the world axes preserves **1,773 B /
+34 fields**, but adds six ordinary differences in the leading-cut path.
+Borrowing its whole world point or wrapping the canceled mask entry adds
+12 differences in the later run. Passing just the planar receiver with an
+independent Z input, or returning the next index from the paired advance,
+is neutral at **18 ordinary bytes**. None changes either the sample-entry
+x87 sequence or the count and scratch homes. No source retained.
+[Receiver and mask controls](../.analysis/replay/line-box-origin-receiver-and-mask-step.log) ·
+[Combined control](../.analysis/replay/line-box-origin-and-advance-retry.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
