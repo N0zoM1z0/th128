@@ -428,6 +428,35 @@ static __forceinline int PopEclPredicateInteger(EclRunContext &context, int &out
     return 0;
 }
 
+namespace {
+struct EclStackOperandAddress {
+    const unsigned char *bytes;
+    int offset;
+
+    EclStackOperandAddress(const unsigned char *base, int cursor) : bytes(base), offset(cursor) {}
+    explicit EclStackOperandAddress(const EclRunStack &stack) : bytes(stack.data), offset(stack.sp) {}
+
+    __forceinline int Word() const { return *reinterpret_cast<const int *>(offset + bytes); }
+};
+
+// The multiply and divide handlers sample the payload before committing the
+// tag cursor, then read the tag through the newly committed stack position.
+__forceinline int PopEclArithmeticInput(EclRunStack &stack, int &word)
+{
+    if (stack.sp - 4 < 0)
+        return -1;
+    stack.sp -= 4;
+    const EclStackOperandAddress payload(stack.data, stack.sp);
+    word = payload.Word();
+    stack.sp -= 4;
+    const EclStackOperandAddress kind(stack);
+    const char &tag = *reinterpret_cast<const char *>(kind.bytes + kind.offset);
+    if (tag == 'f')
+        word = static_cast<int>(reinterpret_cast<const float &>(word));
+    return 0;
+}
+}
+
 int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
@@ -566,16 +595,16 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 54: {
                 int b, a;
-                stack.Pop(&b, 'i');
-                stack.Pop(&a, 'i');
+                PopEclArithmeticInput(stack, b);
+                PopEclArithmeticInput(stack, a);
                 a *= b;
                 PublishEclInteger(stack, &a);
                 break;
             }
             case 56: {
                 int b, a;
-                stack.Pop(&b, 'i');
-                stack.Pop(&a, 'i');
+                PopEclArithmeticInput(stack, b);
+                PopEclArithmeticInput(stack, a);
                 a /= b;
                 PublishEclInteger(stack, &a);
                 break;

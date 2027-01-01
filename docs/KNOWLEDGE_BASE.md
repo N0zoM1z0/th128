@@ -48547,8 +48547,7 @@ than `+0xED8` and publish true at `+0x5E2` rather than `+0xB6F`. Both OR
 successes route to `+0x108E` rather than `+0x11F7`. This leaves **36 ordinary
 bytes**, not 14. Explicit per-case result publication grows the owner, and
 boolean-to-word locals in the comparison families move fields at equal
-extent. Keep the maintained 21-byte frontier; do not treat the seven SIBs
-as an independently transportable patch.
+extent. Do not treat the seven SIBs as an independently transportable patch.
 
 [Whole-owner and edge proof](../.analysis/replay/ecl-run-pop-pointer-owner-edges.log) ·
 [Output views](../.analysis/replay/ecl-run-pop-output-view.log) ·
@@ -48564,9 +48563,31 @@ bytes without output reuse and **40** with reuse; committing a named
 payload offset grows the owner to **7,629 B**. A named committed tag offset
 restores both float `>=` tag SIBs along with the seven from output reuse,
 but costs **51** bytes overall. These distinguish payload materialization
-from checked-cursor publication; neither is a drop-in replacement for the
-maintained **21**-byte frontier. No source retained.
+from checked-cursor publication; neither improved the then **21**-byte
+frontier. No source retained from those controls.
 [Word and cursor controls](../.analysis/replay/ecl-run-pop-word-transfer-and-tag-cursor.log).
+
+### Committed integer operand addresses recover the multiply and divide tags
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`).
+For opcodes 54 and 56, sample the word address, publish the tag cursor,
+then borrow the committed stack again for the tag byte. The cold
+`EclRunMainUnalignedCaller` owner remains **7,453 B** with all **180
+replayed fields** unchanged. The ordinary byte count falls **21 → 19**:
+all four multiply/divide tag SIBs now agree, while the left add and OR tag
+SIBs at `+0x483` and `+0x1260` reopen. Both complete handlers agree,
+including their exits; none of the shared predicate result edges move.
+
+Using offset-first addressing for both reads swaps four correct payload
+SIBs. A direct load for either half of the pair shrinks the owner to
+7,437 B. A typed `Tag()` accessor moves fields without changing extent.
+Merging this change with the integer `!=` reader or substituting the same
+reader for the left add or OR operand does not preserve the whole owner.
+All **45** affected exact consumers passed in **24** build contexts.
+[Consumer replay](../.analysis/replay/ecl-run-arithmetic-address-consumers.log) ·
+[Canonical strict result](../.analysis/replay/ecl-run-arithmetic-address-strict.json) ·
+[Case/SIB census](../.analysis/replay/ecl-run-arithmetic-address-sib-proof.log) ·
+[Address controls](../.analysis/replay/ecl-run-tagged-arithmetic-transfer.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
