@@ -48864,6 +48864,18 @@ with a checked pending word moves fields even when it preserves extent.
 [Pending resume controls](../.analysis/replay/ecl-run-pending-word-publication.log) ·
 [Scoped consumers](../.analysis/replay/ecl-run-equality-operand-consumers.log).
 
+On the **13-byte** checkpoint, sharing the return between generic `Pop`'s
+raw-frame and tagged reads can restore all seven resume, jump and add SIBs,
+but reopens comparison branches (**42 ordinary bytes**, all 180 fields
+unchanged). Giving that reader only the resume, jump and add calls restores
+two SIBs and reopens eight branch bytes; limiting it further to resume or
+the two jumps is neutral. A tag-field read is neutral for float equality;
+switching float `<` to the narrower float reader loses 16 B, while retaining
+its generic conversions is neutral. No source retained.
+[Joined reader](../.analysis/replay/ecl-run-untagged-word-join.log) ·
+[Scoped reader](../.analysis/replay/ecl-run-control-stack-word-route.log) ·
+[Float tag controls](../.analysis/replay/ecl-run-float-tag-field-cohort.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
