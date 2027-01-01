@@ -48237,6 +48237,16 @@ x87 sequence or the count and scratch homes. No source retained.
 [Receiver and mask controls](../.analysis/replay/line-box-origin-receiver-and-mask-step.log) ·
 [Combined control](../.analysis/replay/line-box-origin-and-advance-retry.log).
 
+Borrowing the third factory result **within its original full expression**
+keeps the returned-pointer call and is neutral at **1,773 B / 34 fields /
+18 ordinary bytes**. A factory wrapper that returns the ID by value instead
+emits 1,758 B. An independent box-heading initializer is also neutral.
+The canonical link's factory, resolver, polar setter and angle normalizer
+already agree with their target listings, so keep those providers and
+work on the caller's two stack lifetimes and first XY sums.
+[Return-address controls](../.analysis/replay/line-box-effect-result-and-rotation-address.log) ·
+[Provider listings](../.analysis/replay/line-box-provider-context25.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
@@ -48247,6 +48257,16 @@ maintained owner. A value argument for the lookup ID or direct use of the
 slot in `StopVmById` raises this to 64 or 67 positions. Keep the borrow;
 none recovers the target's post-draw reload of the slot address.
 [Post-draw controls](../.analysis/work/focus/ending-first-line-post-draw-slot.log).
+
+Using the dispatch instruction just for the initial duration of wait 5,
+wait 6 or both is neutral at **1,696 B / 44 of 69 external and 16 of 19
+local fields positioned**. A wait-5 count captured for the expiration
+test while `% 6` still uses the live timer preserves those positions but
+adds two listing differences. Splitting the held-key test from the
+live remainder or borrowing the timer through a pointer instead does not
+move either arm. Keep the signed divide and the distinct wait-6 exits.
+[Wait-5 controls](../.analysis/replay/ending-wait-five-live-tick-owner.log) ·
+[Dispatch and payload controls](../.analysis/replay/ending-wait-payload-and-dispatch-view.log).
 
 In `DrawGuiOverlay` (`0x00422680`), moving current-score draw ownership into
 the row helper widens the function to **1,752 B**, and the prepared-position
