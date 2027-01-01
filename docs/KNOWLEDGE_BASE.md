@@ -47712,6 +47712,18 @@ also adds a byte and displaces the later fields. No source retained.
 [Number staging controls](../.analysis/replay/gui-overlay-number-word-staging.log) ·
 [Time decode controls](../.analysis/replay/gui-overlay-best-time-decode-owner.log).
 
+Publishing the chance Y word before sampling its numerator in an inline
+helper doubles the residual in that window (9 to 18 differing non-field
+bytes), without moving the chance input to its target offset. On the boss
+row, reading color before assigning Y still displaces the Y literal; a
+fresh Y-scale value is neutral. Separating each VM sample from its clear
+slot is also neutral. Borrowing the decode output addresses before
+publishing alpha reproduces the one-byte extent regression. Keep the
+positioned 345-byte window.
+[Chance and boss controls](../.analysis/replay/gui-overlay-chance-and-boss-lane-edges.log) ·
+[VM samples](../.analysis/replay/gui-overlay-vm-samples-and-time-decode.log) ·
+[Output addresses](../.analysis/replay/gui-overlay-named-time-output-addresses.log).
+
 Putting the current-score calculation inside its row publisher does not
 resolve the score field offsets. With color before the position copy,
 whole-vector and independent-word variants all position **75 of 86**
