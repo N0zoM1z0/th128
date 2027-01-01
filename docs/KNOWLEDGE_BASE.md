@@ -1483,6 +1483,19 @@ changes extent. No source or canonical receipt changed.
 [Corner controls](../.analysis/replay/anm-view-corner-local-origins.log) ·
 [Axis controls](../.analysis/replay/anm-view-corner-coordinate-owners.log).
 
+A fresh canonical `AnmDrawLeafFamilyAnmVmView` build confirms **1,209 B /
+three replayed fields / 30 ordinary bytes**. A read-only VC10 relink ties
+all 302 emissions to that body. The four swapped `FLD`/`FADD` input pairs
+already have their current operand order at `Lower` exit and keep it
+through scheduling. Separate rounded parent sums for the right corners
+raise the residue to 56 bytes, and applying native `operator+=` at all
+four corners gives 32, trading the left Z mismatch for a different stack
+lane and two displacement differences. None changes the maintained
+source. Retain the canonical build for future operand diagnosis.
+[Canonical strict result](../.analysis/replay/anm-view-mode0-resume16-strict.json) ·
+[Phase proof](../.analysis/replay/anm-view-mode0-resume16-phase-proof.log) ·
+[Parent and corner controls](../.analysis/replay/anm-view-mode0-parent-pair-ownership.log).
+
 ## The seventh Mode0 call is in the numeric popup draw owner
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the **827 B** owner at `0x00443CB0`,
