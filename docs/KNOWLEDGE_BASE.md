@@ -49234,6 +49234,14 @@ sample output shifts more fields than the narrow angle/speed view.
 [Position and window proof](../.analysis/replay/curve-ex-interval-polar-current-receiver-proof.log) ·
 [Output and terminal receiver controls](../.analysis/replay/curve-ex-interval-output-blocks.log).
 
+On that 16-field split, explicit live VM-mode exits, a direct no-cancel
+volley continuation, and a live bank lookup still produce **2,008 B /**
+**16 positioned**. Sharing the default with delay grows it to 2,016 B;
+sharing sound as well gives 2,004 B, but both lose all except one position.
+The misplaced default cannot be recovered by adopting those shorter
+continuations. Keep the split only as a timed-arm donor.
+[Tail controls](../.analysis/replay/curve-ex-positioned-timed-tail.log).
+
 ### Calc's rank-floor placement predates register coloring and final flow
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): the
