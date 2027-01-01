@@ -19892,6 +19892,29 @@ fields. Keep the reset change on the maintained version only.
 [Exact consumers](../.analysis/replay/player-movement-reset-store-exact-consumers.log) ·
 [Reset and snap controls](../.analysis/replay/player-movement-option-snap-publish.log).
 
+**A constructed option translation and scalar snap stores recover the
+collapse copy.** The cold VC10 `/GL` `MoveFromInput` owner remains
+**1,677/1,682 B / 27 positioned fields**, with all **38** field records
+unchanged. Keeping the origin pair in `OptionTranslation` puts both
+selected-offset addresses in EBX. Together with separate snap X/Y stores,
+it restores the **25 B** collapse-coordinate copy and frame cutoff at
+`+0x506` against target `+0x50E`, before the cutoff branch. The **18 B**
+reset block still agrees rebased. The listing improves **93 → 83**;
+within the unchanged field geometry, 12 positions recover and five are
+lost around the scheduled callback load. The first 311 bytes and the
+facing-through-focus window are unchanged. All five exact consumers
+passed; the full owner still fails the extent gate.
+
+The translated point can be published as an aggregate without a listing
+change, but taking the origin by value regresses to 90 positions. An
+independent output-lane reset paired with this translation gives 1,674 B;
+combining the translation with the weighted donor gives 1,688 B. Keep
+the scoped translation and separate snap stores, not the wider donor.
+[Cold proof](../.analysis/replay/player-movement-option-translation-cold-proof.log) ·
+[Exact consumers](../.analysis/replay/player-movement-option-translation-exact-consumers.log) ·
+[Reset and snap controls](../.analysis/replay/player-movement-option-pair-reset-order.log) ·
+[Pair controls](../.analysis/replay/player-movement-option-pair-snap-cohorts.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.

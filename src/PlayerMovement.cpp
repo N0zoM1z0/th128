@@ -71,6 +71,17 @@ static __forceinline void ResetOptionPosition(int &needsReset, PlayerOptionFixed
     current.y = target.y;
 }
 
+struct OptionTranslation {
+    int x, y;
+
+    __forceinline OptionTranslation(const PlayerOptionFixedPosition &origin, const PlayerOptionFixedPosition &offset)
+        : x(origin.x), y(origin.y)
+    {
+        x += offset.x;
+        y += offset.y;
+    }
+};
+
 static __forceinline void SmoothOptionPosition(PlayerOptionFixedPosition &current, const PlayerOptionFixedPosition &target, int blend) {
     if (blend >= 30) {
         const int x = (target.x - current.x) * blend / 100;
@@ -79,7 +90,8 @@ static __forceinline void SmoothOptionPosition(PlayerOptionFixedPosition &curren
             current.x += x;
             current.y += y;
         } else {
-            current = target;
+            current.x = target.x;
+            current.y = target.y;
         }
     }
 }
@@ -201,8 +213,9 @@ commitMotion:
             continue;
         if ((flags & 0x10) == 0) {
             const PlayerOptionFixedPosition &offset = focused ? option.focusedOffset : option.unfocusedOffset;
-            option.position.x = fixedPosition.x + offset.x;
-            option.position.y = fixedPosition.y + offset.y;
+            const OptionTranslation destination(fixedPosition, offset);
+            option.position.x = destination.x;
+            option.position.y = destination.y;
             PlayerOptionMotionCallback callback = MotionCallback(option);
             if (callback != 0)
                 callback(&option);
