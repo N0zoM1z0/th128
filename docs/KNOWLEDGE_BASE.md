@@ -46336,6 +46336,21 @@ fails field positioning. Keep the current inlined scale publication and
 maintained recipe. No source or recipe retained.
 [Native indicator controls](../.analysis/work/focus/player-active-native-indicator-style.log).
 
+### Resolving the charge indicator restores its null compare
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `UpdatePlayerActiveSystem` (`0x0043F1B0`).
+Have the inline VM lookup clear an invalid ID through the live slot and
+return the VM. Stop and clear the live ID only on success. This restores
+`CMP EAX,EBX` instead of `TEST EAX,EAX` at candidate `+0x45B` (target
+`+0x465`). In the cold **1,444/1,454 B** owner, both bytes agree after
+rebasing and no other ordinary bytes or bindings change; all **67** emitted
+fields keep their offsets and identities. The private sound-menu link also
+improves **40 → 38 ordinary bytes**, with all **64 target fields** replayed.
+The stop-ID register and ready-color blocks are still open. All three
+canonical exact consumers passed.
+[Cold byte proof](../.analysis/replay/player-active-indicator-lookup-byte-proof.log) ·
+[Private-context controls](../.analysis/replay/player-active-retirement-and-shared-gauge-owner.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now

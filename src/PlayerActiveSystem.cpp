@@ -50,6 +50,14 @@ inline void InitializeFireTimer(ZunTimer &timer, int tick) {
     timer.current = tick;
     timer.previous = tick - 1;
 }
+
+inline AnmVm *ResolveChargeIndicator(AnmId &slot) {
+    const AnmId id = slot;
+    AnmVm *const vm = g_AnmManager->GetVmById(id);
+    if (vm == 0)
+        slot.id = 0;
+    return vm;
+}
 }
 
 int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
@@ -163,13 +171,10 @@ int __stdcall UpdatePlayerActiveSystem(PlayerUpdateState *player) {
             player->indicatorId.id = id.id;
         }
     } else {
-        const AnmId id = {player->indicatorId.id};
-        AnmManager *manager = g_AnmManager;
-        if (manager->GetVmById(id) == 0) {
-            player->indicatorId.id = 0;
-        } else {
-            g_AnmManager->StopVmById(player->indicatorId, 1);
-            player->indicatorId.id = 0;
+        AnmId &slot = player->indicatorId;
+        if (ResolveChargeIndicator(slot)) {
+            g_AnmManager->StopVmById(slot, 1);
+            slot.id = 0;
         }
         player->unknown438F0[1] = 0;
     }
