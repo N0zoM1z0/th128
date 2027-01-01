@@ -26580,6 +26580,26 @@ producer and observations use `.analysis/enemy-damage-negate-float*`; its
 artifact family is `build/wip/EnemyDamageNegateFloat`.
 
 
+### Shot hit: world-space corners recover the frame, not the entry ABI
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `DamageShot::CollectHit` at `0x0043EB20`.
+In the `EnemyFrameDamage` caller context the maintained body is **563 B**
+with all **16** linkage identities, none positioned. Three-lane sequential
+corners, an early amount and a captured definition restore `sub esp, 0x24`
+and the `EBP-4` amount home in a **564 B** trial. With the left/top and
+right/bottom exclusions expressed separately by operand order, the same
+trial retains the four x87 compare forms, but their exits still go to a
+single late epilogue and only one binding is positioned. The target keeps
+maximum in EDX and copies minimum from EAX to EBX; that trial puts minimum
+in ESI. Combining the two kind-specific clipping gates instead caused
+VC10 to collapse the repeated comparison and change the argument homes;
+the resulting **572 B** trial with two positioned fields is not a replacement.
+No source change was retained. Recover the target parameter homes and
+shared early rejection before reworking the animation tail.
+
+[Bounds controls](../.analysis/replay/enemy-damage-shot-overlap-entry.log) ·
+[Kind and callback controls](../.analysis/replay/enemy-damage-shot-kind-clip.log).
+
 ## The generic damage timer also serves the options menu
 
 For the same JP v1.00a / VC10 RTM scope, a full attested review confirms

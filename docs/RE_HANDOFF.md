@@ -60,11 +60,12 @@ bytes” means bytes remaining after the strict field replay succeeds.
 | `sound-queue-update` | **1,356 B / 35 of 84 external fields positioned**. The signed SFX bank latch is now byte-identical at `+0x4FA`; its source change left all 93 bindings unchanged and passed all five exact consumers. The eight dispatch words are positioned but their destinations still differ. Work on command successor edges before revisiting the bank walk. [Latch proof](../.analysis/replay/sound-queue-signed-tail-byte-proof.log) · [Field census](../.analysis/replay/sound-queue-signed-tail-fields.log). |
 | `anm-vm-view-corners-mode0-linked` | **1,209 B / three replayed fields / 30 ordinary bytes** in the `AnmDrawLeafProbe` diagnostic and four existing caller support images. The standalone canonical family was absent at handoff; the 1,107 B popup support copy lacks local realignment. Fix operand order, not frame alignment. Read [the Mode0 notes](KNOWLEDGE_BASE.md#explicit-corner-translation-restores-one-mode0-x87-pair) before more per-corner variants. |
 
-`enemy-damage-shot-collect-hit` remains a **563 B** frontier. Use its
-`EnemyFrameDamage` caller context rather than the collector's independent
-entry. Compare the type-specific negative-Y exits and early amount home
+`enemy-damage-shot-collect-hit` remains a **563 B / 0 of 16 fields
+positioned** frontier. Use its `EnemyFrameDamage` caller context. A private
+three-lane corner trial recovered the `0x24` frame and `EBP-4` result home,
+but not the parameter registers or early rejects. Recover those together
 before touching the VM replacement tail.
-[Collector evidence](KNOWLEDGE_BASE.md#independent-alignment-and-an-ascending-area-index-close-the-damage-collector).
+[Shot entry controls](KNOWLEDGE_BASE.md#shot-hit-world-space-corners-recover-the-frame-not-the-entry-abi).
 
 Other hard paths are indexed by unit, symbol or address in the
 [knowledge base](KNOWLEDGE_BASE.md) and the source/recipe ledgers. For
