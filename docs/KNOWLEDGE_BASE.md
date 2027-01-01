@@ -48589,6 +48589,31 @@ All **45** affected exact consumers passed in **24** build contexts.
 [Case/SIB census](../.analysis/replay/ecl-run-arithmetic-address-sib-proof.log) ·
 [Address controls](../.analysis/replay/ecl-run-tagged-arithmetic-transfer.log).
 
+### Sampled payload and context tag close both ordered greater-than handlers
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `ecl-run-main`. Use the sampled payload
+address and then resolve the tag through the committed context for both
+operands of float `>=` and the right operand of float `>`. The cold
+**7,453 B / 180-field** owner falls from **19 → 14 ordinary bytes** with
+no new differences or moved fields. It closes the complete float `>` and
+`>=` handlers (`+0x1098..+0x11AE`) and both integer OR tag SIBs in the
+complete `+0x1201..+0x1296` handler. The multiply/divide windows and
+shared result branches remain aligned.
+
+Using the same reader for the extra equality or less-than right operands
+fixes their tags but reopens both tags in `>=`. Using it for all six
+float comparison arms fixes all seven of their tag SIBs but reopens
+branch displacements and two multiply payload SIBs, leaving 24 ordinary
+bytes. Folding the new reader into the older context overload regresses
+float zero. Replacing raw resume words still moves fields or extent;
+keep the scoped three input sites. All **45** affected exact consumers
+passed in **24** build contexts.
+[Consumer replay](../.analysis/replay/ecl-run-ordered-float-consumers.log) ·
+[Canonical strict result](../.analysis/replay/ecl-run-ordered-float-strict.json) ·
+[Case/SIB census](../.analysis/replay/ecl-run-ordered-float-sib-proof.log) ·
+[Float cohorts](../.analysis/replay/ecl-run-committed-float-tag-address.log) ·
+[Overlap controls](../.analysis/replay/ecl-run-committed-tag-cohorts.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):

@@ -457,6 +457,24 @@ __forceinline int PopEclArithmeticInput(EclRunStack &stack, int &word)
 }
 }
 
+// Ordered comparisons can sample the payload and then resolve the committed
+// tag through the enclosing context rather than through the sampled address.
+static __forceinline int PopEclFloatAtCommittedTag(EclRunContext &context, float *out)
+{
+    EclRunStack &stack = context.stack;
+    if (stack.sp - 4 < 0)
+        return -1;
+    stack.sp -= 4;
+    float &value = *out;
+    int &word = reinterpret_cast<int &>(value);
+    const EclStackOperandAddress payload(stack.data, stack.sp);
+    word = payload.Word();
+    stack.sp -= 4;
+    const char &tag = *(reinterpret_cast<const char *>(&context) + offsetof(EclRunContext, stack) + stack.sp);
+    DecodeEclTaggedFloat(value, word, tag);
+    return 0;
+}
+
 int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
@@ -748,7 +766,7 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 68: {
                 float b, a;
-                PopEclTaggedFloat(stack, &b);
+                PopEclFloatAtCommittedTag(*this, &b);
                 PopEclTaggedFloat(*this, &a);
                 int r = (a > b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
@@ -756,9 +774,9 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 70: {
                 float b, a;
-                PopEclTaggedFloat(stack, &b);
+                PopEclFloatAtCommittedTag(*this, &b);
                 EclRunStack &operands = stack;
-                PopEclTaggedFloat(operands, &a);
+                PopEclFloatAtCommittedTag(*this, &a);
                 int r = (a >= b) ? 1 : 0;
                 PublishEclInteger(operands, &r);
                 break;
