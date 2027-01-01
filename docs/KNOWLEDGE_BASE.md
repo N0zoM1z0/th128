@@ -47557,6 +47557,21 @@ why cache-miss loads choose EAX/ECX rather than ECX/EDX.
 [Provider listings](../.analysis/replay/player-init-square-extent-providers.log) ·
 [Scope controls](../.analysis/replay/player-init-shot-selection-and-square-extent.log).
 
+The remaining whole-owner gap is the three-instruction selector at target
+`+0x60..+0x6F`; outside it and the rebased suffix, only the jumps over the
+cache miss and back to the failure handler have changed displacement bytes.
+A read-only C2 relink reproduces all **1,484 B / 43 fields** and its 323
+encoder emissions. Before scheduling, the scaled character input to `LEA`
+and its result feeding the path-table load share EAX. The target uses ECX
+for that input and EDX for the variant, with a separate EAX result. Changing
+multiply to shift, independently copying the two words, or giving cache
+adoption and loading the same receiver does not separate those lifetimes;
+some changes reopen previously matched X sums. No additional source kept.
+[Selector window proof](../.analysis/replay/player-init-selector-window-proof.log) ·
+[Compiler phase proof](../.analysis/replay/player-init-selector-phase-proof.log) ·
+[Transfer controls](../.analysis/replay/player-init-shot-selector-transfer.log) ·
+[Cache controls](../.analysis/replay/player-init-cache-and-loader-owner.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
