@@ -48955,6 +48955,22 @@ the live pool slot. Preserve the existing separate clamp and retirement:
 the diagnostic baseline is still **2,824 B / 109 of 113 positioned fields**.
 [Bound and retirement controls](../.analysis/replay/item-calc-bounded-rank-and-retirement-owner.log).
 
+Publishing a rank candidate only after successful payment, then clamping
+at the common kind-8 exit, leaves **2,824 B / 25 positions / 109 fields
+positioned**. A helper returning the upper-clamped value gives the same
+result. Sending in-range rank straight to retirement instead duplicates
+retirement (**2,936 B**); a zero/default payment switch loses all ten local
+fields. Calling the existing lower-clamp provider does not preserve the
+inlined layout (**2,848 B**). Sharing the contact-test position with the
+large-award pan also moves the layout (**2,816 B**), while live item member
+views and an explicit sound receiver leave the current pan unchanged.
+No source retained. The common-retirement control from the preceding
+checkpoint does reproduce the large pan instruction sequence when rebased,
+but loses two total field occurrences and all ten local positions; it is
+not an independent pan fix.
+[Paid-rank controls](../.analysis/replay/item-calc-paid-rank-and-retirement-split.log) ·
+[Contact-view controls](../.analysis/replay/item-calc-pickup-contact-view.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
