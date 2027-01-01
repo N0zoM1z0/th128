@@ -49464,3 +49464,12 @@ gives 1,848 B. A separate graze exit label gives the same 1,840 B as the
 plain comparison. The current cold replay still differs only at `+0x516`.
 [Join controls](../.analysis/replay/bullet-frame-graze-join-edges.log) ·
 [Cold replay](../.analysis/replay/bullet-frame-current-frontier-strict.json).
+
+After the damage collector change, the refreshed BulletFrame receipt still
+replays **1,804 B / 63 fields** with only `+0x516` different. Using one live
+center across movement, collision and bounds, or one animation receiver
+across hit interrupts, leaves the plain graze test at **1,836 B**. A live
+bounds pointee or an early exit for the graze bit leaves **1,840 B**. An
+unsigned contact selector in the existing switch is strictly neutral.
+[Receiver controls](../.analysis/replay/bullet-frame-live-contact-and-bounds-receivers.log) ·
+[Fresh strict result](../.analysis/replay/bullet-frame-update-resume-current.json).
