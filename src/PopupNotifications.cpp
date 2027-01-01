@@ -21,16 +21,20 @@ __forceinline void PopupNotifications::ShowSeparators(int value)
     AnmHelpers::DeleteVmByIdPtr(&millionSeparator);
     if (value >= 1000000)
     {
-        CreateInto(millionSeparator, CardAsciiResource(), 17);
-        AnmVm *vm = g_AnmManager->GetVmById(millionSeparator);
+        const AnmId id = CardAsciiResource()->CreateVmByScript(17, 0, 23, 0);
+        AnmManager *const manager = g_AnmManager;
+        millionSeparator = id;
+        AnmVm *vm = manager->GetVmById(id);
         if (vm != 0)
             vm->BindAnmFile(vm->resource, 0xFD);
     }
     AnmHelpers::DeleteVmByIdPtr(&thousandSeparator);
     if (value >= 1000)
     {
-        CreateInto(thousandSeparator, CardAsciiResource(), 18);
-        AnmVm *vm = g_AnmManager->GetVmById(thousandSeparator);
+        const AnmId id = CardAsciiResource()->CreateVmByScript(18, 0, 23, 0);
+        AnmManager *const manager = g_AnmManager;
+        thousandSeparator = id;
+        AnmVm *vm = manager->GetVmById(id);
         if (vm != 0)
             vm->BindAnmFile(vm->resource, 0xFD);
     }
