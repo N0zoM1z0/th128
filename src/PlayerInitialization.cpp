@@ -66,6 +66,13 @@ inline void SetPlayerBounds(ZunVec3 &minimum, ZunVec3 &maximum,
     maximum = UpperBound(center, extent);
 }
 
+__forceinline void SetPlayerSquareExtent(ZunVec3 &extent, float width)
+{
+    const float radius = (float)(width * 0.5);
+    extent.x = extent.y = radius;
+    extent.z = 5.0f;
+}
+
 inline void InitializePlayerIdleVm(AnmResource *resource, AnmVm *vm) {
     vm->ResetForReuse();
     vm->unknown4CC[4] = 16;
@@ -152,8 +159,7 @@ int __stdcall EbaInitPlayer(EbaPlayerObj *object) {
     ShotSettings(player)->moveSpeed = g_PlayerMoveSpeed[character];
     ShotSettings(player)->collectionSize = g_PlayerCollectionSize[character];
     ShotSettings(player)->focusSpeed = g_PlayerFocusSpeed[character];
-    player->primaryExtent.x = player->primaryExtent.y = (float)(ShotSettings(player)->moveSpeed * 0.5);
-    player->primaryExtent.z = 5.0f;
+    SetPlayerSquareExtent(player->primaryExtent, ShotSettings(player)->moveSpeed);
     player->secondaryExtent.x = player->secondaryExtent.y =
         (float)(g_PlayerCollectionSize[PlayerCharacter()] * 0.5);
     player->secondaryExtent.z = 5.0f;

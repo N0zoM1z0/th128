@@ -47535,6 +47535,28 @@ a constructed corner also changes the Y and Z pairs. The unchanged
 1,358-byte rebased suffix remains the useful constraint.
 [Path and corner controls](../.analysis/replay/player-init-profile-path-and-bounds.log).
 
+### A square-extent owner closes the initializer's rebased post-load suffix
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EbaInitPlayer` (`0x0043A550`). Let
+`SetPlayerSquareExtent` compute the radius once and publish the primary XY
+extent and depth together. The target's first upper X bound now loads the
+extent and adds the center rather than vice versa. Cold comparison shows
+**1,484/1,485 B**, all **43** identities and **eight** positioned as before;
+the **1,358 B** post-load suffix now agrees with **31** rebased fields and
+**zero** ordinary differences. The one-byte-short selector still prevents
+strict acceptance. The preload and stage-loader listings reproduce their
+complete 124 B and 162 B target bodies in this link. No accepted recipe
+compiles `PlayerInitialization.cpp`.
+
+Applying the square-extent helper to all three extents reopens both later X
+sums and the original first X sum. The typed selector returned by value also
+reopens two suffix sums without fixing the loader. Keep the helper confined
+to primary extent and preserve the now-matching suffix while investigating
+why cache-miss loads choose EAX/ECX rather than ECX/EDX.
+[Cold suffix proof](../.analysis/replay/player-init-square-extent-cold-proof.log) ·
+[Provider listings](../.analysis/replay/player-init-square-extent-providers.log) ·
+[Scope controls](../.analysis/replay/player-init-shot-selection-and-square-extent.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
