@@ -48,7 +48,8 @@ static __forceinline void MoveFocusEffect(AnmId &effectId, const ZunVec3 &positi
         effectId.id = 0;
     } else {
         const ZunVec3 point = {(float)(position.x + 128.0 + 192.0), (float)(position.y + 16.0), position.z};
-        AnmVm *effect = manager->GetVmById(effectId);
+        const AnmId liveId = effectId;
+        AnmVm *effect = manager->GetVmById(liveId);
         if (effect != 0)
             effect->position = point;
     }

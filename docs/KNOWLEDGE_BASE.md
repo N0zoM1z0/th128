@@ -19743,6 +19743,29 @@ additional source retained.
 [Publication controls](../.analysis/replay/player-movement-direction-publication.log) ·
 [Option continuation controls](../.analysis/replay/player-movement-option-advance-joins.log).
 
+**A separate live ID sample restores focus-effect register allocation.**
+JP TH128 v1.00a, VC10 RTM `/GL`, `MoveFromInput` (`0x0043AF80`): name
+an `AnmId` value for the second VM lookup after computing the display point.
+Do not cache the checked ID across both lookups. C2 now passes the live ID
+in EAX and alternates ECX/EDX when committing the three coordinates, just
+as the target does. Comparing both full **1,677 B** contributions at the
+same field offsets finds **eight restored ordinary bytes and no new
+differences**; the canonical link reproduces the control byte-for-byte.
+The **38 field identities / 25 positioned** and all three in-place windows
+are unchanged. The focus point still starts four bytes too high in the
+stack frame, and the strict extent gate still fails. All five affected
+exact units passed.
+
+Preparing the option translation from a fixed-position pair gets EBX for
+the selected offset and restores most of the collapse loads. It still
+interleaves the coordinate loads/adds and falls to **1,674 B** without
+positioning additional fields. No option change retained.
+[Byte delta](../.analysis/replay/player-movement-focus-live-id-byte-delta.log) ·
+[Cold parity](../.analysis/replay/player-movement-focus-live-id-cold-parity.log) ·
+[Field proof](../.analysis/replay/player-movement-focus-live-id-field-proof.log) ·
+[Option controls](../.analysis/replay/player-movement-option-origin-values.log) ·
+[Scoped replay](../.analysis/replay/player-movement-focus-live-id-consumers.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
