@@ -49215,6 +49215,25 @@ split nor the provider change was retained.
 [Rebased window proof](../.analysis/replay/curve-ex-terminal-end-rebased-proof.log) ·
 [Call and latch controls](../.analysis/work/focus/curve-ex-successor-duration-scope-append-boundary.log).
 
+Borrowing case 8's sampled angle and speed as a pair distinguishes the
+successor from case 4 without changing `AppendNode`. Let case 4 cap each
+selected interval in its own arm, but let case 8 select a current interval
+and cap it once. In this private **2,008 B** link all **31** external
+identities resolve in order, with **16 positioned** (up from eight on the
+old split). Both **119 B** first-interval windows now agree in place.
+The case-8 negative-duration edge reaches its own cap, so the short
+branch removes the +4 displacement before its successor calls. The
+second cap literal at `+0x2BA` is still four bytes late, and the **175 B**
+volley setup agrees only after a +5 B rebase. The full extent is still
+32 B too large; neither this split nor the output views are maintained.
+
+Moving the case-8 assignment all the way to `AppendNode` grows to
+2,012 B and loses three positioned fields. Staging a named rounded bound
+keeps 16 positions but reopens more ordinary bytes. Borrowing the whole
+sample output shifts more fields than the narrow angle/speed view.
+[Position and window proof](../.analysis/replay/curve-ex-interval-polar-current-receiver-proof.log) ·
+[Output and terminal receiver controls](../.analysis/replay/curve-ex-interval-output-blocks.log).
+
 ### Calc's rank-floor placement predates register coloring and final flow
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): the
