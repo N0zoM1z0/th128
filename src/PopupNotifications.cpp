@@ -65,17 +65,40 @@ __forceinline void PopupNotifications::ShowDigits(int value)
     }
 }
 
+namespace {
+// In the numeric cases, keep the factory output separate from the marker slot
+// until publication. The target publishes the ID before restoring ESI.
+struct PendingPopupMarker {
+    AnmId &destination;
+    AnmId id;
+
+    __forceinline explicit PendingPopupMarker(PopupNotifications &popup) : destination(popup.marker)
+    {
+        popup.markerActive = 1;
+        const AnmId created = popup.resource->CreateVmByScript(0x50, 0, 23, 0);
+        id = created;
+    }
+
+    __forceinline void Commit() const
+    {
+        destination = id;
+    }
+};
+}
+
 void PopupNotifications::Show(int type, int kind, int value)
 {
     switch (type)
     {
-    case 0:
+    case 0: {
         AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
         CreateInto(primaryLabel, resource, 0x2D);
         ShowDigits(value);
         ShowSeparators(value);
-        ShowMarker();
+        const PendingPopupMarker pending(*this);
+        pending.Commit();
         return;
+    }
     case 1:
         AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
         CreateInto(primaryLabel, resource, 0x2E);
@@ -100,13 +123,15 @@ void PopupNotifications::Show(int type, int kind, int value)
         CreateInto(primaryLabel, resource, 0x32);
         return;
     case 7:
-    case 8:
+    case 8: {
         AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
         CreateInto(primaryLabel, resource, (kind != 7) + 0xAA);
         ShowDigits(value);
         ShowSeparators(value);
-        ShowMarker();
+        const PendingPopupMarker pending(*this);
+        pending.Commit();
         return;
+    }
     case 9:
         AnmHelpers::DeleteVmByIdPtr(&primaryLabel);
         CreateInto(primaryLabel, resource, 0xAC);

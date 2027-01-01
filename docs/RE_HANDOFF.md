@@ -26,8 +26,11 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-The recent exact additions are `laser-curve-initialize`, `item-collect-point`
-(**231 B / 19 fields**) and `title-main-menu` (**2,816 B / 118 fields**).
+`popup-show` now matches **1,072 B / 56 fields**. Keep the staged marker
+publication in the two numeric arms and the live separator manager reads.
+Other recent exact additions include `laser-curve-initialize`,
+`item-collect-point` (**231 B / 19 fields**) and `title-main-menu`
+(**2,816 B / 118 fields**).
 Keep the point helper's real kind-1 Calc caller and PlayerOptions entry,
 and keep the title entrance clock returned directly from each VM lookup.
 Their evidence is in [matches.csv](../config/matches.csv); the enclosing
@@ -51,7 +54,6 @@ bytes” means bytes remaining after the strict field replay succeeds.
 | `item-manager-calc` | **2,824 B / 25 listing positions / 109 of 113 fields positioned**. Use `ItemManagerCalcFrontier`, not the incidental `ItemManagerCalc` copy. The floor is placed before retirement in early `FgFlowOpts`, not during final scheduling. Keep the exact rebased retirement/floor blocks and the motion, score and popup windows; returning the marker from retirement does not move the floor. [Rebased proof](../.analysis/replay/item-calc-post-point-retirement-layout.log) · [Placement trace](../.analysis/replay/item-calc-current-rank-placement-proof.log). |
 | `laser-curve-run-ex` | Maintained **1,976 B / 29 of 31 external identities / 3 positioned**, missing the case-8 polar call and a terminal literal. The private **2,008 B / 31 identities / 16 positioned** split borrows case 8's angle/speed pair and caps its selected interval once. Both **119 B** first-interval windows match in place; the four-byte transfer before case 8's terminal store remains, and the **175 B** volley setup agrees at +5. Preserve the maintained pre-append windows; the split is not an exact replacement. [Maintained windows](../.analysis/replay/curve-ex-line-volley-byte-proof.log) · [Current split proof](../.analysis/replay/curve-ex-interval-polar-current-receiver-proof.log). |
 | `gui-overlay-draw` | **1,750 B / 78 of 86 fields positioned**. Preserve the in-place **345 B / 21-field** window from `+0x45F` to `+0x5B8`. Six displaced fields are in the two score rows; the chance input and boss Y literal are the other two. The early best-time row has separate ordinary differences. [Byte and field windows](../.analysis/replay/gui-overlay-residual-windows.log). |
-| `popup-show` | **1,072 B / 56 replayed fields / six ordinary bytes** after naming the two separator managers before publishing their VM IDs. The remaining first-marker tail has `pop esi` before rather than after the ID store; the final marker tail agrees. Keep both separator reads and avoid changing the existing selector ABI to chase this schedule. [Cold result](../.analysis/replay/popup-show-separators-cold.json). |
 | `laser-line-commands` | **1,734 B / 23 replayed fields / 22 ordinary bytes**. Preserve the positioned volley suffix. The early turn-mode snapshot can fix the increment position and affect the distant zeroing register, but worsens the full owner. [Strict baseline](../.analysis/replay/line-ex-early-x-canonical-strict.json) · [Control results](../.analysis/replay/line-ex-local-publication-ownership.log). |
 | `player-move-from-input` | **1,677/1,682 B / 96 listing positions / 27 of 38 fields positioned**. Keep the **311 B** entry, native motion-input commit and separate live focus ID. The **416 B** facing-through-focus window now misses only two vertical stack displacements. Recover stack sharing for saved Y, factory result and option countdown rather than chasing the same extent. [Cold proof](../.analysis/replay/player-movement-native-commit-cold-proof.log). |
 | `player-initialize` | **1,484/1,485 B / 43 field identities / eight positioned**. The **1,358 B** post-load suffix agrees after rebasing **31** fields. Keep the primary-only square-extent helper, live preset reads and shot-clock order. The remaining cache-miss setup uses `EAX/ECX` instead of target `ECX/EDX`. [Cold suffix proof](../.analysis/replay/player-init-square-extent-cold-proof.log). |

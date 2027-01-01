@@ -45434,8 +45434,8 @@ JP TH128 v1.00a, VC10 RTM `/GL`, `PopupNotifications::Show` (`0x00424B80`).
 In each separator path, name the factory ID, sample `g_AnmManager`, publish
 that ID, and use it for the lookup. Naming only the ID leaves the manager
 load two bytes early, so the field replay fails despite the correct extent.
-Naming both manager samples recovers both displaced fields. The canonical
-**1,072 B** owner now replays **all 56 fields**. The remaining six differing
+Naming both manager samples recovered both displaced fields. That
+**1,072 B** checkpoint replayed **all 56 fields**. Its six differing
 bytes come from one instruction exchange at `+0x1C8`: `pop esi` precedes
 rather than follows the first marker ID store. The second marker tail
 already agrees. A direct word store, a borrowed factory result, and moving
@@ -45457,6 +45457,24 @@ layout and the current separator reads; no source retained.
 [Phase parity](../.analysis/replay/popup-show-owner-phase-proof.log) ·
 [Number scopes](../.analysis/replay/popup-show-number-and-marker-scope.log) ·
 [Marker storage](../.analysis/replay/popup-show-marker-value-and-storage-owner.log).
+
+### A pending marker closes the popup dispatcher
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `PopupNotifications::Show` (`0x00424B80`):
+the two numeric arms now create a pending marker and publish its named
+factory result to the captured destination. The first store returns to
+`+0x1C8`, before `POP ESI`, without moving the later tail or either
+separator load. The cold `PopupNotifications` context matches the entire
+**1,072 B / 56 linked fields**, and all six affected exact consumers pass.
+
+Creating directly into the pending record shortened the owner to 1,064 B
+and used the returned pointer for the ID read instead of its stack slot.
+Putting the pending object inside the shared `ShowMarker` helper grew the
+owner to 1,128 B and changed the frame. Keep the separate numeric scopes
+and the named factory result; nonnumeric arms keep the original helper.
+[Strict comparison](../.analysis/replay/popup-show-marker-pending-strict.json) ·
+[Staged publication controls](../.analysis/replay/popup-show-marker-publication-lifetime.log) ·
+[Scoped consumers](../.analysis/replay/popup-show-marker-pending-consumers.log).
 
 ## Supervisor fields are members, not separate globals (2026-12-25)
 
