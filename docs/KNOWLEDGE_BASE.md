@@ -8011,6 +8011,19 @@ moves fields without eliminating the reload. Copying the interrupt ID as
 a word is neutral. No source change.
 [Cold slot and field controls](../.analysis/work/focus/ending-line-slot-after-clear.log).
 
+A fresh canonical link reproduces **1,696 B / 88 fields / 62 listing
+positions**, with **44 of 69 external** and **16 of 19 local** fields
+positioned. Sending the text arms or wait-6's held path directly to the
+instruction advance is neutral. Sending the wait-6 manual path there
+instead abandons three positioned external fields, even at the same
+extent. Borrowing the context again after drawing, including an inline
+page owner with an independent slot array, leaves field positioning
+unchanged and raises the listing to 64 positions. Keep the current
+first-line slot sampling and wait-6's manual cleanup exit.
+[Cold listing](../.analysis/replay/ending-run-resume13-canonical.list) ·
+[Advance edges](../.analysis/replay/ending-text-and-wait-advance-edges.log) ·
+[Post-draw owner](../.analysis/replay/ending-first-line-owner-after-render.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
