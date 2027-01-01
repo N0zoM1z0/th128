@@ -49212,6 +49212,15 @@ through an early survivor continuation, moves the prefix and loses field
 placement. These controls do not replace the sample-loop lifetime lead.
 [Grid cursor controls](../.analysis/replay/card-grid-live-node-cursor.log).
 
+Returning a live/expired result from one inline node-aging operation keeps
+**4,540 B / 123 positioned external fields** but increases the grid/HUD
+suffix from five to twelve ordinary differences. Returning just the two
+clocks' expiry test is neutral. Consuming the result after advancing the
+cursor grows to **4,556 B**; a typed column-end iterator also grows and
+moves the suffix. The remaining grid slots do not follow the return shape
+of one aging operation. No source retained.
+[Age and count boundary controls](../.analysis/replay/card-grid-age-and-count-boundary.log).
+
 The bullet and laser scans' shared coordinate lifetimes also affect the
 later grid allocation. Splitting only the column raises the grid/HUD
 suffix from **5 to 11 ordinary differences**; splitting only the row
