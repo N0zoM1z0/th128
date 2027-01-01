@@ -19796,6 +19796,19 @@ full owner to 1,674 B. Borrowing the live blend produces both weighted
 products before the divides but restores no in-place bytes, and taking
 only the snap-X snapshot still does not match the spill homes. Retain the
 native motion-input view, not those option variants.
+
+Moving the same receiver earlier into the input decode does not change the
+frame, nor does returning the direction-table pair from an inline reader
+or copying the two axis words separately. A packed 64-bit table read makes
+14 more listing positions differ, without fixing either vertical slot.
+A read-only VC10 relink reproduced the checkpoint and found a four-byte
+address-taken local and an eight-byte direction pair subsequently reuse
+colors. The target instead has the factory output, saved axis Y, converted
+Y and option countdown all at `ESP+0x18` in nonoverlapping ranges. Changing
+how the axes are transported alone does not produce that lifetime sharing.
+[Axis transport controls](../.analysis/replay/player-movement-axis-transport-and-native-view.log) ·
+[Stack-color trace](../.analysis/replay/player-movement-native-commit-stack-colors.log).
+
 [Cold phase-window proof](../.analysis/replay/player-movement-native-commit-cold-proof.log) ·
 [Range controls](../.analysis/replay/player-movement-direction-native-range.log) ·
 [Scoped consumers](../.analysis/replay/player-movement-native-commit-consumers.log) ·
