@@ -48305,6 +48305,14 @@ for the maintained source.
 [Count record controls](../.analysis/replay/line-box-scan-counters-and-basis.log) ·
 [Basis controls](../.analysis/replay/line-box-early-basis-ownership.log).
 
+Moving count initialization into mask setup keeps **1,773 B / 34 fields**
+but does not move either home. Borrowing the inverse angle or trig results
+is byte-neutral. Returning just the completed sample count, or committing
+it separately after the walk, emits **1,769 B** with only one of 34 fields
+positioned. Keep the original initialization and in-place walk.
+[Initialization controls](../.analysis/replay/line-box-scan-count-init.log) ·
+[Completed count controls](../.analysis/replay/line-box-scan-count-return.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
@@ -49105,6 +49113,13 @@ maintained 13-byte result stands.
 [Float conversion scope](../.analysis/replay/ecl-run-float-conversion-destination.log) ·
 [Reader combinations](../.analysis/replay/ecl-run-conversion-and-predicate-pairs.log).
 
+The related `GetIntArg0Ptr` still misses just the two reordered ADD
+operands at **48 B**. An early return for remote IDs preserves size but
+reorders 30 bytes around the virtual getter; an address from a typed
+zero-offset slot shortens it to 47 B. Naming the backing pointer before
+advancing by the resolved byte offset is neutral.
+[Complete getter comparisons](../.analysis/replay/ecl-run-local-address-branch.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -49904,6 +49919,15 @@ or exact row changed.
 [Action and binding audit](../.analysis/replay/item-calc-pickup-action-byte-audit.log) ·
 [Rank lifetime controls](../.analysis/replay/item-calc-rank-credit-lifetime.log) ·
 [Pan projection controls](../.analysis/replay/item-calc-pan-credit-live-position.log).
+
+In the same Calc context, returning the live pan coordinate from the
+popup position or the item entry is neutral, including reference and
+widen-then-narrow results (**2,824 B / 109 positioned fields**). Checking
+the held upper-cap result before the live floor adds two field occurrences
+and emits **2,852 B**. An inverted high test emits **2,848 B** with one
+extra decoded field. None fixes the retirement layout; keep the live pan and
+both bounds in the rank helper.
+[Rank and pan controls](../.analysis/replay/item-calc-rank-and-live-pan-edge.log).
 
 ### Curve EX volley separates type and color reads from their stores
 
