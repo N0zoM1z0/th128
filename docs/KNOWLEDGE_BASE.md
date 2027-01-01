@@ -23722,25 +23722,27 @@ control for the first-sample edges, not a replacement for the current
 owner. [Maintained census](../.analysis/replay/curve-draw-resume20-identity-audit.log) ·
 [Compact heading control](../.analysis/replay/curve-draw-compact-heading-witness.log).
 
-### Strip-laser renderer has one outstanding world-X addition pair
+### Strip-laser renderer has one outstanding world-Y addition pair
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserStripDraw::Draw` (`0x004327F0`).
 The existing vtable probe and real ANM providers now have a canonical
 `laser-strip-draw` frontier. Cold replay covers the complete **636 B /
 32 linked fields**. The only mismatches are `+0x1A4` and `+0x1AA`: the
-strip's local start X is loaded before the world base X, while
-the target loads the base first. No other ordinary byte or call differs.
+strip's local start Y (`EBP-0x30`) is loaded before the world base Y
+(`EBP-0x0C`), while the target loads the base first. The polar result
+starts at `EBP-0x34`; the preceding X sum already agrees. No other
+ordinary byte or call differs.
 
 The reviewed fields include four reads of `g_Supervisor + 0x10`, with
 the real manager, sprite flush, angle, polar and rectangle calls; the
 float and double literal payloads were checked independently. Reversing the
-C++ sum, naming the intermediate, or translating through a local XYZ
-output helper leaves the same pair. A constructed vector return reopens
-the Y pair; keeping the sample and world base in one record moves more
-stack displacements. No source or exact credit added.
+Y sum, sampling base Y before the polar call, or giving that translation
+a scalar return leaves the same pair. A constructed vector return reopens
+the Z pair, while an in-place `+=` shrinks the contribution to 614 B.
+No source or exact credit added.
 [Strict result](../.analysis/replay/laser-strip-draw-frontier-strict.json) ·
 [Field proof](../.analysis/replay/laser-strip-draw-field-proof.log) ·
-[Translation controls](../.analysis/replay/laser-strip-start-translation.log) ·
+[Vertical translation controls](../.analysis/replay/laser-strip-vertical-start.log) ·
 [Lifetime controls](../.analysis/replay/laser-strip-origin-and-sample-lifetimes.log).
 
 ### Curve samplers: materialize the observed float vector stages
