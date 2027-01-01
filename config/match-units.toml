@@ -33658,7 +33658,7 @@ linkages = [
   { offset = 754, type = "DIR32", symbol = "__real@43000000", target = 0x004A66A0 },
   { offset = 779, type = "DIR32", symbol = "__real@41800000", target = 0x004A6760 },
   { offset = 803, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0 },
-  { offset = 811, type = "DIR32", symbol = "?g_GuiHighScoreContinues@th128@@3HA", target = 0x004B4D2C },
+  { offset = 811, type = "DIR32", symbol = "?g_RibGameState@@3URibGameState@@A", target = 0x004B4CC0, addend = 108 },
   { offset = 842, type = "REL32", symbol = "?CreateCommaNumber@AsciiNumberText@th128@@QAE?AUAsciiTextId@@HPBUZunVec3@@@Z", target = 0x004017F0 },
   { offset = 848, type = "DIR32", symbol = "__real@44000000", target = 0x004A6770 },
   { offset = 853, type = "DIR32", symbol = "?g_AsciiInf@@3PAUAsciiInf@@A", target = 0x004B8920 },

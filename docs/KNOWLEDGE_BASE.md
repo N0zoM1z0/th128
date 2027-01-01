@@ -48071,6 +48071,29 @@ the exhaustive field gate. No source or exact ledger change.
 [Position and byte audit](../.analysis/replay/gui-overlay-positioned-chance-depth-owner.log) ·
 [Best-time and score controls](../.analysis/replay/gui-overlay-coordinate-and-alpha-owners.log).
 
+### The GUI score rows share the stage record but publish separate coordinate lanes
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `DrawGuiOverlay` (`0x00422680`). Read
+both high-score inputs from `RibGameState`; the copied continue word at
+`+0x6C` is still the target address `0x004B4D2C`, not the current digit
+at `+0x68`. This places the high-score continue load and number call.
+On the current row, write the color, sample the score and publish XY
+before combining its decimal product with the live continue digit;
+copy depth separately. **1,750 B / 83 of 86 fields** are now positioned,
+up from 78. The **136 B** window at `+0x307..+0x38F` agrees in place,
+and the score region's remaining ordinary differences fall from **94 to
+23**. The **345 B / 21-field** percentage window is unchanged. The three
+moved fields still reject strict replay, and all five exact consumers pass.
+
+The high-score stage record without the current-row change emits 1,751 B.
+Named depth values and a late depth publisher are neutral on the new
+score path. Combining the earlier chance donor keeps extent but worsens
+the listing from 38 to 103 differences; don't transplant it unchanged.
+[Cold windows](../.analysis/replay/gui-overlay-score-stage-cold-windows.log) ·
+[Exact consumers](../.analysis/replay/gui-overlay-score-stage-consumer-verification.log) ·
+[Score controls](../.analysis/replay/gui-overlay-score-continue-sample.log) ·
+[Chance combinations](../.analysis/replay/gui-overlay-score-chance-combinations.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:

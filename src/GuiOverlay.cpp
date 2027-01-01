@@ -10,8 +10,6 @@
 
 namespace th128 {
 
-extern int g_GuiHighScoreContinues; // 0x004B4D2C
-
 struct OverlayPosition : ZunVec3 {
     OverlayPosition(float x_, float y_, float z_) {
         x = x_;
@@ -33,22 +31,21 @@ static inline void SetOverlayScale(float x, float y) {
     g_AsciiInf->scaleY = y;
 }
 
+static inline int HighScoreContinues(const RibGameState &state) {
+    // The saved high-score digit is separate from the current digit at +0x68.
+    int count;
+    memcpy(&count, state.pad6c, sizeof(count));
+    return count;
+}
+
 static inline int PrepareOverlayHighScore(int &horizontal, unsigned char &alpha, int &vertical,
-    unsigned int &packed, const AnmVm &vm, const int &score, const int &continues) {
+    unsigned int &packed, const AnmVm &vm, const RibGameState &game) {
     horizontal = 4;
     alpha = (unsigned char)(vm.color >> 24);
     vertical = 1;
-    const int display = score * 10 + continues;
+    const int display = game.pad00 * 10 + HighScoreContinues(game);
     packed = 0xFFC0FFC0u;
     return display;
-}
-
-static inline void PublishScorePosition(ZunVec3 &position, const ZunVec3 &point,
-    int &digits, int &alternate, AsciiColor &color) {
-    digits = 2;
-    alternate = 1;
-    memcpy(&position, &point, sizeof(position));
-    color.value = 0xFFFFFFC0u;
 }
 
 int __stdcall DrawGuiOverlay(GuiStageState *gui) {
@@ -112,14 +109,20 @@ int __stdcall DrawGuiOverlay(GuiStageState *gui) {
     OverlayPosition position(128.0f, 16.0f, 0.0f);
     const int display = PrepareOverlayHighScore(g_AsciiInf->alignmentX, g_AsciiInf->color.channels.alpha,
         g_AsciiInf->alignmentY, g_AsciiInf->color.value, gui->worldVms[0].vm,
-        g_RibGameState.pad00, g_GuiHighScoreContinues);
+        g_RibGameState);
     static_cast<AsciiNumberText *>(g_AsciiInf)->CreateCommaNumber(display, &position);
 
     const OverlayPosition scorePosition(512.0f, 16.0f, 0.0f);
-    PublishScorePosition(position, scorePosition, g_AsciiInf->unknown1C878,
-        g_AsciiInf->unknown1C87C, g_AsciiInf->color);
-    static_cast<AsciiNumberText *>(g_AsciiInf)->CreateCommaNumber(
-        gui->scoreSnapshot * 10 + g_RibGameState.field68, &position);
+    g_AsciiInf->unknown1C878 = 2;
+    g_AsciiInf->unknown1C87C = 1;
+    g_AsciiInf->color.value = 0xFFFFFFC0u;
+    const int points = gui->scoreSnapshot;
+    memcpy(&position.x, &scorePosition.x, sizeof(position.x));
+    memcpy(&position.y, &scorePosition.y, sizeof(position.y));
+    const int tens = points * 10;
+    const int continues = g_RibGameState.field68;
+    memcpy(&position.z, &scorePosition.z, sizeof(position.z));
+    static_cast<AsciiNumberText *>(g_AsciiInf)->CreateCommaNumber(tens + continues, &position);
 
     SetOverlayScale(1.0f, 1.0f);
     g_AsciiInf->color.value = 0xFFFFFFFFu;
