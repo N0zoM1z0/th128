@@ -48015,6 +48015,13 @@ for the shot selector leaves the one-byte deficit and reopens suffix
 instructions. Keep the established preload character copy.
 [Resource and cache controls](../.analysis/replay/player-init-resource-choice-ownership.log).
 
+Reading the two selector words independently through the live character
+helper and a four-byte shot-type copy leaves **1,484 B** in either read
+order and increases listing differences from 9 to 13. Making only the shot
+stage return a shared success result emits **1,489 B**; including ANM
+preload in that result emits **1,499 B**. Neither preserves the prefix and
+rebased suffix. [Stage controls](../.analysis/replay/player-init-resource-stages.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
@@ -48409,6 +48416,15 @@ it separately after the walk, emits **1,769 B** with only one of 34 fields
 positioned. Keep the original initialization and in-place walk.
 [Initialization controls](../.analysis/replay/line-box-scan-count-init.log) ·
 [Completed count controls](../.analysis/replay/line-box-scan-count-return.log).
+
+Initializing the sample count from the empty hit count, or committing the
+sample count after both point advances, is neutral at **1,773 B / 34
+fields / 10 ordinary bytes**. A chained initialization in the opposite
+assignment order changes one extra byte but leaves the homes swapped.
+Advancing separately on contact and miss emits **1,774 B**; advancing
+inside the mask write ties the extent but loses field placement. These
+controls do not break the stack-color tie.
+[Count ownership controls](../.analysis/replay/line-box-sample-count-ownership.log).
 
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
@@ -49224,6 +49240,19 @@ wraps the existing integer Pop for both conditional jumps reproduces all
 **7,453 B / 180 fields / 13 differences**; using the arithmetic reader
 instead loses field positioning. Keep the live cursor and existing edges.
 [Resume and jump controls](../.analysis/replay/ecl-run-cursor-read-and-condition-owners.log).
+
+Separately capturing the integer tag before publishing its payload to the
+consumer's destination emits **7,437 B** in the jump pair, integer add,
+and integer equality controls. In the equality trial, the full comparison
+publisher moves from `!=` to integer `>`; the change is not confined to
+addressing. Switching the inequality publisher to the public stack call
+on that trial reaches **7,457 B**, still the wrong extent. Keeping generic
+Pop's ordering and reading the left equality tag as an unsigned byte or
+through the encoded record is neutral at **7,453 B / 180 fields / 13
+ordinary bytes**. A separately captured committed offset moves fields.
+[Destination controls](../.analysis/replay/ecl-run-tagged-word-destinations.log) ·
+[Equality listing](../.analysis/replay/ecl-run-tagged-word-destination-equality-delta.list) ·
+[Publisher controls](../.analysis/replay/ecl-run-tagged-word-publisher-controls.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
