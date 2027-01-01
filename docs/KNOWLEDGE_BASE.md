@@ -46892,6 +46892,16 @@ the positive magic multiplier; `% 3` and `% -3` both shorten the trial to
 [Unwind controls](../.analysis/work/focus/title-frame-replay-unwind-context.log) ·
 [Page controls](../.analysis/work/focus/title-frame-unified-page-context.log).
 
+A fresh `TitleFrameWithPages` build still emits **1,148/1,180 B / 88
+listing differences**, with **23/79** positioned external fields.
+The idle and demo-index words also bind to `g_RibGameState + 0x94/0x98`;
+using that private view, copying held input, or staging the negative
+quotient and its sum leaves the diagnostic unchanged. Giving the restart
+path a separate frame-timer tick grows to **1,268 B**; an explicit jump
+to the shared timer is neutral and does not recover the lost mode-1 site.
+No source or recipe retained.
+[Demo and restart controls](../.analysis/replay/title-frame-demo-state-words.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:
