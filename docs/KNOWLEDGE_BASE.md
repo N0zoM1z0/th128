@@ -19766,6 +19766,15 @@ positioning additional fields. No option change retained.
 [Option controls](../.analysis/replay/player-movement-option-origin-values.log) ·
 [Scoped replay](../.analysis/replay/player-movement-focus-live-id-consumers.log).
 
+Counting down while indexing `options[8 - remaining]` ties the target
+extent and positions the last three literals, but only by lengthening the
+latch into load/decrement/store/test. The slot remains `+0x10` instead of
+`+0x18`, the preceding VM walk still starts five bytes early, and the
+explicit zero return disappears. Keep the original loop; the result is
+not an extent fix. A velocity pair, an independently advanced cursor and
+an unfocused-only Y snapshot likewise do not fix the stack homes.
+[Frame sharing controls](../.analysis/replay/player-movement-frame-sharing.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
@@ -25429,6 +25438,17 @@ instead uses ESI and loses a byte. Neither source operand order for the
 float sum nor a position-borrowing helper changes the X add. Forcing a
 raw copy of either X component before the add grows the owner to 1,742 B.
 [Operand controls](../.analysis/work/focus/line-ex-operand-producers.log).
+
+Ending the turn arm with the normal dispatch advance (publish mode, then
+`break`) recovers the positioned EDX mode load, but swaps the order of the
+mode store and increment. The **1,734 B / 23-field** owner ties at eight
+listing positions (**21** ordinary bytes instead of 22). A named or copied
+mode word before both writes gives the same trade; capturing it before the
+increment and writing it afterward emits **1,733 B**. Native shooter
+coordinate writes and factoring the X output do not compensate. Keep the
+maintained store order; no source retained.
+[Turn and vector controls](../.analysis/replay/line-ex-turn-operation-order.log) ·
+[Combined controls](../.analysis/replay/line-ex-turn-exit-and-launch-cohorts.log).
 
 The bounce mask reaches the target ECX if the decremented limit and mask
 are captured before writing the command. Both such forms emit a load,
@@ -48697,6 +48717,14 @@ integer copy and stack spill/reload (**2,832 B**). Borrowing the shared
 position pointer is neutral. Keep both live-slot awards and the current
 retirement sequence. [Controls](../.analysis/replay/item-pickup-retired-marker-controls.log).
 
+Giving the small floor a separate jump back into retirement and sharing
+that entry with point pickup or the other rewards moves external **and
+local** fields. The explicit joins give **2,836–2,848 B**; a normal rank
+clamp with one switch retirement gives **2,820 B**, but loses all ten
+positioned local fields as well. Keep the positioned switch table of the
+maintained **2,824 B** owner.
+[Retirement joins](../.analysis/replay/item-calc-rank-and-retirement-joins.log).
+
 ### Moving the item rank floor in source does not move the compiled cold block
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `IlItemMgrCalc` (`0x00428610`): with one
@@ -49229,3 +49257,12 @@ value from a capped increment gives **162 B**, still with the moved
 save/restore. Neither resolves the caller or graze owner.
 [Subobject control](../.analysis/replay/bullet-frame-native-motion-subobject.log) ·
 [Graze lifetime controls](../.analysis/replay/bullet-graze-threshold-lifetimes.log).
+
+Adding the real `ProcessExInstructions` provider to this BulletFrame link
+changes its incoming receiver from EBX to EAX, puts the active EX repeat
+count in EDI, and moves the early active center to EDX. Both graze forms
+emit **1,820/1,804 B**. Adding the real polar and ANM bind providers
+recovers the EX callee's **3,680 B** extent in that link, not its complete
+code or the frame owner's entry. Keep these diagnostic links separate
+from the accepted EX recipe and the one-byte frame frontier.
+[Provider controls](../.analysis/replay/bullet-frame-real-ex-provider.log).
