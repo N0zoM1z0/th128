@@ -49091,6 +49091,20 @@ resume reader and separate comparison cohorts.
 [Resume word controls](../.analysis/replay/ecl-run-resume-byte-stream.log) ·
 [Tag address controls](../.analysis/replay/ecl-run-tag-address-ownership.log).
 
+At **7,453 B / 180 fields**, borrowing the stack for opcode 59's left
+operand exchanges the tag mismatch at `+0xAB6` for a payload mismatch at
+`+0xAA9`. Projecting a byte tag from the encoded word in the existing
+right readers is neutral; using the same projection for either jump or
+add pair shortens the owner. Converting through the output pointer in
+only the float equality pair (60/62) restores the left `>=` tag at
+`+0x1179` without moving branches, but reopens subtraction and OR
+(`+0x4E8`, `+0x1221`) for **14** residual bytes. The tested committed
+integer readers do not repair this pair at the declared extent. The
+maintained 13-byte result stands.
+[Equality controls](../.analysis/replay/ecl-run-conversion-scope.log) ·
+[Float conversion scope](../.analysis/replay/ecl-run-float-conversion-destination.log) ·
+[Reader combinations](../.analysis/replay/ecl-run-conversion-and-predicate-pairs.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
