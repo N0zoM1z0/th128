@@ -45218,6 +45218,22 @@ a caller passes a viewport that is not the shared global, which
 `popup-show` has a similar look but another cause: forcing the mark in C2
 does not repair it. `/EHsc` has no effect on any of these functions.
 
+### Popup separators publish the ID after sampling the manager
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `PopupNotifications::Show` (`0x00424B80`).
+In each separator path, name the factory ID, sample `g_AnmManager`, publish
+that ID, and use it for the lookup. Naming only the ID leaves the manager
+load two bytes early, so the field replay fails despite the correct extent.
+Naming both manager samples recovers both displaced fields. The canonical
+**1,072 B** owner now replays **all 56 fields**. The remaining six differing
+bytes come from one instruction exchange at `+0x1C8`: `pop esi` precedes
+rather than follows the first marker ID store. The second marker tail
+already agrees. A direct word store, a borrowed factory result, and moving
+the return outside the switch all leave that exchange unchanged.
+[Cold result](../.analysis/replay/popup-show-separators-cold.json) ·
+[Exit controls](../.analysis/replay/popup-show-marker-exit-edges.log) ·
+[Six exact consumers](../.analysis/replay/popup-show-separators-consumers.log).
+
 ## Supervisor fields are members, not separate globals (2026-12-25)
 
 JP v1.00a, VC10 RTM `/GL`. Addresses inside the supervisor object
@@ -48150,6 +48166,14 @@ promotion.
 [Address and extent controls](../.analysis/replay/ecl-predicate-shared-decoder.log) ·
 [Exact consumers](../.analysis/replay/ecl-predicate-committed-cold-consumers.log).
 
+In float `>=`, rereading the right tag through a typed record or borrowing
+its stack byte array after cursor commit is neutral at **21 bytes / 180
+fields**. The typed reload on the left reopens `+0x1260`. Reading the
+payload directly from the current offset instead of from the tagged record
+reopens `+0x483`, irrespective of which `>=` input uses `memcpy`. Neither
+change fixes a local tag. Keep the established readers.
+[Payload and tag controls](../.analysis/replay/ecl-run-payload-tag-address-pairs.log).
+
 Deriving the local operand's tag from the checked payload pointer or
 its containing tagged entry instead of `stack.sp` gives **7,501 B** for
 OR's right operand and **7,485 B** for both OR operands. The same local
@@ -49266,3 +49290,11 @@ recovers the EX callee's **3,680 B** extent in that link, not its complete
 code or the frame owner's entry. Keep these diagnostic links separate
 from the accepted EX recipe and the one-byte frame frontier.
 [Provider controls](../.analysis/replay/bullet-frame-real-ex-provider.log).
+
+An explicit empty zero-contact case in the maintained graze switch is
+neutral: **1,804 B / 63 fields / one byte**. Inverting the hit branch gives
+1,836 B, whereas grouping the hit and graze handlers under a nonzero test
+gives 1,848 B. A separate graze exit label gives the same 1,840 B as the
+plain comparison. The current cold replay still differs only at `+0x516`.
+[Join controls](../.analysis/replay/bullet-frame-graze-join-edges.log) ·
+[Cold replay](../.analysis/replay/bullet-frame-current-frontier-strict.json).
