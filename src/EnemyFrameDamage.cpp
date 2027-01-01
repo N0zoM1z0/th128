@@ -1,5 +1,5 @@
 // Partial player views from the original JP v1.00a damage owners.
-// 0x0043EB20 (563B) and 0x0043FBF0 (959B); linked frontiers, not exact.
+// 0x0043EB20 shot hit and 0x0043FBF0 frame damage collector.
 #include "EnemyFrame.hpp"
 #include "AnmHelpers.hpp"
 #include "CardActivityViews.hpp"
@@ -129,23 +129,37 @@ static __forceinline int ReadDamageIceGauge()
     return gauge;
 }
 
+static __forceinline float DamageSquareDistance(double x, double y)
+{
+    double sum = y * y;
+    sum += x * x;
+    return (float)sum;
+}
+
+// World-space corners occupy three lanes; shot overlap reads only XY.
+struct DamageBoundsPoint : IbVec2 {
+    float z;
+};
+
 int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
     const float *hitbox, int *special) {
     DamagePlayerView *player = reinterpret_cast<DamagePlayerView *>(g_EnemyFramePlayer);
     int total = 0;
     if (player->statusB == player->statusA) return 0;
-    const double halfWidth = (double)hitbox[0] * 0.5;
-    const double halfHeight = (double)hitbox[1] * 0.5;
-    const IbVec2 minimum((float)((double)current->x - halfWidth),
-        (float)((double)current->y - halfHeight));
-    const IbVec2 maximum((float)((double)current->x + halfWidth),
-        (float)((double)current->y + halfHeight));
-    if (special != NULL) *special = 0;
+    const CoreFloat3 *const point = current;
     DamageShot *shot = player->shots;
+    DamageBoundsPoint minimum, maximum;
+    const double halfWidth = (double)hitbox[0] * 0.5;
+    minimum.x = (float)((double)current->x - halfWidth);
+    const double halfHeight = (double)hitbox[1] * 0.5;
+    minimum.y = (float)((double)current->y - halfHeight);
+    maximum.x = (float)((double)current->x + halfWidth);
+    maximum.y = (float)((double)current->y + halfHeight);
+    if (special != NULL) *special = 0;
     int remaining = 256;
     do {
         if (shot->state != 0 && shot->state != 2)
-            total += shot->CollectHit(&minimum, &maximum, current);
+            total += shot->CollectHit(&minimum, &maximum, point);
         ++shot;
     } while (--remaining != 0);
     if (total > 0) {
@@ -158,7 +172,7 @@ int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
     }
     if (total >= 160) total = 160;
     DamageArea *area = player->areas;
-    remaining = 2000;
+    int index = 0;
     do {
         const ZunTimer &timer = area->timer;
         if ((area->flags & 1U) && (timer.current == timer.previous ||
@@ -166,30 +180,34 @@ int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
             bool overlaps;
             if (!(area->flags & 2U)) {
                 if (area->angle == 0.0f) {
-                    overlaps = !(maximum.x < (double)area->position.x - (double)area->width * 0.5 ||
-                        minimum.x > (double)area->position.x + (double)area->width * 0.5 ||
-                        maximum.y < (double)area->position.y - (double)area->height * 0.5 ||
-                        minimum.y > (double)area->position.y + (double)area->height * 0.5);
+                    overlaps = !((double)area->position.x - (double)area->width * 0.5 > maximum.x ||
+                        (double)area->position.x + (double)area->width * 0.5 < minimum.x ||
+                        (double)area->position.y - (double)area->height * 0.5 > maximum.y ||
+                        (double)area->position.y + (double)area->height * 0.5 < minimum.y);
                 } else {
-                    const float dx = current->x - area->position.x;
-                    const float dy = current->y - area->position.y;
+                    CoreFloat3 delta;
+                    delta.x = current->x - area->position.x;
+                    delta.y = current->y - area->position.y;
                     const float negativeAngle = -area->angle;
                     const float sine = sinf(negativeAngle);
                     const float cosine = cosf(negativeAngle);
-                    const float rotatedY = cosine * dy + sine * dx;
-                    const float rotatedX = cosine * dx - sine * dy;
+                    CoreFloat3 turned;
+                    turned.y = cosine * delta.y + sine * delta.x;
+                    turned.x = cosine * delta.x - sine * delta.y;
                     const float negativeWidth = -area->width;
                     const float negativeHeight = -area->height;
-                    overlaps = !((double)negativeWidth * 0.5 > (double)rotatedX + (double)hitbox[0] * 0.5 ||
-                        (double)area->width * 0.5 < (double)rotatedX - (double)hitbox[0] * 0.5 ||
-                        (double)negativeHeight * 0.5 > (double)rotatedY + (double)hitbox[1] * 0.5 ||
-                        (double)area->height * 0.5 < (double)rotatedY - (double)hitbox[1] * 0.5);
+                    overlaps = !((double)negativeWidth * 0.5 > (double)turned.x + (double)hitbox[0] * 0.5 ||
+                        (double)area->width * 0.5 < (double)turned.x - (double)hitbox[0] * 0.5 ||
+                        (double)negativeHeight * 0.5 > (double)turned.y + (double)hitbox[1] * 0.5);
+                    if (overlaps && (double)area->height * 0.5 < (double)turned.y - (double)hitbox[1] * 0.5)
+                        goto NextDamageArea;
                 }
             } else {
-                const float distanceSquared =
-                    (area->position.x - current->x) * (area->position.x - current->x) +
-                    (area->position.y - current->y) * (area->position.y - current->y);
-                overlaps = !((double)distanceSquared > (double)area->radius * area->radius);
+                const double r = area->radius;
+                const double dy = (double)area->position.y - current->y;
+                const double dx = (double)area->position.x - current->x;
+                const float distanceSquared = DamageSquareDistance(dx, dy);
+                overlaps = !(r * r < (double)distanceSquared);
             }
             if (overlaps) {
                 if (special != NULL) *special |= area->special != 0 ? 2 : 0;
@@ -198,8 +216,9 @@ int __stdcall CollectEnemyFrameDamage(const CoreFloat3 *current,
                 if (area->damageBudget <= area->damageUsed) area->damage = 0;
             }
         }
+    NextDamageArea:
         ++area;
-    } while (--remaining != 0);
+    } while (++index != 2000);
     if (total >= 2000) total = 2000;
     if (total != 0) {
         g_Score += (total / 10 + 10) / 10;

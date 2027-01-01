@@ -1,10 +1,10 @@
 # TH128 reconstruction handoff
 
-**Resume with one large owner.** Curve-laser initialization is now exact
-at **1,570 B / 28 fields**. Keep the single curve receiver for the origin
-copy and distance test. The curve command interpreter is still open.
-[PROGRESS.md](PROGRESS.md) reports 2,048 accepted owners, of which 2,002
-have confirmed authored origin.
+**Resume with one large owner.** `enemy-frame-collect-damage` now compares
+exactly at **959 B / 19 fields** in `EnemyFrameDamageCollector`. Keep the
+independently aligned entry and ascending area index. Its shot-hit provider
+is still open. [PROGRESS.md](PROGRESS.md) reports 2,049 accepted owners, of
+which 2,003 have confirmed authored origin.
 The full authored denominator is still unknown. The native Windows product
 has not been linked or runtime-validated; diagnostic images are not playable
 builds. The reviewed [CRT gaps](KNOWLEDGE_BASE.md#seven-neighboring-crt-gaps-contain-1199-bytes-of-library-code)
@@ -60,11 +60,11 @@ bytes” means bytes remaining after the strict field replay succeeds.
 | `sound-queue-update` | **1,356 B / 35 of 84 external fields positioned**. The signed SFX bank latch is now byte-identical at `+0x4FA`; its source change left all 93 bindings unchanged and passed all five exact consumers. The eight dispatch words are positioned but their destinations still differ. Work on command successor edges before revisiting the bank walk. [Latch proof](../.analysis/replay/sound-queue-signed-tail-byte-proof.log) · [Field census](../.analysis/replay/sound-queue-signed-tail-fields.log). |
 | `anm-vm-view-corners-mode0-linked` | **1,209 B / three replayed fields / 30 ordinary bytes** in the `AnmDrawLeafProbe` diagnostic and four existing caller support images. The standalone canonical family was absent at handoff; the 1,107 B popup support copy lacks local realignment. Fix operand order, not frame alignment. Read [the Mode0 notes](KNOWLEDGE_BASE.md#explicit-corner-translation-restores-one-mode0-x87-pair) before more per-corner variants. |
 
-`enemy-frame-collect-damage` is now **922/959 B / 19 target linkage
-identities / 142 listing positions**. All field offsets still differ. Recover
-its aligned `0x44` stack frame before more box-order variants; retain the
-native float trig wrappers, timer cursor and gauge reread.
-[Cold fields](../.analysis/replay/enemy-frame-damage-area-and-gauge-cold-fields.log).
+`enemy-damage-shot-collect-hit` remains a **563 B** frontier. Use its
+`EnemyFrameDamage` caller context rather than the collector's independent
+entry. Compare the type-specific negative-Y exits and early amount home
+before touching the VM replacement tail.
+[Collector evidence](KNOWLEDGE_BASE.md#independent-alignment-and-an-ascending-area-index-close-the-damage-collector).
 
 Other hard paths are indexed by unit, symbol or address in the
 [knowledge base](KNOWLEDGE_BASE.md) and the source/recipe ledgers. For

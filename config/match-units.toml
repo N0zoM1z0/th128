@@ -36576,14 +36576,13 @@ linkages = [
 ]
 
 [units.enemy-frame-collect-damage]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/EnemyFrameDamage.cpp"
 inputs = ["src/EnemyFrame.hpp"]
-support_sources = ["src/EnemyFrame.cpp", "src/EnemyFrameMotion.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
-output_dir = "build/match-linked/EnemyFrameDamage"
+support_sources = ["probes/enemy-damage-collector-context.cpp", "src/EnemyFrame.cpp", "src/EnemyFrameMotion.cpp", "probes/enemy-frame-context.cpp", "src/EclVmRun.cpp", "src/EclRunMath.cpp", "src/ZunTimer.cpp", "src/CoreMathHelpers.cpp", "src/AnmManager.cpp", "src/AnmHelpers.cpp", "src/EnemyEclHelpers.cpp", "src/EnemyDropHelpers.cpp", "src/LowFpuWaveA.cpp", "src/EnemyCheckInterrupts.cpp", "src/SoundManager.cpp", "src/AnmVmScript.cpp", "src/PlayerReplayHelpers.cpp", "src/GuiScreenPosition.cpp", "src/AnmResource.cpp", "src/SceneCalc.cpp", "src/Rng.cpp", "src/OpusWave01.cpp", "src/EnemyDeath.cpp", "probes/enemy-death-context.cpp", "src/EnemyItem.cpp", "src/AnmVmCtor.cpp", "src/AnmVm.cpp", "src/EnemyCollision.cpp", "probes/enemy-collision-context.cpp"]
+output_dir = "build/match-linked/EnemyFrameDamageCollector"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
-entry = "EnemyFrameProbe@4"
+entry = "EnemyDamageCollectorProbe@12"
 functions = ["th128::CollectEnemyFrameDamage"]
 symbol = "?CollectEnemyFrameDamage@th128@@YGHPBUCoreFloat3@@PBMPAH@Z"
 target_address = 0x43fbf0

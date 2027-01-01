@@ -26486,13 +26486,42 @@ no diagnostic changes. All **13** exact consumers passed in seven builds.
 [Cold listing](../.analysis/replay/enemy-frame-damage-area-and-gauge-cold.list) ·
 [Scoped replay](../.analysis/replay/enemy-frame-damage-area-and-gauge-consumers.log).
 
+### Independent alignment and an ascending area index close the damage collector
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `CollectEnemyFrameDamage` at `0x0043FBF0`.
+Cold linked comparison of `enemy-frame-collect-damage` covers the complete
+**959-byte** owner, all **19** fields and **zero** ordinary differences.
+`EnemyDamageCollectorProbe@12` does not guarantee an aligned caller stack,
+so the collector generates its own `and esp, -8` prologue without a change
+to the game ABI. In the frame-update context, the collector inherited the
+caller's alignment. The native caller graph remains a product-link question.
+
+Three-lane bounds and rotation locals recover the `0x44` frame. Capture the
+shot origin before preparing the XY bounds; keep the area bounds on the
+left of each axis exclusion and the final rotated exclusion as a separate
+exit. The circle reads radius, Y and X in that order. Its inline distance
+helper accumulates Y² then X² in extended precision before narrowing to
+float; merely naming the two products in the caller did not recover that
+x87 order. These choices leave all fields in place and the last eight bytes
+at `+0x14F..+0x156`. A read-only compiler trace showed the timer cursor and
+count initialization were already exchanged before final scheduling. The
+ascending area index still compiles to a down-counter, but places the timer
+address before its initialization, matching the target. Reordering source
+declarations or renaming the previous count did not change the bytes.
+
+[Canonical strict result](../.analysis/replay/enemy-frame-collect-damage-canonical-exact.log) ·
+[Read-only compiler trace](../.analysis/replay/enemy-damage-eight-byte-schedule-proof.log) ·
+[Scoped exact consumers](../.analysis/replay/enemy-frame-collect-damage-exact-consumers.log).
+
 ## Damage providers in the real enemy caller context
 
 Target: original JP TH128 v1.00a; compiler: VC10 RTM `/GL`. The complete
 959B collector at 0x0043FBF0 and 563B shot-hit owner at 0x0043EB20 now have
-maintained natural source in `src/EnemyFrameDamage.cpp`. They remain linked
-frontiers. The collector has three stack parameters and `RET 12`; the shot
-member's private target inputs are shot EDI, minimum EAX, maximum EDX and
+maintained natural source in `src/EnemyFrameDamage.cpp`. The collector is
+exact in its [independent entry context](#independent-alignment-and-an-ascending-area-index-close-the-damage-collector);
+the shot-hit owner remains a linked frontier. The collector has three stack
+parameters and `RET 12`. The shot member's private target inputs are shot
+EDI, minimum EAX, maximum EDX and
 enemy position on the stack (`RET 4`). The indirect callback uses player ECX,
 shot EDX and the stack position parameter, represented as a three-argument
 `__fastcall` function pointer.

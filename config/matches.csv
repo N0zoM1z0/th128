@@ -1216,6 +1216,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043E560,PrComputeBoxBounds,47,exact,100.00,PrComputeBoxBounds,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E870,th128::PlayerShotSlot::Tick,688,exact,100.00,player-shot-tick,Cold pinned VC10 RTM /GL complete primary PDB contribution with all 25 linked fields and zero byte differences.
 0x0043F760,th128::UpdatePlayerSharedSystem,1164,exact,100.00,player-shared-system,"Cold pinned VC10 RTM /GL replay: complete 1,164-byte primary-TU PDB contribution, physical switch table included, all 43 linked fields and zero differences."
+0x0043FBF0,th128::CollectEnemyFrameDamage,959,exact,100.00,enemy-frame-collect-damage,Cold VC10 RTM /GL independent entry; complete 959-byte primary owner and all 19 linked fields compare with zero differences.
 0x0043FFB0,th128::ClearShotTrackedTargetA,11,exact,100.00,player-shot-clear-tracked-target-a,Cold VC10 /GL full primary contribution and exhaustive fields match; callback-family ABI reviewed; all five family owners pass.
 0x004401E0,th128::ClearShotHeightAndPlayHit,35,exact,100.00,player-shot-clear-height-play-hit,Cold VC10 /GL primary-TU full 35B owner and both exhaustive fields match; callback ABI and table slot reviewed.
 0x00440210,th128::UpdateOptionBeamShot,328,exact,100.00,player-option-beam-update,VC10 RTM /GL cold complete 328B primary contribution; all 16 linked fields and zero byte differences. .analysis/replay/player-singleton-boundaries/player-option-beam-update-final.json
