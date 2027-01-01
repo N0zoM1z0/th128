@@ -63,6 +63,14 @@ static __forceinline void MoveFocusEffect(AnmId &effectId, const ZunVec3 &positi
     }
 }
 
+static __forceinline void ResetOptionPosition(int &needsReset, PlayerOptionFixedPosition &current,
+    const PlayerOptionFixedPosition &target)
+{
+    needsReset = 0;
+    current.x = target.x;
+    current.y = target.y;
+}
+
 static __forceinline void SmoothOptionPosition(PlayerOptionFixedPosition &current, const PlayerOptionFixedPosition &target, int blend) {
     if (blend >= 30) {
         const int x = (target.x - current.x) * blend / 100;
@@ -211,8 +219,7 @@ commitMotion:
         if (!option.needsReset) {
             SmoothOptionPosition(option.previousPosition, option.position, blend);
         } else {
-            option.needsReset = 0;
-            option.previousPosition = option.position;
+            ResetOptionPosition(option.needsReset, option.previousPosition, option.position);
         }
 
         const ZunVec3 xy = {(float)(option.previousPosition.x * pixel),

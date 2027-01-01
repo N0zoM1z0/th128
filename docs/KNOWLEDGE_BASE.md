@@ -19878,6 +19878,20 @@ option pair or splitting reset stores does not close the donor's extent.
 [Product controls](../.analysis/replay/player-movement-weighted-product-owner.log) ·
 [Scalar byte check](../.analysis/replay/player-movement-weighted-products-byte-proof.log).
 
+**An inline reset owns the flag and both coordinate stores.** JP TH128
+v1.00a / VC10 RTM `/GL`, `MoveFromInput` (`0x0043AF80`). The maintained
+**1,677/1,682 B** owner now clears the option reset flag before copying X
+and then Y. The **18 B** reset block at candidate `+0x566` now agrees with
+target `+0x56B` in all bytes (was 16 differences). All **38** field records
+and the **27** positioned fields are unchanged; no bytes outside the reset
+block change after normalization. All five exact consumers passed. Strict
+acceptance still rejects the extent. The same helper on the weighted-pair
+donor grows it from 1,685 to 1,688 B, and separate snap stores there move
+fields. Keep the reset change on the maintained version only.
+[Cold byte proof](../.analysis/replay/player-movement-reset-store-cold-proof.log) ·
+[Exact consumers](../.analysis/replay/player-movement-reset-store-exact-consumers.log) ·
+[Reset and snap controls](../.analysis/replay/player-movement-option-snap-publish.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
