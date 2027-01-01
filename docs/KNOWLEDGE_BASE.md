@@ -48434,6 +48434,20 @@ as an independently transportable patch.
 [Output views](../.analysis/replay/ecl-run-pop-output-view.log) ·
 [Result controls](../.analysis/replay/ecl-run-pop-donor-result-edges.log).
 
+Separating the loaded integer word from its immediate untyped output
+store is a different donor: it restores all three resume SIBs, the first
+integer-add tag and right OR tag without changing the **7,453 B** extent
+or **180** fields. It misses **34 ordinary bytes** overall: only two of
+the late ordered-comparison result paths move, but other tag and branch
+bytes reopen. Replacing the raw store by a bit copy gives **27** ordinary
+bytes without output reuse and **40** with reuse; committing a named
+payload offset grows the owner to **7,629 B**. A named committed tag offset
+restores both float `>=` tag SIBs along with the seven from output reuse,
+but costs **51** bytes overall. These distinguish payload materialization
+from checked-cursor publication; neither is a drop-in replacement for the
+maintained **21**-byte frontier. No source retained.
+[Word and cursor controls](../.analysis/replay/ecl-run-pop-word-transfer-and-tag-cursor.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
