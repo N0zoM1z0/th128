@@ -49344,6 +49344,31 @@ All 45 affected exact units passed in 24 build contexts; no exact promotion.
 [Context reader controls](../.analysis/replay/ecl-run-context-jump-tag-cohorts.log) ·
 [Scoped replay](../.analysis/replay/ecl-run-context-jumps-exact-consumers.log).
 
+### Two context tag projections close three float comparison handlers
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`).
+Read the right float `==` and `!=` tags at the context's committed stack
+cursor, and the left float `>=` tag from the record at the saved offset.
+The shared inline reader preserves one payload-copy and conversion path.
+Cold `EclRunMainUnalignedCaller` still emits **7,453 B** and replays all
+**180** fields without a branch change. Only `+0xE59`, `+0xEFF` and
+`+0x1179` change, all to their target bytes (**11 → eight ordinary
+bytes**). The three complete operators now agree, including their exits.
+
+Any two of the three right-hand reads in `==`, `!=` and `<=` compose with
+that left `>=` projection; trying all three moves fields. Using the
+native and record paths at the same offset leaves the left `>=` SIB
+unfixed. A runtime boolean parameter instead of the template ties the
+extent and fields but reopens result branches and other tags. The
+`<`/`<=` and integer-add reuse controls do not improve the eight-byte
+owner. Keep the current reader scopes. All 45 affected exact units passed
+in 24 linked contexts; no exact promotion.
+[Cold byte proof](../.analysis/replay/ecl-run-context-float-cold-byte-proof.log) ·
+[Residual SIBs](../.analysis/replay/ecl-run-context-float-sib-proof.log) ·
+[Shared reader controls](../.analysis/replay/ecl-run-comparison-live-context-shared-reader.log) ·
+[Scope controls](../.analysis/replay/ecl-run-eight-byte-followup.log) ·
+[Scoped replay](../.analysis/replay/ecl-run-context-float-exact-consumers.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):

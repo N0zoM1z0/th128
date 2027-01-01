@@ -521,6 +521,29 @@ static __forceinline int PopEclJumpOperand(EclRunContext &context, void *outVal,
     return 0;
 }
 
+// Keep the encoded payload copy common. The ordered predicate samples
+// the tag slot as a record; equality reads it at the committed cursor.
+template <bool UseRecord>
+static __forceinline int PopEclComparisonAtContext(EclRunContext &context, float *out)
+{
+    EclRunStack &stack = context.stack;
+    if (stack.sp - 4 < 0)
+        return -1;
+    stack.sp -= 4;
+    float &value = *out;
+    int &word = reinterpret_cast<int &>(value);
+    const unsigned char *const bytes = stack.data;
+    word = *reinterpret_cast<const int *>(bytes + stack.sp);
+    const int tagOffset = stack.sp - 4;
+    stack.sp = tagOffset;
+    const unsigned char *const frame = reinterpret_cast<const unsigned char *>(&context) + offsetof(EclRunContext, stack);
+    const char tag = UseRecord ? reinterpret_cast<const EclTaggedOperand *>(frame + tagOffset)->tag
+                               : *reinterpret_cast<const char *>(frame + stack.sp);
+    if (tag != 'f' && tag == 'i')
+        value = (float)word;
+    return 0;
+}
+
 int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
@@ -776,7 +799,7 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 60: {
                 float b, a;
-                PopEclFloatOperand(stack, &b);
+                PopEclComparisonAtContext<false>(*this, &b);
                 EclRunStack &operands = stack;
                 PopEclFloatOperand(operands, &a);
                 int r = (a == b) ? 1 : 0;
@@ -785,7 +808,7 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 62: {
                 float b, a;
-                PopEclFloatOperand(stack, &b);
+                PopEclComparisonAtContext<false>(*this, &b);
                 EclRunStack &operands = stack;
                 PopEclFloatOperand(operands, &a);
                 int r = (a != b) ? 1 : 0;
@@ -822,7 +845,7 @@ int EclRunContext::Run(float deltaTime) {
                 float b, a;
                 PopEclFloatAtCommittedTag(*this, &b);
                 EclRunStack &operands = stack;
-                PopEclFloatAtCommittedTag(*this, &a);
+                PopEclComparisonAtContext<true>(*this, &a);
                 int r = (a >= b) ? 1 : 0;
                 PublishEclInteger(operands, &r);
                 break;
