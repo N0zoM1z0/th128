@@ -49134,6 +49134,27 @@ external identities are present, but only one field is positioned. Keep
 working on the timed successor and dispatch, not the volley continuation.
 [Continuation and default controls](../.analysis/work/focus/curve-ex-volley-continuation-live.log).
 
+### Curve EX's terminal projection and right-hand cursor need separate ownership
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `laser-curve-run-ex`. Coupling the
+case-8 direction and terminal end in an inline receiver does restore all
+**31 external identities** in the maintained source, but emits **2,016 B**
+with just one positioned. Moving the case-4 successor pointer publication
+before orienting it keeps the split **2,008 B / 95 positions**, while losing
+one positioned field (eight to seven). Putting both terminal stores inside
+case 4 instead merges six bindings. The established split remains the
+better diagnostic donor.
+
+A typed cursor containing index and active flags emits **1,980 B** in the
+maintained owner and **2,020 B** in the split. Using it only for the upper
+opcodes gives **2,012 B** but drops the split from eight positioned fields
+to one. Capturing the timeout duration before its two exits keeps eight
+positions at **2,012 B**; it does not share the ID path as in the target.
+The signed opcode switch changes the physical table shape. No source
+retained; keep the timed windows and original dispatch table.
+[Polar and end controls](../.analysis/replay/curve-ex-terminal-polar-and-flag-receivers.log) ·
+[Cursor and timeout controls](../.analysis/replay/curve-ex-command-cursor-handoff.log).
+
 ### A shared cursor latch closes most of the Curve EX split's extent gap
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `laser-curve-run-ex`. Let ordinary
