@@ -49321,6 +49321,15 @@ shrinks the extent by removing stores the target keeps. No source retained.
 [Slot continuations](../.analysis/replay/item-calc-retirement-and-slot-latch.log) ·
 [Gate and rank controls](../.analysis/replay/item-calc-rank-and-large-award-scope.log).
 
+Naming the large award rank before borrowing the live threshold, moving
+that gate into an inline state receiver, or sharing the live popup/pan
+position within the gated body is neutral (**2,824 B / 25 positions /
+109 positioned fields**). Giving the popup and the late pan separate
+borrows emits **2,812 B**; copying X as a word emits **2,832 B** and
+neither retains the ten local positions. Keep the live-slot pan and
+unchanged pickup continuation; no source retained.
+[Gate and pan sample controls](../.analysis/replay/item-large-award-ranked-pan.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
