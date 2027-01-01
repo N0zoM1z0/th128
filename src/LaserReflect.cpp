@@ -7,15 +7,20 @@
 #include "SoundManager.hpp"
 
 namespace th128 {
+static __forceinline void TranslateReflectionEnd(ZunVec3 &point, const ZunVec3 &origin)
+{
+    point.x = origin.x + point.x;
+    point.y = origin.y + point.y;
+    point.z = 0.0f;
+}
+
 // 0x0042B2E0: once the far end leaves the field, a mirrored laser starts where
 // the beam crosses each wall it is allowed to bounce off.
 int LaserReflect::Reflect()
 {
     ZunVec3 end;
     end.SetPolarXY(angle, length);
-    end.x = position.x + end.x;
-    end.y = position.y + end.y;
-    end.z = 0.0f;
+    TranslateReflectionEnd(end, position);
     if (reinterpret_cast<LmVec3 &>(end).IsOutsidePlayfield(0.0f, 0.0f)) {
         int bounced = 0;
         if ((walls & 1) != 0 && end.y < 0.0f) {

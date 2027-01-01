@@ -135,6 +135,26 @@ neighboring variadic wrappers. No authored exact credit.
 
 ## The line-laser reflection needs the complete segment intersection chain
 
+**Exact:** `LaserReflect::Reflect` (`0x0042B2E0`), JP TH128 v1.00a / VC10
+RTM `/GL`. Keep `SetPolarXY` in the caller, then translate the endpoint
+in a separate inline operation taking the live origin by reference.
+This preserves the intersection and allocator code and moves the bottom
+wall's successful manager reload before both coordinate loads. The
+capacity reject enters at `+0x2ED`, the first shared load, instead of
+jumping to a duplicate x87 block inside the left-wall allocator. The
+cold canonical owner matches the full **1,469 B / 39 linked fields**; the
+separate **480 B / three-field** segment intersection also still matches.
+
+Including `SetPolarXY` inside the translation helper also removes the
+15-byte excess and places all fields, but reverses the initial X load and
+add operands (four bytes). Constructing a separate world point from the
+polar displacement loses the target allocator layout. This isolates the
+endpoint translation boundary without altering the manager or wall tests.
+[Cold exact result](../.analysis/replay/laser-reflect-endpoint-accepted.json) ·
+[Consumer replay](../.analysis/replay/laser-reflect-endpoint-cold-build.log) ·
+[Endpoint controls](../.analysis/replay/laser-reflect-endpoint-publication.log).
+The earlier evidence below describes the then-open frontiers.
+
 JP 1.00a / VC10 RTM `/GL`: `LaserReflect::Reflect` at `0x0042B2E0` owns
 **1,469 B** with no interior entry. Vtable slot 19 is its only incoming
 reference. Its four wall arms are the only callers of `IntersectSegments`

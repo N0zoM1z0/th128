@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
-**Resume with one large owner.** The curve strip draw now keeps the
-blended heading in the current bearing, correcting six rebased bytes
-while preserving its **863 B** extent and **130 B / seven-field** submission
-and endpoint suffix. Its first-sample branches and cursor spill remain
-open. For larger owners, use `ecl-run-main`, `card-effect-manager-update`
-or the related `laser-curve-run-ex` below.
+**Resume with one large owner.** `laser-reflect` is now exact at
+**1,469 B / 39 fields**. Keep the separate inline endpoint translation;
+it rejoins the bottom-wall capacity reject with the shared coordinate
+loads. `segment-intersect-point` also still passes. Next use
+`ecl-run-main`, `card-effect-manager-update`, or `laser-curve-run-ex`
+below. The related curve draw still needs its first-sample edges.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been

@@ -2221,7 +2221,6 @@ linkages = [
 ]
 
 [units.laser-reflect]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/LaserReflect.cpp"
 support_sources = ["probes/laser-reflect-context.cpp", "src/LaserPoint.cpp", "src/LaserMotherHelpers.cpp", "src/GeometryHits.cpp", "src/CoreInputCollision.cpp", "src/OpusWave20.cpp", "src/LowFpuWaveB.cpp", "src/AngleMath.cpp", "src/SoundManager.cpp"]
