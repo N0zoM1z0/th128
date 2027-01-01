@@ -19727,6 +19727,22 @@ Y and factory output still use different stack homes from the target.
 [Direction and Y controls](../.analysis/replay/player-movement-facing-direction-gate.log) ·
 [Scoped replay](../.analysis/replay/player-movement-facing-entry-exact-consumers.log).
 
+With those joins retained, capturing both weighted option-position
+products positions the first retirement `StopVmById` field, but still uses
+register operands for the divides and moves the rest of the render suffix
+(**1,679/1,682 B / 26 of 38 positioned / 109 listing positions**). Directly
+borrowing the option state or assigning the focus factory's ID word is
+neutral. Factoring input and direction publication through their native
+views is also neutral. Duplicating the commit across the direction gate
+widens to **1,717 B**. Spelling collapse, snap and reset as separate
+cold labels in the option loop also regresses: **1,660–1,670 B / 24
+positioned fields** without matching the two weighted-product stack slots.
+Keep the cold **1,677 B** frontier and its three positioned windows; no
+additional source retained.
+[Option controls](../.analysis/replay/player-movement-positioned-option-paths.log) ·
+[Publication controls](../.analysis/replay/player-movement-direction-publication.log) ·
+[Option continuation controls](../.analysis/replay/player-movement-option-advance-joins.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
@@ -48115,6 +48131,17 @@ Do not extend the reader substitution across the dispatch by analogy.
 [Integer field replay](../.analysis/replay/ecl-run-dispatch-integer-field-proof.log) ·
 [Float extent controls](../.analysis/replay/ecl-run-dispatch-operand-lanes.log).
 
+A distinct stack-relative tag reader in opcode 61 restores both `+0xAFD`
+and `+0xB0A`; the same two SIBs reopen in integer add and AND (`+0x483`,
+`+0x1260`), so the full owner ties **7,453 B / 180 fields / 21 bytes**.
+Reading the payload from the live slot instead of the tagged record only
+trades `+0xAFD` for `+0x483`. Combining these controls with the committed
+jump, add or AND readers does not improve the maintained owner; some
+combinations lose field positioning at the same extent. No source retained.
+[Reader controls](../.analysis/replay/ecl-run-ne-right-reader-owner.log) ·
+[Arithmetic combinations](../.analysis/replay/ecl-run-ne-recovered-sibling-cohorts.log) ·
+[Conditional jumps](../.analysis/replay/ecl-run-ne-and-branch-operand-cohorts.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -49164,3 +49191,18 @@ same **1,840 B / 41-position** plain-comparison listing. Sharing a center
 within both unscaled shape selections shrinks it to **1,832 B**, but
 still leaves the active center late. The one-byte frontier is unchanged.
 [Shared contact rules](../.analysis/replay/bullet-frame-shared-contact-rules.log).
+
+An actual kinematics subobject view, rather than a reinterpreted center
+pointer, likewise does not retain the early active `LEA` with the plain
+comparison. Borrowing it reduces the diagnostic extent to **1,832 B**
+without recovering that address; with the maintained switch all **63
+fields** replay at **1,804 B** with the same one-byte difference. In that
+link the rectangle/circle, effect factory, and timer-provider listings
+agree. The direct graze provider is a separate **163 B** frontier: its
+ESI save falls after the count branch, and its restore occurs before the
+second threshold's branches instead of after the last sound call. A
+shared threshold helper is neutral; moving to the returned previous
+value from a capped increment gives **162 B**, still with the moved
+save/restore. Neither resolves the caller or graze owner.
+[Subobject control](../.analysis/replay/bullet-frame-native-motion-subobject.log) ·
+[Graze lifetime controls](../.analysis/replay/bullet-graze-threshold-lifetimes.log).
