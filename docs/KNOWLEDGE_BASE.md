@@ -48631,6 +48631,15 @@ entry and the back edge rather than changing the whole result owner.
 [Scoped value proof](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log) ·
 [Advance controls](../.analysis/work/focus/card-sweep-x-distance-publication.log).
 
+In the unpadded row-scope donor, reading the old distance before advancing
+XYZ, spelling out the three additions, or sampling XY before cell conversion
+leaves **4,540 B / 122 positioned external fields**. All four scoped
+same-binding trials retain the same five grid displacement differences.
+Publishing distance before the vector loses two linkage identities. The
+early distance sample in the maintained sweep leaves its **4,540 B / 123
+positions / 40 differing instructions** unchanged. No source retained.
+[Scoped and maintained handoff controls](../.analysis/replay/card-sweep-advance-value-handoff.log).
+
 An explicit null guard in the scoped caller (`goto nextLaser` instead
 of entering the hit body only on success) reproduces every byte and
 field of the 4,540 B row-scope control, still **122 of 171** external
