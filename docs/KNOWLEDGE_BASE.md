@@ -49028,6 +49028,17 @@ not stop LTCG from inlining one append. No source or recipe was retained.
 [Sampling controls](../.analysis/replay/curve-ex-timed-interval-owner.log) ·
 [Provider controls](../.analysis/replay/curve-ex-append-source-controls.log).
 
+Giving the case-4 terminal store and cursor advance a shared receiver
+merges two timed paths and leaves **25 of 31** external identities. Loading
+the terminal node through the previous interval's `next` link retains all
+31, but grows the split to **2,016 B** with the same eight positions.
+Passing the predecessor and its end through explicit locals is neutral at
+**2,008 B**. A common animation-mode receiver in the split moves all but
+one field off its target position. Keep the predecessor sample and the
+existing separate cursor paths while repairing the terminal transfer.
+[Terminal controls](../.analysis/replay/curve-ex-successor-end-receivers.log) ·
+[Mode controls](../.analysis/replay/curve-ex-mode-and-exit-receivers.log).
+
 ### Switching on active contact restores BulletFrame's early center
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
