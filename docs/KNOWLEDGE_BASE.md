@@ -49435,6 +49435,23 @@ to 4,492 B and changes the field set. No source retained.
 [Single-distance control](../.analysis/replay/card-sweep-distance-owner.log) ·
 [Inline advance controls](../.analysis/replay/card-sweep-next-position-inline.log).
 
+A scan with no loop-carried null pointer can still reproduce the entire
+maintained **4,540 B** owner in VC10 RTM `/GL`. Reject the seed and
+column directly; make both row bounds leave the same scope; return a hit
+or the last failed probe directly. The isolated owner has the same **177**
+linked fields and destinations and zero differences outside those fields
+against the maintained owner, not the target. In that form, separately
+returning on either row miss or returning a shared null on exhaustion
+makes the owner **4,556 B** and reduces external field placement from
+123 to 47. Delaying the sample point or the distance commit until after
+the live length test expands the unpadded row-scope donor to
+**4,604–4,620 B** with extra field occurrences. The maintained receipt
+still rejects the target field set; no source or exact row changed.
+[Boundary-return donor](../.analysis/work/focus/card-sweep-boundary-return-parity.candidate.cpp) ·
+[Whole-owner parity](../.analysis/replay/card-sweep-boundary-return-parity.log) ·
+[Continuation controls](../.analysis/replay/card-sweep-admitted-miss-continuations.log) ·
+[Publication controls](../.analysis/replay/card-sweep-admitted-step-publication.log).
+
 ### CardEffect grid mismatches are in lifetime sharing, not whole-color order
 
 JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`.
