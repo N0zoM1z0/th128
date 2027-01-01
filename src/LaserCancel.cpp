@@ -340,12 +340,19 @@ int LaserLineCancel::CancelInCircle(const ZunVec3 *center, float radius, int,
 }
 
 
+__forceinline void PublishLeadingOffset(ZunVec3 &position, const float &x, const float &y, const float &z)
+{
+    position.x = x + position.x;
+    position.y = y + position.y;
+    position.z = z + position.z;
+}
+
 // Drops the canceled samples in front of the line; false when too little is left.
 __forceinline bool LaserLineCancel::CutLeading(const ZunVec3 &step, float leading)
 {
     ZunVec3 offset;
     ScaleVector(&offset, step, leading);
-    SumVectors(&position, position, offset);
+    PublishLeadingOffset(position, offset.x, offset.y, offset.z);
     const float left = (float)(length - leading * 16.0);
     length = left;
     if (length > 24.0f) {
@@ -357,20 +364,30 @@ __forceinline bool LaserLineCancel::CutLeading(const ZunVec3 &step, float leadin
     return false;
 }
 
+struct LineSampleAxisPair {
+    double first;
+    double halfStep;
+
+    __forceinline LineSampleAxisPair(const float &half, const float &origin)
+        : first(half), halfStep(half) {
+        first += origin;
+    }
+};
+
 inline void InitializeLineSamples(ZunVec3 &point, ZunVec3 &step,
     const float &worldX, const float &worldY, const float &worldZ)
 {
-    // Both XY half-steps stay live until the first sample is published.
+    // Keep each translated coordinate and its original half-step separate.
     ZunVec3 initial;
-    const double dx = step.x;
-    initial.x = (float)(dx + worldX);
-    const double dy = step.y;
-    initial.y = (float)(dy + worldY);
+    const LineSampleAxisPair x(step.x, worldX);
+    initial.x = static_cast<float>(x.first);
+    const LineSampleAxisPair y(step.y, worldY);
+    initial.y = static_cast<float>(y.first);
     initial.z = step.z + worldZ;
     point = initial;
     point.z = 0.0f;
-    step.x = (float)(dx + dx);
-    step.y = (float)(dy + dy);
+    step.x = (float)(x.halfStep + x.halfStep);
+    step.y = (float)(y.halfStep + y.halfStep);
     step.z += step.z;
 }
 

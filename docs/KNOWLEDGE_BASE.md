@@ -48265,6 +48265,29 @@ work on the caller's two stack lifetimes and first XY sums.
 [Return-address controls](../.analysis/replay/line-box-effect-result-and-rotation-address.log) ·
 [Provider listings](../.analysis/replay/line-box-provider-context25.log).
 
+### Paired axis values close both line-box sample-entry additions
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserLineCancel::CancelInBox`
+(`0x0042C180`): keep the translated coordinate and its original promoted
+half-step in one axis value. Construct it from the live half-step by
+reference and publish X before constructing Y. The two initial sums now
+use the target's `FLD ST(0); FADD [world lane]`. In the leading cut, pass
+the scaled X/Y/Z lanes separately to the position update; this keeps the
+previously matched three adds. The cold **1,773 B** contribution replays
+all **34 fields** and goes from **18 to 10 ordinary differences** with no
+new differing bytes. The remaining differences are stack displacements,
+principally the equal-weight sample count and rotation/heading/effect
+scratch. All three exact peers passed in the same cold build.
+
+The axis pair alone reopens the leading-cut Y/Z operands (**22 bytes**).
+Scalar offset-first adds alone leave six of those bytes open; the borrowed
+axis constructor and independent scaled-offset lanes are needed together.
+Returning the hit count or both counts from an inline scan changes extent.
+[Cold comparison](../.analysis/replay/line-box-axis-pair-cold-strict.json) ·
+[Scoped consumers](../.analysis/replay/line-box-axis-pair-consumers.log) ·
+[Axis and cut controls](../.analysis/replay/line-box-borrowed-axis-cut-combinations.log) ·
+[Scan controls](../.analysis/replay/line-box-sample-scan-lifetimes.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
