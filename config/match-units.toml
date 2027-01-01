@@ -2112,6 +2112,54 @@ linkages = [
   { offset = 0x568, type = "DIR32", symbol = "?g_EnemyFramePlayer@th128@@3PAUEnemyFramePlayer@1@A", target = 0x004B8A80 },
 ]
 
+[units.laser-strip-draw]
+frontier = true
+artifact_kind = "linked-pe"
+source = "src/LaserStripDraw.cpp"
+support_sources = ["probes/laser-strip-draw-context.cpp", "src/AnmDrawStrip.cpp", "src/AnmDraw.cpp", "src/AnmManager.cpp", "src/AngleMath.cpp", "src/LaserPoint.cpp"]
+support_profiles = { "src/AnmDrawStrip.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmDraw.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/AnmManager.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"], "src/LaserPoint.cpp" = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"] }
+output_dir = "build/match-linked/LaserStripDraw"
+profile = ["/TP", "/O2", "/Oy-", "/Gy", "/MT", "/Isrc", "/GL"]
+entry = "LaserStripDrawProbe@4"
+functions = ["th128::LaserStripDraw::Draw"]
+symbol = "?Draw@LaserStripDraw@th128@@UAEHXZ"
+target_address = 0x004327F0
+size = 636
+linkages = [
+  { offset = 0xa, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x12, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 0x17, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 0x2f, type = "DIR32", symbol = "__real@4060000000000000", target = 0x004A65F8 },
+  { offset = 0x38, type = "DIR32", symbol = "__real@4068000000000000", target = 0x004A65D8 },
+  { offset = 0x44, type = "DIR32", symbol = "__real@4030000000000000", target = 0x004A6610 },
+  { offset = 0x56, type = "DIR32", symbol = "__real@3fe0000000000000", target = 0x004A65A8 },
+  { offset = 0x69, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
+  { offset = 0x77, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 0x83, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0xb6, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 0xc2, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0xef, type = "DIR32", symbol = "__real@3ff921fb60000000", target = 0x004A6710 },
+  { offset = 0xfd, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 0x109, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0x10e, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x119, type = "REL32", symbol = "?ApplyState@AnmDrawLeaf@@YGXPAUAnmManager@@PAUAnmVm@@@Z", target = 0x0045E770 },
+  { offset = 0x11f, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x124, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 0x129, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 0x146, type = "DIR32", symbol = "__real@0000000000000000", target = 0x004A65A0 },
+  { offset = 0x183, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x0046A700 },
+  { offset = 0x18f, type = "REL32", symbol = "?SetPolarXY@ZunVec3@@QAEXMM@Z", target = 0x00432E20 },
+  { offset = 0x1d2, type = "DIR32", symbol = "__real@3fa66666", target = 0x004A670C },
+  { offset = 0x1f4, type = "REL32", symbol = "?CornerRectangle@AnmDrawStrip@th128@@YGHMMMMMMI@Z", target = 0x00462500 },
+  { offset = 0x21b, type = "DIR32", symbol = "__real@3ff0000000000000", target = 0x004A6588 },
+  { offset = 0x237, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x23c, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 0x241, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+  { offset = 0x256, type = "DIR32", symbol = "?g_AnmManager@@3PAUAnmManager@@A", target = 0x004D2E50 },
+  { offset = 0x25b, type = "REL32", symbol = "?FlushSpriteBatch@AnmManager@@QAEXXZ", target = 0x0045EF60 },
+  { offset = 0x260, type = "DIR32", symbol = "?g_Supervisor@@3USupervisor@@A", target = 0x004D2E60, addend = 16 },
+]
+
 [units.laser-beam-object-limit]
 frontier = true
 artifact_kind = "linked-pe"

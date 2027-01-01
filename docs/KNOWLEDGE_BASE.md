@@ -23711,6 +23711,38 @@ body nor the C++ polar implementation is exact. The adjacent initializer and bot
 [controls](../.analysis/exact-near-owners/curve-draw-NEXT.md),
 [affected replay](../.analysis/exact-near-owners/curve-draw-canonical-affected.log).
 
+In a fresh `LaserCurveDraw` build the maintained contribution is still
+**862/863 B**. The 39 identities agree as a diagnostic multiset after
+checking literal payloads; only two agree at their target positions.
+Staging the unblended heading once per side and normalizing it before
+short-arc blending improves the normalized listing from 137 to 74
+differences but shrinks the frame and emits **848 B / zero positioned
+fields**. The 39 identities still resolve diagnostically. Keep this as a
+control for the first-sample edges, not a replacement for the current
+owner. [Maintained census](../.analysis/replay/curve-draw-resume20-identity-audit.log) ·
+[Compact heading control](../.analysis/replay/curve-draw-compact-heading-witness.log).
+
+### Strip-laser renderer has one outstanding world-X addition pair
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserStripDraw::Draw` (`0x004327F0`).
+The existing vtable probe and real ANM providers now have a canonical
+`laser-strip-draw` frontier. Cold replay covers the complete **636 B /
+32 linked fields**. The only mismatches are `+0x1A4` and `+0x1AA`: the
+strip's local start X is loaded before the world base X, while
+the target loads the base first. No other ordinary byte or call differs.
+
+The reviewed fields include four reads of `g_Supervisor + 0x10`, with
+the real manager, sprite flush, angle, polar and rectangle calls; the
+float and double literal payloads were checked independently. Reversing the
+C++ sum, naming the intermediate, or translating through a local XYZ
+output helper leaves the same pair. A constructed vector return reopens
+the Y pair; keeping the sample and world base in one record moves more
+stack displacements. No source or exact credit added.
+[Strict result](../.analysis/replay/laser-strip-draw-frontier-strict.json) ·
+[Field proof](../.analysis/replay/laser-strip-draw-field-proof.log) ·
+[Translation controls](../.analysis/replay/laser-strip-start-translation.log) ·
+[Lifetime controls](../.analysis/replay/laser-strip-origin-and-sample-lifetimes.log).
+
 ### Curve samplers: materialize the observed float vector stages
 
 JP v1.00a / VC10 RTM `/GL`: the curve samplers round intermediate

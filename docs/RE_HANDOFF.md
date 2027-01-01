@@ -66,7 +66,9 @@ in the maintained recipe. A private per-corner translation helper cuts that
 to **10**; three operand pairs still differ at `Lower` exit. Keep the
 [uniform donor](KNOWLEDGE_BASE.md#one-corner-owner-reduces-mode23-to-three-x87-pairs)
 private until the remaining pairs are resolved rather than replaying the
-shared ANM consumers for another partial change.
+shared ANM consumers for another partial change. The related
+`laser-strip-draw` frontier replays **636 B / 32 fields**, with only the
+world-X `FLD`/`FADD` pair left at `+0x1A4` and `+0x1AA`.
 
 `enemy-damage-shot-collect-hit` remains a **563 B / 0 of 16 fields
 positioned** frontier. Use its `EnemyFrameDamage` caller context. A private
