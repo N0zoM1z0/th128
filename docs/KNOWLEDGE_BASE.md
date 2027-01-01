@@ -47782,6 +47782,23 @@ the chance and publishing Y before setting depth, keeps 1,750 B but
 adds one diagnostic difference. Neither approach fixes the field layout.
 [VM and coordinate controls](../.analysis/work/focus/gui-overlay-vm-and-position-owners.log).
 
+A copied boss-color word keeps the target ECX and positions the Y
+literal, but moves the X literal by six bytes; the number argument and
+position address are still in different registers. That trial preserves
+**1,750 B / 78 positioned fields** and trades **19 → 18** ordinary
+positions in the boss window without improving the full listing. Naming
+the number values is neutral, and borrowing the first anchor early grows
+the owner. Keep the established percentage window.
+[Boss argument and style controls](../.analysis/replay/gui-overlay-boss-integer-address-owners.log).
+
+The high-score continue word at `0x004B4D2C` also resolves as
+`g_RibGameState + 0x6C`. Using that live member binding, or passing one
+state receiver for both score reads, keeps the continue load at `+0x330`
+(target `+0x32B`) and all the other diagnostic positions. Copying both
+state words grows the owner to **1,751 B**. This is not a source or
+manifest change.
+[State binding controls](../.analysis/replay/gui-overlay-high-score-state-owner.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
