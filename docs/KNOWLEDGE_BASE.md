@@ -23857,6 +23857,17 @@ reuses the index's spill slot for the ANM return pointer. Diagnose that
 lifetime split before changing the factory again.
 [Live scan controls](../.analysis/work/focus/curve-cancel-box-live-scan-phase.log).
 
+A fresh `LaserCurveCancel` build still gives **1,057/1,065 B / 175
+listing differences**. Owning the two argument pointers in a bounds record
+is neutral. Staging the ANM ID by value puts the index back in EBX at the
+loop latch, with the target's spill, but VC10 eliminates the VM lookup and
+null clear (**1,025 B**). Sampling the index after the geometry test does
+not recover that window. An explicit shared mask release grows to
+**1,058 B** and moves more of the exit graph. No source retained; preserve
+the real segment caller and trace the factory result address separately
+from the ID value.
+[Scoped controls](../.analysis/replay/curve-cancel-box-index-and-effect-publication.log).
+
 The current factory at `0x0042A400` is **248/244B**. The target has no
 EBP frame; allowing omission and linking the real base and subclasses
 brings a private factory to **244/244B**, but only the initial manager
@@ -47887,6 +47898,14 @@ state receiver for both score reads, keeps the continue load at `+0x330`
 state words grows the owner to **1,751 B**. This is not a source or
 manifest change.
 [State binding controls](../.analysis/replay/gui-overlay-high-score-state-owner.log).
+
+Giving both score words a sampled-value record again produces **1,751 B**
+for the high-score row. Sampling the current-score record after the anchor
+publication is neutral. For the chance row, using either a typed word writer
+or a pending X/Z anchor with an earlier Y commit still leaves the numerator
+at `+0x40F` instead of `+0x415`. The **345 B** percentage window stays exact
+in those **1,750 B** controls. No source retained.
+[Score and chance publication controls](../.analysis/replay/gui-overlay-score-word-publication.log).
 
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
