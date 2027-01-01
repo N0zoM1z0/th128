@@ -49550,6 +49550,15 @@ the live pool slot. Preserve the existing separate clamp and retirement:
 the diagnostic baseline is still **2,824 B / 109 of 113 positioned fields**.
 [Bound and retirement controls](../.analysis/replay/item-calc-bounded-rank-and-retirement-owner.log).
 
+A fresh `ItemManagerCalcFrontier` link retains **2,824 B / 109 of 113
+positioned fields**. Using a staged rank credit for both power arms emits
+**2,812 B** and loses all ten local positions. Calling the real floor helper
+through the native rank binding in both arms keeps the extent and 25 listing
+positions but loses four named external positions; it does not move the floor.
+Giving only the large notice and live pan one inline owner is neutral.
+No source retained.
+[Rank commit controls](../.analysis/replay/item-power-rank-commit-cohort.log).
+
 Publishing a rank candidate only after successful payment, then clamping
 at the common kind-8 exit, leaves **2,824 B / 25 positions / 109 fields
 positioned**. A helper returning the upper-clamped value gives the same
