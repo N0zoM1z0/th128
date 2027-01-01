@@ -49021,6 +49021,25 @@ its generic conversions is neutral. No source retained.
 [Scoped reader](../.analysis/replay/ecl-run-control-stack-word-route.log) ·
 [Float tag controls](../.analysis/replay/ecl-run-float-tag-field-cohort.log).
 
+Reading both float operands through one committed-context pair in
+opcodes 60, 62, 64 and 66 recovers **seven SIB bytes** against the current
+13-byte baseline: the four float tags, the saved resume cursor, and both
+integer add tags. The **7,453 B / 180-field** owner nevertheless has
+**18 ordinary differences**. It reopens two multiply payloads, two
+integer inequality bytes and the same four shared result edges (eight
+bytes) seen in the earlier ordered-float controls: float `>=` selects
+`+0x128F` and `+0x5E2`, and OR's true edges select `+0x11A4`. Omitting
+opcode 64 gives **17 differences** and restores the left float `>=`
+tag instead. Keeping only the right-hand context read gives **16** but
+reopens the paired left tags and the right `>=` tag. Changing the integer
+inequality output to an explicit pointer or a payload bit copy still
+does not restore that handler on either donor. Keep these candidates
+private; the isolated maintained-source relink and the canonical receipt
+both reproduce 13 ordinary differences. No source or ledger change.
+[Pair controls](../.analysis/replay/ecl-run-comparison-pair-tag-cohorts.log) ·
+[Four-case donor](../.analysis/work/focus/ecl-run-comparison-pair-both-context-pair-includes-float-lt.candidate.cpp) ·
+[Decoded branch edges](../.analysis/replay/ecl-run-comparison-pair-branch-targets.log).
+
 Reusing the arithmetic address view for just the resumed clock, cursor,
 or both context members emits **7,437 B**. Using it for all three words
 instead emits **7,469 B**, as do a bounded byte-array borrow and a
