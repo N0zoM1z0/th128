@@ -49217,6 +49217,14 @@ zero-offset slot shortens it to 47 B. Naming the backing pointer before
 advancing by the resolved byte offset is neutral.
 [Complete getter comparisons](../.analysis/replay/ecl-run-local-address-branch.log).
 
+Returning a checked stack-slot address or its committed offset before
+copying the three resume destinations emits **7,469 B**. Using the address
+return for only one destination emits **7,437 B**. A boolean helper that
+wraps the existing integer Pop for both conditional jumps reproduces all
+**7,453 B / 180 fields / 13 differences**; using the arithmetic reader
+instead loses field positioning. Keep the live cursor and existing edges.
+[Resume and jump controls](../.analysis/replay/ecl-run-cursor-read-and-condition-owners.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
