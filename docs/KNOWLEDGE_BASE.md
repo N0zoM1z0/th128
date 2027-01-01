@@ -7967,6 +7967,14 @@ passed in **six** separate linked groups.
 [Scoped replay](../.analysis/replay/ending-wait-owned-cleanup-exact-consumers.log) ·
 [Wait controls](../.analysis/work/focus/ending-wait-cold-sound-and-live-count.log).
 
+Owning initialization and decrement together is neutral for wait 5.
+Borrowing the wait-6 timer only as the result of that helper preserves
+**1,696 B** but falls from **44 to 10** positioned external fields and
+**16 to two** positioned local fields. A common wait-5 reset and a
+wait-6 reset through the current timer reference are neutral. Keep the
+wait-6 borrow before the first test.
+[Initialization and reset controls](../.analysis/replay/ending-wait-initialization-and-cleanup-owner.log).
+
 ### Ending dispatch and the first text slot differ before scheduling
 
 JP v1.00a / VC10 RTM `/GL`, `AdvanceEndingScript` at `0x00413A20`.
