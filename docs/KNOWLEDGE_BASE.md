@@ -48855,6 +48855,17 @@ through an early survivor continuation, moves the prefix and loses field
 placement. These controls do not replace the sample-loop lifetime lead.
 [Grid cursor controls](../.analysis/replay/card-grid-live-node-cursor.log).
 
+The bullet and laser scans' shared coordinate lifetimes also affect the
+later grid allocation. Splitting only the column raises the grid/HUD
+suffix from **5 to 11 ordinary differences**; splitting only the row
+raises it to **25**, and splitting both to **32**. A typed two-lane record
+raises it to **36–40**. All controls keep the **4,540 B** extent and the
+74 positioned suffix fields. The same split on the unpadded row-scope
+donor changes its suffix in the same way, without improving its 122
+positioned external fields. Keep the shared scalar X and Y and the late
+survivor count; no source retained.
+[Coordinate lifetime controls](../.analysis/replay/card-sweep-bullet-and-laser-coordinate-lifetimes.log).
+
 The nine independent hit exits and the explicit last-probe fallthrough
 leave the entry jump. Capturing the list head before publication, or
 capturing the successor before advancing the live cursor, is neutral
