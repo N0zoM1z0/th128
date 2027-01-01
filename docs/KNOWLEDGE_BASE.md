@@ -17,7 +17,7 @@ evidence, others to pruned experiments (see
 **Entry points:** [codegen profile and subsystem map](#vc10-whole-binary-codegen-profile-and-subsystem-map-2026-11-25),
 [unmapped source](#unmapped-source-is-common-scan-for-it-before-writing-new-code-2026-12-22),
 [primary source and unwind frames](#the-units-primary-source-can-decide-an-unwind-frame-2026-12-22),
-[difficult open owners](RE_HANDOFF.md#difficult-open-owners),
+[difficult open owners](RE_HANDOFF.md#choose-the-next-owner),
 [ANM Update acceptance](#the-complete-anm-update-matches-with-byte-mode-decoding-in-the-duration-arms).
 
 **How VC10 behaves, by symptom** (2026-12-24 to 2026-12-27):
@@ -49668,8 +49668,8 @@ identities resolve in order, with **16 positioned** (up from eight on the
 old split). Both **119 B** first-interval windows now agree in place.
 The case-8 negative-duration edge reaches its own cap, so the short
 branch removes the +4 displacement before its successor calls. The
-second cap literal at `+0x2BA` is still four bytes late, and the **175 B**
-volley setup agrees only after a +5 B rebase. The full extent is still
+second cap literal is at `+0x2BE` instead of the target's `+0x2BA`, and the
+**175 B** volley setup agrees only after a +5 B rebase. The full extent is still
 32 B too large; neither this split nor the output views are maintained.
 
 Moving the case-8 assignment all the way to `AppendNode` grows to
@@ -49709,6 +49709,18 @@ VM-mode and positive-timeout paths similarly shrinks to 2,000 B at the
 expense of the timed field positions. No source retained.
 [Angular publication](../.analysis/replay/curve-ex-angular-result-publication.log) ·
 [Unknown opcode controls](../.analysis/replay/curve-ex-unknown-command-continuation.log).
+
+Keeping the projected angle but passing the successor's native speed
+member to the case-8 sampler restores `LEA ECX,[EAX+0x30]`. The private
+**2,008 B** owner still resolves all **31** external identities, but
+positions **15**, not 16: the bullet-manager field moves from `+0x3B8`
+to `+0x3BC`. The cap remains at `+0x2BE`. The listing drops from 104 to
+97 differences, which is not a whole-owner improvement. Giving the timed
+and untimed paths independent cap/advance operations positions only 13
+fields at the same extent. No tracked source changed.
+[Mixed output listing](../.analysis/work/focus/curve-ex-terminal-join-angular-sampler-borrows-native-speed-and-projected-angle.list) ·
+[Branch controls](../.analysis/replay/curve-ex-terminal-branch-join.log) ·
+[Continuation controls](../.analysis/replay/curve-ex-mixed-outputs-and-continuations.log).
 
 ### Calc's rank-floor placement predates register coloring and final flow
 

@@ -1,13 +1,16 @@
 # TH128 reconstruction handoff
 
-**Resume with one large owner.** `bullet-frame-update` now compares
-exactly at **1,804 B / 63 fields**. Keep the active collision-disabled exit
-to the common bounds/animation continuation and the ordinary graze comparison.
-`enemy-frame-collect-damage` is exact in `EnemyFrameDamageCollector`; its
-shot-hit provider is still open. See [PROGRESS.md](PROGRESS.md) for ledger totals.
-The full authored denominator is still unknown. The native Windows product
-has not been linked or runtime-validated; diagnostic images are not playable
-builds. The reviewed [CRT gaps](KNOWLEDGE_BASE.md#seven-neighboring-crt-gaps-contain-1199-bytes-of-library-code)
+**Resume with one large owner.** The latest retained source change,
+`4fddcaed`, brought `laser-line-cancel-box` to **1,773 B / 34 replayed
+fields / 10 differing bytes**. The remaining bytes are two exchanged stack
+homes; leave the now-matching world-sample and leading-cut arithmetic in
+place. The last Curve EX trials did not change maintained source. For a
+larger owner, use `ecl-run-main` or `card-effect-manager-update` below.
+
+[PROGRESS.md](PROGRESS.md) is the status report. The full authored
+denominator is still unknown. The native Windows product has not been
+linked or runtime-validated; diagnostic images are not playable builds.
+The reviewed [CRT gaps](KNOWLEDGE_BASE.md#seven-neighboring-crt-gaps-contain-1199-bytes-of-library-code)
 and DirectInput tables are not missing authored code.
 
 ## Resume here
@@ -26,20 +29,20 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/verify-toolchain.py --check
 ```
 
-`popup-show` now matches **1,072 B / 56 fields**. Keep the staged marker
-publication in the two numeric arms and the live separator manager reads.
-Other recent exact additions include `laser-curve-initialize`,
-`item-collect-point` (**231 B / 19 fields**) and `title-main-menu`
-(**2,816 B / 118 fields**).
-Keep the point helper's real kind-1 Calc caller and PlayerOptions entry,
-and keep the title entrance clock returned directly from each VM lookup.
-Their evidence is in [matches.csv](../config/matches.csv); the enclosing
-item Calc is not exact.
-Do not reopen exact `player-update-state`, `player-option-beam-update`,
-`app-win-main`, `game-thread-shutdown`, `replay-load-slot`,
-`pause-replay-draw`, `laser-beam-frame`, or `laser-infinite-frame` based on
-old listings or support copies. Keep the real replay lifetime and scoped
-caller `/EHsc` where the recipe declares it.
+Start by checking the chosen owner's existing result, for example:
+
+```bash
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-box
+```
+
+A current receipt with a nonzero diff is useful frontier evidence. Build
+only if that context is missing, stale, or changed. Check
+[matches.csv](../config/matches.csv) before reopening a function mentioned
+in an old diagnostic. In particular `bullet-frame-update`,
+`enemy-frame-collect-damage`, `popup-show`, `laser-curve-initialize`,
+`item-collect-point` and `title-main-menu` are exact in their primary
+recipes. Their related owners are separate: the damage shot-hit provider,
+Curve EX, item Calc and title frame are still open.
 
 ## Choose the next owner
 
@@ -52,7 +55,7 @@ bytes” means bytes remaining after the strict field replay succeeds.
 | `ecl-run-main` | **7,453 B / 180 replayed fields / 13 ordinary bytes**, all scale-one SIB base/index swaps. Use `EclRunMainUnalignedCaller`. Integer inequality now agrees through its private publisher; the left float `>=` tag reopens. Multiply/divide, float `>`, and integer OR still agree. Keep the new right-hand integer equality reader scoped to opcodes 59 and 61. Work on the remaining address producers without moving the shared exits. [Strict result](../.analysis/replay/ecl-run-equality-operand-strict.json) · [Case/SIB census](../.analysis/replay/ecl-run-equality-operand-sib-proof.log). |
 | `card-effect-manager-update` | **4,540 B / 40 listing positions / 123 of 171 external fields positioned**. The **1,251 B** prefix through the first length guard already agrees in place; the **2,062 B** grid/HUD suffix before the table misses only five stack displacements. Recover the sample entry and reject edges before touching the hit body. The rebased **458 B** hit/volley block only misses its two exits to the unmoved clear. The unpadded row-scope control still adds a result test. [In-place windows](../.analysis/replay/card-sweep-residual-windows.log) · [Hit proof](../.analysis/replay/card-sweep-rebased-handler-proof.log) · [Split values](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log). |
 | `item-manager-calc` | **2,824 B / 25 listing positions / 109 of 113 fields positioned**. Use `ItemManagerCalcFrontier`, not the incidental `ItemManagerCalc` copy. The floor is placed before retirement in early `FgFlowOpts`, not during final scheduling. Keep the exact rebased retirement/floor blocks and the motion, score and popup windows; returning the marker from retirement does not move the floor. [Rebased proof](../.analysis/replay/item-calc-post-point-retirement-layout.log) · [Placement trace](../.analysis/replay/item-calc-current-rank-placement-proof.log). |
-| `laser-curve-run-ex` | Maintained **1,976 B / 29 of 31 external identities / 3 positioned**, missing the case-8 polar call and a terminal literal. The private **2,008 B / 31 identities / 16 positioned** split borrows case 8's angle/speed pair and caps its selected interval once. Both **119 B** first-interval windows match in place; the four-byte transfer before case 8's terminal store remains, and the **175 B** volley setup agrees at +5. Preserve the maintained pre-append windows; the split is not an exact replacement. [Maintained windows](../.analysis/replay/curve-ex-line-volley-byte-proof.log) · [Current split proof](../.analysis/replay/curve-ex-interval-polar-current-receiver-proof.log). |
+| `laser-curve-run-ex` | Maintained **1,976 B / 29 of 31 external identities / three positioned**. The private **2,008 B / 31 identities / 16 positioned** split preserves both **119 B** first-interval windows. Its case-8 terminal literal is four bytes late; the **175 B** volley setup matches rebased at +5. A mixed speed/angle output fixes a case-8 address instruction but trades away one positioned field. Neither donor is an exact replacement. [Maintained volley](../.analysis/replay/curve-ex-line-volley-byte-proof.log) · [Split proof](../.analysis/replay/curve-ex-interval-polar-current-receiver-proof.log). |
 | `gui-overlay-draw` | **1,750 B / 78 of 86 fields positioned**. A private depth-before-sample donor positions the chance numerator at `+0x415` (79 fields overall), leaving 11 ordinary differences in that row. Preserve the in-place **345 B / 21-field** window at `+0x45F..+0x5B8`. The two score rows, boss Y literal and best-time alpha schedule remain open. [Donor audit](../.analysis/replay/gui-overlay-positioned-chance-depth-owner.log). |
 | `laser-line-cancel-box` | **1,773 B / 34 replayed fields / 10 ordinary bytes**. Both initial world XY adds and the three leading-cut adds now agree. Keep the paired half-step/translated axis values and the separately borrowed scaled-offset lanes. The remaining differences are stack homes, chiefly the count and shared rotation/effect scratch. [Cold comparison](../.analysis/replay/line-box-axis-pair-cold-strict.json). |
 | `laser-line-commands` | **1,734 B / 23 replayed fields / 22 ordinary bytes**. Preserve the positioned volley suffix. The early turn-mode snapshot can fix the increment position and affect the distant zeroing register, but worsens the full owner. [Strict baseline](../.analysis/replay/line-ex-early-x-canonical-strict.json) · [Control results](../.analysis/replay/line-ex-local-publication-ownership.log). |
@@ -125,9 +128,11 @@ a replayable family. A fresh clone needs its own private inputs and should
 rebuild only the selected canonical context. Never promote a shadow build
 by copying it into a canonical directory.
 
-The [private handoff](../.analysis/HANDOFF.md) and `.analysis/` evidence stay
-on this machine; they are not transferred by Git. Old knowledge-base links
-may refer to intentionally pruned experiments. Remove `build/objcache/`
-and named superseded trial directories only after builds stop. Keep the
-best local candidates and their field reports. If a variant run is killed,
-inspect `git diff`: its temporary source edits may not have been restored.
+The [private handoff](../.analysis/HANDOFF.md), `.analysis/` evidence and
+`build/` stay on this machine; they are not transferred by Git. A fresh
+checkout can use the tracked recipes without them. Old knowledge-base
+links may refer to intentionally pruned experiments. `build/objcache/`
+is scratch and may be deleted, along with named superseded trial
+directories, after builds stop. Keep the best local candidates and their
+field reports. If a variant run is killed, inspect `git diff` and its
+scratch source: old runners edit the tracked file in place.
