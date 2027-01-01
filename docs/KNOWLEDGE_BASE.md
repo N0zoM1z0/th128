@@ -48614,6 +48614,14 @@ passed in **24** build contexts.
 [Float cohorts](../.analysis/replay/ecl-run-committed-float-tag-address.log) ·
 [Overlap controls](../.analysis/replay/ecl-run-committed-tag-cohorts.log).
 
+With the additional left `>` input also moved to this reader, explicit
+ordered true or false labels grow the whole owner to **7,601 B**;
+factoring both outcomes still yields **7,549 B**. Sharing the true
+label with OR grows to **7,629 B**. The extra input by itself retains the
+extent but leaves **26 ordinary bytes**. Keep the current publication
+joins; no changes from these trials.
+[Outcome controls](../.analysis/replay/ecl-run-float-outcome-cohorts.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
