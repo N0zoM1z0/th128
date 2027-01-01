@@ -49256,6 +49256,19 @@ positioning. Keep the matched prefix and the late survivor initialization.
 [Typed sample controls](../.analysis/replay/card-sweep-typed-sample-result.log) ·
 [Survivor initialization controls](../.analysis/replay/card-grid-survivor-initialization.log).
 
+Selecting a world/UI list **node** before reading its VM emits the same
+**4,540 B / 123 positioned external fields**, but replaces the target's
+world-hit `MOV ESI,EDX` with a second load through the saved node. It also
+routes UI hits through that load instead of the separate target entry at
+`+0x911`. It leaves the missing UI-loop entry jump and padding unchanged
+and raises the listing count from 40 to 42. Keeping a VM pointer instead
+of a node grows to 4,556 B; explicitly sharing the stop continuation
+keeps extent but loses the in-place UI/grid suffix. The same two result
+owners inside the sample loop also lose three external identities. Keep
+the two successful VM routes and the existing inline lookup; changing
+only the lookup result does not recover the UI entry. No source retained.
+[Pulse selection controls](../.analysis/replay/card-sweep-pulse-selection-owner.log).
+
 Giving each of the nine overlap probes its own jump to the hit handler emits
 **4,556 B**, with the same **47 of 171** external positions as the scoped
 success-continuation control. The ordinary and split row scopes tie. Returning
