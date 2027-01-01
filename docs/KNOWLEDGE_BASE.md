@@ -49823,6 +49823,22 @@ neither retains the ten local positions. Keep the live-slot pan and
 unchanged pickup continuation; no source retained.
 [Gate and pan sample controls](../.analysis/replay/item-large-award-ranked-pan.log).
 
+Factoring the pickup contact test and reward switch into one inline
+boolean action keeps the **2,824 B** extent and all **113** candidate
+bindings, but reverses the X `FLD`/`FADD` sources in all four movement
+paths (36 ordinary byte changes from the maintained link). It leaves
+both the rank floor and the large-award pan unchanged. Factoring just
+the reward switch shrinks the owner to **2,820 B** and loses the ten
+positioned local fields. Splitting the paid rank credit between inline
+construction and scope exit does not help: the live-floor variant keeps
+**2,824 B** but leaves only ten external fields positioned. Returning a
+live pan-axis pointer or the item slot from the popup action is neutral
+in the normalized listing. Keep the existing pickup scope; no source
+or exact row changed.
+[Action and binding audit](../.analysis/replay/item-calc-pickup-action-byte-audit.log) ·
+[Rank lifetime controls](../.analysis/replay/item-calc-rank-credit-lifetime.log) ·
+[Pan projection controls](../.analysis/replay/item-calc-pan-credit-live-position.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
