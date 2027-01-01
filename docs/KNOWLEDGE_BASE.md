@@ -23868,6 +23868,17 @@ the real segment caller and trace the factory result address separately
 from the ID value.
 [Scoped controls](../.analysis/replay/curve-cancel-box-index-and-effect-publication.log).
 
+Binding the animation result to a local rvalue reference keeps **1,057 B**
+and recovers the EBX index without losing the lookup. It reads and clears
+the fixed result slot, not the address returned by the factory. Passing the
+factory expression directly to the resolver from the sample loop instead
+keeps both the index and the returned pointer across lookup, but spills the
+pointer at `EBP-0x35C` rather than `-0x368` (**1,073 B / two positioned
+fields**). Adding counted head compaction shrinks that control to **1,050 B**
+and loses a field position. No source retained.
+[Factory-result borrows](../.analysis/replay/curve-cancel-box-factory-result-borrow.log) ·
+[Scan and compaction controls](../.analysis/replay/curve-cancel-box-site-and-head-cohort.log).
+
 The current factory at `0x0042A400` is **248/244B**. The target has no
 EBP frame; allowing omission and linking the real base and subclasses
 brings a private factory to **244/244B**, but only the initial manager
