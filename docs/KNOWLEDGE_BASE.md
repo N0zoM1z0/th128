@@ -45392,6 +45392,20 @@ the return outside the switch all leave that exchange unchanged.
 [Exit controls](../.analysis/replay/popup-show-marker-exit-edges.log) ·
 [Six exact consumers](../.analysis/replay/popup-show-separators-consumers.log).
 
+A read-only VC10 relink ties **328 emissions** to the complete **1,072 B /
+56-field** owner. The first marker store at `+0x1C9` is **already before
+`POP ESI` at machine-scheduling entry**; scheduling moves the pop ahead.
+The later marker keeps its store before the pop through the same pass.
+Thus the first discrepancy is not a misplaced source exit or an early
+register-allocation decision. An inline owner covering the number and
+marker, a shared separator/marker scope, and a named factory ID copied
+by value or `memcpy` leave the six-byte discrepancy. Giving the marker
+its own active/ID subview adds 27 other differences. Keep the existing
+layout and the current separator reads; no source retained.
+[Phase parity](../.analysis/replay/popup-show-owner-phase-proof.log) ·
+[Number scopes](../.analysis/replay/popup-show-number-and-marker-scope.log) ·
+[Marker storage](../.analysis/replay/popup-show-marker-value-and-storage-owner.log).
+
 ## Supervisor fields are members, not separate globals (2026-12-25)
 
 JP v1.00a, VC10 RTM `/GL`. Addresses inside the supervisor object
