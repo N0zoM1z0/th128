@@ -475,6 +475,23 @@ static __forceinline int PopEclFloatAtCommittedTag(EclRunContext &context, float
     return 0;
 }
 
+// Equality reads the saved word first, then the tag at the committed cursor.
+static __forceinline int PopEclEqualityOperand(EclRunStack &stack, int &result)
+{
+    int *out = &result;
+    if (stack.sp - 4 < 0) {
+        return -1;
+    }
+    stack.sp -= 4;
+    *out = *(int *)&stack.data[stack.sp];
+    stack.sp -= 4;
+    const EclTaggedOperand &operand = *reinterpret_cast<const EclTaggedOperand *>(stack.sp + stack.data);
+    const char tag = operand.tag;
+    if (tag == 'f')
+        *out = static_cast<int>(reinterpret_cast<const float &>(result));
+    return 0;
+}
+
 int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
@@ -669,7 +686,7 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 59: {
                 int b, a;
-                stack.Pop(&b, 'i');
+                PopEclEqualityOperand(stack, b);
                 stack.Pop(&a, 'i');
                 int r = (a == b) ? 1 : 0;
                 PublishEclInteger(stack, &r);
@@ -677,7 +694,7 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 61: {
                 int b, a;
-                stack.Pop(&b, 'i');
+                PopEclEqualityOperand(stack, b);
                 EclRunStack &operands = stack;
                 operands.Pop(&a, 'i');
                 int r = (a != b) ? 1 : 0;

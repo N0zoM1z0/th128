@@ -48770,6 +48770,32 @@ seven SIBs, but leaves **51** ordinary bytes with result branches and
 other tags reopened. No source retained.
 [Untagged route controls](../.analysis/replay/ecl-run-untagged-pop-route.log).
 
+### A committed tag read closes integer inequality in Run
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::Run` (`0x0046E100`):
+reading the right-hand operands of integer equality and inequality through
+the committed `EclTaggedOperand::tag` field fixes the payload and tag SIBs
+at `+0xAFD` and `+0xB0A`. Opcode 61 now matches from `+0xAEA` to `+0xBA9`,
+including its private publisher. The cold `EclRunMainUnalignedCaller`
+keeps **7,453 B / 180 identical linked fields**. A left float `>=` tag at
+`+0x1179` reopens, so ordinary differences fall from **14 to 13**. All 13
+are scale-one SIB base/index exchanges; no branch displacement changes.
+All **45** affected exact units pass in **24** build contexts.
+
+Using the result reference directly instead of the separate output-word
+pointer loses both fixes and leaves **16** differences. Extending the
+fixed reader to the jumps, add or second equality operand gives **7,437 B**;
+rewriting the remaining
+`>=` tag as a context field, scalar or byte reference leaves it unchanged
+or reopens matched sites. Separating resume consumption from publication
+with a checked pending word moves fields even when it preserves extent.
+[Strict comparison](../.analysis/replay/ecl-run-equality-operand-strict.json) ·
+[Case and SIB proof](../.analysis/replay/ecl-run-equality-operand-sib-proof.log) ·
+[Integer tag controls](../.analysis/replay/ecl-run-tagged-comparison-cohort.log) ·
+[Float tag controls](../.analysis/replay/ecl-run-float-word-tag-types.log) ·
+[Pending resume controls](../.analysis/replay/ecl-run-pending-word-publication.log) ·
+[Scoped consumers](../.analysis/replay/ecl-run-equality-operand-consumers.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
