@@ -49677,6 +49677,33 @@ loses bindings. Alternative pulse UI list latches do not undo the layout
 shift. Keep the original sweep and HUD.
 [Entry and pulse controls](../.analysis/work/focus/card-sweep-in-loop-entry-and-pulse.log).
 
+### An inclusive negative-row bound positions eleven CardEffect hit fields
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `CardEffectCalcView::Update`
+(`0x0040EAA0`). In the unpadded row-scope donor, testing `y <= -1` instead
+of `y < 0` places **11** hit/volley fields that were previously displaced.
+The **4,540 B** owner resolves all **171 external identities**, **133**
+positioned (122 in the row-scope baseline). Separating the column into a
+`break`, the inclusive lower row into a second `break`, and the upper row
+into `return area` recovers the same field census without the nested row
+scope. Merely spelling the negative bound inclusively in the maintained
+compound test is neutral at **123** positioned.
+
+The better field census is not a source promotion: the donor still adds
+`XOR EDI,EDI` before the first length test and checks the result again
+before the hit. It emits `CMP EAX,-1; JLE` rather than `TEST EAX,EAX; JS`.
+It also reopens the UI-list entry, and the 2,062 B grid/HUD suffix still
+misses the same five stack bytes. Deferring the null result to the reject
+edges with a separate seed guard produces **4,556 B**. Running the hit
+handler inside the sample owner with all real leaves inline also gives
+**4,556 B**; permitting it to outline loses an external identity. Keep
+the current 1,251 B in-place prefix and investigate the early-result
+join, not the hit handler's arithmetic.
+[Inclusive donor](../.analysis/work/focus/card-sweep-row-progress-maintained-separates-the-column-and-inclusive-row-limit.candidate.cpp) ·
+[Extent and field audit](../.analysis/replay/card-sweep-maintained-row-boundaries.log) ·
+[Result lifetime controls](../.analysis/replay/card-sweep-admitted-miss-result-lifetime.log) ·
+[In-loop handler controls](../.analysis/replay/card-sweep-contact-pan-and-leaves.log).
+
 ### Curve EX's split successor stays oversized with the verified volley source
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
