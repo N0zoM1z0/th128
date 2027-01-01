@@ -23737,6 +23737,28 @@ control for the first-sample edges, not a replacement for the current
 owner. [Maintained census](../.analysis/replay/curve-draw-resume20-identity-audit.log) ·
 [Compact heading control](../.analysis/replay/curve-draw-compact-heading-witness.log).
 
+**Advance the curve texture coordinate before publishing the next sample
+index.** JP TH128 v1.00a / VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot05`
+(`0x00430570`). Keep the index and texture coordinate in one strip-progress
+value. The cold contribution reaches **863 B**, the listing improves
+**137 → 94** differing positions, and the field audit positions **11 of
+39** (was two, including one new position checked by literal payload).
+The complete **130 B** submission and endpoint-VM suffix at
+`+0x2DD..+0x35F` agrees in place after replaying all **seven** bindings.
+The loop entry, first-sample paths and stack homes are still open; the
+strict field gate rejects the whole function. All six exact consumers
+pass, and the related Curve EX retains its prior extent and field census.
+
+A named wide heading preserves a branch before rounding but realigns the
+frame and grows to **915 B**. Compact shared heading readers remain
+undersized; the compact delayed-index control reaches **850 B** and zero
+positioned fields. Keep the complete suffix and the existing angle-call
+boundaries rather than adopting those smaller loops.
+[Cold byte proof](../.analysis/replay/curve-draw-progress-cold-tail-proof.log) ·
+[Exact consumers](../.analysis/replay/curve-draw-progress-exact-consumers.log) ·
+[Curve EX field census](../.analysis/replay/curve-draw-support-ex-fields.log) ·
+[Loop controls](../.analysis/replay/curve-draw-texture-latch-and-index.log).
+
 ### Strip-laser renderer has one outstanding world-Y addition pair
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserStripDraw::Draw` (`0x004327F0`).

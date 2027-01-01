@@ -283,19 +283,19 @@ int Ow20LaserTwoVm::Slot03(const void *packet)
 // 0x00430570: draw the sampled strip, then the endpoint VM when its timer allows it.
 int Ow20LaserTwoVm::Slot05()
 {
-    float u = 0.0f;
+    struct StripProgress { int index; float u; };
+    StripProgress progress = {0, 0.0f};
     CurveStripVertex *vertices = static_cast<CurveStripVertex *>(this->vertices);
     const Ow20CurveSample *sample = this->samples;
-    int i = 0;
     int count = this->state.curveParameter;
     if (count > 0) do
     {
         vertices[0].color = 0xFFFFFFFFU;
         vertices[0].rhw = 1.0f;
-        vertices[0].u = u;
+        vertices[0].u = progress.u;
         vertices[0].v = this->vm0.textureRect[0][1];
         float blended0;
-        if (i == 0)
+        if (progress.index == 0)
             blended0 = (float)(sample->angle + kHalfPi);
         else
         {
@@ -322,10 +322,10 @@ int Ow20LaserTwoVm::Slot05()
 
         vertices[1].color = 0xFFFFFFFFU;
         vertices[1].rhw = 1.0f;
-        vertices[1].u = u;
+        vertices[1].u = progress.u;
         vertices[1].v = this->vm0.textureRect[1][1];
         float blended1;
-        if (i == 0)
+        if (progress.index == 0)
             blended1 = (float)(sample->angle - kHalfPi);
         else
         {
@@ -352,9 +352,9 @@ int Ow20LaserTwoVm::Slot05()
         ++sample;
         vertices += 2;
         count = this->state.curveParameter;
-        ++i;
-        u = (float)(1.0 / (count - 1) + u);
-    } while (i < count);
+        progress.u = (float)(1.0 / (count - 1) + progress.u);
+        ++progress.index;
+    } while (progress.index < count);
     AnmDrawLeaf::TriangleStrip(g_AnmManager, &this->vm0, this->vertices,
         this->state.curveParameter * 2);
     if (this->state.curveParameter >= this->timer3c.cur)
