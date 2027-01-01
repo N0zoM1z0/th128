@@ -25605,6 +25605,16 @@ maintained store order; no source retained.
 [Turn and vector controls](../.analysis/replay/line-ex-turn-operation-order.log) ·
 [Combined controls](../.analysis/replay/line-ex-turn-exit-and-launch-cohorts.log).
 
+With the mode capture correctly scoped to its switch arm, the 1,733 B
+control does move the read before the increment, but uses ESI both for
+that read and for the final store instead of EDX. It also reorders the
+rebind resource and launch-script reads. A one-field pending mode record
+has the same result. Value-initializing the whole volley packet instead
+of explicitly clearing it preserves the **1,734 B / 23 fields / 22
+ordinary differences** baseline, including the clear-address register.
+[Turn and packet controls](../.analysis/replay/line-ex-timed-operand-captures.log) ·
+[Scoped extent check](../.analysis/replay/line-ex-operand-array-and-turn-extent.log).
+
 The bounce mask reaches the target ECX if the decremented limit and mask
 are captured before writing the command. Both such forms emit a load,
 register decrement and writeback instead of the target's in-memory
