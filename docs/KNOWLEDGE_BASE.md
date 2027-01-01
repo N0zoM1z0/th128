@@ -47759,6 +47759,17 @@ translation helper retains **1,773 B / 34 fields** but repairs none of the
 mask and count and the current half-step lifetimes.
 [Mask extent and translation controls](../.analysis/replay/line-box-mask-extent-and-step-translation.log).
 
+Explicitly reusing a scalar or union member for sine and heading leaves
+**1,773 B / 34 fields / 18 ordinary bytes**, regardless of declaring it before
+the count. Assigning the third effect ID into that union instead shrinks
+the owner to **1,758 B** and changes its layout. An independent inline
+translation for each world axis also leaves the 18-byte residual; a
+binary32 intermediate widens the owner to 1,789 B. Marking the mask cell
+before incrementing the hit count adds 12 differences in the replacement
+run without repairing either stack color. Keep the current source.
+[Scratch storage controls](../.analysis/replay/line-box-sine-heading-and-effect-storage.log) ·
+[Axis and mask controls](../.analysis/replay/line-box-step-publish-and-mask-index.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
