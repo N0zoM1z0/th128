@@ -48323,6 +48323,30 @@ combinations lose field positioning at the same extent. No source retained.
 [Arithmetic combinations](../.analysis/replay/ecl-run-ne-recovered-sibling-cohorts.log) ·
 [Conditional jumps](../.analysis/replay/ecl-run-ne-and-branch-operand-cohorts.log).
 
+### The generic Pop output view trades seven ECL SIBs for eight result edges
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `ecl-run-main` in
+`EclRunMainUnalignedCaller`. In the int-to-float conversion, reading the
+existing `*out` instead of re-casting `outVal` alone keeps **7,453 B** and
+all **180 fields**. This restores seven SIBs: all three resume loads, both
+conditional-jump tags, the first integer-add tag and the right OR tag.
+Changing the destination from pointer to reference without reusing it in
+that conversion is byte-neutral. The effect is not local to converting
+floats: `Run` also changes in raw and integer consumers of the inlined Pop.
+
+The restored bytes come at the cost of **22 displacement bytes in eight
+result edges**. Float `<=`, `>` and `>=` now route false to `+0x128F` rather
+than `+0xED8` and publish true at `+0x5E2` rather than `+0xB6F`. Both OR
+successes route to `+0x108E` rather than `+0x11F7`. This leaves **36 ordinary
+bytes**, not 14. Explicit per-case result publication grows the owner, and
+boolean-to-word locals in the comparison families move fields at equal
+extent. Keep the maintained 21-byte frontier; do not treat the seven SIBs
+as an independently transportable patch.
+
+[Whole-owner and edge proof](../.analysis/replay/ecl-run-pop-pointer-owner-edges.log) ·
+[Output views](../.analysis/replay/ecl-run-pop-output-view.log) ·
+[Result controls](../.analysis/replay/ecl-run-pop-donor-result-edges.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
