@@ -48622,6 +48622,17 @@ extent but leaves **26 ordinary bytes**. Keep the current publication
 joins; no changes from these trials.
 [Outcome controls](../.analysis/replay/ecl-run-float-outcome-cohorts.log).
 
+At the 14-byte checkpoint, the typed resume views still move the owner:
+whole-frame variants yield **7,437 B** or **7,469 B**, and the single
+checked clock view reaches **7,453 B** but moves fields. Routing the
+conditional jump operands, both add operands, or the right inputs of
+integer equality/inequality through the committed address readers also
+fails field replay at the same extent. The exact ordered and logical
+handlers are not transferable to these callers solely by replacing
+their stack reader. No source retained.
+[Resume word controls](../.analysis/replay/ecl-run-live-resume-stack-view.log) ·
+[Integer operand controls](../.analysis/replay/ecl-run-predicate-address-cohorts.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
