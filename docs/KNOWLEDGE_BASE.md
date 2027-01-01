@@ -48053,6 +48053,24 @@ at `+0x40F` instead of `+0x415`. The **345 B** percentage window stays exact
 in those **1,750 B** controls. No source retained.
 [Score and chance publication controls](../.analysis/replay/gui-overlay-score-word-publication.log).
 
+A private chance-row donor positions the numerator at `+0x415`. In the
+anchor's inline publisher, copy Y and depth, read the live numerator, then
+copy X. The complete **1,750 B** contribution has all **86 identities, 79
+positioned** (baseline 78); all eight chance-row fields now agree, with
+11 ordinary bytes still different in `+0x3B8..+0x45F`. The subsequent
+**345 B / 21-field** percentage window is unchanged. The donor copies X
+through ECX and spills depth through EAX, unlike the target's EAX and EDX.
+The listing grows from 47 to 49 differences, so keep the source private.
+Staging depth without publishing it moves the load to `+0x41E`; a raw
+numerator copy moves it to `+0x404`. Named X/Y words and separate coordinate
+outputs are neutral. Moving the best-time alpha sample before the scale
+writes fixes its local load order but grows the owner to **1,751 B** and
+changes the decode argument schedule. The maintained receipt still fails
+the exhaustive field gate. No source or exact ledger change.
+[Positioned chance donor](../.analysis/work/focus/gui-overlay-coordinate-alpha-chance-publish-depth-before-reading-numerator.candidate.cpp) ·
+[Position and byte audit](../.analysis/replay/gui-overlay-positioned-chance-depth-owner.log) ·
+[Best-time and score controls](../.analysis/replay/gui-overlay-coordinate-and-alpha-owners.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
