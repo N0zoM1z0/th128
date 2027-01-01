@@ -47104,6 +47104,17 @@ incomplete transition.
 [Route controls](../.analysis/replay/title-frame-sparse-mode-transitions.log) ·
 [Idle-state controls](../.analysis/replay/title-frame-idle-and-input-owner.log).
 
+On the same donor, the typed held-input snapshot appears to gain three
+positioned fields because VC10 outlines its constructor and removes the
+in-place input load. It binds only **78 of 79 external identities**.
+Inlining the snapshot restores all identities but also restores the memory
+comparison. Dividing by the path-array count or computing the signed
+cycle in an inline value helper produces the original donor layout
+(**1,180 B / 56 external / 17 local positioned**). Do not count the
+outlined constructor as a prefix improvement.
+[Initial controls](../.analysis/replay/title-frame-idle-cycle-and-stage-prefix.log) ·
+[Inline and cycle controls](../.analysis/replay/title-frame-idle-inline-and-cycle.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:
@@ -47974,6 +47985,14 @@ avoid promoting the equal-extent donor.
 [Pick/encode parity](../.analysis/replay/player-init-selector-pick-encode-proof.log) ·
 [Paired-read controls](../.analysis/replay/player-init-selector-paired-read.log).
 
+Passing a prepared ANM path table and character to the resource owner is
+neutral at **1,484 B**, even with cache adoption in a second inline helper.
+Borrowing the character word instead of copying it reaches **1,485 B** but
+reproduces the worse 22-position direct-read layout. A local constructor
+for the shot selector leaves the one-byte deficit and reopens suffix
+instructions. Keep the established preload character copy.
+[Resource and cache controls](../.analysis/replay/player-init-resource-choice-ownership.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
@@ -48111,6 +48130,21 @@ the listing from 38 to 103 differences; don't transplant it unchanged.
 [Exact consumers](../.analysis/replay/gui-overlay-score-stage-consumer-verification.log) ·
 [Score controls](../.analysis/replay/gui-overlay-score-continue-sample.log) ·
 [Chance combinations](../.analysis/replay/gui-overlay-score-chance-combinations.log).
+
+On the retained score layout, publishing chance Y before reading the
+numerator positions all eight fields in that row. The same **1,750 B**
+contribution now puts the first two following percentage rows' three
+bindings three bytes late (`+0x495`, `+0x4A8`, `+0x4E8`) before resuming
+the existing layout. The positive chance quotient rotates through ECX
+instead of EAX. Naming the quotient or borrowing the next rows' counters
+is neutral. Do not trade the exact percentage window for the chance load.
+Copying the current score's XY as a pair and taking a word copy of either
+VM ID are neutral on the retained owner. Introducing a Boss Y stage
+between the two style flags positions Y but displaces X.
+[Field displacement audit](../.analysis/replay/gui-overlay-chance-tail-displacements.log) ·
+[Quotient controls](../.analysis/replay/gui-overlay-positioned-chance-quotient.log) ·
+[Score and boss controls](../.analysis/replay/gui-overlay-score-layout-tail.log) ·
+[VM controls](../.analysis/replay/gui-overlay-id-and-alpha-reframing.log).
 
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
