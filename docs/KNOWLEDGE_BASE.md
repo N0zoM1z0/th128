@@ -48920,6 +48920,17 @@ its generic conversions is neutral. No source retained.
 [Scoped reader](../.analysis/replay/ecl-run-control-stack-word-route.log) ·
 [Float tag controls](../.analysis/replay/ecl-run-float-tag-field-cohort.log).
 
+Reusing the arithmetic address view for just the resumed clock, cursor,
+or both context members emits **7,437 B**. Using it for all three words
+instead emits **7,469 B**, as do a bounded byte-array borrow and a
+four-byte payload record. In the tagged comparisons, reborrowing the
+committed byte span reopens the matched subtraction tag at `+0x4E8`;
+the typed offset-plus-base view for the right float operands is neutral
+at **7,453 B / 180 fields / 13 ordinary bytes**. Keep the deployed
+resume reader and separate comparison cohorts.
+[Resume word controls](../.analysis/replay/ecl-run-resume-byte-stream.log) ·
+[Tag address controls](../.analysis/replay/ecl-run-tag-address-ownership.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
