@@ -19972,6 +19972,26 @@ fields but grow to **1,685 B**; keep those experimental.
 [Cold byte audit and affected replay](../.analysis/replay/player-movement-numerators-cold.log) ·
 [Numerator controls](../.analysis/replay/player-movement-option-numerator-lifetimes.log).
 
+On the private target-X donor, applying the Y advance through an inline
+scalar receiver emits `ADD [EDI], EAX` and shortens the owner from
+**1,685 to 1,681 B** without moving any of its **30 positioned fields**.
+The full **71 B** collapse and retirement window at `+0x50E..+0x555`
+agrees in place, including fields at `+0x53F`, `+0x548` and `+0x54E`.
+The **18 B** reset window still agrees rebased by one byte. Early exits
+on motion or snap do not change this layout. The donor's `0x28` frame
+instead of `0x20` reopens the entry and facing-through-focus windows;
+keep it private. Borrowing the live blend in this donor restores the
+entry frame but emits **1,676 B / 27 positioned fields** and displaces
+collapse again. On the maintained owner, borrowing the primary animation
+ID from the retirement helper puts the state write before the first stop
+setup, but the write still uses `[EDI-0x60]` instead of `[ECX]`. It trades
+one ordinary byte at the original offsets with no net gain. No source
+retained.
+[Step output controls](../.analysis/replay/player-movement-option-step-output.log) ·
+[1,681 B window proof](../.analysis/replay/player-movement-short-step-window-audit.log) ·
+[Blend and snap controls](../.analysis/replay/player-movement-short-step-joins-inputs.log) ·
+[Retirement audit](../.analysis/replay/player-movement-live-retired-id-trial-audit.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
