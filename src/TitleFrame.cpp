@@ -62,9 +62,11 @@ namespace {
 __forceinline void ClampInitialCursor(MenuCursor &cursor, int index)
 {
     if (cursor.count != 0) {
-        int selection = index;
-        if (selection >= cursor.count)
+        int selection;
+        if (cursor.count <= index)
             selection = cursor.count - 1;
+        else
+            selection = index;
         cursor.value = selection;
     } else {
         cursor.value = index;
@@ -123,9 +125,9 @@ __declspec(noinline) int TitleFrameView::Update()
             strcpy(g_TitleReplayPath, demoPath);
             ReplayManagerView *demo = LoadReplaySlot(g_TitleReplayPath);
             RibReplayMgr *replay = reinterpret_cast<RibReplayMgr *>(demo);
-            const int nextDemo = g_TitleDemoIndex + 1;
+            const int nextDemo = ++g_TitleDemoIndex;
             const int cycles = nextDemo / -3;
-            g_TitleDemoIndex = nextDemo + cycles * 3;
+            g_TitleDemoIndex += cycles * 3;
             int first = 0;
             for (; first < 17; ++first)
                 if (replay->slots[first].stageHeader != NULL)

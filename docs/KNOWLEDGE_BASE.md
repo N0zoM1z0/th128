@@ -47507,6 +47507,27 @@ the flag word. Keep the private **1,180 B / 56 external / 17 local**
 checkpoint; none recovers the negative-quotient encoding or the prefix.
 [Publication controls](../.analysis/replay/title-frame-demo-stage-publication-phases.log).
 
+**Increment the live demo index before applying the signed rewind.** With
+separate count edges for the initial menu cursor, the canonical VC10 RTM
+`/GL` link now reaches **1,180 B / 58 of 79 external and 17 of 18 local
+fields positioned** (previous canonical: 1,176 B / 35 external). Relative
+to the earlier 1,180 B donor, the listing improves **37 → 30** and differing
+ordinary positions outside the unresolved fields drop **130 → 96**. The
+compiler emits `ADD ECX,EDI` and the negative-three quotient sequence
+through `ADD EAX,EDX`, not the positive modulo sequence. The next two
+address calculations and final store register still differ. The full
+**325 B / 21-field** mode-11 suffix and 16 of 17 dispatch entries agree in
+place; strict replay of the complete owner still rejects the field set.
+Applying the rewind only to a local restores the old modulo sequence. A
+route-release helper that also returns the draw entry grows to 1,184 B;
+moving the mode-1 case label ahead of mode 0 is neutral. All **22 affected
+exact units in 17 contexts** pass, and the canonical window proof is
+unchanged after those builds.
+[Cold windows](../.analysis/replay/title-frame-live-cycle-cold-windows.log) ·
+[Cycle and route controls](../.analysis/replay/title-frame-demo-cycle-and-route-completion.log) ·
+[Live cycle controls](../.analysis/replay/title-frame-live-cycle-result.log) ·
+[Scoped replay](../.analysis/replay/title-frame-live-cycle-cold-consumers.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:
