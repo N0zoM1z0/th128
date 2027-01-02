@@ -1,14 +1,14 @@
 # TH128 reconstruction handoff
 
-**Resume with `player-active-system`.** The audition caller is now exact:
-`SoundTestMenu::Update` is **378 B / 19 fields** and registered `OnTick`
-is **7 B / one field**. Keep the row-0 helper and independent step-default
-and row-1 exits. The private active link now reproduces the complete menu
-body as well as both SFX callees, but the player caller and the active
-owner's **38 ordinary residual bytes** are unchanged. Compare the
-indicator mode-word and exit lifetimes without moving the `1.3f` field.
-[Menu replay](../.analysis/replay/sound-test-menu-update-accepted.json) ·
-[Support audit](../.analysis/replay/player-active-resume61-menu-support-proof.log).
+**Resume with `laser-line-cancel-box`.** The complete **1,773 B / 34
+field** replay has ten ordinary differences, all on stack displacements
+for the sample count and shared sine/heading/effect scratch. Both stack
+slots have the same C2 allocation weight. Preserve the paired first
+sample and leading-cut inputs; the third-effect helper and run-boundary
+controls did not move either home. The private `player-active-system`
+link still has **38 ordinary differences** after the retirement and
+ready-exit trials; keep both exact sound-menu owners separate from it.
+[Line-box slot proof](../.analysis/replay/line-box-axis-pair-slot-parity.log).
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -35,7 +35,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit player-active-system
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-box
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

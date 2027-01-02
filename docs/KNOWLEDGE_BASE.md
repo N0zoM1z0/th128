@@ -47266,6 +47266,17 @@ not interchangeable with any canonical recipe.
 [Support audit](../.analysis/replay/player-active-resume61-menu-support-proof.log) ·
 [Active diagnostic](../.analysis/replay/player-active-resume61-after-menu-exits.log).
 
+Separating the middle ready return or returning from an idle style helper
+leaves the private owner at **1,454 B / 64 fields / 38 ordinary bytes**.
+Putting the explicit full-charge return first gives **41** ordinary
+bytes, while switching on the readiness comparison emits **1,466 B**.
+Separating the gauge clear by retirement outcome changes the size to
+**1,458 B** (invalid first) or **1,465 B** (live first). Combining a sampled
+stop-ID value with a borrowed manager shortens it to **1,451 B**. None
+preserves the same field geometry while fixing the stop-ID or mask lanes.
+Do not generalize the sound-menu exit split to the charge display.
+[Indicator exit controls](../.analysis/replay/player-active-resume62-indicator-exit-split.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now
@@ -49270,6 +49281,17 @@ changing the extent. Starting the sample counter only after both point
 transforms instead produces **1,769 B** with just one field positioned.
 Neither changes the two stack homes in a usable whole-owner candidate.
 [Mask flag and counter controls](../.analysis/replay/line-box-mask-flags-and-sample-scope.log).
+
+Borrowing the live resource inside only the third effect arm, or letting
+an inline run skipper report admission at the replacement boundary, is
+neutral at **1,773 B / 34 fields / ten ordinary differences**. Moving the
+third factory and resolver into a helper taking resource and point by
+reference leaves the count/scratch homes unchanged, changes the packet
+argument staging and reopens the leading-cut Y/Z operands (**26 ordinary
+bytes**). Passing the completed script to that helper emits **1,774 B /
+17 positioned**. An early no-hit return gives **1,761 B / one positioned**.
+Keep the current third effect call and live run bound.
+[Third effect and run controls](../.analysis/replay/line-box-resume62-third-effect-and-run-boundary.log).
 
 Returning the initial hit count on a protected line keeps the extent
 but moves two field bindings. Starting both counters after the position
