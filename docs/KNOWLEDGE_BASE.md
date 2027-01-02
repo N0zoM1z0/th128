@@ -51157,6 +51157,24 @@ the exhaustive field gate. Keep the current clamp and notification scopes.
 [Notification controls](../.analysis/replay/item-calc-paid-notification-owner.log) ·
 [Candidate parity](../.analysis/replay/item-calc-paid-notice-parity.log).
 
+An in-range early return tested **floor-first in both power arms** puts the
+floor **store** after retirement, but the lower-bound comparison remains
+before the ceiling. The private **2,824 B** donor moves retirement from
+`+0x613` to `+0x607` (target `+0x600`) and keeps **99 of 103 external and
+all 10 local fields positioned**. It trades the positioned ceiling store
+for the positioned floor store. The listing drops **25 → 22**, but the
+whole-owner byte audit outside the union of occupied field slots worsens
+**56 → 63**, with all regressions in the clamp/retirement exchange. Do not
+promote it. A split small-reward floor leaves an extra rank store in the
+large arm (**2,848 B / 114 fields**). Returning the paid-small notice result
+and borrowing the retirement state, pan and marker separately are neutral;
+exposing the large-award X address loses dispatch positions at **2,812 B**.
+[Donor byte audit](../.analysis/replay/item-calc-floor-cold-donor-byte-audit.log) ·
+[Range and clamp](../.analysis/replay/item-calc-rank-range-and-clamp-ownership.log) ·
+[Paid notice](../.analysis/replay/item-calc-paid-notice-exit-cohorts.log) ·
+[Retirement lanes](../.analysis/replay/item-calc-live-retirement-lanes.log) ·
+[Pan controls](../.analysis/replay/item-calc-bonus-notice-pan-flow.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):

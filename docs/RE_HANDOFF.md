@@ -4,10 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`item-manager-calc`: keep the score and popup windows while reconciling
-the rank-floor and retirement exits. The CardEffect grid and contact
-controls did not improve the 4,540-byte owner; keep the 133-position row
-donor private.
+`ending-script-run`: keep the in-case waits, real line draw, and full
+dispatch table while isolating the first-line and wait exits. The item
+floor-first donor reduces listing differences but worsens the full
+byte audit; keep the current item owner unchanged.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
+scripts/repo-python scripts/compare-linked-function.py --unit ending-script-run
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
