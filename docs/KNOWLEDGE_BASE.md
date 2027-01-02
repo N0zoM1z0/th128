@@ -24083,6 +24083,16 @@ segment caller rather than the private control's extra wrapper.
 [Sample and effect controls](../.analysis/replay/curve-box-sample-and-probe-receiver.log) ·
 [Resolved linkage controls](../.analysis/replay/curve-box-real-separated-probe.log).
 
+Guarding the first remainder-manager read with a surviving-run test
+emits **1,042/1,065 B**; adding post-tested head compaction reduces that
+to **1,020 B**. Both preserve only the original single positioned field.
+One packet reused inside the inlined split is byte-neutral at **1,057 B**;
+owning it in the outer box frame instead emits **1,073 B**, without
+recovering the selector-pointer homes. Keep the real scalar rectangle
+call and defer packet lifetime changes until the scan agrees.
+[Split and compaction controls](../.analysis/replay/curve-cancel-box-compaction-and-split-guard.log) ·
+[Packet controls](../.analysis/replay/curve-cancel-box-live-remainder-packet.log).
+
 The current factory at `0x0042A400` is **248/244B**. The target has no
 EBP frame; allowing omission and linking the real base and subclasses
 brings a private factory to **244/244B**, but only the initial manager
@@ -48212,6 +48222,15 @@ emit **1,484/1,485 B**. Keep the primary extent helper and the matching
 rebased suffix.
 [Selector publication controls](../.analysis/replay/player-init-selector-publication-boundary.log).
 
+Mixing native word copies and member reads, or constructing the path key
+from two scalar references, still emits **1,484/1,485 B**. Testing the
+cache miss first shrinks the owner to **1,482 B**; merging cached and
+loaded results into one status grows it to **1,491 B**. A typed saved
+pointer or an inline loader taking the state keeps the nine-position
+listing without fixing the one-byte selector gap.
+[Selector lane controls](../.analysis/replay/player-init-two-selector-lanes.log) ·
+[Cache and load exits](../.analysis/replay/player-init-cache-publication-edges.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
@@ -49585,6 +49604,21 @@ a difference at `+0x476`. Keep the existing byte baseline.
 [Integer pair controls](../.analysis/replay/ecl-run-integer-input-pair.log) ·
 [Equality payload and tag](../.analysis/replay/ecl-run-equality-left-payload.log) ·
 [Payload address forms](../.analysis/replay/ecl-run-equality-left-address.log).
+
+Using the checked raw `Pop` for the integer add's payloads and reading
+the tags afterward fixes both add tags and the last resume word, but
+replays **15 ordinary differences** over **7,453 B / 180 fields**. In
+this donor opcode 70's false branch joins the OR-false publisher at
+`+0x128F` instead of float equality at `+0x0ED8`. Its true arm likewise
+joins the logical publisher, so OR's taken branches now use `+0x11A4`
+instead of `+0x11F7`. The same comparison and result instructions are
+present; the successors differ. Changing the right tag receiver recovers
+one more SIB byte without restoring either join. Explicit shared result
+labels grow the owner; keep the eight-byte baseline.
+[Checked payload control](../.analysis/replay/ecl-run-checked-raw-payload-and-tag.log) ·
+[Successors](../.analysis/replay/ecl-run-checked-payload-late-layout.log) ·
+[Publication controls](../.analysis/replay/ecl-run-checked-payload-result-cohorts.log) ·
+[Late receivers](../.analysis/replay/ecl-run-checked-payload-late-receivers.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
