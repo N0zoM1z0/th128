@@ -47160,6 +47160,16 @@ live guard; no source retained.
 [Bank receiver controls](../.analysis/replay/sound-queue-typed-sfx-bank-head.log) ·
 [Byte delta](../.analysis/replay/sound-queue-matched-bank-inputs.log).
 
+An inline release-and-read boundary, a direct already-unlocked exit and
+separate stop-status ownership each reproduce the complete **1,356 B**
+listing and all **93** field records. They do not move the early EBX pop
+or place the stop status at `EBP-0xC`. Combining the dispatch cursor,
+repeat latch and stop scratch in one tick grows to **1,372 B**; adding
+the pan cursor reaches **1,408 B**. A scratch limited to the fade conversion
+and stop status preserves extent but moves bindings. No source retained.
+[Release and status controls](../.analysis/replay/sound-queue-stop-and-release-ownership.log) ·
+[Tick scratch controls](../.analysis/replay/sound-queue-dispatch-and-sfx-temporaries.log).
+
 Borrowing the left-pop stack in ECL opcode 72, in 73, or across 72–74
 leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
 not redirect opcode 73's true paths to 72. `Push` and `GetIntArg` retain
@@ -47271,6 +47281,15 @@ cycle in an inline value helper produces the original donor layout
 outlined constructor as a prefix improvement.
 [Initial controls](../.analysis/replay/title-frame-idle-cycle-and-stage-prefix.log) ·
 [Inline and cycle controls](../.analysis/replay/title-frame-idle-inline-and-cycle.log).
+
+Splitting the idle-demo route publication from the replay statistics,
+borrowing the live stage-table entry, or committing the index pair before
+the table address leaves the donor listing unchanged. The same holds for
+an in-place index update or a separate adjustment expression, an idle
+counter helper taking the sampled input, and a path copy helper taking
+the flag word. Keep the private **1,180 B / 56 external / 17 local**
+checkpoint; none recovers the negative-quotient encoding or the prefix.
+[Publication controls](../.analysis/replay/title-frame-demo-stage-publication-phases.log).
 
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
@@ -48157,6 +48176,15 @@ stage return a shared success result emits **1,489 B**; including ANM
 preload in that result emits **1,499 B**. Neither preserves the prefix and
 rebased suffix. [Stage controls](../.analysis/replay/player-init-resource-stages.log).
 
+Publishing the shot path through an output reference keeps the selector
+one byte short whether the helper takes the pair, individual lanes or a
+separate table argument. That control reopens suffix choices; separating
+preload along with it restores the nine-position listing without fixing
+the selector. Unsigned row indexing and a relative-offset value still
+emit **1,484/1,485 B**. Keep the primary extent helper and the matching
+rebased suffix.
+[Selector publication controls](../.analysis/replay/player-init-selector-publication-boundary.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read
@@ -48317,6 +48345,13 @@ A local digit/depth record is also neutral; moving that operation into
 a score-row object grows the owner from **1,750 to 1,775 B**. Keep the
 current source and look beyond the spelling of the isolated copy.
 [Depth transfer controls](../.analysis/replay/gui-overlay-score-depth-transfer.log).
+
+A boss row constructor owning both anchor and style positions Y but moves
+X six bytes late. The narrow ordinate-and-alignment helper has the same
+field trade and increases the boss region's ordinary differences from
+19 to 22. All these controls keep **1,750 B / 83 of 86 fields positioned**;
+they do not justify replacing the maintained boss setup.
+[Boss row state controls](../.analysis/replay/gui-overlay-boss-row-state.log).
 
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
@@ -49476,6 +49511,21 @@ or a separate float-only converter for `<` or `<=` also fails that check
 at the same extent. Leave the eight-byte checkpoint unchanged.
 [OR controls](../.analysis/replay/ecl-run-ordered-and-logical-tag-routes.log) ·
 [Ordered operand controls](../.analysis/replay/ecl-run-ordered-operand-contract.log).
+
+Moving frame release and restoration into one inline transition emits
+**7,529 B** with either a boolean or integer result. Giving it a typed
+context-relative copy grows to **7,545 B**. Keeping release in `Run`
+but splitting out just the payload reads changes extent in both
+producer views (**7,425–7,457 B**). A helper borrowing the saved clock
+slot is neutral. Rewriting the OR result as the complement of both
+operands being zero preserves the scoped `<=` donor's nine-byte result;
+other publication scopes move fields or grow. For the related
+`GetIntArg0Ptr`, a separate base plus two offsets emits **47/48 B**;
+an inline relative-slot record preserves the same two swapped ADDs.
+[Frame transition](../.analysis/replay/ecl-run-resume-operation-boundary.log) ·
+[Payload leaf](../.analysis/replay/ecl-run-resume-copy-leaf.log) ·
+[OR publication](../.analysis/replay/ecl-run-or-result-with-ordered-reader.log) ·
+[Integer slots](../.analysis/replay/ecl-local-integer-slot-pair.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 
