@@ -25955,6 +25955,26 @@ record preserves the bounce encoding but leaves the turn version at
 **1,750 B**. Keep the direct packet and live cursor.
 [Packet and consumption controls](../.analysis/replay/line-ex-packet-result-and-turn-consumption.log).
 
+Giving repeat and progress one reset receiver keeps the late turn-mode
+read and is neutral at **1,734 B / 23 fields / 22 ordinary differences**.
+Capturing the mode before the cursor commit with that receiver emits
+**1,733 B**; constructing the two reset outputs as a value emits **1,736 B**.
+Resetting progress before writing repeat removes one byte in the distant
+volley X window (`+0x497`) but reopens 11 in the turn itself.
+[Repeat/progress controls](../.analysis/replay/line-ex-turn-repeat-progress.log).
+
+The signed cancel capture that shrinks private Curve EX also shrinks Line
+EX, but does not preserve its positioned suffix. Capturing the predicate
+as a boolean or from the high byte emits **1,732 B**; testing the signed
+command before the callback emits **1,729 B** and moves the volley call and
+three subsequent fields five bytes early (**19 of 23** positioned). Carrying
+the full signed word across the callback emits **1,727 B**. Testing only
+the sign of the existing copied mask keeps all 23 positions but adds one
+branch difference. Keep the copied mask and the live repeat/count writes.
+No source retained.
+[Cancel flag controls](../.analysis/replay/line-ex-volley-cancel-flags.log) ·
+[Signed field offsets](../.analysis/replay/line-ex-signed-cancel-field-offsets.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
