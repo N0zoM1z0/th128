@@ -102,6 +102,16 @@ static __forceinline void AdvanceOptionCoordinate(int &position, const int &step
     position += step;
 }
 
+static __forceinline bool CollapseMovingOption(PlayerOption &option, const PlayerOptionFixedPosition &position,
+    const unsigned int &frames)
+{
+    option.position = position;
+    if ((int)frames < 30)
+        return false;
+    option.state = 0;
+    return true;
+}
+
 static __forceinline void SmoothOptionPosition(PlayerOptionFixedPosition &current, const PlayerOptionFixedPosition &target, int blend) {
     if (blend >= 30) {
         // The snap uses the unweighted X sampled while forming the two dividends.
@@ -243,10 +253,9 @@ commitMotion:
             if (callback != 0)
                 callback(&option);
         } else {
-            option.position = fixedPosition;
-            if ((int)collapseFrames >= 30) {
-                option.state = 0;
-                g_AnmManager->StopVmById(option.primaryVm, 1);
+            if (CollapseMovingOption(option, fixedPosition, collapseFrames)) {
+                const AnmId &id = option.primaryVm;
+                g_AnmManager->StopVmById(id, 1);
                 g_AnmManager->StopVmById(option.indicatorVm, 1);
                 previousOptionCount = 0;
                 continue;

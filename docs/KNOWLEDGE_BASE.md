@@ -20011,6 +20011,22 @@ all five affected exact consumers pass in five linked contexts.
 [Scoped consumers](../.analysis/replay/player-movement-target-x-output-consumers.log) ·
 [Quotient controls](../.analysis/replay/player-movement-short-quotient-owners.log).
 
+`CollapseMovingOption` now copies the closing target and reports whether
+it cleared the live option. Leave both stop calls in the caller. VC10
+puts the x87 pop before the first ID load, and the **38 B** suffix at
+target `+0x52F..+0x555` agrees at a -2 B rebase (previously 26 B).
+The clear still uses `[EDI-0x60]` rather than the live `[ECX]` receiver.
+The owner remains **1,682 B / 35 of 38 fields positioned** and listing
+differences fall **53 → 50**. The cold comparison still fails the field
+gate; all five exact consumers pass again. Spelling the zero-step edge
+first and splitting the snap receiver are neutral. Moving the unweighted
+X output to the constructor initializer regresses to **1,681 B / 30**;
+borrowing the live blend grows to **1,688 B / 27**.
+[Cold proof](../.analysis/replay/player-movement-collapse-cold-proof.log) ·
+[Consumers](../.analysis/replay/player-movement-collapse-cold-consumers.log) ·
+[Snap controls](../.analysis/replay/player-movement-live-x-snap-and-retirement.log) ·
+[Dividend controls](../.analysis/replay/player-movement-live-x-dividend-formation.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
