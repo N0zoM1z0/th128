@@ -1532,6 +1532,18 @@ source. Retain the canonical build for future operand diagnosis.
 [Phase proof](../.analysis/replay/anm-view-mode0-resume16-phase-proof.log) ·
 [Parent and corner controls](../.analysis/replay/anm-view-mode0-parent-pair-ownership.log).
 
+A standalone binary32 `Mode0Offset` with constructor-initialized fields
+keeps **1,209 B / three replayed fields**, but moves the x87 differences
+rather than eliminating them (**37 ordinary bytes**). Keeping the first
+rounded sum in that type and returning the native view vector for the
+second gives **32**. Passing the offset by value changes the extent to
+**1,207 B**. Replacing the materialized first sum with per-axis float
+casts keeps the size and fields but reopens more than 300 ordinary
+bytes. Keep both rounded vector values and the 30-byte maintained owner.
+[Value constructors](../.analysis/replay/anm-view-mode0-value-constructors.log) ·
+[Hybrid returns](../.analysis/replay/anm-view-mode0-hybrid-value-constructors.log) ·
+[Cast controls](../.analysis/replay/anm-view-mode0-binary32-cast-constructors.log).
+
 ## The seventh Mode0 call is in the numeric popup draw owner
 
 JP TH128 v1.00a / VC10 RTM `/GL`: the **827 B** owner at `0x00443CB0`,
@@ -20134,6 +20146,15 @@ more snap branches.
 [Phase proof](../.analysis/replay/player-movement-dividend-phase-proof.log) ·
 [Cold-edge controls](../.analysis/replay/player-movement-dividend-cold-edges.log).
 
+Giving the two dividends independent scalar outputs emits **1,683 B /
+27 of 38 positioned fields**. Keeping the local pair but borrowing its
+lanes separately, or using a two-word local array, reproduces the
+out-parameter donor's **1,681 B / 30 positioned fields / 73 listing
+positions**. The separate array scale helper leaves those measurements
+unchanged. This does not close the donor's missing byte; keep the
+maintained **1,682 B / 35 positioned** owner.
+[Dividend destinations](../.analysis/replay/player-movement-dividend-destinations.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
@@ -26341,6 +26362,14 @@ is neutral at **22 ordinary bytes**. Keep maintained source.
 [Timing controls](../.analysis/replay/line-ex-resume66-turn-timing-source-lanes.log) ·
 [Phase audit](../.analysis/replay/line-ex-resume66-timing-pair-phase-audit.log) ·
 [Polar controls](../.analysis/replay/line-ex-resume66-polar-packet-lifetimes.log).
+
+Advancing the command cursor while obtaining the destination mode
+reference does not move the turn load before the increment. The
+reference, pointer and comma-expression forms, including the shared
+turn/bounce destination helper, all replay **1,734 B / 23 fields** with
+exactly the same **22 ordinary differences**. The late mode load is not
+specific to assigning through `LineExMotion` directly.
+[Destination controls](../.analysis/replay/line-ex-advancing-destination.log).
 
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
@@ -51565,6 +51594,16 @@ explain the placement. In this same Calc link `ShowNumericPopup`
 with zero differences; the large pan gap remains at the call site.
 [Placement trace and provider checks](../.analysis/replay/item-calc-current-rank-placement-proof.log) ·
 [Source controls](../.analysis/replay/item-rank-placement-controls.log).
+
+Registering the real `CbdCb429360` **without dropping the rank getter
+edge** reproduces all **2,372 non-field bytes and 113 binding entries**
+of the maintained Calc link. Removing Calc's `noinline` annotation in
+that diagnostic is likewise neutral. The separate Player Options root
+also reproduces Calc while retaining the **231 B** `CollectPoint` and
+**2,168 B** options helper. The four target field mismatches remain in
+all three links. Do not attribute the floor order to the probe callback.
+[Normalized parity](../.analysis/replay/item-calc-native-callback-gauge-parity.log) ·
+[Scope and strict result](../.analysis/replay/item-calc-native-callback-gauge-owner-recheck.log).
 
 Returning the live marker ID from retirement before calling
 `StopVmById` does not move the floor. Changing either retirement keeps

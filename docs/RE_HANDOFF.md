@@ -23,15 +23,20 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-For the next substantial pass, use `item-manager-calc` in
-`ItemManagerCalcFrontier`. Keep the pickup and dispatch windows and work
-on why the floor arm is laid out before retirement in early `FgFlowOpts`.
-Moving its source label across reward cases did not move that block in a
-usable comparison. Check the existing receipt before building:
+For the next substantial pass, check `laser-curve-run-ex` and work on
+its case-8 successor and high-bit timeout as a pair. Preserve the
+private donor's two 119 B interval entries and rebased volley setup;
+verify the complete owner before retaining changes. Start with the
+existing receipt, then inspect the [successor evidence](KNOWLEDGE_BASE.md#a-shared-cursor-latch-closes-most-of-the-curve-ex-splits-extent-gap):
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
+scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-run-ex
 ```
+
+`item-manager-calc` still has **109/113** positioned fields. Replacing the
+probe callback with `CbdCb429360` while keeping the rank getter edge
+preserves all 2,372 non-field bytes and 113 bindings of the candidate.
+The floor placement is not explained by that callback.
 
 `player-active-system` remains **1,444/1,454 B / 67 emitted fields** in its
 maintained recipe. The separate real-menu control has **38 ordinary bytes**
