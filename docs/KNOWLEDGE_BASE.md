@@ -49821,6 +49821,23 @@ payload publication before tag conversion. No source retained.
 [Publication trials](../.analysis/replay/ecl-run-typed-payload-publication.log) ·
 [Decoded field comparison](../.analysis/replay/ecl-run-typed-payload-publication-le-fields.log).
 
+Copying all three resume words through a checked context or stack byte
+span grows the complete owner to **7,469 B**, whether the read uses the
+checked slot or the published cursor. Reading only the saved cursor via
+the context retains **7,453 B** but fails the field gate; using that reader
+only for the clock emits **7,437 B**. The existing raw pop for all three
+emits **7,537 B**. In integer equality, moving the word-first reader from
+the right to the left reproduces all **7,453 B / 180 fields / eight bytes**
+of the maintained residual. Using the generic reader for both instead
+reopens two tag/word bytes in opcode 61. Applying the jump reader to both
+add inputs leaves both add SIBs unchanged and reopens nine late bytes.
+The float context tag projections used by `==`, `!=` and `>=` do not
+transfer directly to `<` or `<=`: even extent-preserving variants fail
+linked field replay. Keep the current producers and shared exits.
+[Resume address forms](../.analysis/replay/ecl-run-resume-frame-address-forms.log) ·
+[Integer inputs](../.analysis/replay/ecl-run-integer-equality-and-add-inputs.log) ·
+[Tag receiver controls](../.analysis/replay/ecl-run-comparison-tag-receivers.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):

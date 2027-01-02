@@ -4,8 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`ecl-run-main`, `card-effect-manager-update`, or `laser-curve-run-ex`
-below. The related curve draw still needs its first-sample edges.
+`card-effect-manager-update`: preserve the matched prefix and grid suffix
+while working on the swept-sample entry and reject edges. Recent receiver
+and saved-word controls did not improve `ecl-run-main`. `laser-curve-run-ex`
+and its related draw are separate open owners.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -32,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-box
+scripts/repo-python scripts/compare-linked-function.py --unit card-effect-manager-update
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
