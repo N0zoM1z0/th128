@@ -23,15 +23,21 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-For the next substantial pass, check `laser-curve-run-ex` and work on
-its case-8 successor and high-bit timeout as a pair. Preserve the
-private donor's two 119 B interval entries and rebased volley setup;
-verify the complete owner before retaining changes. Start with the
-existing receipt, then inspect the [successor evidence](KNOWLEDGE_BASE.md#a-shared-cursor-latch-closes-most-of-the-curve-ex-splits-extent-gap):
+For the next substantial pass, check `laser-curve-cancel-box` in
+`LaserCurveCancel`. The retained owner is **1,057/1,065 B** with all 18
+external identities. A private returned-count scan restores the early
+center save but not extent, and expands the frame; do not promote it.
+Preserve the real rectangle-segment caller, the 0x380 frame, and the
+rebased trim windows. Start with the receipt:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-run-ex
+scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-cancel-box
 ```
+
+Curve EX's two target timed arms are **247 B** each, with identical
+relative bindings and cap paths. Member-pointer outputs in the split
+recover the case-8 speed address form but lose another positioned field;
+branch-local caps merge six fields. No maintained EX source changed.
 
 `item-manager-calc` still has **109/113** positioned fields. Replacing the
 probe callback with `CbdCb429360` while keeping the rank getter edge

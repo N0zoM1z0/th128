@@ -24448,6 +24448,17 @@ maintained owner. No source retained.
 [Effect and cleanup](../.analysis/replay/curve-box-resume64-effect-result-and-cleanup-edges.log) ·
 [Scan latch](../.analysis/replay/curve-box-resume64-scan-index-and-latch.log).
 
+A typed live rectangle query plus a returned processed-sample count
+recovers the **early center-pointer save** but not the extent-pointer
+save. The **1,069/1,065 B** owner expands the local frame to `0x384`
+(target `0x380`) and keeps only **one of 18** external fields positioned.
+The borrowed count form emits **1,073 B**. Query value versus reference,
+reversing its pointer member order, and inlining the effect's factory
+result into the scan all keep the 1,069 B census. Keep the existing frame
+and scan until both pointer lifetimes can be recovered together.
+[Center save](../.analysis/replay/curve-box-contact-run-scan-publishes-its-processed-bound-separately.list) ·
+[Count and effect controls](../.analysis/replay/curve-box-returned-scan-bound-cohorts.log).
+
 The current factory at `0x0042A400` is **248/244B**. The target has no
 EBP frame; allowing omission and linking the real base and subclasses
 brings a private factory to **244/244B**, but only the initial manager
@@ -51414,6 +51425,22 @@ transfer immediately before the cap is still open.
 [Finish ownership](../.analysis/replay/curve-ex-resume67-angular-finish-owner.log) ·
 [Sampler inputs](../.analysis/replay/curve-ex-resume67-angular-sampler-input-order.log) ·
 [Archived parity](../.analysis/replay/curve-ex-resume67-archived-donor-parity.log).
+
+Both target timed arms are **247 B**, at `+0xDE` and `+0x1D5`. Their
+seven external fields have identical relative offsets and bindings, the
+negative-duration branches both go to the cap at arm `+0xE3`, and the
+last jumps both go to owner `+0x75A`. Outside the fields, the only
+differences between arms are the motion byte and two bytes of that last
+jump. A two-float output array reproduces the private **2,004 B / 31
+identities / 16 positioned** layout. Pointer-to-member outputs recover
+the case-8 speed `LEA` and four turn-register positions but trade away
+one positioned binding. Combining those outputs with branch-local caps
+merges six target fields (**1,788 B / 25 identities**); taking the live
+timeout duration after reading timer flags instead gives **2,008 B / 15
+positioned**. Neither is a replacement for the maintained owner.
+[Target arm symmetry](../.analysis/replay/curve-ex-target-timed-arm-symmetry.log) ·
+[Field positions](../.analysis/replay/curve-ex-interval-array-and-timeout-fields.log) ·
+[Combined exits](../.analysis/replay/curve-ex-member-sample-combined-exits.log).
 
 Borrowing the live cursor in both delay and delete while continuing
 directly keeps **2,004 B** but drops **16 → one** positioned field. The
