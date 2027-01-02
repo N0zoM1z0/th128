@@ -3,10 +3,11 @@
 **Resume with `player-shot-emit` in `PlayerShotEmit`.** The cold
 **1,023 B / 38 of 42 fields positioned** owner has a byte-identical
 **715 B** prefix and **90 B** tail. Keep the arena/launch path and work
-on the primary-ID register split and secondary resource setup. Cadence
-now passes the origin in ECX; the burst frontier has a larger frame,
-while the polar leaf stays exact.
-[Cold windows](../.analysis/replay/player-shot-emit-slot-cold-windows.log) ·
+on the primary-ID register split and secondary resource setup. Keep the
+raw secondary ID publication; four field positions and 115 ordinary bytes
+remain in the middle. Cadence now passes the origin in ECX; the burst
+frontier has a larger frame, while the polar leaf stays exact.
+[Cold windows](../.analysis/replay/player-shot-emit-gate-cold-windows.log) ·
 [Cold callers](../.analysis/replay/player-shot-emit-slot-cold-callers.list).
 
 For `item-manager-calc`, moving the floor across switch labels adds a

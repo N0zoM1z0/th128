@@ -22,9 +22,14 @@ struct PlayerShotArena {
     unsigned char beforePool[0xFA8];
     PlayerShotSlot slots[256];
     unsigned char betweenPoolAndGates[0x43920 - 0xFA8 - 256 * sizeof(PlayerShotSlot)];
-    int optionGate[5];
+    int optionGateBase;
+
+    int &OptionGate(int option) {
+        unsigned char *base = reinterpret_cast<unsigned char *>(this);
+        return *reinterpret_cast<int *>(base + offsetof(PlayerShotArena, optionGateBase) + option * sizeof(int));
+    }
 };
-static_assert(offsetof(PlayerShotArena, optionGate) == 0x43920, "option shot gate base");
+static_assert(offsetof(PlayerShotArena, optionGateBase) == 0x43920, "option shot gate base");
 
 inline PlayerUpdateState *CurrentPlayer() {
     return reinterpret_cast<PlayerUpdateState *>(g_PlayerStageReset);
@@ -69,7 +74,7 @@ int __stdcall SpawnPlayerShot(const ZunVec3 *origin, PlayerUpdateState *player,
     const PlayerShotDefinition *definition, int tick) {
     PlayerShotArena &arena = *reinterpret_cast<PlayerShotArena *>(player);
     PlayerShotSlot *shot = arena.slots;
-    if (definition->kind == 2 && arena.optionGate[definition->optionIndex] != 0)
+    if (definition->kind == 2 && arena.OptionGate(definition->optionIndex) != 0)
         return 0;
     int index = 0;
     do {
@@ -142,10 +147,13 @@ InitializeShot:
         vm->unknown02C = definition->angle;
         vm->flags |= 4u;
     }
-    if (definition->kind == 2)
-        shot->secondaryVm = CurrentPlayer()->resource->CreateVmByScript(8, 0, 23, 0);
-    else
+    if (definition->kind == 2) {
+        AnmResource &resource = *CurrentPlayer()->resource;
+        const unsigned int created = resource.CreateVmByScript(8, 0, 23, 0).id;
+        shot->secondaryVm.id = created;
+    } else {
         shot->secondaryVm.id = 0;
+    }
     if (definition->onStart != 0) {
         definition->onStart(reinterpret_cast<ShotUpdatePlayer *>(g_PlayerStageReset),
             reinterpret_cast<ShotUpdateShot *>(shot), tick);
@@ -156,7 +164,7 @@ InitializeShot:
     vm->position.y = (float)(motion.pos.y + 16.0);
     vm->position.z = motion.pos.z;
     if (definition->kind == 2)
-        arena.optionGate[definition->optionIndex] = 1;
+        arena.OptionGate(definition->optionIndex) = 1;
     return 0;
 }
 

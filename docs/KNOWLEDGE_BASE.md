@@ -20493,9 +20493,17 @@ its separate native XY temporary did not recover the original frame.
 Do not change security flags to match that caller. The typed registration
 result and a separate inline creation owner are neutral in the emitter;
 work on the lookup/secondary setup, not on the positioned launch.
-[Cold owner and windows](../.analysis/replay/player-shot-emit-slot-cold-windows.log) ·
+
+Keep the gate as an indexed address from `+0x43920` rather than assuming
+an array length. The secondary path can publish the returned ID word
+through its borrowed resource. The follow-up cold link leaves all 42
+bindings and both exact windows unchanged; the differing middle loses
+two ordinary bytes (**117 → 115** outside the moved fields). The four
+field positions and both caller frontiers are unchanged; the polar leaf
+still matches.
+[Cold owner and windows](../.analysis/replay/player-shot-emit-gate-cold-windows.log) ·
 [Cold callers](../.analysis/replay/player-shot-emit-slot-cold-callers.list) ·
-[Exact consumer](../.analysis/replay/player-shot-burst-polar-slot-cold.json) ·
+[Exact consumer](../.analysis/replay/player-shot-burst-polar-gate-cold.json) ·
 [Owner controls](../.analysis/replay/player-shot-emit-primary-id-lifetimes.log) ·
 [Burst controls](../.analysis/replay/player-shot-emit-burst-native-origin.log).
 
