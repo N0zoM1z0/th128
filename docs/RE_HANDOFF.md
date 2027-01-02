@@ -1,13 +1,13 @@
 # TH128 reconstruction handoff
 
-**Resume with `player-move-from-input`.** A private dividend-output
-candidate has the correct `0x20` frame, exact 311 B entry and 53 B
-callback block, and closes the 71 B retirement window in place. It is
-still 1,681/1,682 B with 30 of 38 fields positioned. Compare its quotient
-and snap layout to the maintained 1,682 B / 35-field-position candidate;
-keep the established callback and rendering windows.
-[Window audit](../.analysis/replay/player-movement-dividend-out-parameter-windows.log).
-`player-initialize` remains one byte short in the selector.
+**Resume with `player-active-system`.** The rebuilt canonical owner
+still emits **1,444/1,454 B / 67 decoded fields**. Compare the real
+sound-menu donor (**1,454 B / 64 replayed fields / 38 ordinary bytes**)
+against the canonical sound and charge paths before changing the indicator
+style tail. Keep the donor private until the affected callees and caller
+are verified. For `player-move-from-input`, watch dividend and retirement
+receiver lifetimes at `Color`, not another spelling of the snap branches.
+[Movement phase proof](../.analysis/replay/player-movement-dividend-phase-proof.log).
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit player-move-from-input
+scripts/repo-python scripts/compare-linked-function.py --unit player-active-system
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
@@ -61,7 +61,7 @@ bytes” means bytes remaining after the strict field replay succeeds.
 | `gui-overlay-draw` | **1,750 B / 83 of 86 fields positioned**. The high-score row and the beginning of the current-score row agree in place. Current-score digit `+0x3A1`, chance numerator `+0x415`, and boss Y `+0x5E4` remain displaced. Preserve the **345 B / 21-field** window at `+0x45F..+0x5B8`; the older chance donor no longer composes with the improved score path. [Cold windows](../.analysis/replay/gui-overlay-score-stage-cold-windows.log). |
 | `laser-line-cancel-box` | **1,773 B / 34 replayed fields / 10 ordinary bytes**. Both initial world XY adds and the three leading-cut adds now agree. Keep the paired half-step/translated axis values and the separately borrowed scaled-offset lanes. The remaining differences are stack homes, chiefly the count and shared rotation/effect scratch. [Cold comparison](../.analysis/replay/line-box-axis-pair-cold-strict.json). |
 | `laser-line-commands` | **1,734 B / 23 replayed fields / 22 ordinary bytes**. Preserve the positioned volley suffix. The early turn-mode snapshot can fix the increment position and affect the distant zeroing register, but worsens the full owner. [Strict baseline](../.analysis/replay/line-ex-early-x-canonical-strict.json) · [Control results](../.analysis/replay/line-ex-local-publication-ownership.log). |
-| `player-move-from-input` | **1,682 B / 46 listing positions / 35 of 38 fields positioned**. Keep the unweighted X output of the numerator constructor and the separate Y advance. The **53 B** translated-position/callback window now agrees in place with the separate position publisher. The **311 B** entry agrees and the **416 B** facing-through-focus window still misses only two stack displacements. The **277 B** rendering tail misses one stack displacement. The **38 B** retirement suffix agrees rebased by two bytes, including both stop calls and the scale literal. The dividend spills and snap/advance joins remain open. The older **1,681 B** donor still supplies the in-place **71 B** collapse/retirement witness but has the wrong frame. [Cold proof](../.analysis/replay/player-movement-translation-output-cold-proof.log) · [Short donor](../.analysis/replay/player-movement-short-step-window-audit.log). |
+| `player-move-from-input` | **1,682 B / 46 listing positions / 35 of 38 fields positioned**. Keep the unweighted X output of the numerator constructor and the separate Y advance. The **53 B** translated-position/callback window now agrees in place with the separate position publisher. The **311 B** entry agrees and the **416 B** facing-through-focus window still misses only two stack displacements. The **277 B** rendering tail misses one stack displacement. The **38 B** retirement suffix agrees rebased by two bytes, including both stop calls and the scale literal. The dividend spills and snap/advance joins remain open. The private **1,681 B** dividend-output donor supplies the in-place **71 B** collapse/retirement witness with the right frame, but positions only 30 fields. [Cold proof](../.analysis/replay/player-movement-translation-output-cold-proof.log) · [Donor windows](../.analysis/replay/player-movement-dividend-out-parameter-windows.log). |
 | `player-initialize` | **1,484/1,485 B / 43 field identities / eight positioned**. The **1,358 B** post-load suffix agrees after rebasing **31** fields. Keep the primary-only square-extent helper, live preset reads and shot-clock order. The remaining cache-miss setup uses `EAX/ECX` instead of target `ECX/EDX`. [Cold suffix proof](../.analysis/replay/player-init-square-extent-cold-proof.log). |
 | `player-active-system` | **1,444/1,454 B** in the canonical recipe. The live indicator resolver restores the rebased null compare without changing any of 67 emitted fields. A private real sound-menu context replays all **1,454 B / 64 fields** with **38 ordinary bytes** left in the indicator tail; do not substitute that context for acceptance. [Cold byte proof](../.analysis/replay/player-active-indicator-lookup-byte-proof.log) · [Private controls](../.analysis/replay/player-active-retirement-and-shared-gauge-owner.log). |
 | `title-frame-update` | **1,180 B / 69 of 79 external and all 18 local fields positioned**. Keep the combined idle admission and source-cursor copy, direct startup-route stores, and ordinary mode-1 continuation. Exact windows: `+0x0..+0x4E`, `+0x70..+0x99` and the full **869 B** suffix at `+0x137`. The **30 ordinary differences** outside unresolved fields are all in the demo prefix. [Cold windows](../.analysis/replay/title-frame-idle-copy-cold-windows.log) · [Scoped replay](../.analysis/replay/title-frame-idle-copy-cold-consumers.log). |

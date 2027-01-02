@@ -20113,6 +20113,27 @@ original separate reset and the short-step result edges as references.
 [Dividend controls](../.analysis/replay/player-movement-dividend-scratch.log) ·
 [Result controls](../.analysis/replay/player-movement-blend-result-contract.log).
 
+Read-only C2 relinks reproduce both complete movement owners and all 38
+fields, with **433 paired emissions** each. The donor's Y product store
+is already a distinct node at address-mode input. The second division's
+multiply still reads a temporary at `GlobReg` exit and reads that
+product's stack home by `Color` exit; the maintained owner instead colors
+both multiply inputs to registers. The retirement clear has the same
+indirect operand shape through `GlobReg` in both links. By `Color` exit,
+the maintained link has substituted a different base symbol, while the
+donor keeps the original live receiver and emits `[ECX]`. A final
+instruction-order change alone cannot recover either difference.
+
+Explicit X-nonzero/Y-zero edges leave both listings unchanged. Capturing
+Y before the snap writes (as a scalar or a pair) moves both candidates to
+**27 positioned** and grows them by five bytes. Dividing the donor's
+products in place is neutral; computing both scalar products before
+writing the output pair gives **1,673 B / 27 positioned**. No source
+retained. Work on the dividend and receiver lifetimes before rearranging
+more snap branches.
+[Phase proof](../.analysis/replay/player-movement-dividend-phase-proof.log) ·
+[Cold-edge controls](../.analysis/replay/player-movement-dividend-cold-edges.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
