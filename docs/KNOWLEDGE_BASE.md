@@ -50940,6 +50940,32 @@ and polar-output helper is also neutral. None removes the extra transfer
 before the angular cap.
 [Angular cutover controls](../.analysis/replay/curve-ex-angular-cutover.log).
 
+A read-only relink of the **2,004 B** timeout donor reproduces all **38
+external and local fields**; 522 emissions account for the other bytes.
+The extra `MOV [ESP+0x14],EDX` before the case-8 cap and the delay path's
+`INC EDI; MOV [EBX+0x594],EDI` already have separate transfer tuples on
+entry to address-mode selection. They are not introduced by late operand
+scheduling. Publishing the rounded append result directly as current
+keeps both 119 B entries but moves the cap to `+0x2C1` and the 175 B
+volley window to a +9 rebase. Keeping the returned node by reference is
+neutral; using the native speed address is still **2,004 B** but loses one
+position and moves the intact volley setup to +6. Keep the paired polar
+outputs and selected-node handoff as the stronger private donor.
+[Handoff phase proof](../.analysis/replay/curve-ex-resume56-angular-handoff-phase-proof.log) ·
+[Rounded window audit](../.analysis/replay/curve-ex-angular-current-rounded-window-audit.log) ·
+[Sampler outputs](../.analysis/replay/curve-ex-angular-successor-output-addresses.log).
+
+Borrowing the live cursor in both delay and delete while continuing
+directly keeps **2,004 B** but drops **16 → one** positioned field. The
+case-8 and volley windows still agree rebased at +1 and +4, respectively;
+case 4's field deltas split. Retaining the ID/timeout snapshot while
+using a live command lookup is neutral. Passing the sampled timeout to
+one inline admission/writer is also neutral; borrowing the live duration
+through that writer emits **2,008 B** and keeps the three donor windows.
+No source retained.
+[Cursor publication](../.analysis/replay/curve-ex-delay-delete-publication-lanes.log) ·
+[Timer admission](../.analysis/replay/curve-ex-timeout-timer-admission-boundary.log).
+
 Capturing the volley command's signed launch word and testing its sign
 only after firing reduces the private split to **1,996 B** with all **31**
 external bindings and **16** positioned. Both **119 B** timed-entry

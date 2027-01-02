@@ -1,12 +1,11 @@
 # TH128 reconstruction handoff
 
-**Resume with `laser-curve-run-ex`.** The private timed-split donor restores
-both missing external identities. Keep the two 119 B interval entries and
-175 B volley setup while isolating the case-8 terminal publication and the
-cursor exits. Do not use that donor for exact acceptance. The latest
-`item-manager-calc` controls leave its floor/retirement layout unchanged;
-[the pan trace](../.analysis/replay/item-calc-resume55-pan-phase-proof.log)
-shows the mismatched operand order already present at `Color` exit.
+**Resume with `player-initialize`.** The maintained recipe is still one
+byte short in the resource-selection prefix. Preserve the rebased 1,358 B
+post-load suffix and all 43 field identities while isolating the cache-miss
+setup. `laser-curve-run-ex` still has two missing external identities;
+its 2,004 B timed-split donor remains private. The extra case-8 store and
+delay cursor split in that donor both predate address-mode selection.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -33,7 +32,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-run-ex
+scripts/repo-python scripts/compare-linked-function.py --unit player-initialize
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
