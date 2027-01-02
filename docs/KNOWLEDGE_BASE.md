@@ -23892,6 +23892,14 @@ lane or render inputs grows it to 638 B. None changes the maintained source.
 [Y lane controls](../.analysis/replay/laser-strip-y-lane-composition.log) ·
 [Renderer controls](../.analysis/replay/laser-strip-renderer-world-owner.log).
 
+Sharing a sampled ordinate between the strip start and the next strip's
+advance reproduces **636 B / 32 fields / two ordinary differences**.
+Sharing the mutable ordinate instead gives **651 B**. Accumulating into
+a vector copy gives **654 B**; accumulating directly into the polar
+point gives **614 B**. The original rounded triplet and copy still best
+preserve the caller; the world-Y operands remain swapped.
+[Sample and advance controls](../.analysis/replay/laser-strip-sample-and-step-ordinate.log).
+
 ### Curve samplers: materialize the observed float vector stages
 
 JP v1.00a / VC10 RTM `/GL`: the curve samplers round intermediate
@@ -25913,6 +25921,15 @@ to **30**. The separate borrowed endpoint translation that fixed
 paired with a separate packet-clear helper. Keep the **22-byte** baseline.
 [Timed output controls](../.analysis/replay/line-ex-timed-tail-publish.log) ·
 [Endpoint controls](../.analysis/replay/line-ex-borrowed-endpoint-translation.log).
+
+Constructing the packet with a zero fill and the default script, or
+borrowing the cleared packet through a typed return, is neutral at
+**1,734 B / 23 fields / 22 ordinary differences**. Using the return from
+`memset` itself shrinks the owner to **1,677 B**. A command-consumption
+record preserves the bounce encoding but leaves the turn version at
+**1,733 B**. Reloading the consumed command by its old index grows to
+**1,750 B**. Keep the direct packet and live cursor.
+[Packet and consumption controls](../.analysis/replay/line-ex-packet-result-and-turn-consumption.log).
 
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
@@ -31480,6 +31497,16 @@ no executable inputs or exact rows changed.
 [Donor](../.analysis/work/focus/anm-view-mode23-corner-parent-position-and-rounded-translation-under-one-corner-owner.candidate.cpp) ·
 [Phase and emission proof](../.analysis/replay/anm-view-mode23-translation-phase-proof.log) ·
 [Endpoint controls](../.analysis/replay/anm-view-mode23-endpoint-controls.log).
+
+A constructor-owned scalar sum recovers the final depth pair but disturbs
+other axes (**38–48 ordinary differences** when used throughout). Using
+it only for the last depth also fixes the first ordinate, but reopens
+earlier Y inputs and the last corner's setup (**24 differences**). Giving
+the first corner a three-input parent-offset constructor keeps the extent
+and field but reaches **14**, not the donor's 10. The per-corner rounding
+boundaries still matter; keep the uniform donor private.
+[Axis values](../.analysis/replay/anm-view-mode23-axis-result.log) ·
+[Endpoint publication](../.analysis/replay/anm-view-mode23-edge-axis-sums.log).
 
 ### Mode1 wrapper control
 
@@ -48352,6 +48379,18 @@ field trade and increases the boss region's ordinary differences from
 19 to 22. All these controls keep **1,750 B / 83 of 86 fields positioned**;
 they do not justify replacing the maintained boss setup.
 [Boss row state controls](../.analysis/replay/gui-overlay-boss-row-state.log).
+
+Preparing the chance ordinate and raw depth before sampling the numerator
+positions `+0x415` on the current score-row source, without reopening the
+score window. It leaves the prepared X and depth in different registers,
+then shifts three later percentage fields by three bytes: **81/86**
+positioned rather than 83. Binding the X word separately or naming the
+positive quotient reproduces the same trade. Returning the best-time
+pair by value likewise preserves **1,750 B** but disrupts the best-time
+window and fails the field audit. No source retained.
+[Positioned chance comparison](../.analysis/replay/gui-overlay-chance-positioned-suffix-shifts.log) ·
+[X-word controls](../.analysis/replay/gui-overlay-chance-positioned-x-word.log) ·
+[Best-time pair](../.analysis/replay/gui-overlay-best-time-result.log).
 
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
