@@ -23,20 +23,21 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-For the next substantial pass, use `player-active-system` in
-`PlayerActiveSystem`. Its refreshed canonical owner is still **1,444/1,454 B**
-with 67 emitted fields after linking the now-exact shot providers. The sound
-call ABI and charge/indicator layout remain open. The real-menu control is
-not interchangeable with this recipe. Check the receipt before building:
+For the next substantial pass, use `item-manager-calc` in
+`ItemManagerCalcFrontier`. Keep the pickup and dispatch windows and work
+on why the floor arm is laid out before retirement in early `FgFlowOpts`.
+Moving its source label across reward cases did not move that block in a
+usable comparison. Check the existing receipt before building:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit player-active-system
+scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
 ```
 
-`ecl-run-main` still replays all **180 fields over 7,453 B** with **seven
-ordinary SIB differences**. Member-pointer resume destinations changed
-field positions without fixing those loads. Preserve the case-66 reader
-and shared result joins.
+`player-active-system` remains **1,444/1,454 B / 67 emitted fields** in its
+maintained recipe. The separate real-menu control has **38 ordinary bytes**
+left; defining the sound singleton with stock `PlaySfx` or using a blend
+bit field did not improve it. The ECL saved-slot and CardEffect list-phase
+controls did not change either maintained owner.
 
 `player-shot-emit` (**1,023 B / 42 fields**), `player-shot-cadence`
 (**76 B / three fields**) and `player-shot-burst-polar` (**32 B**) now

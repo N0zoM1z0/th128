@@ -47421,6 +47421,18 @@ indicator layout. Strict replay still rejects the extent; the real-menu
 control remains separate.
 [Refreshed field census](../.analysis/replay/player-active-after-exact-shot-fields.log).
 
+Defining the real `g_SoundManager` and sound table does not make stock
+`PlaySfx` specialize in the player/menu link. With the menu and the
+quiet sound profile, the queue helper still emits **124/136 B** and the
+player owner **1,469/1,454 B / 67 fields**. The native sound profile emits
+**1,627 B / 76 fields**, with or without the menu. The current private
+explicit-singleton control still replays **1,454 B / 64 fields / 38 ordinary
+bytes**. Writing blend mode 1 through its three-bit field reproduces that
+residual; putting the ready states in the outer true arm grows to 1,493 B.
+Do not change shared `SoundManager.cpp` based on this context alone.
+[Singleton controls](../.analysis/replay/player-active-current-real-singleton.log) ·
+[Blend controls](../.analysis/replay/player-active-current-blend-mode.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now
@@ -50617,6 +50629,15 @@ cursor commit. These trials used the verified support objects from
 [Member transfer controls](../.analysis/replay/ecl-run-saved-member-transfers.log) ·
 [Field sites and resume loads](../.analysis/replay/ecl-run-saved-member-field-sites.log).
 
+Giving a checked saved-slot descriptor to only the first or only the
+last return word preserves **7,453 B / 180 decoded fields**, but still
+leaves all three resume SIBs at `0x18` instead of `0x03`. Both controls
+keep only 174 field keys at the same offsets, with the first movement at
+`+0xBA2`. Using the descriptor for all three emits **7,437 B** from the
+sampled offset or **7,425 B** from the published cursor. No source retained.
+[Slot descriptor trials](../.analysis/replay/ecl-run-saved-slot-descriptor.log) ·
+[Field sites and resume bytes](../.analysis/replay/ecl-run-saved-slot-descriptor-fields.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -51238,6 +51259,16 @@ a separate miss return emits **4,620 B / 182 decoded fields** instead
 of 177. Keep the maintained **1,251 B** prefix and the existing hit and
 latch structure; do not promote the inclusive donor.
 [Terminal rejection controls](../.analysis/replay/card-sweep-terminal-rejection-owner.log).
+
+Moving the **whole laser-list walk**, including cursor publication and
+reload, into one inline phase does not improve either row layout. The
+maintained form keeps **4,540 B / 123 positioned external fields** and
+its exact **1,251 B** prefix. The inclusive-row form keeps **133**
+positioned but reopens the same prefix and UI entry. Putting the hit
+inside the sample in that phase emits **4,556 B**, with all 171 external
+identities but only 47 positioned. Keep the current source; the list
+phase alone does not control the sample-header alignment or early miss.
+[List-phase controls](../.analysis/replay/card-sweep-laser-list-phase.log).
 
 ### Curve EX's split successor stays oversized with the verified volley source
 
