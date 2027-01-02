@@ -70,7 +70,7 @@ static __forceinline AnmVm *LookupPrimaryShotAnimation(unsigned int key)
     return 0;
 }
 
-int __stdcall SpawnPlayerShot(const ZunVec3 *origin, PlayerUpdateState *player,
+int __stdcall SpawnPlayerShot(PlayerUpdateState *player, const ZunVec3 *origin,
     const PlayerShotDefinition *definition, int tick) {
     PlayerShotArena &arena = *reinterpret_cast<PlayerShotArena *>(player);
     PlayerShotSlot *shot = arena.slots;
@@ -198,7 +198,7 @@ int __fastcall SpawnPlayerShotBurst(ShotUpdatePlayer *, PlayerShotSlot *shot, in
         origin.x = shot->motion.pos.x + origin.x;
         origin.y = shot->motion.pos.y + origin.y;
         origin.z = shot->motion.pos.z + origin.z;
-        SpawnPlayerShot(&origin, CurrentPlayer(), &g_PlayerShotBurstDefinition, 0);
+        SpawnPlayerShot(CurrentPlayer(), &origin, &g_PlayerShotBurstDefinition, 0);
         angle = NormalizeAngle((float)(angle + (double)1.0471976f));
     }
     return 0;
@@ -210,7 +210,7 @@ int FirePlayerChargeShots(PlayerUpdateState *player, int tick) {
     const PlayerShotDefinition *shot = reinterpret_cast<const PlayerShotDefinition *>(table->entries[rank].offset);
     for (; shot->interval >= 0; ++shot) {
         if (tick % shot->interval == shot->phase)
-            SpawnPlayerShot(&player->position, player, shot, tick);
+            SpawnPlayerShot(player, &player->position, shot, tick);
     }
     return 0;
 }

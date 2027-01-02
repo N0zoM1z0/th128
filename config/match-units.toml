@@ -39280,7 +39280,7 @@ output_dir = "build/match-linked/PlayerShotEmit"
 profile = ["/TP", "/O2", "/Ob1", "/Oy-", "/Gy", "/GF", "/MT", "/Isrc", "/GL"]
 entry = "PlayerShotEmissionProbe@28"
 functions = ["th128::SpawnPlayerShot"]
-symbol = "?SpawnPlayerShot@th128@@YGHPBUZunVec3@@PAUPlayerUpdateState@1@PBUPlayerShotDefinition@1@H@Z"
+symbol = "?SpawnPlayerShot@th128@@YGHPAUPlayerUpdateState@1@PBUZunVec3@@PBUPlayerShotDefinition@1@H@Z"
 target_address = 0x43ed60
 size = 1023
 linkages = [
@@ -39354,7 +39354,7 @@ linkages = [
   { offset = 0x75, type = "REL32", symbol = "?FromPolar@ShotBurstOffset@th128@@QAEXMM@Z", target = 0x4407d0 },
   { offset = 0x7d, type = "DIR32", symbol = "?g_PlayerStageReset@th128@@3PAUPlayerStageResetState@1@A", target = 0x4b8a80 },
   { offset = 0x87, type = "DIR32", symbol = "?g_PlayerShotBurstDefinition@th128@@3UPlayerShotDefinition@1@A", target = 0x4b74f0 },
-  { offset = 0xa2, type = "REL32", symbol = "?SpawnPlayerShot@th128@@YGHPBUZunVec3@@PAUPlayerUpdateState@1@PBUPlayerShotDefinition@1@H@Z", target = 0x43ed60 },
+  { offset = 0xa2, type = "REL32", symbol = "?SpawnPlayerShot@th128@@YGHPAUPlayerUpdateState@1@PBUZunVec3@@PBUPlayerShotDefinition@1@H@Z", target = 0x43ed60 },
   { offset = 0xac, type = "DIR32", symbol = "__real@3ff0c15240000000", target = 0x4a6bc0 },
   { offset = 0xba, type = "REL32", symbol = "?NormalizeAngle@@YGMM@Z", target = 0x46a700 },
 ]
@@ -39374,7 +39374,6 @@ size = 32
 linkages = []
 
 [units.player-shot-cadence]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerShotEmit.cpp"
 support_sources = ["probes/player-shot-emission-context.cpp", "probes/player-active-system-context.cpp", "src/PlayerActiveSystem.cpp", "src/PlayerUpdate.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerMovement.cpp", "src/PlayerShotUpdate.cpp", "src/PlayerOptions.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/FreezePulseStart.cpp", "src/AsciiInf.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp", "src/AngleMath.cpp", "src/Rng.cpp"]
@@ -39389,7 +39388,7 @@ size = 76
 linkages = [
   { offset = 0x2, type = "DIR32", symbol = "?g_PlayerOptionGauge@th128@@3UOw2Gauge@1@A", target = 0x4b4cc0 },
   { offset = 0x7, type = "REL32", symbol = "?GetRank@Ow2Gauge@th128@@QAEHXZ", target = 0x4271c0 },
-  { offset = 0x3a, type = "REL32", symbol = "?SpawnPlayerShot@th128@@YGHPBUZunVec3@@PAUPlayerUpdateState@1@PBUPlayerShotDefinition@1@H@Z", target = 0x43ed60 },
+  { offset = 0x3a, type = "REL32", symbol = "?SpawnPlayerShot@th128@@YGHPAUPlayerUpdateState@1@PBUZunVec3@@PBUPlayerShotDefinition@1@H@Z", target = 0x43ed60 },
 ]
 
 [units.player-shared-system]

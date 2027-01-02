@@ -20507,6 +20507,31 @@ still matches.
 [Owner controls](../.analysis/replay/player-shot-emit-primary-id-lifetimes.log) ·
 [Burst controls](../.analysis/replay/player-shot-emit-burst-native-origin.log).
 
+#### Player-first source order closes the real charge-shot cadence
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `player-shot-cadence` (`0x0043F160`).
+Declare the player before the origin in `SpawnPlayerShot` and update both
+real callers. LTCG still passes the origin in ECX and the player,
+definition, and tick on the stack. The cadence link now forms the ECX
+origin before pushing the player, matching the target order. In the cold
+`PlayerShotEmit` link the complete **76 B / three fields** replay with
+zero differences. The separately exact **32 B** polar leaf also passes.
+The emitter keeps **1,023 B / 38 of 42 positioned fields** and both
+matched windows; the related burst body stays **229/206 B**.
+
+Passing the live `AnmId` slot to the inline resolver, which also owns the
+failure clear, is a useful private control for the open emitter. It
+restores the issued ESI/slot EDI/key ECX split and reduces the listing
+from 31 to 22 differences. However, it emits **1,020 B / 34 positioned
+fields**: the zero-ID successor, UI match join and secondary result are
+not yet in place. Returning a typed ID or folding publication into the
+resolver does not give the same improvement. Preserve the maintained
+extent and keep this control private.
+[Cadence cold replay](../.analysis/replay/player-shot-cadence-player-first-cold.json) ·
+[Emitter cold windows](../.analysis/replay/player-shot-emit-player-first-cold-windows.log) ·
+[Registration controls](../.analysis/replay/player-shot-primary-publication-and-resolution.log) ·
+[Successor controls](../.analysis/replay/player-shot-primary-resolution-joins.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a

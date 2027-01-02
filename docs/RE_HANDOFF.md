@@ -31,12 +31,11 @@ fields and **115 ordinary differences outside those field bytes**. This is
 not an exact result.
 
 Keep the indexed option gate, slot search, launch setup and raw secondary
-ID publication. Start at the primary registration/lookup: the issued ID
-is in EDI instead of ESI, and the secondary resource/call and live callback
-player load still move. Cadence now passes the origin in ECX but has six
-ordinary differences in call setup. The related burst is **229/206 B**;
-its polar leaf is separately exact. Do not change the compiler's security
-flags to force the burst frame.
+ID publication. The private slot-owned resolver restores the primary ID
+register split, but emits **1,020 B**: the zero-ID, UI and secondary VM
+paths still need work. Cadence and the burst polar leaf now both pass
+strict replay. The burst itself is **229/206 B**; do not change compiler
+security flags to force its frame.
 
 ```bash
 scripts/repo-python scripts/compare-linked-function.py --unit player-shot-emit
@@ -45,7 +44,7 @@ scripts/repo-python scripts/compare-linked-function.py --unit player-shot-emit
 With the current receipt, the expected result is `exhaustive linked fields
 differ from manifest`. That is the remaining codegen issue, not a stale
 receipt. See the [finding and failed controls](KNOWLEDGE_BASE.md#the-selected-shot-slot-restores-the-emitters-opening-and-launch)
-and, on the shared machine, the [cold window report](../.analysis/replay/player-shot-emit-gate-cold-windows.log).
+and, on the shared machine, the [cold window report](../.analysis/replay/player-shot-emit-player-first-cold-windows.log) and [cadence replay](../.analysis/replay/player-shot-cadence-player-first-cold.json).
 
 ## Other large frontiers
 
