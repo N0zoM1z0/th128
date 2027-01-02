@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
-**Resume with `laser-line-commands`.** All 23 fields replay; keep the
-positioned volley suffix while isolating the turn and bounce operand
-schedule. `laser-line-cancel-box` is still at ten stack displacements;
-separating trig from the projection did not break the stack-slot tie.
-Keep the matched world-coordinate adds in that owner. The latest
-`ending-script-run` controls also left its 1,696 B baseline unchanged.
+**Resume with `card-effect-manager-update`.** Keep the matched entry and
+UI loop, and isolate the collision sample admission and rejection edges
+before revisiting the contact body. The inclusive-row donor is private.
+`laser-line-commands` and `laser-line-cancel-box` still replay all fields
+with 22 and ten ordinary differences, respectively. The two-byte
+`laser-strip-draw` Y operand swap predates VC10 address-mode selection.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -32,7 +32,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-commands
+scripts/repo-python scripts/compare-linked-function.py --unit card-effect-manager-update
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

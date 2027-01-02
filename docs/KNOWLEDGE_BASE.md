@@ -24053,6 +24053,25 @@ point gives **614 B**. The original rounded triplet and copy still best
 preserve the caller; the world-Y operands remain swapped.
 [Sample and advance controls](../.analysis/replay/laser-strip-sample-and-step-ordinate.log).
 
+A read-only C2 relink reproduces all **636 B / 32 fields** and pairs 192
+emissions with the owner. Both Y operands already have the candidate
+order on entry to address-mode selection; lowering, coloring and
+scheduling preserve it. The scalar-world-Y trial still loads local Y
+first, but changes the frame from `0x34` to `0x38` and raises the residual
+to 62. The original offsets no longer appear in the first 32 reported
+differences; that is truncation, not an operand-order fix.
+[Early phase proof](../.analysis/replay/laser-strip-resume51-y-early-phase-proof.log) ·
+[Persistent lanes](../.analysis/replay/laser-strip-persistent-coordinate-lanes.log).
+
+Copying the entire polar vector before translation adds the two Z operand
+bytes. Copying only an unrounded Y operand by bits emits **642 B**. The
+curve-style addition constructor and the shared `SumVectors` helper both
+preserve **636 B / 32 fields / two differences** in either operand order.
+Keep the rounded triplet and look upstream of address formation. No source
+retained.
+[Polar ownership](../.analysis/replay/laser-strip-polar-result-ownership.log) ·
+[Vector addition](../.analysis/replay/laser-strip-vector-translation-boundaries.log).
+
 ### Curve samplers: materialize the observed float vector stages
 
 JP v1.00a / VC10 RTM `/GL`: the curve samplers round intermediate
