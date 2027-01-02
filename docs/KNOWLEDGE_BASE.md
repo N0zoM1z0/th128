@@ -50217,6 +50217,25 @@ neutral on the donor.
 [`>=` left operand](../.analysis/replay/ecl-run-add-donor-ge-left-payload.log) ·
 [Result receivers](../.analysis/replay/ecl-run-add-donor-result-receivers.log).
 
+The read-only C2 flow relinks reproduce both complete **7,453 B / 180
+field** owners. The donor's `>=` true edge is folded into `+0x05E2`
+during flow stage 2 (maintained: `+0x0B6F`). Its false edge and both
+OR-true edges already have the donor destinations at the first observed
+stage 0. The two integer publishers differ in the SIB order of both
+stack writes; they are not byte-identical tails that can be treated as
+one block. Look earlier than stage 2 for the three edges already joined.
+[Flow-stage proof](../.analysis/replay/ecl-run-resume54-branch-route-proof.log).
+
+Changing only the `>=` writer to use a byte span, bit copy, or a borrowed
+cursor preserves the donor's **12-byte** residual. Applying the old
+float-equality cursor writer reopens `+0x1063` without moving the four
+branches. The native `Push` emits **7,473 B**; explicit shared predicates
+expand to **7,585–7,645 B**, while assigning the true `>=` word before its
+false test emits **7,445 B**. No source retained.
+[Comparison publishers](../.analysis/replay/ecl-run-donor-comparison-publishers.log) ·
+[Cursor writers](../.analysis/replay/ecl-run-donor-cursor-writer-routes.log) ·
+[Explicit outcome joins](../.analysis/replay/ecl-run-donor-early-outcome-joins.log).
+
 On the maintained owner, direct saved-cursor restoration into `stack.sp`
 emits **7,445 B** whether written as a raw `Pop` or a checked word. Sharing
 one frame receiver for all three resume reads keeps **7,453 B / 180 fields**

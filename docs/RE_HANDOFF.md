@@ -1,12 +1,13 @@
 # TH128 reconstruction handoff
 
-**Resume with `ecl-run-main`.** The maintained 7,453 B owner replays all
-180 fields with seven scale-one SIB differences. A private checked-add
-[donor](../.analysis/work/focus/ecl-run-add-donor-ge-pair-private.candidate.cpp)
-fixes both add tags and one resume load at the same extent and fields,
-but trades them for eight bytes in four shared-result branch displacements.
-[Compare the outgoing edges](../.analysis/replay/ecl-run-add-donor-twelve-byte-proof.log)
-before changing any more readers; do not promote the donor yet.
+**Resume with `item-manager-calc`.** Preserve the pickup, score and popup
+windows; the floor-first donor worsens the full byte audit even though
+its listing is shorter. Compare the retirement and floor successors in
+`ItemManagerCalcFrontier`. The ECL checked-add donor remains private:
+[flow tracing](../.analysis/replay/ecl-run-resume54-branch-route-proof.log)
+puts three divergent result edges before the first observed flow stage,
+not in the final tail merge. The maintained ECL owner still differs by
+seven SIB bytes with all 180 fields replayed.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -33,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
+scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
