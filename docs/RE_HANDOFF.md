@@ -1,14 +1,14 @@
 # TH128 reconstruction handoff
 
-**Resume with `laser-curve-cancel-box`.** A fresh canonical build gives
-**1,057/1,065 B / 18 fields / one positioned**. Keep the real rectangle
-segment caller and its `0x380` frame; isolate the per-sample projection
-and replacement-run boundaries before changing packet creation.
-`laser-line-cancel-box` still has ten stack-displacement differences.
-Its two-slot exchange is understood at C2 sort time, but the new row
-and loop ownership controls do not cause the exchange in source.
-[Curve fields](../.analysis/replay/curve-box-resume63-fields.log) ·
-[Line sort audit](../.analysis/replay/line-box-resume63-slot-sort-audit.log).
+**Resume with `laser-line-commands`.** The current receipt replays
+**1,734 B / 23 fields**, with **22 ordinary differences**. Keep the
+positioned volley fields and isolate the turn-mode read relative to the
+cursor increment before changing bounce or volley. `laser-curve-cancel-box`
+still emits **1,057/1,065 B / 18 fields / one positioned**; native outer
+packet ownership does not recover the saved geometry pointers. Keep the
+real rectangle-segment caller and the three matching trim-clock windows.
+[Line strict result](../.analysis/replay/line-ex-resume64-strict.json) ·
+[Curve windows](../.analysis/replay/curve-box-resume64-rebased-windows.log).
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -35,7 +35,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-cancel-box
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-commands
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

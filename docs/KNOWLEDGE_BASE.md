@@ -24310,6 +24310,31 @@ call and defer packet lifetime changes until the scan agrees.
 [Split and compaction controls](../.analysis/replay/curve-cancel-box-compaction-and-split-guard.log) ·
 [Packet controls](../.analysis/replay/curve-cancel-box-live-remainder-packet.log).
 
+**Moving the packet into the outer function does not recover the pointer
+homes.** JP TH128 v1.00a, VC10 RTM `/GL`, canonical curve-box context with
+the real rectangle-segment caller. A native `EnemyLaserCurvePacket`
+without the zeroing constructor, declared either before the protected
+check or inside the split arm, is neutral. Moving the whole split loop
+into the outer source body is also neutral: **1,057/1,065 B**, all **18**
+field identities, one positioned. The candidate still reads center and
+extent from the inbound arguments instead of the target's saved locals.
+The inlined packet boundary alone does not explain that difference.
+
+The complete field audit puts both allocation fields at **−18 B** and
+the rectangle call at **−24 B**. It verifies **41 B** around the mask
+allocation and clear at −18 B; three trim-clock windows of **25, 33, and
+42 B** and their three fields agree at **−27 B**. Keep these windows.
+A post-tested scan admitted by the allocation count emits **1,053 B**;
+direct miss, latch, and explicit sample-lane controls do not change it.
+Returning the effect ID by value through an inline factory owner emits
+**1,025 B** and loses the expected resolution path. Splitting short-head
+and full-cover exits while preserving the shared free is neutral on the
+maintained owner. No source retained.
+[Rebased windows](../.analysis/replay/curve-box-resume64-rebased-windows.log) ·
+[Native packet](../.analysis/replay/curve-box-resume64-native-packet-and-frame-owner.log) ·
+[Effect and cleanup](../.analysis/replay/curve-box-resume64-effect-result-and-cleanup-edges.log) ·
+[Scan latch](../.analysis/replay/curve-box-resume64-scan-index-and-latch.log).
+
 The current factory at `0x0042A400` is **248/244B**. The target has no
 EBP frame; allowing omission and linking the real base and subclasses
 brings a private factory to **244/244B**, but only the initial manager
