@@ -50,7 +50,7 @@ int DebugMenuDrawing::Draw()
             position.y = 240.0f;
             position.z = 0.0f;
             vm.secondaryPosition = position;
-            AnmDrawLeaf::PixelAlignedSprite(&vm, g_AnmManager);
+            goto DrawPreview;
         }
         break;
     case 4:
@@ -71,10 +71,14 @@ int DebugMenuDrawing::Draw()
             position.y = 240.0f;
             position.z = 0.0f;
             vm.secondaryPosition = position;
-            AnmDrawLeaf::PixelAlignedSprite(&vm, g_AnmManager);
+            goto DrawPreview;
         }
         break;
     }
+    return 1;
+
+DrawPreview:
+    AnmDrawLeaf::PixelAlignedSprite(&vm, g_AnmManager);
     return 1;
 }
 }

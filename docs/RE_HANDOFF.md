@@ -23,14 +23,21 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-Continue `LaserLineInf::Slot01` at **1,734 B / 23 replayed fields / 22
-ordinary differences**. Keep the existing bounce publication order;
-early mask capture still uses ESI and adds byte differences. The turn
-mode load and the volley X input order remain independent leads.
+Continue `DebugMenuDrawing::Draw`: sharing only the final sprite call
+restored **780 B / 58 field identities**, including an exact **504 B**
+prefix. The enemy-count case uses EAX instead of EDX for the first
+absolute load, making it one byte short and moving 13 external fields
+and the state-3 destination. Keep the separated preparations and exact
+**10 B** registered draw entry.
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-commands
+scripts/repo-python scripts/compare-linked-function.py --unit debug-menu-draw
 ```
+
+`LaserLineInf::Slot01` remains **1,734 B / 23 replayed fields / 22 ordinary
+differences**. Early bounce mask capture still uses ESI and adds byte
+differences; keep the current publication order. The turn mode load and
+volley X input order remain independent leads.
 
 `TitleCardHistory::RefreshRows` remains **851 B / eight of 16 fields
 positioned**, with both counters read from the displayed record. The

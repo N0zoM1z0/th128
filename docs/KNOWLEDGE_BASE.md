@@ -8711,6 +8711,28 @@ return/control-flow hypotheses only; their different addresses and layouts
 were not substituted for this target. Further progress needs evidence for
 source expression/context differences that explain the partial tail merge.
 
+### Share only the final sprite submission
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `DebugMenuDrawing::Draw` (`0x004118A0`).
+A common submission label keeps the two preview preparations and flag
+checks separate. Keep physical case order 2, 1, 4, 3; ascending order with
+the same join emits 784 B. The maintained owner goes from **688 B / 54
+fields** to **780 B / 58 fields**. Cold replay confirms **40 of 53**
+external fields and **four of five** local fields positioned, and a
+**504 B** zero-difference prefix with **36 fields** replayed. The sole
+registered draw entry remains exact at **10 B / one field**.
+
+The remaining field placements come from the register rotation starting
+in the enemy-count case. The candidate's five-byte absolute EAX load
+replaces a six-byte EDX load, shifting 13 external fields and the state-3
+destination one byte early. The coordinate-screen register choices restore
+the byte at the later color reset, not the earlier sites. Named count
+values, formatting helpers and alternate exit spellings do not change the
+remaining listing. Strict comparison still rejects field placement.
+[Cold and warm parity](../.analysis/replay/debug-menu-draw-joined-cold-parity.log) ·
+[Field shifts](../.analysis/replay/debug-menu-draw-joined-field-audit.log) ·
+[Exit controls](../.analysis/replay/debug-menu-draw-explicit-terminal-edges.log).
+
 ## Debug-menu draw: complete owned table and next providers (2026-12-02)
 
 Original JP TH128 v1.00a, target-only review: **0x004118A0..0x00411BAB**
@@ -32029,6 +32051,15 @@ source retained or exact credit added.
 [Parent input controls](../.analysis/replay/anm-view-mode23-parent-offset-sources.log) ·
 [Row controls](../.analysis/replay/anm-view-mode23-row-translation.log) ·
 [Rounded sum lifetimes](../.analysis/replay/anm-view-mode23-rounded-sum-lifetime.log).
+
+Moving the rounded sums into a native two-vector constructor keeps the
+**1,020 B / one-field** extent and can recover the first parent X pair,
+but reopens later pairs (**24–32** differences). Restricting it to the
+first corner plus a live ordinate gives **14**; adding only the last
+live depth fixes its pair but reopens the last corner setup (**16**).
+Keep the uniform ten-byte witness private.
+[Constructor controls](../.analysis/replay/anm-view-mode23-native-sum-constructor.log) ·
+[Corner controls](../.analysis/replay/anm-view-mode23-constructor-corner-controls.log).
 
 ### Mode1 wrapper control
 
