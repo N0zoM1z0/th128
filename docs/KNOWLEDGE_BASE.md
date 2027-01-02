@@ -47039,6 +47039,21 @@ exact counters in the same cold `LaserFreezeCount` build passed.
 [Register proof](../.analysis/replay/curve-count-live-receiver-register-proof.log) ·
 [Allocation controls](../.analysis/replay/curve-count-receiver-allocation-cohorts.log).
 
+A read-only C2 relink reproduces all **741 B / 28 fields** of the cold
+candidate. The allocator selects EDI for live range 14 from a tied
+EBX/EDI choice; the ECX-preferred range 6 then has only EBX left. This
+puts the exchange before final scheduling. Returning either sprite
+dimension by reference keeps the extent but displaces a field; grouping
+the two queries in a constructor outlines it and shrinks to **569 B**.
+Borrowing scoring through the base laser or a width/speed view and
+borrowing the boss ID with the existing clear all tie **28 ordinary
+differences**. Moving the clear into the lookup emits **751 B**. No
+additional source retained.
+[Relink parity](../.analysis/replay/curve-count-color-relink-parity.log) ·
+[Color choices](../.analysis/replay/curve-count-color-choice.log) ·
+[Dimension controls](../.analysis/replay/curve-count-sprite-dimension-ownership.log) ·
+[Boss ID controls](../.analysis/replay/curve-count-boss-slot-ownership.log).
+
 ## The laser cancels, and an inline helper that fixes operand order (2026-12-27)
 
 VC10 RTM, `/GL`. Closed `LaserInfiniteCancel::CancelInBox` (`0x0042DBA0`,
