@@ -1301,6 +1301,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00443600,CsdCreateScoreMgr,68,exact,100.00,clean-small-wave-d-create-score-mgr,linked-pe cold replay exact match (68B)
 0x00443650,th128::DeleteScoreManager,18,exact,100.00,score-manager-delete,Cold VC10 RTM /GL linked-PE comparison; complete primary contribution and all fields replayed with zero differences; the context family stays exact
 0x00443670,th128::DestroyScoreManager,18,exact,100.00,score-manager-destroy,Cold pinned VC10 RTM /GL replay; complete 18-byte primary-TU PDB contribution and both linked calls with zero differences.
+0x00443690,th128::SoundTestMenu::Update,378,exact,100.00,sound-test-menu-update,Cold VC10 RTM /GL replay; complete 378B primary PDB contribution and 19 linked fields with zero differences.
 0x00443810,th128::AlignedSoundTest::Draw,220,exact,100.00,aligned-sound-test-draw,linked-pe cold replay exact match (220B)
 0x004438F0,th128::SoundTestMenu::OnTick,7,exact,100.00,sound-test-menu-on-tick,Cold VC10 RTM /GL replay; complete 7B primary PDB contribution and REL32 tail jump to SoundTestMenu::Update with zero differences.
 0x00443900,th128::AlignedSoundTest::DrawHook,10,exact,100.00,aligned-sound-test-draw-hook,linked-pe cold replay exact match (10B)

@@ -44507,7 +44507,6 @@ linkages = [
 ]
 
 [units.sound-test-menu-update]
-frontier = true # 380/378B; EAX receiver restored. EDI save, row-1 result and epilogues remain open.
 artifact_kind = "linked-pe"
 source = "src/SoundTestMenu.cpp"
 inputs = ["src/SoundTestMenu.hpp", "src/InputBatch1.hpp", "src/ZunTimer.hpp"]

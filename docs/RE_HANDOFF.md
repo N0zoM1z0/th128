@@ -1,14 +1,14 @@
 # TH128 reconstruction handoff
 
-**Resume with `sound-test-menu-update`, the audition caller used in
-`player-active-system` experiments.** `OnTick` is exact at 7 B / one
-field. Its `Update` body is **380/378 B / 19 field identities**, with
-an exact EAX entry protocol and a matching 120 B audition span at +2 B.
-Keep the row-0 audition helper; isolate the early EDI save and row-1
-return without reopening the adapter. The private `player-active-system`
-link through the menu still has **38 ordinary differences**, so keep
-it distinct from the canonical 1,444 B owner.
-[Cold menu proof](../.analysis/replay/sound-test-menu-audition-canonical-proof.log).
+**Resume with `player-active-system`.** The audition caller is now exact:
+`SoundTestMenu::Update` is **378 B / 19 fields** and registered `OnTick`
+is **7 B / one field**. Keep the row-0 helper and independent step-default
+and row-1 exits. The private active link now reproduces the complete menu
+body as well as both SFX callees, but the player caller and the active
+owner's **38 ordinary residual bytes** are unchanged. Compare the
+indicator mode-word and exit lifetimes without moving the `1.3f` field.
+[Menu replay](../.analysis/replay/sound-test-menu-update-accepted.json) ·
+[Support audit](../.analysis/replay/player-active-resume61-menu-support-proof.log).
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -35,7 +35,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit sound-test-menu-update
+scripts/repo-python scripts/compare-linked-function.py --unit player-active-system
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

@@ -64,13 +64,15 @@ int SoundTestMenu::Update()
         case 0:
             return AuditionSound(sound);
         case 1:
-            if (g_Ib1InputStates[0].pressed & 0x80201)
-                g_Sp4D33C0 = (~(g_Sp4D33F8 >> 13) & 1U) | 2U;
-            break;
+            if (!(g_Ib1InputStates[0].pressed & 0x80201))
+                return 1;
+            g_Sp4D33C0 = (~(g_Sp4D33F8 >> 13) & 1U) | 2U;
+            return 1;
         }
-        break;
+        return 1;
+    default:
+        return 1;
     }
-    return 1;
 }
 
 // 0x004438F0: chain calculation callback registered for the sound-test menu.

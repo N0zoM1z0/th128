@@ -42150,29 +42150,29 @@ probe-local `Set`/`Move` copies in the untracked draft are not needed.
 
 ### Sound-test menu: EAX receiver behind a member tail-call adapter
 
-**`SoundTestMenu::OnTick` (`0x004438F0`) is exact at 7 B / one field.**
-Cold VC10 RTM `/GL` replay verifies `mov eax, ecx; jmp Update` against JP
-v1.00a. Keep the row dispatch in `SoundTestMenu::Update` and put just the
-row-0 sound audition behind an inline `MenuCursor &` receiver. That
-restores the private EAX entry and `push esi; mov esi, eax` in `Update`
-without changing the adapter source. All three previously exact consumers
-passed in two linked contexts. This does not grant exact credit to the
-body of `Update` (`0x00443690`).
+**`SoundTestMenu::Update` (`0x00443690`) and its registered adapter are
+exact.** Cold VC10 RTM `/GL` against JP v1.00a: **378 B / 19 linked
+fields** for `Update`, **7 B / one field** for `OnTick` (`0x004438F0`).
+Keep just the row-0 audition in the inline `MenuCursor &` helper. It
+restores the EAX receiver and `push esi; mov esi, eax` without changing
+the adapter source. Keeping the step-default return inside the outer
+switch delays the EDI save until the first row input, but by itself
+emits **381 B**. The row-1 no-press return, separated from the command
+write, independently emits **379 B** and recovers the result register for
+`AND`. Together the two exits close the owner and its epilogues. The
+optional explicit inner default is neutral. All four affected exact
+consumers pass in two linked contexts, including the `OnTick` adapter.
 
-`Update` now emits **380/378 B**, with all **19** field identities (none
-positioned, versus none in the old 374 B ESI-receiver version). The 120 B
-audition span at `+0xFC..+0x174` matches target `+0xFA..+0x172` after
-normalizing the bound fields. The target has a late EDI save; the candidate saves EDI before
-the step switch. Row 1 still uses an immediate `AND 1` instead of borrowing
-the result register, and its exit differs. A helper owning both cursors
-also closes `OnTick` but moves the larger body farther away (**360 B**).
-An explicit unsigned step guard with only the audition helper emits
-**375 B**; the signed two-value guard emits **382 B**. Keep the original
-fall-through and ternary clamp.
-[Cold owner proof](../.analysis/replay/sound-test-menu-audition-canonical-proof.log) ·
-[Adapter replay](../.analysis/replay/sound-test-menu-audition-on-tick-accepted.json) ·
-[Consumers](../.analysis/replay/sound-test-menu-audition-exact-consumers.log) ·
-[Controls](../.analysis/replay/sound-test-menu-live-dispatch.log).
+The earlier **380 B** EAX candidate already preserved the entire 120 B
+audition span at +2 B. A helper owning both cursors also closed the
+adapter but emitted a **360 B** body. Unsigned step guards did not give
+the target switch layout. Keep the original fall-through and ternary
+clamp for cursor initialization.
+[Update replay](../.analysis/replay/sound-test-menu-update-accepted.json) ·
+[Adapter replay](../.analysis/replay/sound-test-menu-resume61-on-tick.json) ·
+[Consumers](../.analysis/replay/sound-test-menu-resume61-exact-consumers.log) ·
+[Exit controls](../.analysis/replay/sound-test-menu-resume61-admission-and-exits.log) ·
+[Receiver controls](../.analysis/replay/sound-test-menu-live-dispatch.log).
 
 ### Sound-test panel: the EAX tail-call adapter is exact
 
@@ -47256,6 +47256,15 @@ play and 137 B stop owners. Its support `SoundTestMenu::Update` grew to
 [Lifetime controls](../.analysis/replay/player-active-resume60-style-lifetimes.log) ·
 [Sound-menu edges](../.analysis/replay/player-active-resume60-sound-menu-edges.log) ·
 [After the audition change](../.analysis/replay/player-active-resume60-after-audition-source.log).
+
+With the accepted menu exits, the private link now also reproduces all
+**378 B / 19 fields** of `SoundTestMenu::Update` as support, in addition
+to both SFX callees. The active owner still has the same **38 ordinary
+differences**, `OnTick` is still a direct 5 B support jump, and the
+player caller still emits **2,748/2,896 B**. The private active context is
+not interchangeable with any canonical recipe.
+[Support audit](../.analysis/replay/player-active-resume61-menu-support-proof.log) ·
+[Active diagnostic](../.analysis/replay/player-active-resume61-after-menu-exits.log).
 
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
