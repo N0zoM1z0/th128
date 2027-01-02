@@ -48709,6 +48709,19 @@ A separate fully covered retirement branch is byte-neutral at **1,773 B /
 34 fields / ten ordinary differences**. None breaks the stack-color tie.
 [Protection and retirement controls](../.analysis/replay/line-box-protected-and-scanned-results.log).
 
+Mirroring the input Y coordinate instead of the lower Y edge preserves
+**1,773 B / 34 fields** but adds two instruction bytes at `+0x269` and
+`+0x26D`; mirroring X emits **1,767 B**. Capturing both lower edges
+emits **1,783 B**, and owning both planar ranges emits **1,793 B**.
+Neither changes the stack-home result in a usable candidate. Testing
+complete coverage with equality or reversing the comparison operands
+adds one or two ordinary bytes while leaving the ten original differences.
+Borrowing the final mask count adds 12 differences in the run scan;
+copying that count by value is neutral. Keep the ordered rejection and
+current signed run bounds. No source retained.
+[Planar bound controls](../.analysis/replay/line-box-planar-bound-values.log) ·
+[Run boundary controls](../.analysis/replay/line-box-covered-run-boundary.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
