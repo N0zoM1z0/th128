@@ -4,10 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`laser-curve-run-ex`: start with the timeout-snapshot donor and preserve
-its two timed entries and volley setup while reconciling the cursor exits.
-The line EX timed-operand and geometry controls did not improve its
-22-byte residual. The title-frame route-reset donor remains private.
+`player-move-from-input`: preserve the translated callback block and
+work on the displaced reset/retirement join with the private Y-lane
+witness. The curve EX timed and cursor controls did not improve the
+private 2,004-byte timeout-snapshot donor; leave it unpromoted.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-run-ex
+scripts/repo-python scripts/compare-linked-function.py --unit player-move-from-input
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

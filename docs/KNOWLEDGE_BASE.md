@@ -50630,6 +50630,21 @@ one). Keep the snapshot as a private size control.
 [Timeout capture proof](../.analysis/replay/curve-ex-timeout-duration-snapshot-proof.log) ·
 [Duration and reject controls](../.analysis/replay/curve-ex-duration-and-reject-edges.log).
 
+With the **2,004 B / 16-position** donor, naming the rounded case-8
+append time or writing the interval end before the append is neutral.
+Using the admitted duration for both the case-8 test and sum adds four
+listing differences. Making delay, delete, and VM mode explicitly
+publish `index + 1` is also neutral in the tested leaf layouts. Moving
+sampled progression to a common switch exit emits **2,012 B** for
+ID/delay/timeout, **2,024 B** with VM mode, and positions only one field
+in either case. Putting timeout into `default` removes the reviewed jump
+table shape. Borrowing the rebind resource slot gives **1,996 B / 15
+positions** but raises the listing residual from 106 to 124. None improves
+the donor or the maintained owner.
+[Timed lanes and VM mode](../.analysis/replay/curve-ex-timed-lanes-and-high-mode.log) ·
+[Leaf cursor and timeout](../.analysis/replay/curve-ex-leaf-cursor-and-timeout-layout.log) ·
+[Shared sampled commit](../.analysis/replay/curve-ex-sampled-cursor-publication.log).
+
 On that snapshot donor, moving the angular terminal cap across the cursor
 increment, factoring only the cap, and borrowing the angle directly all
 leave **2,004 B / 16 positioned fields**. Handing off the terminal field
