@@ -49079,6 +49079,16 @@ the final bound by value does not reopen them. Keep the direct indexed
 store and the paired leading-cut inputs. No source retained.
 [Signed count and mask operands](../.analysis/replay/line-box-sample-mask-and-signed-count.log).
 
+Keep the two trig calls and rotated-coordinate writes in one rotation
+helper. Sending sine and cosine to a separate projection helper emits
+**1,779 B / six positioned fields**, whether they cross by value or by
+reference. Sampling both relative coordinates before the products emits
+**1,781 B**, and borrowing them emits **1,849 B**. Naming the second row
+result or scoping the trig calls together is neutral at **1,773 B / ten
+ordinary differences**. None separates the sine/heading/effect stack
+home from the count in a usable candidate.
+[Rotation product controls](../.analysis/replay/line-box-rotation-product-and-basis-boundaries.log).
+
 A local record owning the mask and sample count emits **1,772 B** in
 both member orders, including with an inline constructor. Moving count
 initialization past the mask clear keeps **1,773 B** but moves fields.

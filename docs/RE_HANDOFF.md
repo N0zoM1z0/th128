@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
-**Resume with `laser-line-cancel-box`.** Its strict replay leaves ten stack
-operands, not missing fields. Keep the matched world-coordinate adds and
-test the shared count/rotation/effect lifetimes against the full owner.
-`laser-reflect` and `segment-intersect-point` are already exact. The latest
-`ending-script-run` controls did not improve the 1,696 B owner; keep the
-in-case waits, early wait-6 timer borrow, real line draw and full table.
+**Resume with `laser-line-commands`.** All 23 fields replay; keep the
+positioned volley suffix while isolating the turn and bounce operand
+schedule. `laser-line-cancel-box` is still at ten stack displacements;
+separating trig from the projection did not break the stack-slot tie.
+Keep the matched world-coordinate adds in that owner. The latest
+`ending-script-run` controls also left its 1,696 B baseline unchanged.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -32,7 +32,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-box
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-commands
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
