@@ -47547,6 +47547,23 @@ contexts** pass.
 [Publication edges](../.analysis/replay/title-frame-stage-publication-edges.log) ·
 [Scoped replay](../.analysis/replay/title-frame-stage-publish-cold-consumers.log).
 
+A shared startup-route reset helper puts the route-zero store before the
+draw flag and first mode-1 call. The private **1,180 B** candidate keeps
+all 97 identities and positions **65 external and 17 local**. The **25 B**
+route-zero window `+0x2CE..+0x2E7` matches in place with both fields;
+`+0x312` and the table word `+0x45C` still select the second call. The
+existing **407 B** and **325 B** windows remain exact. Relative to the
+current canonical checkpoint, ordinary positions outside unresolved
+fields fall **51 → 44** and listing differences **22 → 20**. Reordering
+mode-1 labels does not change the destination. Testing the nonzero routes
+first does move the table's entry to the first call path (`+0x2D2`, target
+`+0x2D4`), but moves the calls to `+0x2DC` and `+0x35D` and loses nine
+external and one local positions. Keep both witnesses private; batch
+additional fixes before replaying the 17 consumer contexts again.
+[Route-zero window](../.analysis/replay/title-frame-route-release-donor-windows.log) ·
+[Idle and reset](../.analysis/replay/title-frame-idle-gate-and-route-release.log) ·
+[Nonzero route order](../.analysis/replay/title-frame-nonzero-route-order.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:
