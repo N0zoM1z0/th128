@@ -18,12 +18,29 @@ static_assert(offsetof(PlayerUpdateState, unknownFA8) == 0xFA8 &&
 static_assert(offsetof(PlayerUpdateState, unknown43924) == 0x43924 &&
     offsetof(PlayerOptionOrbitState, heading) == 0xA8, "option shot inputs");
 
+struct PlayerShotArena {
+    unsigned char beforePool[0xFA8];
+    PlayerShotSlot slots[256];
+    unsigned char betweenPoolAndGates[0x43920 - 0xFA8 - 256 * sizeof(PlayerShotSlot)];
+    int optionGate[5];
+};
+static_assert(offsetof(PlayerShotArena, optionGate) == 0x43920, "option shot gate base");
+
 inline PlayerUpdateState *CurrentPlayer() {
     return reinterpret_cast<PlayerUpdateState *>(g_PlayerStageReset);
 }
 
-inline int &OptionShotGate(PlayerUpdateState *player, int option) {
-    return *reinterpret_cast<int *>(reinterpret_cast<unsigned char *>(player) + 0x43920 + option * sizeof(int));
+static __forceinline void PlacePlayerShot(PlayerShotSlot &shot, const ZunVec3 &origin)
+{
+    const CoreFloat3 &point = reinterpret_cast<const CoreFloat3 &>(origin);
+    shot.motion.pos = point;
+}
+
+static __forceinline void PlacePlayerOptionShot(PlayerShotSlot &shot, const PlayerOptionFixedPosition &previous)
+{
+    const CoreFloat3 point = {(float)(previous.x * 0.0078125),
+        (float)(previous.y * 0.0078125), 0.0f};
+    shot.motion.pos = point;
 }
 
 inline float SignedShotRandom(unsigned int sample) {
@@ -31,18 +48,37 @@ inline float SignedShotRandom(unsigned int sample) {
 }
 }
 
+static __forceinline AnmVm *LookupPrimaryShotAnimation(unsigned int key)
+{
+    if (key == 0)
+        return 0;
+    AnmManager *manager = g_AnmManager;
+    for (AnmVmListNode *node = manager->worldVms; node != 0; node = node->next) {
+        if (node->vm->id == key)
+            return node->vm;
+    }
+    for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
+        AnmVm *const ui = node->vm;
+        if (ui->id == key)
+            return ui;
+    }
+    return 0;
+}
+
 int __stdcall SpawnPlayerShot(const ZunVec3 *origin, PlayerUpdateState *player,
     const PlayerShotDefinition *definition, int tick) {
-    if (definition->kind == 2 && OptionShotGate(player, definition->optionIndex) != 0)
+    PlayerShotArena &arena = *reinterpret_cast<PlayerShotArena *>(player);
+    PlayerShotSlot *shot = arena.slots;
+    if (definition->kind == 2 && arena.optionGate[definition->optionIndex] != 0)
         return 0;
-    PlayerShotSlot *shot = reinterpret_cast<PlayerShotSlot *>(player->unknownFA8);
     int index = 0;
-    while (shot->state != 0) {
+    do {
+        if (shot->state == 0)
+            goto InitializeShot;
         ++shot;
-        if (++index >= 256)
-            return 0;
-    }
-
+    } while (++index < 256);
+    return 0;
+InitializeShot:
     shot->state = 1;
     shot->definition = definition;
     shot->age.Initialize();
@@ -53,39 +89,36 @@ int __stdcall SpawnPlayerShot(const ZunVec3 *origin, PlayerUpdateState *player,
     shot->width = definition->width;
     shot->height = definition->height;
 
-    CoreMotionState &motion = shot->motion;
     PlayerUpdateState *positionOwner = CurrentPlayer();
-    const int option = definition->optionIndex;
-    if (option == 0) {
-        motion.pos.x = origin->x;
-        motion.pos.y = origin->y;
-        motion.pos.z = origin->z;
+    if (definition->optionIndex == 0) {
+        PlacePlayerShot(*shot, *origin);
     } else {
-        const PlayerOption &start = positionOwner->options[option - 1];
-        const CoreFloat3 point = {(float)(start.previousPosition.x * 0.0078125),
-            (float)(start.previousPosition.y * 0.0078125), 0.0f};
-        motion.pos = point;
+        const PlayerOptionFixedPosition &previous =
+            positionOwner->options[definition->optionIndex - 1].previousPosition;
+        PlacePlayerOptionShot(*shot, previous);
     }
-    motion.speed = definition->speed;
-    if (definition->angle < 995.0 || option == 0) {
-        motion.angle = NormalizeAngle(NormalizeAngle(definition->angle));
+    shot->motion.speed = definition->speed;
+    if (definition->angle < 995.0 || definition->optionIndex == 0) {
+        shot->motion.angle = NormalizeAngle(NormalizeAngle(definition->angle));
     } else {
-        const PlayerOptionOrbitState &start =
-            reinterpret_cast<const PlayerOptionOrbitState &>(positionOwner->options[option - 1]);
         if (definition->angle >= 1000.0) {
-            const float heading = start.heading;
+            const float heading = reinterpret_cast<const PlayerOptionOrbitState &>(
+                positionOwner->options[definition->optionIndex - 1]).heading;
             const float jitter = SignedShotRandom(g_AnmEffectRng.GetU32());
             const float angle = (float)(jitter * kPi / 12.0 + heading);
-            motion.angle = NormalizeAngle(NormalizeAngle(angle));
+            shot->motion.angle = NormalizeAngle(NormalizeAngle(angle));
             const float speedJitter = SignedShotRandom(g_AnmEffectRng.GetU32());
-            motion.speed = (float)(speedJitter + speedJitter + definition->speed);
+            shot->motion.speed = (float)(speedJitter + speedJitter + definition->speed);
         } else if (definition->angle >= 995.0) {
-            motion.angle = NormalizeAngle(NormalizeAngle(start.heading));
+            const float heading = reinterpret_cast<const PlayerOptionOrbitState &>(
+                positionOwner->options[definition->optionIndex - 1]).heading;
+            shot->motion.angle = NormalizeAngle(NormalizeAngle(heading));
         }
     }
+    CoreMotionState &motion = shot->motion;
     motion.UpdateVelocity();
-    motion.pos.x += definition->offsetX - motion.vel.x;
-    motion.pos.y += definition->offsetY - motion.vel.y;
+    motion.pos.x += definition->offsetX - shot->motion.vel.x;
+    shot->motion.pos.y += definition->offsetY - shot->motion.vel.y;
 
     AnmResource *resource = CurrentPlayer()->resource;
     const int script = definition->scriptIndex + 5;
@@ -97,26 +130,11 @@ int __stdcall SpawnPlayerShot(const ZunVec3 *origin, PlayerUpdateState *player,
     allocated->scriptState = 23;
     allocated->position = zero;
     resource->BindVmScript(allocated, script);
-    const AnmId id = allocated->RegisterWorldVmAtTail();
+    const unsigned int issued = allocated->RegisterWorldVmAtTail().id;
     g_Supervisor.LeaveCriticalSection(9);
-    shot->primaryVm = id;
-
-    AnmVm *vm = 0;
-    if (id.id != 0) {
-        AnmManager *manager = g_AnmManager;
-        for (AnmVmListNode *node = manager->worldVms; node != 0; node = node->next) {
-            vm = node->vm;
-            if (vm->id == id.id)
-                goto FoundVm;
-        }
-        for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
-            vm = node->vm;
-            if (vm->id == id.id)
-                goto FoundVm;
-        }
-        vm = 0;
-    }
-FoundVm:
+    shot->primaryVm.id = issued;
+    const unsigned int key = issued;
+    AnmVm *const vm = LookupPrimaryShotAnimation(key);
     if (vm == 0)
         shot->primaryVm.id = 0;
     // Registration supplies a live primary VM for the rest of the original path.
@@ -138,7 +156,7 @@ FoundVm:
     vm->position.y = (float)(motion.pos.y + 16.0);
     vm->position.z = motion.pos.z;
     if (definition->kind == 2)
-        OptionShotGate(player, definition->optionIndex) = 1;
+        arena.optionGate[definition->optionIndex] = 1;
     return 0;
 }
 

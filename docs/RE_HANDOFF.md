@@ -1,12 +1,18 @@
 # TH128 reconstruction handoff
 
-**Resume with `item-manager-calc` in `ItemManagerCalcFrontier`.** Keep
-its positioned table and pickup windows. Moving the floor across switch
-labels adds a rank binding without moving the cold block. Compare the
-first clamp successors in `FgFlowOpts` rather than moving the source
-label again. The 4,540 B CardEffect owner still needs its sample/reject
-edges: separating the latch miss duplicates fields, and the inclusive-row
-donor isn't a match.
+**Resume with `player-shot-emit` in `PlayerShotEmit`.** The cold
+**1,023 B / 38 of 42 fields positioned** owner has a byte-identical
+**715 B** prefix and **90 B** tail. Keep the arena/launch path and work
+on the primary-ID register split and secondary resource setup. Cadence
+now passes the origin in ECX; the burst frontier has a larger frame,
+while the polar leaf stays exact.
+[Cold windows](../.analysis/replay/player-shot-emit-slot-cold-windows.log) ·
+[Cold callers](../.analysis/replay/player-shot-emit-slot-cold-callers.list).
+
+For `item-manager-calc`, moving the floor across switch labels adds a
+rank binding without moving the cold block. Keep the positioned table
+and pickup windows. The 4,540 B CardEffect owner still needs its
+sample/reject edges; the inclusive-row donor isn't a match.
 For `ecl-run-main`, the `EclRunMainUnalignedCaller` receipt still replays
 **7,453 B / 180 fields** with **seven ordinary SIB-byte differences**.
 Moving the stack-member displacement does not fix the return reads;

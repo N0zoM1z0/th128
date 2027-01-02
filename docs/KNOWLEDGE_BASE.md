@@ -20466,6 +20466,39 @@ existing callers still do not establish the target's origin register in
 the current link. No source retained.
 [Allocation and cadence controls](../.analysis/replay/player-shot-emit-allocation-and-cadence.log).
 
+#### The selected shot slot restores the emitter's opening and launch
+
+JP v1.00a / VC10 RTM `/GL`, `player-shot-emit` (`0x0043ED60`): use the
+same arena for the bounded slot search and option gate. Keep the normal
+origin as three copied coordinate words, the option start as its own
+fixed-point pair, the live option byte in the angle paths, and the slot
+as the speed/heading owner. This restores the incoming ECX origin and
+post-tested 256-slot search. Borrow the position for the X correction,
+but keep the velocity and Y correction on the slot. Capture the issued
+ID word before unlocking and resolve the two animation lists separately.
+
+The cold `PlayerShotEmit` owner goes **998 → 1,023 B** and **13 → 38 of
+42 positioned fields**, with all 42 external identities and addends
+verified. The **715 B** prefix (`+0x0..+0x2CB`, exclusive) and **90 B**
+tail (`+0x3A5..+0x3FF`) agree in place, including their branch bytes.
+The remaining four fields are the ANM manager, secondary resource and
+creation call, and the callback's live player load. This is a frontier:
+the complete linked replay still rejects their positions.
+
+The shared cold link still matches `player-shot-burst-polar` (**32 B**).
+Cadence now passes the origin in ECX but still pushes the player before
+the origin LEA (**76 B / three fields / six ordinary bytes**). The burst
+frontier moves **208 → 229 B** in this graph and emits a stack cookie;
+its separate native XY temporary did not recover the original frame.
+Do not change security flags to match that caller. The typed registration
+result and a separate inline creation owner are neutral in the emitter;
+work on the lookup/secondary setup, not on the positioned launch.
+[Cold owner and windows](../.analysis/replay/player-shot-emit-slot-cold-windows.log) ·
+[Cold callers](../.analysis/replay/player-shot-emit-slot-cold-callers.list) ·
+[Exact consumer](../.analysis/replay/player-shot-burst-polar-slot-cold.json) ·
+[Owner controls](../.analysis/replay/player-shot-emit-primary-id-lifetimes.log) ·
+[Burst controls](../.analysis/replay/player-shot-emit-burst-native-origin.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a
