@@ -50199,6 +50199,35 @@ seven-byte owner unchanged.
 [Result joins](../.analysis/replay/ecl-run-seven-byte-result-joins.log) ·
 [Predicate controls](../.analysis/replay/ecl-run-less-than-predicate-ownership.log).
 
+The checked-raw add donor reaches **7,453 B / 180 fields / 12 ordinary
+bytes** with a borrowed integer tag decoder and context float readers for
+both `>=` operands. Relative to the maintained seven-byte owner it fixes
+`+0xAE`, `+0x444`, and `+0x483`. Its other eight differences are just four
+branch displacements: `>=` false and true jump to `+0x128F` and `+0x05E2`
+instead of `+0x0ED8` and `+0x0B6F`, and both OR-true edges jump to
+`+0x11A4` instead of `+0x11F7`. The `>=` payloads and tags agree again.
+Keep the donor private; none of the tested OR/NOT publisher receivers
+restores those joins. The value-return integer decoder loses field replay,
+and returning the original status or moving the raw success branch is
+neutral on the donor.
+[Donor branch proof](../.analysis/replay/ecl-run-add-donor-twelve-byte-proof.log) ·
+[Private source](../.analysis/work/focus/ecl-run-add-donor-ge-pair-private.candidate.cpp) ·
+[Add operand conversion](../.analysis/replay/ecl-run-add-word-conversion-boundaries.log) ·
+[Status and publication](../.analysis/replay/ecl-run-add-raw-status-and-result-lanes.log) ·
+[`>=` left operand](../.analysis/replay/ecl-run-add-donor-ge-left-payload.log) ·
+[Result receivers](../.analysis/replay/ecl-run-add-donor-result-receivers.log).
+
+On the maintained owner, direct saved-cursor restoration into `stack.sp`
+emits **7,445 B** whether written as a raw `Pop` or a checked word. Sharing
+one frame receiver for all three resume reads keeps **7,453 B / 180 fields**
+but raises the residual to **29**. A separate equality-left decoder with a
+committed tag cursor still trades the payload and tag SIBs and keeps only
+174 of 180 field keys at the original positions. No maintained source
+changed.
+[Resume restore](../.analysis/replay/ecl-run-resume-live-frame-restore.log) ·
+[Equality tag separation](../.analysis/replay/ecl-run-equality-left-tag-cursor-separation.log) ·
+[Field positions](../.analysis/replay/ecl-run-equality-left-tag-committed-cursor-fields.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):

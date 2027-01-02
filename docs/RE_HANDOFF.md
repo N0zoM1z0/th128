@@ -1,11 +1,12 @@
 # TH128 reconstruction handoff
 
-**Resume with `ecl-run-main`.** Its complete 7,453 B owner still replays all
-180 fields with seven scale-one SIB differences. Start with one operand
-producer and keep the ordered `<=` reader and shared result joins intact.
-`card-effect-manager-update` remains at 123 of 171 positioned external
-fields: splitting the final probe did not improve either row layout, and
-making its miss own the advance duplicates both coordinate conversions.
+**Resume with `ecl-run-main`.** The maintained 7,453 B owner replays all
+180 fields with seven scale-one SIB differences. A private checked-add
+[donor](../.analysis/work/focus/ecl-run-add-donor-ge-pair-private.candidate.cpp)
+fixes both add tags and one resume load at the same extent and fields,
+but trades them for eight bytes in four shared-result branch displacements.
+[Compare the outgoing edges](../.analysis/replay/ecl-run-add-donor-twelve-byte-proof.log)
+before changing any more readers; do not promote the donor yet.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
