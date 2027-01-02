@@ -48624,6 +48624,29 @@ listing without fixing the one-byte selector gap.
 [Selector lane controls](../.analysis/replay/player-init-two-selector-lanes.log) ·
 [Cache and load exits](../.analysis/replay/player-init-cache-publication-edges.log).
 
+The equal-extent direct-preload controls do **not** close the selector.
+Both still begin it with the five-byte `MOV EAX,[abs]` and reach
+registration at `+0x7E`, one byte early. Their first displaced field is
+`+0x62 → +0x61`; the drift disappears only at the rank-threshold store
+field `+0x175`, after different power-word loads and multiply code.
+There are still 43 resolved field identities. Do not treat the added byte
+in that later window as a resource-prefix repair.
+[Selector disassembly](../.analysis/replay/player-init-resume57-direct-selector-layout.log) ·
+[Ordered field deltas](../.analysis/replay/player-init-resume57-direct-extent-deltas.log).
+
+Reusing a two-word scratch across preload and shot load, selecting from a
+native two-column path table with the copied selectors, or isolating either
+failure log inline preserves the **1,484 B / nine-position** diagnostic.
+Using the loader's typed header slot for cached adoption adds two listing
+differences. A shared source failure label, whether terminal or in the
+preload-error branch, emits **1,494 B**. Typed cache adoption and an
+explicit loader status likewise do not close the selector. Keep the
+matching rebased suffix; no source retained.
+[Selector scratch](../.analysis/replay/player-init-live-selection-scratch.log) ·
+[Native row and header](../.analysis/replay/player-init-native-shot-row-and-loader-header.log) ·
+[Cache publication](../.analysis/replay/player-init-cache-and-header-publication.log) ·
+[Failure ownership](../.analysis/replay/player-init-resource-failure-ownership.log).
+
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `DrawGuiOverlay` at `0x00422680`: read

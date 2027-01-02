@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
-**Resume with `player-initialize`.** The maintained recipe is still one
-byte short in the resource-selection prefix. Preserve the rebased 1,358 B
-post-load suffix and all 43 field identities while isolating the cache-miss
-setup. `laser-curve-run-ex` still has two missing external identities;
-its 2,004 B timed-split donor remains private. The extra case-8 store and
-delay cursor split in that donor both predate address-mode selection.
+**Resume with `player-move-from-input`.** Keep the exact 311 B entry and
+53 B position-publication block. Isolate the two-byte option-retirement
+shift without reopening the short steps or rendering tail. The private
+Y-lane donor has the wrong frame. `player-initialize` remains one byte
+short at the selector: the equal-extent direct-preload donor adds the
+byte in the later rank calculation, not in the loader setup.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -32,7 +32,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit player-initialize
+scripts/repo-python scripts/compare-linked-function.py --unit player-move-from-input
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
