@@ -13702,6 +13702,23 @@ support diagnostic, not a new exact claim.
 [Registered donor](../.analysis/freeze-manager-current/volley-registered-sound-context.log) ·
 [Scoped cold parity](../.analysis/freeze-manager-current/volley-donor-cold.parity.log).
 
+A fresh receipt census distinguishes the **151 B** CardEffect volley
+support (aim is an address anchor) from the **140 B** standalone, Line EX
+and Curve EX copies (101 B aim provider). All four have four linked
+fields. Adding the verified VC10 `/GL` aim object from Curve EX to the
+CardEffect link changes its volley to **140 B**, with the exact same
+**4,540 B / 177-field CardEffect candidate** as before. The 140 B body
+already has the correct ESI packet and ECX aim arguments; its missing
+seven bytes come from the local eight-byte alignment and ESP-relative
+homes. Casting a double aim down at each shot emits **146 B** but adds
+real qword storage and a conversion spill. Narrowing once before the
+walk is neutral at **140 B**. Keep the current providers and look for
+the real alignment edge rather than changing arithmetic precision.
+[Context census](../.analysis/replay/volley-current-provider-contexts.log) ·
+[Real aim relink](../.analysis/replay/card-sweep-existing-aim-provider-relink.log) ·
+[CardEffect parity](../.analysis/replay/card-sweep-existing-aim-provider-parity.log) ·
+[Aim storage controls](../.analysis/replay/volley-aim-result-storage.log).
+
 Keep the nine bullet-neighbor tests in one inline predicate. Its source
 boundary leaves the bullet grid byte-identical but restores the order of
 the two x87 operands in the scaled HUD addition. The last **192 B / four
@@ -47054,6 +47071,18 @@ additional source retained.
 [Dimension controls](../.analysis/replay/curve-count-sprite-dimension-ownership.log) ·
 [Boss ID controls](../.analysis/replay/curve-count-boss-slot-ownership.log).
 
+Passing the live boss to each lookup, returning contact before publishing
+it, or moving sample/index advancement into the loop body is neutral at
+**741 B / 28 fields / 28 differing bytes**. So are an explicit miss edge,
+reordering the three counter definitions by target address, and copying
+the sampled point with `memcpy`. A common world/UI list iterator emits
+**768 B**; borrowing the live point instead of copying it emits **725 B**.
+Neither fixes the EBX/EDI exchange while retaining the owner. No source
+changed.
+[Lookup and latch controls](../.analysis/replay/curve-count-boss-lookups-and-latch.log) ·
+[Branch controls](../.analysis/replay/curve-count-branch-ownership-controls.log) ·
+[Point controls](../.analysis/replay/curve-count-point-and-query-ownership.log).
+
 ## The laser cancels, and an inline helper that fixes operand order (2026-12-27)
 
 VC10 RTM, `/GL`. Closed `LaserInfiniteCancel::CancelInBox` (`0x0042DBA0`,
@@ -49231,6 +49260,17 @@ fields and raises prefix ordinary differences **30 → 59**, with or
 without the ordinate or packed-color store in the helper. Keep the
 existing prefix and decoder boundary.
 [Style and output controls](../.analysis/replay/gui-overlay-bonus-style-and-decoder-outputs.log).
+
+Changing the real comma formatter and all three overlay callers to
+position-first preserves the helper's **270 B** extent and all **86**
+overlay field identities, but grows the overlay to **1,751 B** and drops
+its positioned fields to **45**. It does not reproduce the target score
+call schedule. An inline position-first wrapper retaining the existing
+formatter contract is neutral; publishing score depth before sampling the
+points also keeps **1,750 B / 83 positioned**, but worsens the listing
+from 38 to 46 differences. Keep the existing source and recipes.
+[Call-contract trials](../.analysis/replay/gui-overlay-comma-number-call-contract.log) ·
+[Full field census](../.analysis/replay/gui-overlay-comma-number-call-fields.log).
 
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 

@@ -23,15 +23,22 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-Continue with `laser-curve-count-in-box` in `LaserFreezeCount`. The
-complete **741 B** owner now replays **all 28 linked fields**; the 28
-remaining ordinary bytes are an EBX/EDI exchange. Keep the nonempty
-scan gate, separate sprite lookups, and manager reload before geometry.
-Both exact sibling counters pass in the same build. Check the receipt:
+For Curve EX and CardEffect, follow their shared `ShootEnemyVolley`
+provider. The **140/147 B** body with the real aim callee already has the
+correct ESI packet and ECX aim arguments; it lacks the eight-byte frame
+alignment. The **151 B** CardEffect support copy has an aim anchor, not
+the real callee. Substituting the verified aim object returns it to
+140 B without changing any CardEffect code or fields. Find the original
+alignment edge without changing the `float` aim calculation:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-count-in-box
+scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-shoot-volley
 ```
+
+`laser-curve-count-in-box` still replays **741 B / 28 fields**, with 28
+ordinary bytes due to one EBX/EDI exchange. The boss-lookup and loop
+controls did not resolve it. Both exact siblings passed in the last
+`LaserFreezeCount` build. Do not reopen the aligned field positions.
 
 The adjacent `laser-curve-cancel-box` is still **1,057/1,065 B**. Keep
 the real rectangle-segment caller and 0x380 frame. The returned-count
