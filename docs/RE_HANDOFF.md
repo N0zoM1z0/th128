@@ -23,15 +23,20 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-Continue `TitleCardHistory::RefreshRows`: both text paths now read the
-current record and advance the scan at the loop latch. The cold owner is
-**851 B / eight of 16 fields positioned**. Preserve the latch and the exact
-**2,812 B** `UpdateTitleMode10` caller. Next isolate the scaled-record base
-and name-copy pointer lifetimes through the seen-row VM search.
+Continue `LaserLineInf::Slot01` at **1,734 B / 23 replayed fields / 22
+ordinary differences**. Keep the existing bounce publication order;
+early mask capture still uses ESI and adds byte differences. The turn
+mode load and the volley X input order remain independent leads.
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit title-card-history-rows
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-commands
 ```
+
+`TitleCardHistory::RefreshRows` remains **851 B / eight of 16 fields
+positioned**, with both counters read from the displayed record. The
+name-buffer, counter and VM-head controls reproduce the current owner;
+the split byte-base views shrink it. Preserve the latch and the exact
+**2,812 B** `UpdateTitleMode10` caller.
 
 CardEffect's normal-hit entry is still open. Keep the **1,251 B** prefix
 and the rebased hit and UI windows in the **4,540 B** candidate. A real

@@ -26431,6 +26431,14 @@ exactly the same **22 ordinary differences**. The late mode load is not
 specific to assigning through `LineExMotion` directly.
 [Destination controls](../.analysis/replay/line-ex-advancing-destination.log).
 
+Capturing the bounce mask before publishing the decremented limit moves
+the mask load ahead of the limit and count stores, but still assigns
+ESI instead of ECX. It retains **1,734 B / 23 fields** with **36**
+ordinary differences (41 when the capture also precedes the decrement).
+Borrowing the mutable limit through a reference is neutral relative to
+the 36-byte variant. Keep the live limit/count/mask publication order.
+[Bounce liveness controls](../.analysis/replay/line-ex-bounce-operand-liveness.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
@@ -45551,8 +45559,8 @@ JP TH128 v1.00a / VC10 RTM `/GL`. `title-card-history` (2,812 B) and
   `TitleCardHistory::RefreshRows` closer (not exact) switched its private
   `this` to `EDX` and removed the three remaining caller differences.
 
-`title-card-history-rows` (`0x0044CEF0`, 851 B) is still open at 835 B with
-193 of 253 instructions aligned. Indexing a
+At this checkpoint, `title-card-history-rows` (`0x0044CEF0`, 851 B) reached
+835 B with 193 of 253 instructions aligned. Indexing a
 `{ char pad[0x37A0]; CardHistoryRecord records[250]; }` view gives the
 original `index * 0x98` base plus displacement. What remains: the original
 keeps that base in `EBX` across both arms and spills the record pointer;
@@ -45576,6 +45584,22 @@ six other affected exact units passed using verified support objects.
 [Cold field audit](../.analysis/replay/title-card-history-current-record-cold-parity.log) ·
 [Seen/unseen controls](../.analysis/replay/title-card-current-record-followup.log) ·
 [Consumer comparisons](../.analysis/replay/title-card-history-current-record-consumer-parity.log).
+
+Named counter snapshots, a value snapshot of the row's VM ID, an inline
+name-preparation helper, a loop-wide name buffer and independent world/UI
+head reads all reproduce the **851 B** candidate byte for byte after
+relocation normalization and retain all **16** bindings. Moving the
+scan advance into the format arms reopens the short layout. The
+scaled byte-base forms reach **835–836 B**; keeping a live end pointer
+for padding shrinks it to **819 B**. The native seen-row VM lookup
+outlines the search and emits **758 B**, contrary to the target's two
+inlined list walks. No source retained. The read-only live-range trace
+reproduces the full candidate; it does not yet map the record and index
+lifetimes to specific allocation choices.
+[Neutral variants](../.analysis/replay/title-card-history-lifetime-neutral-parity.log) ·
+[Base controls](../.analysis/replay/title-card-history-storage-base.log) ·
+[VM controls](../.analysis/replay/title-card-history-seen-vm-search.log) ·
+[C2 allocation trace](../.analysis/replay/title-card-history-live-ranges.log).
 
 ## Two x87 operand-order levers (2026-12-24)
 
