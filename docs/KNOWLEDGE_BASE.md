@@ -47609,6 +47609,31 @@ store. Keep the stronger donor private; no additional source improvement.
 [Path and flag controls](../.analysis/replay/title-frame-idle-demo-path-and-flags.log) ·
 [Stage address and rank controls](../.analysis/replay/title-frame-stage-address-and-rank-order.log).
 
+**Send startup route one through the ordinary mode-1 continuation after
+setting its mode.** VC10 RTM `/GL` keeps both emitted mode-1 calls in
+place but points the switch entry and fallback at the first call's draw
+publication. The join initially reversed the x87 timer add operands;
+borrowing the live speed through both the test and add restores them.
+The cold owner is **1,180 B / 65 of 79 external and 18 of 18 local
+positioned**. The entire **869 B / 71-field** suffix at `+0x137..+0x49C`
+agrees, including the physical dispatch table. Ordinary positions outside
+unresolved fields fall **51 → 43**, all in the **311 B** idle-demo prefix;
+listing differences fall **22 → 18**. Strict replay still rejects the prefix.
+Keep direct startup-route stores. The reference-taking reset helper gives
+the same frame suffix but moves the startup route ahead of the loaded rank
+in the **1,840 B** `title-replay-select` consumer. Even taking the address
+only at the ordinary entry causes that regression. Direct stores remove it
+without losing any frame matches. All **22 affected exact units in 17
+contexts** pass with the direct stores. Writing the stage and statistics
+through independent word references is neutral; moving the stage-pointer
+store between the statistic and rank reads loses six positioned fields.
+[Cold suffix proof](../.analysis/replay/title-frame-mode-one-direct-route-suffix-proof.log) ·
+[Exact consumer replay](../.analysis/replay/title-frame-mode-one-direct-route-consumers.log) ·
+[Replay-select field coupling](../.analysis/replay/title-frame-route-with-replay-select.log) ·
+[Prefix field census](../.analysis/replay/title-frame-mode-one-idle-prefix-fields.log) ·
+[Stage and route controls](../.analysis/replay/title-frame-staged-fields-and-route-joins.log) ·
+[Timer controls](../.analysis/replay/title-frame-route-and-timer-publication.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:

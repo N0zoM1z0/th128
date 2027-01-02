@@ -92,15 +92,16 @@ __forceinline void PublishDemoStage(int first, RibGameState &state, int &current
 
 __forceinline void TickTitleTimer(ZunTimer &timer)
 {
+    const float &speed = *timer.gameSpeed;
     timer.previous = timer.current;
-    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f)
+    if (speed > (double)0.99f && speed < 1.01f)
     {
         ++timer.current;
         timer.currentF = (float)((double)timer.currentF + 1.0);
     }
     else
     {
-        const float next = *timer.gameSpeed + timer.currentF;
+        const float next = speed + timer.currentF;
         timer.currentF = next;
         timer.current = (int)next;
     }
@@ -216,9 +217,7 @@ __declspec(noinline) int TitleFrameView::Update()
             if (route == 1)
             {
                 Ow1SetMode(modeOwner, 1);
-                draw->flags |= 2U;
-                UpdateTitleMode1(this);
-                break;
+                goto mode1;
             }
             if (route == 2)
             {
