@@ -51315,6 +51315,27 @@ exposing the large-award X address loses dispatch positions at **2,812 B**.
 [Retirement lanes](../.analysis/replay/item-calc-live-retirement-lanes.log) ·
 [Pan controls](../.analysis/replay/item-calc-bonus-notice-pan-flow.log).
 
+Reusing the retained C2 trace against the current Calc receipt accounts for
+all **722 emissions / 2,372 non-field bytes**. The large-award pan forms its
+`reserve → address copy → FLD` order by `Color` exit. Final flow compacts
+those operations but does not invert their order. The target instead has
+`address copy → FLD → reserve`, with EDX holding the position, not ECX.
+Outside the displaced clamp/retirement region, the other ordinary
+mismatches are transfers to the displaced retirement entries, not pickup
+arithmetic. [Pan phase proof](../.analysis/replay/item-calc-resume55-pan-phase-proof.log).
+
+A raw rank member that owns both bounds is neutral in either paid arm.
+Separating its credit and bounds into two operations emits **2,812 B** and
+loses all ten local positions. A named small-floor continuation keeps
+**2,824 B / 25 listing differences / 109 field positions**, even when the
+in-range path explicitly jumps back. Early payment exits in the large arm
+are neutral. An early retirement in the small arm duplicates the tail:
+**2,920 B / 117 fields** on failure, **2,960 B / 118 fields** on success.
+Keep the current small retirement and large shared exit. No source retained.
+[Rank member](../.analysis/replay/item-calc-rank-member-and-clamp-stage.log) ·
+[Floor exits](../.analysis/replay/item-calc-rank-floor-and-exit-stage.log) ·
+[Payment exits](../.analysis/replay/item-calc-payment-exits-and-retirement-tail.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):

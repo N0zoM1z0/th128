@@ -1,13 +1,12 @@
 # TH128 reconstruction handoff
 
-**Resume with `item-manager-calc`.** Preserve the pickup, score and popup
-windows; the floor-first donor worsens the full byte audit even though
-its listing is shorter. Compare the retirement and floor successors in
-`ItemManagerCalcFrontier`. The ECL checked-add donor remains private:
-[flow tracing](../.analysis/replay/ecl-run-resume54-branch-route-proof.log)
-puts three divergent result edges before the first observed flow stage,
-not in the final tail merge. The maintained ECL owner still differs by
-seven SIB bytes with all 180 fields replayed.
+**Resume with `laser-curve-run-ex`.** The private timed-split donor restores
+both missing external identities. Keep the two 119 B interval entries and
+175 B volley setup while isolating the case-8 terminal publication and the
+cursor exits. Do not use that donor for exact acceptance. The latest
+`item-manager-calc` controls leave its floor/retirement layout unchanged;
+[the pan trace](../.analysis/replay/item-calc-resume55-pan-phase-proof.log)
+shows the mismatched operand order already present at `Color` exit.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +33,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
+scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-run-ex
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
