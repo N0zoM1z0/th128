@@ -48067,6 +48067,20 @@ strict replay still rejects the four displaced fields. Keep the shared updater.
 [Unused helper controls](../.analysis/replay/item-rank-unused-helper-controls.log) ·
 [Consumers](../.analysis/replay/item-rank-shared-update-consumers.log).
 
+Reporting just whether the paid small-power award hit the rank ceiling
+is neutral at **2,824 B / 109 positioned fields**. Using that flag to
+retire immediately duplicates the retirement path (**2,960 B**); making
+the case break to the switch-wide retirement emits **2,820 B** and loses
+all ten placed local bindings. A shared live rank with two independent
+clamp tests is neutral. For the large award, borrowing the same position
+for the popup and pan, or moving both into a toast helper, reproduces the
+original listing differences. Sampling a full position after the popup
+instead grows to **2,832 B**. Neither the rebased blocks nor the pan improve;
+no source retained.
+[Ceiling and finish](../.analysis/replay/item-calc-paid-ceiling-and-finish-cohorts.log) ·
+[Rank and toast](../.analysis/replay/item-calc-rank-and-toast-publication.log) ·
+[Canonical field census](../.analysis/replay/item-calc-resume66-fields.log).
+
 ### Bullet frame: the active center does not follow borrowed displacement outputs
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `BulletFrameOwner::Update` (`0x00408640`):
