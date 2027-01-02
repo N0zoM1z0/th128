@@ -50144,6 +50144,17 @@ one). Keep the snapshot as a private size control.
 [Timeout capture proof](../.analysis/replay/curve-ex-timeout-duration-snapshot-proof.log) ·
 [Duration and reject controls](../.analysis/replay/curve-ex-duration-and-reject-edges.log).
 
+On that snapshot donor, moving the angular terminal cap across the cursor
+increment, factoring only the cap, and borrowing the angle directly all
+leave **2,004 B / 16 positioned fields**. Handing off the terminal field
+instead of the interval drops to 13 positioned. Making the angular cap
+structurally match the linear cap with native speed addresses lets LTCG
+merge the paths again (**1,788 B**, with six target bindings lost); moving
+the polar record to the linear successor preserves all bindings but
+positions only 12. Keep the separated successor as a diagnostic donor.
+[Terminal publication](../.analysis/replay/curve-ex-angular-terminal-publication.log) ·
+[Output lanes](../.analysis/replay/curve-ex-angular-terminal-lanes.log).
+
 The split relink under the debugger reproduces all **2,008 B** of its
 VC10 donor. The extra case-4 `MOV [ESP+0x14],EDX` at `+0x1C1` already
 exists at local-register allocation exit. The unknown-opcode advance
