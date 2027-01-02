@@ -48453,6 +48453,23 @@ window and fails the field audit. No source retained.
 [X-word controls](../.analysis/replay/gui-overlay-chance-positioned-x-word.log) ·
 [Best-time pair](../.analysis/replay/gui-overlay-best-time-result.log).
 
+Returning the boss anchor by value from the style preparer emits
+**1,768 B**; letting that helper also publish scale emits **1,762 B**.
+Writing through a point reference or three lane references keeps **1,750 B**
+and the exact percentage window, but still trades the placed Y literal
+for a displaced X literal. Preparing the current-score display as a typed
+number for the call emits **1,752 B** with either a sampled or borrowed
+continue digit. Returning the pointer from the depth publisher emits
+**1,775 B**, or **1,777 B** with the typed number. Keep those boundaries
+in the caller. Sampling the bonus and timer IDs before constructing their
+anchors is neutral; the record that retains both the sampled ID and the
+live clear destination reproduces all **1,406 non-field bytes** and all
+**86 decoded bindings** of the maintained candidate, not the target.
+[Boss output controls](../.analysis/replay/gui-overlay-boss-anchor-output.log) ·
+[Score call controls](../.analysis/replay/gui-overlay-current-score-call-inputs.log) ·
+[Lookup controls](../.analysis/replay/gui-overlay-vm-id-before-anchor.log) ·
+[Candidate parity](../.analysis/replay/gui-overlay-vm-id-before-anchor-parity.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
