@@ -47015,10 +47015,29 @@ VC10 RTM, `/GL`. Found while closing the laser counters `0x0042C870` and
   18 bytes short: C2 treats its value as fixed. Assign in the probe every
   global that the original assigns elsewhere.
 
-Open point for `0x00431800` (63 of 226 differ): the original keeps
-`g_FreezeEnemyMgr` in `EBX` and reloads `g_AnmManager` at each list walk; ours
-does the opposite. One more use of `g_FreezeEnemyMgr` in the loop flips it. About
-700 other spellings do not.
+### The curve box count keeps the enemy manager across both sprite lookups
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `LaserCurveFreeze::CountInBox`
+(`0x00431800`). Capture the enemy manager after admitting a nonempty
+sample scan. Resolve the boss sprite separately for height and width
+through that receiver, then refresh the manager before reading the boss
+position. Initialize the scan index before admission and advance the
+sample pointer before the index. This restores **741 B** (was 744 B),
+all four animation-manager reloads, and the early enemy-manager field.
+The complete manifest replays **28 fields** and every remaining byte
+belongs to the same EBX/EDI exchange. The target keeps `this` in EDI and
+uses EBX for the enemy manager and second lookup's node VM; the cold
+candidate does the reverse. No exact credit.
+
+Taking the early empty return grows to **755 B**. Borrowing the manager
+as `const`, separating eligibility or scoring into inline functions, or
+inlining a complete scan worker all tie the **28-byte** result. Using the
+live singleton independently at each lookup returns to **744 B**. Both
+exact counters in the same cold `LaserFreezeCount` build passed.
+[Target field survey](../.analysis/replay/curve-count-target-survey.log) ·
+[Cold strict result](../.analysis/replay/curve-count-live-receiver-cold-laser-curve-count-in-box.json) ·
+[Register proof](../.analysis/replay/curve-count-live-receiver-register-proof.log) ·
+[Allocation controls](../.analysis/replay/curve-count-receiver-allocation-cohorts.log).
 
 ## The laser cancels, and an inline helper that fixes operand order (2026-12-27)
 

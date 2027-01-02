@@ -63,6 +63,17 @@ __forceinline void TouchBoss(const ZunVec3 &point, int *bossTouched)
 }
 }
 
+namespace {
+__forceinline AnmFileEntry *CurveBossSprite(FreezeEnemyMgr &enemies)
+{
+    FreezeBoss *const boss = enemies.boss;
+    AnmVm *const vm = FindVm(boss->animation);
+    if (vm == 0)
+        boss->animation.id = 0;
+    return vm->anmFileEntry;
+}
+}
+
 // 0x00431800
 int LaserCurveFreeze::CountInBox(const ZunVec3 *center, const ZunVec3 *extent, float boxAngle,
     int, int skipProtected, int *bossTouched)
@@ -72,24 +83,38 @@ int LaserCurveFreeze::CountInBox(const ZunVec3 *center, const ZunVec3 *extent, f
 
     int hits = 0;
     const LaserCurveSample *sample = samples;
-    for (int i = 0; i < sampleCount; ++i, ++sample) {
-        const ZunVec3 point = sample->position;
-        if (*bossTouched == 0)
-            TouchBoss(point, bossTouched);
-        if (Ew1bPointInRotatedRect(center->x, center->y, extent->x, extent->y, boxAngle,
-                point.x, point.y)) {
-            ++hits;
-            int value = 15;
-            if (speed >= 12.0f)
-                value = 45;
-            else if (speed >= 4.0f && speed < 12.0f)
-                value = (int)(((speed - 4.0) * 0.125 * 2.0 + 1.0) * 15.0);
-            if (width >= 96.0f)
-                value = (int)(value + 3.0 + 1.0);
-            else if (width >= 16.0f && width < 96.0f)
-                value = (int)((width - 16.0) / 80.0 * 3.0 + value + 1.0);
-            g_LmLaserMgr->flags5F8 += value;
-        }
+    int i = 0;
+    if (sampleCount > 0) {
+        FreezeEnemyMgr *enemies = g_FreezeEnemyMgr;
+        do {
+            const ZunVec3 point = sample->position;
+            if (*bossTouched == 0) {
+                // Each extent resolves the boss sprite separately. Refresh
+                // the manager for the position after those two lookups.
+                const AnmFileEntry *height = CurveBossSprite(*enemies);
+                const AnmFileEntry *width = CurveBossSprite(*enemies);
+                enemies = g_FreezeEnemyMgr;
+                FreezeBoss *const boss = enemies->boss;
+                if (Ew1bCircleIntersectsRotatedRect(boss->x, boss->y,
+                        (float)(width->spriteWidth * 0.75), (float)(height->spriteHeight * 0.75),
+                        0.0f, point.x, point.y, 8.0f))
+                    *bossTouched = 1;
+            }
+            if (Ew1bPointInRotatedRect(center->x, center->y, extent->x, extent->y, boxAngle,
+                    point.x, point.y)) {
+                ++hits;
+                int value = 15;
+                if (speed >= 12.0f)
+                    value = 45;
+                else if (speed >= 4.0f && speed < 12.0f)
+                    value = (int)(((speed - 4.0) * 0.125 * 2.0 + 1.0) * 15.0);
+                if (width >= 96.0f)
+                    value = (int)(value + 3.0 + 1.0);
+                else if (width >= 16.0f && width < 96.0f)
+                    value = (int)((width - 16.0) / 80.0 * 3.0 + value + 1.0);
+                g_LmLaserMgr->flags5F8 += value;
+            }
+        } while ((++sample, ++i, i < sampleCount));
     }
     return hits;
 }

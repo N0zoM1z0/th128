@@ -23,16 +23,19 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-For the next substantial pass, check `laser-curve-cancel-box` in
-`LaserCurveCancel`. The retained owner is **1,057/1,065 B** with all 18
-external identities. A private returned-count scan restores the early
-center save but not extent, and expands the frame; do not promote it.
-Preserve the real rectangle-segment caller, the 0x380 frame, and the
-rebased trim windows. Start with the receipt:
+Continue with `laser-curve-count-in-box` in `LaserFreezeCount`. The
+complete **741 B** owner now replays **all 28 linked fields**; the 28
+remaining ordinary bytes are an EBX/EDI exchange. Keep the nonempty
+scan gate, separate sprite lookups, and manager reload before geometry.
+Both exact sibling counters pass in the same build. Check the receipt:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-cancel-box
+scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-count-in-box
 ```
+
+The adjacent `laser-curve-cancel-box` is still **1,057/1,065 B**. Keep
+the real rectangle-segment caller and 0x380 frame. The returned-count
+scan saves only the center pointer and expands the frame.
 
 Curve EX's two target timed arms are **247 B** each, with identical
 relative bindings and cap paths. Member-pointer outputs in the split
