@@ -50466,6 +50466,26 @@ changed.
 [Equality tag separation](../.analysis/replay/ecl-run-equality-left-tag-cursor-separation.log) ·
 [Field positions](../.analysis/replay/ecl-run-equality-left-tag-committed-cursor-fields.log).
 
+The three untagged return words do not improve when the context-to-stack
+member displacement is attached to the byte base, to the checked cursor,
+or to the already formed address. All three layouts emit **7,469 B** if
+used for the entire return, and the cursor-only typed copy retains
+**7,453 B** but displaces fields. Reversing the typed reader's arguments
+has the same outcomes. The read-only VC10 RTM `/GL` trace already has the
+unchanged first two resume address roles at `Lower` exit, in both the
+maintained link and the rejected base-snapshot link.
+
+In opcode 59, even reversing the operands of the commutative equality
+keeps **7,453 B** but fails field replay. The native byte tag helper
+combined with reversed opcode 61 retains **114 external and 66 local**
+fields, but 19 field sites differ; the first conversion call moves from
+`+0xB18` to `+0xB1E`. These are not local fixes for `+0xAB6`. The
+canonical owner still replays **7,453 B / 180 fields / seven SIB bytes**.
+[Resume controls](../.analysis/replay/ecl-run-resume69-member-displacement.log) ·
+[Phase proof](../.analysis/replay/ecl-run-resume68-base-phase-audit.log) ·
+[Equality controls](../.analysis/replay/ecl-run-resume69-equality-sibling.log) ·
+[Field sites](../.analysis/replay/ecl-run-resume69-equality-field-sites.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):

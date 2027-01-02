@@ -1,14 +1,16 @@
 # TH128 reconstruction handoff
 
-**Resume with `ecl-run-main`.** The current `EclRunMainUnalignedCaller`
-receipt replays **7,453 B / 180 fields** with **seven ordinary SIB-byte
-differences**. Work on the three resume transfers first; preserve the
-case-66 shared reader and the existing comparison joins. The private
-checked-add donor still trades better operands for worse destinations.
-For `laser-curve-run-ex`, keep the **2,004 B / 31 external identities /
-16 positioned** donor private: changing the case-8 orientation owner or
-borrowing its inputs earlier does not remove the transfer before the cap.
-[ECL strict replay](../.analysis/replay/ecl-run-resume67-strict.json) ·
+**Resume with `card-effect-manager-update`.** The 4,540 B owner needs
+its laser sample/reject edges before the grid and HUD stack homes.
+For `ecl-run-main`, the `EclRunMainUnalignedCaller` receipt still replays
+**7,453 B / 180 fields** with **seven ordinary SIB-byte differences**.
+Moving the stack-member displacement does not fix the return reads;
+reversing the equality operands moves conversion fields at equal extent.
+Preserve the case-66 reader and existing joins. For `laser-curve-run-ex`,
+keep the **2,004 B / 31 external identities / 16 positioned** donor
+private; the extra case-8 transfer before the cap is still open.
+[ECL strict replay](../.analysis/replay/ecl-run-resume68-strict.json) ·
+[Equality field sites](../.analysis/replay/ecl-run-resume69-equality-field-sites.log) ·
 [Curve donor parity](../.analysis/replay/curve-ex-resume67-archived-donor-parity.log).
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
