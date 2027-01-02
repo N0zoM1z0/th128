@@ -4,10 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`gui-overlay-draw`: recover the chance numerator and boss Y field without
-moving the matched score and percentage windows. ANM Mode 2/3 retains its
-private 10-byte witness; the row and rounded-sum lifetime controls did not
-improve it.
+`laser-curve-draw`: preserve the submission tail and work on the first
+sample heading and cursor spill. The latest `gui-overlay-draw` receiver
+changes did not position the chance and boss fields together; keep its
+matched score and percentage windows.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit gui-overlay-draw
+scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-draw
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

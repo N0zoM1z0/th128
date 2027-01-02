@@ -48599,6 +48599,22 @@ live clear destination reproduces all **1,406 non-field bytes** and all
 [Lookup controls](../.analysis/replay/gui-overlay-vm-id-before-anchor.log) ·
 [Candidate parity](../.analysis/replay/gui-overlay-vm-id-before-anchor-parity.log).
 
+The boss ordinate/style helper alone is neutral. Sampling the packed
+color across it again positions the Y literal but moves X by six bytes;
+ordinary boss differences are 18 instead of 19 at their respective field
+positions. A shared `AsciiInf &` then raises them to 23. The positioned
+chance donor remains **1,750 B / 81 of 86 positioned** when either rate
+row owns its anchor and call, even with the first quotient sampled
+before position publication. All three later percentage fields are still
+three bytes late, so keep the in-place percentage window. Reordering the
+current-score operands or returning its display number from a helper
+that writes depth is neutral. An early best-time alpha sample moves
+both initial coordinate fields and raises prefix ordinary differences
+from 30 to 59. No source retained.
+[Boss and chance setup](../.analysis/replay/gui-overlay-chance-and-boss-anchor-stages.log) ·
+[Following rate rows](../.analysis/replay/gui-overlay-chance-to-percent-row.log) ·
+[Score and time samples](../.analysis/replay/gui-overlay-score-and-best-time-samples.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
