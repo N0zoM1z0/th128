@@ -26,6 +26,20 @@ __forceinline bool Held(unsigned int mask)
 }
 }
 
+static __forceinline int AuditionSound(MenuCursor &sound)
+{
+    sound.previous = sound.value;
+    if (Held(0x80))
+        sound.Move(1);
+    if (Held(0x40))
+        sound.Move(-1);
+    if (g_Ib1InputStates[0].pressed & 0x80201)
+        g_SoundManager.PlaySfx(sound.value);
+    if (g_Ib1InputStates[0].pressed & 0x102)
+        g_SoundManager.StopSfx(sound.value);
+    return 1;
+}
+
 // 0x00443690: pick a row, then audition sound effects by index.
 int SoundTestMenu::Update()
 {
@@ -48,19 +62,7 @@ int SoundTestMenu::Update()
         switch (row.value)
         {
         case 0:
-            sound.previous = sound.value;
-            if (Held(0x80))
-                sound.Move(1);
-            if (Held(0x40))
-                sound.Move(-1);
-            if (g_Ib1InputStates[0].pressed & 0x80201)
-                g_SoundManager.PlaySfx(sound.value);
-            if (g_Ib1InputStates[0].pressed & 0x102)
-            {
-                g_SoundManager.StopSfx(sound.value);
-                return 1;
-            }
-            break;
+            return AuditionSound(sound);
         case 1:
             if (g_Ib1InputStates[0].pressed & 0x80201)
                 g_Sp4D33C0 = (~(g_Sp4D33F8 >> 13) & 1U) | 2U;

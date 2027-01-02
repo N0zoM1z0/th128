@@ -44507,7 +44507,7 @@ linkages = [
 ]
 
 [units.sound-test-menu-update]
-frontier = true # 374/378B; LTCG passes the menu in ESI instead of EAX, so the member adapter cannot tail-call and EDI is saved early
+frontier = true # 380/378B; EAX receiver restored. EDI save, row-1 result and epilogues remain open.
 artifact_kind = "linked-pe"
 source = "src/SoundTestMenu.cpp"
 inputs = ["src/SoundTestMenu.hpp", "src/InputBatch1.hpp", "src/ZunTimer.hpp"]
@@ -44542,7 +44542,6 @@ linkages = [
 ]
 
 [units.sound-test-menu-on-tick]
-frontier = true # 10/7B; the target tail-calls Update with the menu in EAX
 artifact_kind = "linked-pe"
 source = "src/SoundTestMenu.cpp"
 inputs = ["src/SoundTestMenu.hpp", "src/InputBatch1.hpp", "src/ZunTimer.hpp"]

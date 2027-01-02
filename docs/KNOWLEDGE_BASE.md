@@ -42150,19 +42150,29 @@ probe-local `Set`/`Move` copies in the untracked draft are not needed.
 
 ### Sound-test menu: EAX receiver behind a member tail-call adapter
 
-`SoundTestMenu::Update` (`0x00443690`, 378 B) and its registered 7 B chain
-adapter `SoundTestMenu::OnTick` (`0x004438F0`, `mov eax, ecx; jmp Update`)
-are source frontiers in `src/SoundTestMenu.cpp`. Update initializes the row
-(count 2) and sound (count 76) cursors with the ternary clamp, falls into
-row selection (`0x20` moves +1 before `0x10` moves -1), auditions
-`PlaySfx(sound)` / `StopSfx(sound)` on row 0, and on row 1 sets
-`g_Sp4D33C0 = (~(g_Sp4D33F8 >> 13) & 1) | 2`. The candidate is 374/378 B:
-in every tried shape (member adapter through a member pointer, free
-`__fastcall`, `__stdcall` and plain free bodies) LTCG gives Update an ESI
-receiver, so the adapter becomes a 10 B push/call/pop and Update loses the
-target's `push esi; mov esi, eax` and late EDI save. The only exact
-analogue, `AnmManager::OnTickUiCallback -> UpdateUiVms`, has an aligned
-callee frame; what makes C2 choose EAX for a frameless callee is open.
+**`SoundTestMenu::OnTick` (`0x004438F0`) is exact at 7 B / one field.**
+Cold VC10 RTM `/GL` replay verifies `mov eax, ecx; jmp Update` against JP
+v1.00a. Keep the row dispatch in `SoundTestMenu::Update` and put just the
+row-0 sound audition behind an inline `MenuCursor &` receiver. That
+restores the private EAX entry and `push esi; mov esi, eax` in `Update`
+without changing the adapter source. All three previously exact consumers
+passed in two linked contexts. This does not grant exact credit to the
+body of `Update` (`0x00443690`).
+
+`Update` now emits **380/378 B**, with all **19** field identities (none
+positioned, versus none in the old 374 B ESI-receiver version). The 120 B
+audition span at `+0xFC..+0x174` matches target `+0xFA..+0x172` after
+normalizing the bound fields. The target has a late EDI save; the candidate saves EDI before
+the step switch. Row 1 still uses an immediate `AND 1` instead of borrowing
+the result register, and its exit differs. A helper owning both cursors
+also closes `OnTick` but moves the larger body farther away (**360 B**).
+An explicit unsigned step guard with only the audition helper emits
+**375 B**; the signed two-value guard emits **382 B**. Keep the original
+fall-through and ternary clamp.
+[Cold owner proof](../.analysis/replay/sound-test-menu-audition-canonical-proof.log) ·
+[Adapter replay](../.analysis/replay/sound-test-menu-audition-on-tick-accepted.json) ·
+[Consumers](../.analysis/replay/sound-test-menu-audition-exact-consumers.log) ·
+[Controls](../.analysis/replay/sound-test-menu-live-dispatch.log).
 
 ### Sound-test panel: the EAX tail-call adapter is exact
 
@@ -47231,6 +47241,21 @@ retained.
 [Phase proof](../.analysis/replay/player-active-resume59-indicator-phase-proof.log) ·
 [Style controls](../.analysis/replay/player-active-resume59-style-edges.log) ·
 [Shared finish](../.analysis/replay/player-active-resume59-common-finish-fields.log).
+
+A live gauge reference, a separate gauge accessor at the full-charge test,
+and a style helper owning either the VM or the whole player preserve the
+**1,454 B / 64 fields / 38-byte** result. In the pre-audition-helper sound
+menu source, rooting through `SoundTestMenu::OnTick` likewise preserves
+it, with or without the sound-global or input providers. Stock `PlaySfx`
+under that root still leaves **1,469 B / 67 fields** and a **124 B** play
+owner. After the retained audition change, the same private `OnTick`
+root still gives **1,454 B / 64 fields / 38 ordinary bytes** with 136 B
+play and 137 B stop owners. Its support `SoundTestMenu::Update` grew to
+380 B, but its directly reached `OnTick` remains a 5 B jump, not the
+7 B adapter in the registered callback context.
+[Lifetime controls](../.analysis/replay/player-active-resume60-style-lifetimes.log) ·
+[Sound-menu edges](../.analysis/replay/player-active-resume60-sound-menu-edges.log) ·
+[After the audition change](../.analysis/replay/player-active-resume60-after-audition-source.log).
 
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
