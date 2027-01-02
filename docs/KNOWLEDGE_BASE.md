@@ -50297,6 +50297,32 @@ positions only 12. Keep the separated successor as a diagnostic donor.
 [Terminal publication](../.analysis/replay/curve-ex-angular-terminal-publication.log) ·
 [Output lanes](../.analysis/replay/curve-ex-angular-terminal-lanes.log).
 
+On the **2,004 B** timeout-snapshot donor, jumping to the angular cap on
+a negative duration or borrowing the previous interval's end is neutral
+at **16 positioned external fields**. Making the successor current just
+after sampling loses one position without changing extent. An end-value
+and polar-output helper is also neutral. None removes the extra transfer
+before the angular cap.
+[Angular cutover controls](../.analysis/replay/curve-ex-angular-cutover.log).
+
+Capturing the volley command's signed launch word and testing its sign
+only after firing reduces the private split to **1,996 B** with all **31**
+external bindings and **16** positioned. Both **119 B** timed-entry
+windows still agree exactly. The saving is in the volley packet setup:
+it is **167 B** instead of the target's **175 B**, and the volley call
+field is three bytes early. Testing the sign immediately from a separate
+live command read emits **2,000 B / 17 positions in binding order**; the
+looser census reports 18 because its first cookie call sits at the target's
+second cookie position. That variant positions the volley call but reopens
+four ordinary bytes in each timed entry and leaves **170 B** of volley
+setup. A copied sign-bit word followed by a signed comparison is neutral
+at **2,004 B**. Keep the original 175 B setup as the stronger witness;
+neither size donor is a replacement.
+[Predicate controls](../.analysis/replay/curve-ex-volley-cancel-predicate.log) ·
+[Signed capture controls](../.analysis/replay/curve-ex-volley-signed-capture.log) ·
+[1,996 B windows](../.analysis/replay/curve-ex-volley-signed-capture-windows.log) ·
+[2,000 B windows](../.analysis/replay/curve-ex-volley-signed-predicate-windows.log).
+
 The split relink under the debugger reproduces all **2,008 B** of its
 VC10 donor. The extra case-4 `MOV [ESP+0x14],EDX` at `+0x1C1` already
 exists at local-register allocation exit. The unknown-opcode advance
