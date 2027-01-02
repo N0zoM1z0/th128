@@ -23,17 +23,21 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-For Curve EX and CardEffect, follow their shared `ShootEnemyVolley`
-provider. The **140/147 B** body with the real aim callee already has the
-correct ESI packet and ECX aim arguments; it lacks the eight-byte frame
-alignment. The **151 B** CardEffect support copy has an aim anchor, not
-the real callee. Substituting the verified aim object returns it to
-140 B without changing any CardEffect code or fields. Find the original
-alignment edge without changing the `float` aim calculation:
+Return to CardEffect's normal-hit sample and reject edges. Start from the
+current **4,540 B** linked candidate; keep the **1,251 B** prefix and the
+rebased hit and UI windows. Its volley provider is not the reason the hit
+window starts late: substituting the real aim callee changes only Volley.
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit enemy-extension-shoot-volley
+scripts/repo-python scripts/compare-linked-function.py --unit card-effect-manager-update
 ```
+
+`ShootEnemyVolley` remains **140/147 B** with the correct ESI shooter and
+ECX aim. Grouping it with `ShootSingleEnemyBullet` restores local
+alignment (**152 B**) but passes the shooter on the stack. Grouping it with
+EX alone is neutral. The [frame comparison](KNOWLEDGE_BASE.md#the-live-volley-provider-restores-the-sweeps-shooter-packet-layout)
+pairs all other instructions and fields. Keep both conclusions distinct
+from the exact single-shot, EX and Dispatch receipts.
 
 `laser-curve-count-in-box` still replays **741 B / 28 fields**, with 28
 ordinary bytes due to one EBX/EDI exchange. The boss-lookup and loop

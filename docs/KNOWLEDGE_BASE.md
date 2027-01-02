@@ -8107,6 +8107,16 @@ destinations. Keep the live timer fields and current loops.
 [Count and reset trials](../.analysis/replay/ending-wait-sampled-count-and-reset.log) ·
 [Loop cursor trials](../.analysis/replay/ending-clear-and-stop-cursors.log).
 
+In `EndingScriptWithText` (VC10 RTM `/GL`), borrowing the dispatched packet
+for the first image-slot read does not exchange the EAX/ECX roles at the
+switch entry or its four image cases. Using that packet for both initial
+wait counts as well is identical to the image-only variant. Both produce
+**1,696 B / 88 fields / 44 external and 16 local fields positioned** and add
+two listing differences. Borrowing only the argument array returns to the
+maintained 62-difference listing. Keep the separate post-call slot reads;
+none of these controls changes exact credit.
+[Packet ownership controls](../.analysis/replay/ending-dispatched-image-operand.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
@@ -13718,6 +13728,28 @@ the real alignment edge rather than changing arithmetic precision.
 [Real aim relink](../.analysis/replay/card-sweep-existing-aim-provider-relink.log) ·
 [CardEffect parity](../.analysis/replay/card-sweep-existing-aim-provider-parity.log) ·
 [Aim storage controls](../.analysis/replay/volley-aim-result-storage.log).
+
+**Sharing the single-shot TU restores local alignment but loses the ESI ABI.**
+With VC10 RTM `/GL`, putting `ShootEnemyVolley` with `ShootSingleEnemyBullet`
+emits the same **152 B / four identities** whether EX processing shares that
+TU or not. C2 now records the single-shot and EX reentry edges. Volley leaves
+call-tree alignment state `0x180110` rather than `0x300110`; it emits
+`AND ESP,-8`, takes its shooter on the stack, and saves and reloads ESI. Moving
+Volley with EX alone, or splitting all three owners, reproduces all **140 B**
+and four normalized bindings of the canonical copy. No split recovers both
+alignment and ESI.
+
+Instruction correspondence confirms that the 140 B copy lacks the target's
+`AND ESP,-8` and differs in four stack operand encodings. The 152 B copy has
+the alignment but adds three ESI instructions and differs in the frame size
+and the same four stack operands. All other ordinary instruction bytes,
+seven internal branch destinations and four external identities pair in
+both. These are diagnostic comparisons, not strict passes. Keep the 140 B
+source and avoid reopening exact `bullet-shoot-single`, `bullet-ex-process-commands`
+or `enemy-extension-dispatch`; all three canonical receipts still compare exact.
+[Partition parity](../.analysis/replay/volley-partition-field-parity.log) ·
+[Read-only C2 traces](../.analysis/replay/volley-frame-context-trace.log) ·
+[Frame-only proof](../.analysis/replay/volley-frame-only-proof.log).
 
 Keep the nine bullet-neighbor tests in one inline predicate. Its source
 boundary leaves the bullet grid byte-identical but restores the order of
