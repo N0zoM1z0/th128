@@ -21,30 +21,23 @@ in this handoff or historical experiment logs. The full authored denominator
 is still unknown. The native Windows product has not been linked or
 runtime-validated; diagnostic images are not playable builds.
 
-## First open owner: `player-shot-emit`
+## Pick up the next large owner
 
-**`PlayerShotEmit` · `src/PlayerShotEmit.cpp` · target `0x0043ED60`.**
-The cold VC10 RTM `/GL` owner has the target's **1,023 B**, with **38 of
-42** fields in place. Its **715 B** prefix and **90 B** tail agree after
-checking their in-place bindings. The remaining middle has four moved
-fields and **115 ordinary differences outside those field bytes**. This is
-not an exact result.
-
-Keep the indexed option gate, slot search, launch setup and raw secondary
-ID publication. The private slot-owned resolver restores the primary ID
-register split, but emits **1,020 B**: the zero-ID, UI and secondary VM
-paths still need work. Cadence and the burst polar leaf now both pass
-strict replay. The burst itself is **229/206 B**; do not change compiler
-security flags to force its frame.
+Start with `ecl-run-main` in `EclRunMainUnalignedCaller`. The complete
+**7,453 B / 180-field** replay still has **seven ordinary SIB bytes**.
+Keep the case-66 reader and shared result joins; work on the three
+resume reads first. Check the existing receipt before building:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit player-shot-emit
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
-With the current receipt, the expected result is `exhaustive linked fields
-differ from manifest`. That is the remaining codegen issue, not a stale
-receipt. See the [finding and failed controls](KNOWLEDGE_BASE.md#the-selected-shot-slot-restores-the-emitters-opening-and-launch)
-and, on the shared machine, the [cold window report](../.analysis/replay/player-shot-emit-player-first-cold-windows.log) and [cadence replay](../.analysis/replay/player-shot-cadence-player-first-cold.json).
+`player-shot-emit` (**1,023 B / 42 fields**), `player-shot-cadence`
+(**76 B / three fields**) and `player-shot-burst-polar` (**32 B**) now
+pass in `PlayerShotEmit`. Their separate burst body is still open; don't
+reopen the matched emitter or change compiler security flags to force
+its frame. See the [emitter finding](KNOWLEDGE_BASE.md#the-ui-node-selection-and-secondary-id-owner-close-the-player-shot-emitter)
+and [cold replay](../.analysis/replay/player-shot-emit-ui-node-cold.json).
 
 ## Other large frontiers
 

@@ -39271,7 +39271,6 @@ linkages = [
 ]
 
 [units.player-shot-emit]
-frontier = true
 artifact_kind = "linked-pe"
 source = "src/PlayerShotEmit.cpp"
 support_sources = ["probes/player-shot-emission-context.cpp", "probes/player-active-system-context.cpp", "src/PlayerActiveSystem.cpp", "src/PlayerUpdate.cpp", "src/PlayerUpdateCallback.cpp", "src/PlayerMovement.cpp", "src/PlayerShotUpdate.cpp", "src/PlayerOptions.cpp", "src/OpusWave02.cpp", "src/OpusWave09.cpp", "src/FreezePulseStart.cpp", "src/AsciiInf.cpp", "src/SoundManager.cpp", "src/ZunTimer.cpp", "src/AnmManager.cpp", "src/AnmResource.cpp", "src/AnmVmScript.cpp", "src/AnmVm.cpp", "src/CoreMathHelpers.cpp", "src/CoreMotionPolar.cpp", "src/AngleMath.cpp", "src/Rng.cpp"]

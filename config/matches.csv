@@ -1218,6 +1218,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0043E550,PrEnemyMgr::Get6B218,12,exact,100.00,PrEnemyMgr_Get6B218,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E560,PrComputeBoxBounds,47,exact,100.00,PrComputeBoxBounds,Cold-replayed VC10 LTCG match via PlayerReplayHelpersProbe
 0x0043E870,th128::PlayerShotSlot::Tick,688,exact,100.00,player-shot-tick,Cold pinned VC10 RTM /GL complete primary PDB contribution with all 25 linked fields and zero byte differences.
+0x0043ED60,th128::SpawnPlayerShot,1023,exact,100.00,player-shot-emit,Cold VC10 RTM /GL replay of the complete 1023B primary contribution and all 42 linked fields with zero differences in PlayerShotEmit.
 0x0043F160,th128::FirePlayerChargeShots,76,exact,100.00,player-shot-cadence,Cold VC10 RTM /GL replay of the complete 76B primary contribution and all three linked fields with zero differences in PlayerShotEmit.
 0x0043F760,th128::UpdatePlayerSharedSystem,1164,exact,100.00,player-shared-system,"Cold pinned VC10 RTM /GL replay: complete 1,164-byte primary-TU PDB contribution, physical switch table included, all 43 linked fields and zero differences."
 0x0043FBF0,th128::CollectEnemyFrameDamage,959,exact,100.00,enemy-frame-collect-damage,Cold VC10 RTM /GL independent entry; complete 959-byte primary owner and all 19 linked fields compare with zero differences.

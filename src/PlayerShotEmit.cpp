@@ -62,12 +62,25 @@ static __forceinline AnmVm *LookupPrimaryShotAnimation(unsigned int key)
         if (node->vm->id == key)
             return node->vm;
     }
-    for (AnmVmListNode *node = manager->uiVms; node != 0; node = node->next) {
-        AnmVm *const ui = node->vm;
-        if (ui->id == key)
-            return ui;
-    }
-    return 0;
+    AnmVmListNode *node = manager->uiVms;
+    while (node != 0 && node->vm->id != key)
+        node = node->next;
+    return node != 0 ? node->vm : 0;
+}
+
+static __forceinline AnmVm *ResolvePrimaryShotAnimation(AnmId &slot)
+{
+    const AnmId recorded = slot;
+    AnmVm *const vm = LookupPrimaryShotAnimation(recorded.id);
+    if (vm == 0)
+        slot.id = 0;
+    return vm;
+}
+
+static __forceinline void CreateSecondaryShotAnimation(AnmId &destination, AnmResource *resource)
+{
+    const AnmId created = resource->CreateVmByScript(8, 0, 23, 0);
+    destination.id = created.id;
 }
 
 int __stdcall SpawnPlayerShot(PlayerUpdateState *player, const ZunVec3 *origin,
@@ -138,19 +151,14 @@ InitializeShot:
     const unsigned int issued = allocated->RegisterWorldVmAtTail().id;
     g_Supervisor.LeaveCriticalSection(9);
     shot->primaryVm.id = issued;
-    const unsigned int key = issued;
-    AnmVm *const vm = LookupPrimaryShotAnimation(key);
-    if (vm == 0)
-        shot->primaryVm.id = 0;
+    AnmVm *const vm = ResolvePrimaryShotAnimation(shot->primaryVm);
     // Registration supplies a live primary VM for the rest of the original path.
     if ((vm->flags & 0x40000000u) != 0) {
         vm->unknown02C = definition->angle;
         vm->flags |= 4u;
     }
     if (definition->kind == 2) {
-        AnmResource &resource = *CurrentPlayer()->resource;
-        const unsigned int created = resource.CreateVmByScript(8, 0, 23, 0).id;
-        shot->secondaryVm.id = created;
+        CreateSecondaryShotAnimation(shot->secondaryVm, CurrentPlayer()->resource);
     } else {
         shot->secondaryVm.id = 0;
     }

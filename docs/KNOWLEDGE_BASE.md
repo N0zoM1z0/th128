@@ -20532,6 +20532,32 @@ extent and keep this control private.
 [Registration controls](../.analysis/replay/player-shot-primary-publication-and-resolution.log) ·
 [Successor controls](../.analysis/replay/player-shot-primary-resolution-joins.log).
 
+#### The UI node selection and secondary ID owner close the player shot emitter
+
+JP TH128 v1.00a, VC10 RTM `/GL`, `player-shot-emit` at `0x0043ED60`.
+Keep the slot-owned primary resolver: loading its recorded ID restores
+ESI for the lock-to-lookup snapshot, EDI for the shot and ECX for the
+lookup key. In the UI walk, select the list node first and return its VM
+only after the loop exits. Give the secondary resource and ID destination
+their own inline creation helper. The cold `PlayerShotEmit` owner matches
+all **1,023 B and 42 linked fields**. Both real callers remain in this
+context; cadence (**76 B / three fields**) and the burst polar leaf
+(**32 B**) still pass. The burst body remains a separate frontier.
+
+The slot-owned resolver alone was **1,020 B**. It reproduced the opening
+**746 B** with 34 checked fields and only the exit displacement at
+`+0x28` different; the ending **124 B** matched rebased with five fields.
+The UI node loop alone moves that donor to **1,021 B**. The secondary
+helper alone also gives **1,021 B**, but with a different field layout.
+Together they restore the zero-ID edge, the distinct UI success transfer
+and the secondary ID publication. The two list walks still select the
+same records; neither the caller ABI nor compiler flags changed.
+[Cold exact replay](../.analysis/replay/player-shot-emit-ui-node-cold.json) ·
+[Cadence consumer](../.analysis/replay/player-shot-cadence-ui-node-cold.json) ·
+[Polar consumer](../.analysis/replay/player-shot-burst-polar-ui-node-cold.json) ·
+[Rebased precursor](../.analysis/replay/player-shot-slot-resolver-rebased-windows.log) ·
+[Composed controls](../.analysis/replay/player-shot-resolver-ui-and-secondary.log).
+
 ### The STD script-state view restores EBX and the camera publication tails
 
 JP v1.00a / VC10 RTM `/GL`: keeping timed commands and transitions in a
