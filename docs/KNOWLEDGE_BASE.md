@@ -50404,6 +50404,18 @@ lower the countdown. No source retained.
 [Cell record trials](../.analysis/replay/card-sweep-cell-record-and-row-exits.log) ·
 [Indexed countdown trials](../.analysis/replay/card-grid-indexed-countdown.log).
 
+Keeping the ascending row index but making either it or the survivor
+count unsigned is neutral at **4,540 B / 123 external fields positioned**,
+including the five stack displacements in the grid/HUD tail. Post-testing
+the ascending index is also neutral. An early continuation after clearing
+an expired node emits **4,544 B** and resolves only **168 of 171** external
+identities. In the sweep, cross-checking the signed row before the column
+keeps the extent but adds five listing differences; distinct null returns
+on the lower or upper row each emit **4,556 B / 47 positioned**. The nested
+signed-row test at full extent loses one position. None improves the
+maintained source or fixes a local table field.
+[Admission and grid variants](../.analysis/replay/card-sweep-admission-and-grid-count-type.log).
+
 ### Curve EX's split successor stays oversized with the verified volley source
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
