@@ -49293,6 +49293,25 @@ bytes**). Passing the completed script to that helper emits **1,774 B /
 Keep the current third effect call and live run bound.
 [Third effect and run controls](../.analysis/replay/line-box-resume62-third-effect-and-run-boundary.log).
 
+The C2 stack-sort model reproduces the observed order of all 21 colors
+from the maintained trace. The count is input color 5, the shared scratch
+is input color 9. In the model, a sixth weighted reference on scratch
+alone swaps final slots 10 and 11; a sixth count reference instead swaps
+slots 9 and 10. Exchanging the two input colors also swaps only the
+wanted final pair. This is an explanation of the tie, not evidence that
+any source variant implements that exchange.
+
+Neither splitting X/Y rotation into row helpers nor borrowing the sine
+result changes the **1,773 B / 34 fields / ten ordinary differences**.
+Naming the miss edge or grouping the point/count advance is also neutral.
+Borrowing the final bound only in replacement runs adds 12 ordinary
+differences; a return before the first sample gives **1,753 B / 25
+positioned**. No source retained. Look for a real scratch-ownership
+change rather than adding uses to steer the sort.
+[Sort audit](../.analysis/replay/line-box-resume63-slot-sort-audit.log) ·
+[Rotation rows](../.analysis/replay/line-box-resume63-rotation-component-uses.log) ·
+[Sample edges](../.analysis/replay/line-box-resume63-scan-ownership-keeps-polar.log).
+
 Returning the initial hit count on a protected line keeps the extent
 but moves two field bindings. Starting both counters after the position
 copy keeps all fields but adds 17 ordinary differences near that copy.

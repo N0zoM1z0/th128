@@ -1,14 +1,14 @@
 # TH128 reconstruction handoff
 
-**Resume with `laser-line-cancel-box`.** The complete **1,773 B / 34
-field** replay has ten ordinary differences, all on stack displacements
-for the sample count and shared sine/heading/effect scratch. Both stack
-slots have the same C2 allocation weight. Preserve the paired first
-sample and leading-cut inputs; the third-effect helper and run-boundary
-controls did not move either home. The private `player-active-system`
-link still has **38 ordinary differences** after the retirement and
-ready-exit trials; keep both exact sound-menu owners separate from it.
-[Line-box slot proof](../.analysis/replay/line-box-axis-pair-slot-parity.log).
+**Resume with `laser-curve-cancel-box`.** A fresh canonical build gives
+**1,057/1,065 B / 18 fields / one positioned**. Keep the real rectangle
+segment caller and its `0x380` frame; isolate the per-sample projection
+and replacement-run boundaries before changing packet creation.
+`laser-line-cancel-box` still has ten stack-displacement differences.
+Its two-slot exchange is understood at C2 sort time, but the new row
+and loop ownership controls do not cause the exchange in source.
+[Curve fields](../.analysis/replay/curve-box-resume63-fields.log) ·
+[Line sort audit](../.analysis/replay/line-box-resume63-slot-sort-audit.log).
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -35,7 +35,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-box
+scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-cancel-box
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
