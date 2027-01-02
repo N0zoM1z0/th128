@@ -50703,6 +50703,23 @@ signed-row test at full extent loses one position. None improves the
 maintained source or fixes a local table field.
 [Admission and grid variants](../.analysis/replay/card-sweep-admission-and-grid-count-type.log).
 
+On the **4,540 B** maintained owner, reusing either live cell coordinate
+as the ascending grid index leaves the five suffix stack bytes unchanged.
+Reusing both reopens seven HUD bytes; returning the survivor count from
+an inline aging pass is neutral. Per-column totals grow to **4,556 B**.
+On the inclusive-row donor, swapping which row rejection returns the
+last result or updating distance in the latch keeps **133 positioned** but
+still misses the entry and UI window. Preparing the step and distance in
+the caller adds two field occurrences with scalar locals; the prepared
+record keeps **4,540 B / 123 positions** but reopens substantial code.
+Moving the contact pan into the sweep emits **4,556 B**; combining it with
+the normal contact timer reset emits **4,588 B** and two extra fields.
+Keep the 1,251 B prefix and the rebased contact body. No source retained.
+[Grid scope](../.analysis/replay/card-grid-coordinate-and-aging-scope.log) ·
+[Sample exits](../.analysis/replay/card-sweep-sample-and-reject-joins.log) ·
+[Caller admission](../.analysis/replay/card-sweep-prepared-sample-admission.log) ·
+[Contact start](../.analysis/replay/card-sweep-contact-start-publication.log).
+
 ### Curve EX's split successor stays oversized with the verified volley source
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):

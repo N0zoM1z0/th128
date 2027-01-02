@@ -4,10 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`card-effect-manager-update`: preserve the entry, UI loop and grid/HUD
-suffix; isolate the row and contact continuations. The title selected-stage
-record gains one field position but reopens ordinary bytes; keep the
-69-position title frame unchanged.
+`item-manager-calc`: keep the score and popup windows while reconciling
+the rank-floor and retirement exits. The CardEffect grid and contact
+controls did not improve the 4,540-byte owner; keep the 133-position row
+donor private.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit card-effect-manager-update
+scripts/repo-python scripts/compare-linked-function.py --unit item-manager-calc
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
