@@ -1503,6 +1503,22 @@ changes extent. No source or canonical receipt changed.
 [Corner controls](../.analysis/replay/anm-view-corner-local-origins.log) ·
 [Axis controls](../.analysis/replay/anm-view-corner-coordinate-owners.log).
 
+Passing the alternate parent position as the left operand of the second
+rounded vector sum fixes both right-corner X pairs at `+0x34D` and
+`+0x43F`. The complete **1,209 B / three-field** owner moves from **30 to
+27** differences: 18 recover, but 15 previously matching bytes reopen.
+Borrowed scalar axis sums reopen more bytes; borrowing the rounded
+intermediate itself emits **1,241 B**. Native vector operators retain the
+frame at **48–70** differences unless they return the translated corner
+as a value (**1,303 B**). A helper combining the live parent lookup and
+corner translation outlines by default (**772–812 B**). Forcing inlining
+restores extent and bindings, but even the best variant (second sum in
+the same helper) trades 24 fixed bytes for 25 reopened. Keep the common
+translation and the 30-byte baseline; the 27-byte witness is private.
+[Parent-axis stages](../.analysis/replay/anm-view-mode0-parent-axis-stages.log) ·
+[Vector operators](../.analysis/replay/anm-view-mode0-vector-operators.log) ·
+[Live parent and corner](../.analysis/replay/anm-view-mode0-live-parent-corner.log).
+
 A fresh canonical `AnmDrawLeafFamilyAnmVmView` build confirms **1,209 B /
 three replayed fields / 30 ordinary bytes**. A read-only VC10 relink ties
 all 302 emissions to that body. The four swapped `FLD`/`FADD` input pairs
