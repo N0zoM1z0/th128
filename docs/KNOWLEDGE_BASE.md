@@ -49658,6 +49658,22 @@ which operand changed. Reusing `EclRunPopRaw4` fails the field gate. Do
 not combine the single-lane variants as independent fixes.
 [Single-word controls](../.analysis/replay/ecl-run-checked-single-word-lanes.log).
 
+Returning the checked payload **address** instead of a copied word does
+not preserve Run's field geometry. The stack-relative address trials for
+opcodes 50, 64 and 66 and the context-relative resume trial emit **7,453 B**
+but fail the exhaustive field gate; context-relative integer add and
+equality emit **7,457 B**. Decoding into the native output only after
+reading the tag also fails: float `<`/`<=` keeps **7,453 B**, but in the
+right `<=` control alone 82 of 180 fields no longer share the baseline's
+position/type/width, and 42 more have different local destinations at
+unchanged positions. The first displaced field is `__ftol2_sse` at
+`+0x4F6 → +0x4FC`, well before opcode 66. The corresponding late integer
+add/equality publications grow to **7,469/7,485 B**. Keep the encoded
+payload publication before tag conversion. No source retained.
+[Address trials](../.analysis/replay/ecl-run-checked-payload-address.log) ·
+[Publication trials](../.analysis/replay/ecl-run-typed-payload-publication.log) ·
+[Decoded field comparison](../.analysis/replay/ecl-run-typed-payload-publication-le-fields.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
