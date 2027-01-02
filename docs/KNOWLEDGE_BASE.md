@@ -26230,6 +26230,26 @@ admission and dispatch emits **1,737 B**. No source retained.
 [Bank and cursor controls](../.analysis/replay/line-ex-cursor-and-bank-stride-controls.log) ·
 [Local advance controls](../.analysis/replay/line-ex-local-cursor-step-cohorts.log).
 
+A timing pair constructed from the two native command operands reproduces
+the same **1,734 B / 23 fields / 24 ordinary differences** as the copied
+pair. A read-only VC10 RTM `/GL` relink verifies **386 emissions** of this
+private donor. The repeat load is already before the duration store on
+entry to address-mode selection; both it and the mode-before-increment
+edge survive `Lower` and final scheduling. The mode uses ESI by `Color`
+exit. Thus the timing pair restores the desired increment position but
+cannot be fixed by changing the final instruction schedule. Resetting the
+count before publishing the copied repeat leaves **28 ordinary bytes**;
+a scalar timing writer returning mode still emits **1,733 B**.
+
+Owning the volley clear and polar setup in one inline helper is neutral
+on both the maintained owner and the timing-pair donor, by reference or
+by value. Sampling both polar inputs before the clear grows the owner to
+**1,750 B**. Publishing X via the native packet instead of the vector view
+is neutral at **22 ordinary bytes**. Keep maintained source.
+[Timing controls](../.analysis/replay/line-ex-resume66-turn-timing-source-lanes.log) ·
+[Phase audit](../.analysis/replay/line-ex-resume66-timing-pair-phase-audit.log) ·
+[Polar controls](../.analysis/replay/line-ex-resume66-polar-packet-lifetimes.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim

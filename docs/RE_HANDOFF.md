@@ -1,14 +1,14 @@
 # TH128 reconstruction handoff
 
-**Resume with `laser-line-commands`.** The current receipt replays
-**1,734 B / 23 fields**, with **22 ordinary differences**. Keep the
-positioned volley fields and isolate the turn-mode read relative to the
-cursor increment before changing bounce or volley. `laser-curve-cancel-box`
-still emits **1,057/1,065 B / 18 fields / one positioned**; native outer
-packet ownership does not recover the saved geometry pointers. Keep the
-real rectangle-segment caller and the three matching trim-clock windows.
-[Line strict result](../.analysis/replay/line-ex-resume64-strict.json) ·
-[Curve windows](../.analysis/replay/curve-box-resume64-rebased-windows.log).
+**Resume with `laser-curve-run-ex`.** Keep the sampled timeout split as
+a private donor: **2,004 B / 31 external identities / 16 positioned**,
+with both 119 B interval entries and the rebased volley window. Isolate
+case-8 angular publication before touching the delay and delete exits.
+The maintained owner still fails exhaustive field replay. For
+`laser-line-commands`, keep the **1,734 B / 23 fields / 22 ordinary bytes**
+baseline: the timing-pair donor moves the mode read before the advance
+but also hoists repeat at address-mode input and colors mode to ESI.
+[Line timing phase audit](../.analysis/replay/line-ex-resume66-timing-pair-phase-audit.log).
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -35,7 +35,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-line-commands
+scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-run-ex
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
