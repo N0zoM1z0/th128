@@ -31653,6 +31653,20 @@ boundaries still matter; keep the uniform donor private.
 [Axis values](../.analysis/replay/anm-view-mode23-axis-result.log) ·
 [Endpoint publication](../.analysis/replay/anm-view-mode23-edge-axis-sums.log).
 
+The uniform corner donor still measures **1,020 B / one field / 10
+ordinary differences**. Consuming the second sum directly as a temporary
+is neutral, but binding either named sum to a reference emits **1,040 B**.
+Borrowing the live parent pointer instead of its pointee emits **1,011 B**;
+passing its three native position members separately retains the extent
+but leaves 50 differing bytes. Native add-assignment leaves 20. Factoring
+a row helper that rereads the parent at each corner emits **1,020 B / 34
+ordinary differences** regardless of pointer versus reference corner
+parameters. Keep the four independent translations in the donor. No
+source retained or exact credit added.
+[Parent input controls](../.analysis/replay/anm-view-mode23-parent-offset-sources.log) ·
+[Row controls](../.analysis/replay/anm-view-mode23-row-translation.log) ·
+[Rounded sum lifetimes](../.analysis/replay/anm-view-mode23-rounded-sum-lifetime.log).
+
 ### Mode1 wrapper control
 
 Mode1's complete 623B target ends in RET 4 and contains FSINCOS without an

@@ -4,11 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`anm-vm-view-corners-mode23-linked`: the canonical owner has 26 ordinary
-bytes left; its uniform private corner helper has three swapped pairs,
-10 bytes. Keep the rounded vector stages and fresh parent read per
-corner. The latest `item-manager-calc` floor and pan variants did not
-improve the maintained owner.
+`gui-overlay-draw`: recover the chance numerator and boss Y field without
+moving the matched score and percentage windows. ANM Mode 2/3 retains its
+private 10-byte witness; the row and rounded-sum lifetime controls did not
+improve it.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -35,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit anm-vm-view-corners-mode23-linked
+scripts/repo-python scripts/compare-linked-function.py --unit gui-overlay-draw
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
