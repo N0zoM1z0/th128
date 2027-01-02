@@ -1,10 +1,12 @@
 # TH128 reconstruction handoff
 
 **Resume with `item-manager-calc` in `ItemManagerCalcFrontier`.** Keep
-its positioned table and pickup windows; investigate the rank-floor
-placement before changing the later retirement block. The 4,540 B
-CardEffect owner still needs its sample/reject edges: separating the
-latch miss duplicates fields, and the inclusive-row donor isn't a match.
+its positioned table and pickup windows. Moving the floor across switch
+labels adds a rank binding without moving the cold block. Compare the
+first clamp successors in `FgFlowOpts` rather than moving the source
+label again. The 4,540 B CardEffect owner still needs its sample/reject
+edges: separating the latch miss duplicates fields, and the inclusive-row
+donor isn't a match.
 For `ecl-run-main`, the `EclRunMainUnalignedCaller` receipt still replays
 **7,453 B / 180 fields** with **seven ordinary SIB-byte differences**.
 Moving the stack-member displacement does not fix the return reads;

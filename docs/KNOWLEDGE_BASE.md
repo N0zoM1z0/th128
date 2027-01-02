@@ -51535,6 +51535,18 @@ shrinks the extent by removing stores the target keeps. No source retained.
 [Slot continuations](../.analysis/replay/item-calc-retirement-and-slot-latch.log) ·
 [Gate and rank controls](../.analysis/replay/item-calc-rank-and-large-award-scope.log).
 
+Placing only the small-reward floor across switch labels (before kind 8,
+after the point reward, or after the final kind) is not a cold-block fix.
+The captured-rank variants tie at **2,848 B / 47 positioned external fields**
+and lose all ten local positions. There is one extra `g_PlayerOptionGauge`
+DIR32 binding at addend `+0x70`; the checked variant still tests the floor
+before retirement and takes a forward branch to the ceiling store, the
+opposite of the target. Reading the rank at the late label gives **2,836 B**
+and only 11 positioned external fields. The tracked recipe and source are
+unchanged.
+[Label controls](../.analysis/replay/item-calc-floor-across-reward-labels.log) ·
+[Field census](../.analysis/replay/item-calc-floor-across-reward-labels-fields.log).
+
 Naming the large award rank before borrowing the live threshold, moving
 that gate into an inline state receiver, or sharing the live popup/pan
 position within the gated body is neutral (**2,824 B / 25 positions /
