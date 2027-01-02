@@ -50621,6 +50621,21 @@ These successors do not move the isolated floor behind retirement in
 an otherwise matching owner. No item source retained.
 [Bound successor controls](../.analysis/replay/item-calc-rank-bound-successors.log).
 
+Classifying the updated rank before dispatching the range correction
+expands **2,824 B** to **2,888–2,920 B** and loses all ten positioned
+local fields. Spelling the first out-of-range values as `>= 1025` and
+`<= -1025` emits **2,860 B**, while early returns inside the inline rank
+owner keep **2,824 B / 109 positioned fields / 25 listing differences**.
+Separating the paid option rebuild, popup and sound into their own inline
+owner gives the same diagnostics with live item, position or player
+receivers. Including the rank credit in the large paid owner was checked
+against the canonical candidate: all **2,372 non-field bytes** and all
+**113 decoded field bindings** agree. The target comparison still fails
+the exhaustive field gate. Keep the current clamp and notification scopes.
+[Range controls](../.analysis/replay/item-calc-rank-range-selection.log) ·
+[Notification controls](../.analysis/replay/item-calc-paid-notification-owner.log) ·
+[Candidate parity](../.analysis/replay/item-calc-paid-notice-parity.log).
+
 ### Curve EX volley separates type and color reads from their stores
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
