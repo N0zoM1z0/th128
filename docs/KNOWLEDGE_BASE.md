@@ -51700,6 +51700,14 @@ unchanged.
 [Label controls](../.analysis/replay/item-calc-floor-across-reward-labels.log) ·
 [Field census](../.analysis/replay/item-calc-floor-across-reward-labels-fields.log).
 
+Moving whole reward arms is not a substitute for recovering the floor's
+successor. Placing kinds 8 and 3 together keeps **2,824 B / 113 fields**
+but positions only **46 of 103 external and two of ten local** fields.
+Putting kind 8 last, or grouping point rewards before power rewards,
+emits **2,900 B / 115 fields**, with no local matches. The tests reused
+verified support objects and did not change maintained source.
+[Whole-arm order controls](../.analysis/replay/item-calc-complete-reward-arm-layout.log).
+
 Naming the large award rank before borrowing the live threshold, moving
 that gate into an inline state receiver, or sharing the live popup/pan
 position within the gated body is neutral (**2,824 B / 25 positions /
