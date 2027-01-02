@@ -51174,6 +51174,27 @@ outputs and selected-node handoff as the stronger private donor.
 [Rounded window audit](../.analysis/replay/curve-ex-angular-current-rounded-window-audit.log) ·
 [Sampler outputs](../.analysis/replay/curve-ex-angular-successor-output-addresses.log).
 
+Returning the successor from an inline orientation helper, with or
+without the predecessor sample, leaves **2,004 B / 31 external identities
+/ 16 positioned**. Making it current before those operations emits
+**2,008 B / 13 positioned**; letting orientation own only the positive
+cap leaves **2,004 B / 13**. Transplanting the orientation-return form on
+its own to the maintained dispatcher restores the extra polar call but
+not the cap literal (**2,008 B / 30 identities / three positioned**).
+It does not justify maintaining the wider split.
+
+Selecting the predecessor or borrowing origin and polar outputs before
+motion publication is byte-neutral on the private donor. The last such
+trial matches all **31** archived external field positions and all
+**1,852 ordinary bytes** from the prior C2 emissions. The two 119 B
+interval entries and 175 B rebased volley setup still agree. Sampling
+the predecessor's end before the motion write instead emits **2,012 B /
+13 positioned**. Keep the existing sample-time read; the separate
+transfer immediately before the cap is still open.
+[Finish ownership](../.analysis/replay/curve-ex-resume67-angular-finish-owner.log) ·
+[Sampler inputs](../.analysis/replay/curve-ex-resume67-angular-sampler-input-order.log) ·
+[Archived parity](../.analysis/replay/curve-ex-resume67-archived-donor-parity.log).
+
 Borrowing the live cursor in both delay and delete while continuing
 directly keeps **2,004 B** but drops **16 → one** positioned field. The
 case-8 and volley windows still agree rebased at +1 and +4, respectively;
