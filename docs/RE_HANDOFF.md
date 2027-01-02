@@ -4,10 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`laser-curve-draw`: preserve the submission tail and work on the first
-sample heading and cursor spill. The latest `gui-overlay-draw` receiver
-changes did not position the chance and boss fields together; keep its
-matched score and percentage windows.
+`title-frame-update`: start from the opposite-count donor's matching
+mode-11 suffix and work backward through the demo and mode-1 exits.
+The latest loop and bearing variants did not improve `laser-curve-draw`;
+keep its matching submission tail.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit laser-curve-draw
+scripts/repo-python scripts/compare-linked-function.py --unit title-frame-update
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

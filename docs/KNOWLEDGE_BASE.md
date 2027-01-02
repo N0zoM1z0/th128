@@ -23975,6 +23975,18 @@ first-sample branch orientation and the sample cursor spill separately.
 [Entry and tail controls](../.analysis/replay/curve-draw-live-entry-and-tail.log) ·
 [Blend controls](../.analysis/replay/curve-draw-blend-publication.log).
 
+A live-count top test, increment in the latch, or a separate UV advance
+helper is neutral at **863 B / 84 listing differences / 11 of 39 fields
+positioned**. Indexing a saved sample base emits **856 B**, while using
+pointer equality for the first sample emits **880 B**; neither positions
+a field. Moving sample post-increment into the far-edge publisher emits
+**895 B / two positioned**. Swapping the source order of the blend and
+first-sample branches, including a positive-index test, does not flip the
+linked edge. Reusing the delta as the normalized result adds one listing
+difference. The canonical submission tail is unchanged; no source kept.
+[Cursor traversal](../.analysis/replay/curve-draw-index-and-cursor-traversal.log) ·
+[Bearing branches](../.analysis/replay/curve-draw-bearing-branch-ownership.log).
+
 ### Strip-laser renderer has one outstanding world-Y addition pair
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `LaserStripDraw::Draw` (`0x004327F0`).
@@ -23997,6 +24009,16 @@ No source or exact credit added.
 [Field proof](../.analysis/replay/laser-strip-draw-field-proof.log) ·
 [Vertical translation controls](../.analysis/replay/laser-strip-vertical-start.log) ·
 [Lifetime controls](../.analysis/replay/laser-strip-origin-and-sample-lifetimes.log).
+
+Changing the persistent world frame's initialization and advance rather
+than the per-strip sum still does not change the Y operand order. A
+vector-valued origin, native add-assignment at the loop latch, and a
+separate latch advance helper keep **636 B / 32 fields / two differences**.
+Sharing that helper with the pre-loop shifts adds six differences; a
+separate origin output helper adds 18. The canonical strict result still
+has exactly the two Y displacement bytes.
+[World frame trials](../.analysis/replay/laser-strip-world-frame-advance.log) ·
+[Strict replay](../.analysis/replay/laser-strip-resume69-strict.json).
 
 Promoting one addend or staging the translated Y in a float lane leaves
 both differences. An accumulated `double` local instead expands to 695 B.
