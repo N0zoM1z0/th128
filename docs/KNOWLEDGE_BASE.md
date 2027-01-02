@@ -26129,6 +26129,18 @@ the packed launch word before the polar writer emits **1,735 B**. Keep the
 [Bounce admission controls](../.analysis/replay/line-ex-bounce-admission-and-flag-publication.log) ·
 [Volley geometry controls](../.analysis/replay/line-ex-volley-packet-geometry-cohorts.log).
 
+The tested bank-stride producers do not change the cursor/operand order.
+A decoded record helper with either the sampled or live index, and a
+separate stride calculation with signed or unsigned arithmetic, all leave
+the **1,734 B / 23 fields / 22 ordinary bytes** baseline intact. Sharing the advance
+helper in turn and bounce is also neutral until normal switch completion
+uses it. Then four bytes reopen at `+0x3BE`, `+0x3C0`, `+0x3C4` and
+`+0x3C6`, without recovering any turn or bounce bytes. Borrowing a single
+live cursor in all arms emits **1,735 B**, and a live command type shared by
+admission and dispatch emits **1,737 B**. No source retained.
+[Bank and cursor controls](../.analysis/replay/line-ex-cursor-and-bank-stride-controls.log) ·
+[Local advance controls](../.analysis/replay/line-ex-local-cursor-step-cohorts.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
