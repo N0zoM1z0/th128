@@ -1,11 +1,11 @@
 # TH128 reconstruction handoff
 
-**Resume with `card-effect-manager-update`.** Keep the matched entry and
-UI loop, and isolate the collision sample admission and rejection edges
-before revisiting the contact body. The inclusive-row donor is private.
-`laser-line-commands` and `laser-line-cancel-box` still replay all fields
-with 22 and ten ordinary differences, respectively. The two-byte
-`laser-strip-draw` Y operand swap predates VC10 address-mode selection.
+**Resume with `ecl-run-main`.** Its complete 7,453 B owner still replays all
+180 fields with seven scale-one SIB differences. Start with one operand
+producer and keep the ordered `<=` reader and shared result joins intact.
+`card-effect-manager-update` remains at 123 of 171 positioned external
+fields: splitting the final probe did not improve either row layout, and
+making its miss own the advance duplicates both coordinate conversions.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -32,7 +32,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit card-effect-manager-update
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

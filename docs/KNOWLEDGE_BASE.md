@@ -50794,6 +50794,24 @@ Keep the 1,251 B prefix and the rebased contact body. No source retained.
 [Caller admission](../.analysis/replay/card-sweep-prepared-sample-admission.log) ·
 [Contact start](../.analysis/replay/card-sweep-contact-start-publication.log).
 
+Splitting off the final diagonal probe is neutral in both the maintained
+owner and the inclusive-row donor (**123** and **133** positioned external
+fields). Returning earlier hits or the final hit directly on the donor
+also leaves its layout unchanged. Giving the final miss its own sample
+advance and continuation duplicates the X/Y conversions: three extra
+literal fields and two extra `__ftol2_sse` calls. That form emits **4,604 B
+/ 182 fields**, not a shorter entry or a better base for the donor.
+[Final probe controls](../.analysis/replay/card-sweep-final-probe-and-reject-edges.log) ·
+[Extra conversion fields](../.analysis/replay/card-sweep-final-miss-field-identity.log).
+
+An explicit common clear label and a positive pulse-threshold scope both
+keep **4,540 B / 40 listing differences / 123 positioned fields**. Hoisting
+the pulse rejection ahead of the contact-kind dispatch grows to
+**4,556 B / 47 positioned**; retaining a sampled kind across that test
+grows to **4,572 B**. Keep the threshold in the pulse arm and the hit body
+intact. No source retained.
+[Clear and threshold controls](../.analysis/replay/card-sweep-contact-kind-and-clear-joins.log).
+
 ### Curve EX's split successor stays oversized with the verified volley source
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
