@@ -47207,6 +47207,14 @@ and stop status preserves extent but moves bindings. No source retained.
 [Release and status controls](../.analysis/replay/sound-queue-stop-and-release-ownership.log) ·
 [Tick scratch controls](../.analysis/replay/sound-queue-dispatch-and-sfx-temporaries.log).
 
+Inline playback steps that keep the command advance in the callee are
+byte-neutral when used for both paths or only for the preloaded path
+(**1,356 B / 93 fields**). Returning a separate advance/hold/dequeue
+action instead removes two fields and emits **1,340 B**; dispatching
+that result with a switch emits **1,292 B**. Neither supplies the missing
+fade/status stack home in the complete owner.
+[Playback step controls](../.analysis/replay/sound-queue-playback-step-outcomes.log).
+
 Borrowing the left-pop stack in ECL opcode 72, in 73, or across 72–74
 leaves the **7,453 B / 46-position** diagnostic result unchanged. It does
 not redirect opcode 73's true paths to 72. `Push` and `GetIntArg` retain
@@ -48680,6 +48688,13 @@ transforms instead produces **1,769 B** with just one field positioned.
 Neither changes the two stack homes in a usable whole-owner candidate.
 [Mask flag and counter controls](../.analysis/replay/line-box-mask-flags-and-sample-scope.log).
 
+Returning the initial hit count on a protected line keeps the extent
+but moves two field bindings. Starting both counters after the position
+copy keeps all fields but adds 17 ordinary differences near that copy.
+A separate fully covered retirement branch is byte-neutral at **1,773 B /
+34 fields / ten ordinary differences**. None breaks the stack-color tie.
+[Protection and retirement controls](../.analysis/replay/line-box-protected-and-scanned-results.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
@@ -49620,6 +49635,15 @@ labels grow the owner; keep the eight-byte baseline.
 [Publication controls](../.analysis/replay/ecl-run-checked-payload-result-cohorts.log) ·
 [Late receivers](../.analysis/replay/ecl-run-checked-payload-late-receivers.log).
 
+The add control is not local to the changed operand: routing **either
+one** through the context's checked raw read fixes **both** tag SIBs and
+the last resume word, then reproduces the same late successor changes
+(**15 ordinary differences**). A stack or tag-record receiver fixes only
+the second tag and the resume word (**16 differences**), regardless of
+which operand changed. Reusing `EclRunPopRaw4` fails the field gate. Do
+not combine the single-lane variants as independent fixes.
+[Single-word controls](../.analysis/replay/ecl-run-checked-single-word-lanes.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -50534,6 +50558,14 @@ and emits **2,852 B**. An inverted high test emits **2,848 B** with one
 extra decoded field. None fixes the retirement layout; keep the live pan and
 both bounds in the rank helper.
 [Rank and pan controls](../.analysis/replay/item-calc-rank-and-live-pan-edge.log).
+
+Giving the **200-power** award an inline notice with separately borrowed
+sound and live position receivers reproduces **2,824 B / 109 of 113
+fields positioned / 25 listing differences**. Sampling the X lane after
+the popup still keeps the same register and schedule. Moving the power
+increase into that owner grows to **2,840 B**. Keep the existing live
+read; the pan ordering does not improve in these controls.
+[Large-award receiver controls](../.analysis/replay/item-calc-large-award-receivers.log).
 
 Sending the ceiling branch straight to the kind-8 retirement is neutral
 at **2,824 B / 109 of 113 positioned fields**. Sending the floor there
