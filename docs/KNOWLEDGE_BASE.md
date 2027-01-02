@@ -47414,6 +47414,13 @@ preserves the same field geometry while fixing the stop-ID or mask lanes.
 Do not generalize the sound-menu exit split to the charge display.
 [Indicator exit controls](../.analysis/replay/player-active-resume62-indicator-exit-split.log).
 
+Rebuilding the canonical `PlayerActiveSystem` context with the now-exact
+shot emitter and cadence still gives **1,444/1,454 B / 67 emitted fields**.
+The exact provider doesn't restore the active owner's sound-call ABI or
+indicator layout. Strict replay still rejects the extent; the real-menu
+control remains separate.
+[Refreshed field census](../.analysis/replay/player-active-after-exact-shot-fields.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now
@@ -47964,6 +47971,18 @@ retained.
 [Signed remainder controls](../.analysis/replay/title-frame-demo-signed-remainder.log) ·
 [Stage record](../.analysis/replay/title-frame-selected-stage-and-rank.log) ·
 [Path and native-state controls](../.analysis/replay/title-frame-demo-live-state-and-path-record.log).
+
+On the same **1,180 B** title owner, reading the published stage indices,
+scanning replay slots with a pointer, or moving the scan into the stage
+publisher reproduces all **97 candidate fields** and every non-field
+byte. A helper that returns the chosen path after updating the scene
+flags keeps the 869 B suffix, but drops from **69 to 68** positioned
+external fields. Its smaller ordinary count (**30 → 28**) excludes eight
+additional bytes and is not a fix. Giving the late stage pointer to a
+separate header publisher loses field placement or reopens the timer
+window. Keep the current source and the exact suffix.
+[Publisher controls](../.analysis/replay/title-frame-demo-publisher-boundaries.log) ·
+[Scan and stage parity](../.analysis/replay/title-frame-stage-scan-parity.log).
 
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
@@ -50586,6 +50605,17 @@ canonical owner still replays **7,453 B / 180 fields / seven SIB bytes**.
 [Phase proof](../.analysis/replay/ecl-run-resume68-base-phase-audit.log) ·
 [Equality controls](../.analysis/replay/ecl-run-resume69-equality-sibling.log) ·
 [Field sites](../.analysis/replay/ecl-run-resume69-equality-field-sites.log).
+
+A pointer-to-member destination does not fix the return loads. Forwarding
+it to `Pop`, or copying only the instruction or only the clock directly
+into the member, keeps **7,453 B / 180 decoded fields** and the same three
+wrong resume SIBs. All three controls first disturb fields at `+0xBA2`;
+15 sites differ from the maintained family. Directly copying both member
+words emits **7,437 B**, even when the destination is borrowed before
+cursor commit. These trials used the verified support objects from
+`EclRunMainUnalignedCaller`; no maintained source changed.
+[Member transfer controls](../.analysis/replay/ecl-run-saved-member-transfers.log) ·
+[Field sites and resume loads](../.analysis/replay/ecl-run-saved-member-field-sites.log).
 
 ### CallSub reads the popped payload through the committed stack cursor
 

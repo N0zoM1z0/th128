@@ -23,14 +23,20 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-Start with `ecl-run-main` in `EclRunMainUnalignedCaller`. The complete
-**7,453 B / 180-field** replay still has **seven ordinary SIB bytes**.
-Keep the case-66 reader and shared result joins; work on the three
-resume reads first. Check the existing receipt before building:
+For the next substantial pass, use `player-active-system` in
+`PlayerActiveSystem`. Its refreshed canonical owner is still **1,444/1,454 B**
+with 67 emitted fields after linking the now-exact shot providers. The sound
+call ABI and charge/indicator layout remain open. The real-menu control is
+not interchangeable with this recipe. Check the receipt before building:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
+scripts/repo-python scripts/compare-linked-function.py --unit player-active-system
 ```
+
+`ecl-run-main` still replays all **180 fields over 7,453 B** with **seven
+ordinary SIB differences**. Member-pointer resume destinations changed
+field positions without fixing those loads. Preserve the case-66 reader
+and shared result joins.
 
 `player-shot-emit` (**1,023 B / 42 fields**), `player-shot-cadence`
 (**76 B / three fields**) and `player-shot-burst-polar` (**32 B**) now
