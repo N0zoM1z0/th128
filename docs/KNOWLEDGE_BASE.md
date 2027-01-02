@@ -47659,6 +47659,23 @@ units in 17 contexts** pass, including `title-replay-select`. No exact promotion
 [Rewind controls](../.analysis/replay/title-frame-demo-rewind-and-stage-pair.log) ·
 [Selection controls](../.analysis/replay/title-frame-demo-selection-word.log).
 
+On the **69 external / 18 local** checkpoint, a separate live increment
+followed by `%=` with either `3` or `-3` gives the same rewind listing as
+explicit signed division. Folding the increment into a local remainder
+instead gives **1,176 B** and loses dispatch positions. Reconstructing
+stage publication as direct global writes does not place the late pointer
+and old-rank loads; with the pointer after the header it displaces the
+suffix by one byte. A private selected-stage record positions one more
+field (the scene store at `+0xD9`) but loads the old rank early and trades
+**30 → 33** ordinary differences outside unresolved fields. Keep it private.
+A combined demo opener is neutral; a path/flags record shrinks to **1,176
+B** and the native idle-state view loses eight external positions. No source
+retained.
+[Direct scene writes](../.analysis/replay/title-frame-replay-scene-publication.log) ·
+[Signed remainder controls](../.analysis/replay/title-frame-demo-signed-remainder.log) ·
+[Stage record](../.analysis/replay/title-frame-selected-stage-and-rank.log) ·
+[Path and native-state controls](../.analysis/replay/title-frame-demo-live-state-and-path-record.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:
