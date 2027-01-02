@@ -48614,6 +48614,14 @@ None resolves the color tie; no source retained.
 [Mask/count controls](../.analysis/replay/line-box-mask-and-count-record.log) ·
 [Effect dispatch controls](../.analysis/replay/line-box-hit-effect-dispatch.log).
 
+Boolean flags, signed-byte flags and aggregate zero initialization each
+reproduce **1,773 B / 34 fields / 10 ordinary differences**. Giving the
+mask an inline indexed receiver adds 20 bytes of differences without
+changing the extent. Starting the sample counter only after both point
+transforms instead produces **1,769 B** with just one field positioned.
+Neither changes the two stack homes in a usable whole-owner candidate.
+[Mask flag and counter controls](../.analysis/replay/line-box-mask-flags-and-sample-scope.log).
+
 ### Ending and GUI controls leave the live post-draw and row inputs in place
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `AdvanceEndingScript` (`0x00413A20`):
@@ -49527,6 +49535,18 @@ an inline relative-slot record preserves the same two swapped ADDs.
 [OR publication](../.analysis/replay/ecl-run-or-result-with-ordered-reader.log) ·
 [Integer slots](../.analysis/replay/ecl-local-integer-slot-pair.log).
 
+In opcode 59, borrowing the left operand's stack only after reading the
+right operand fixes the tag at `+0xAB6` but reopens the payload address at
+`+0xAA9`. An explicit-receiver leaf, byte copy, and offset-first payload
+expression reproduce that trade at **7,453 B / 180 fields / eight
+ordinary differences**. Borrowing the receiver for both operands or using
+a word-address record fails the field gate. Opcode 50's paired-output
+helpers also fail that gate, and borrowing the second receiver alone adds
+a difference at `+0x476`. Keep the existing byte baseline.
+[Integer pair controls](../.analysis/replay/ecl-run-integer-input-pair.log) ·
+[Equality payload and tag](../.analysis/replay/ecl-run-equality-left-payload.log) ·
+[Payload address forms](../.analysis/replay/ecl-run-equality-left-address.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
@@ -50066,6 +50086,17 @@ exit shrinks to **4,508 B** with the same 47 positions. Neither the early
 result initialization nor the duplicate result test can be removed this
 way while preserving the full owner. No source retained.
 [Contact outcome controls](../.analysis/replay/card-sweep-contact-outcome.log).
+
+An inline neighbor-probe phase is neutral with value or reference
+coordinates. Moving signed admission into that phase emits **4,556 B**;
+returning the contact pointer from the phase alone emits **4,508 B**.
+For the aging grid, indexing typed ten-cell columns and factoring a cell
+visit that owns or borrows the survivor count both reproduce **4,540 B /
+123 external fields positioned**, including the five original suffix
+stack differences. Walking the typed column range by pointer changes
+extent and loses a field. No source retained.
+[Neighbor probe controls](../.analysis/replay/card-sweep-probe-phase.log) ·
+[Grid column and lifetime controls](../.analysis/replay/card-grid-column-and-count-owner.log).
 
 ### Curve EX's split successor stays oversized with the verified volley source
 
