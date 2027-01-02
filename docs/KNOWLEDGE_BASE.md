@@ -50209,6 +50209,21 @@ extent and loses a field. No source retained.
 [Neighbor probe controls](../.analysis/replay/card-sweep-probe-phase.log) ·
 [Grid column and lifetime controls](../.analysis/replay/card-grid-column-and-count-owner.log).
 
+Packing the projected X/Y into a cell record does not fix either sweep
+entry. Sharing that record across bullets and lasers keeps **4,540 B /
+123 positioned external fields** in either member order, but changes
+40–57 ordinary bytes in the previously exact prefix and raises the suffix
+from five to 29 differences. A laser-local record, filled directly or
+returned by the inline projection, gives 48 suffix differences. Applying
+the record to the unpadded donor loses five of its 133 positioned fields.
+Keep independent coordinate values. Expressing the grid index as
+`10 - rowsLeft` emits **4,556 B / 59 of 171 positioned**, even with a
+post-tested row loop, a borrowed column, or one of the existing coordinate
+locals reused for the count. Keep the indexed ascending rows and let VC10
+lower the countdown. No source retained.
+[Cell record trials](../.analysis/replay/card-sweep-cell-record-and-row-exits.log) ·
+[Indexed countdown trials](../.analysis/replay/card-grid-indexed-countdown.log).
+
 ### Curve EX's split successor stays oversized with the verified volley source
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `Ow20LaserTwoVm::Slot01` (`0x004308D0`):
