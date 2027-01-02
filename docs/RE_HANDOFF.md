@@ -4,10 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`player-move-from-input`: preserve the translated callback block and
-work on the displaced reset/retirement join with the private Y-lane
-witness. The curve EX timed and cursor controls did not improve the
-private 2,004-byte timeout-snapshot donor; leave it unpromoted.
+`ecl-run-main`: keep the 7,453-byte owner and all 180 linked fields while
+isolating the eight address-operand differences. The movement quotient,
+receiver, and velocity controls did not improve the 1,682-byte owner;
+keep the rebased retirement witness private.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit player-move-from-input
+scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

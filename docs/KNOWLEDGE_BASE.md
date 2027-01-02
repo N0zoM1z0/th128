@@ -20073,6 +20073,22 @@ and does not fix the vertical stack homes. No source retained.
 [Inline edges](../.analysis/replay/player-movement-inline-step-join.log) ·
 [Focus and collapse receivers](../.analysis/replay/player-movement-focus-and-collapse-publications.log).
 
+The **1,682 B / 38 fields / 35 positioned** owner emits the same listing
+when either weighted product is divided in place, when the unweighted X
+is published between the delta reads, and when both advances use the
+scalar output helper. Combining the private three-word numerator with
+the current callback publisher and collapse helper still leaves
+**1,681 B / 30 positioned**. Sharing a live state reference between the
+loop and collapse clear does not change `[EDI-0x60]` to `[ECX]`; putting
+reset and smoothing in one option helper raises listing differences from
+46 to 48. Reading back the committed input words or copying a local
+velocity pair leaves both vertical spill displacements unchanged. Scalar
+focus projections lose 13 field positions, while explicit rounding in
+the original projection is neutral. No source retained.
+[Quotient flow](../.analysis/replay/player-movement-weighted-quotient-flow.log) ·
+[Option receiver](../.analysis/replay/player-movement-live-option-update-owner.log) ·
+[Velocity and focus](../.analysis/replay/player-movement-live-velocity-and-focus-value.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
