@@ -47201,6 +47201,37 @@ flag word are neutral, both for the ready arms and for all three styles.
 The stop argument must still be sampled live; no source retained.
 [Indicator transport controls](../.analysis/replay/player-active-stop-id-transport.log).
 
+**The private real-menu link needs both the sound receiver and the
+caller context.** A new isolated VC10 RTM `/GL` build reproduces
+**1,454 B / 64 replayed fields / 38 ordinary bytes**. All six SFX queue
+calls bind to the two actual support owners. After checking all their fields,
+`PlaySfx` (**136 B / 10 fields**) and `StopSfx` (**137 B / six fields**)
+agree over their complete extents. `UpdatePlayerState` does not match in
+this link (**2,748/2,896 B**). Keeping stock `PlaySfx` with the same live
+charge reads, sound menu and `/Ob1` gives **1,469 B / 67 fields**, with a
+**124 B** `PlaySfx`. Dropping the menu but keeping the singleton receiver
+and `/Ob1` gives **1,458 B / 64 fields**, even though `PlaySfx` remains
+136 B. The stock active source in the private link gives **1,428 B / 64
+fields**. Do not promote one of these inputs in isolation.
+[Peer window audit](../.analysis/replay/player-active-resume59-peer-windows.log) ·
+[Context isolation](../.analysis/replay/player-active-resume59-sound-context-isolation.log).
+
+The private C2 relink reproduces **344 emissions** and all **1,198
+non-field bytes**. The ready masks already appear as separate middle/full
+blocks before address-mode selection; neither flag group changes order in
+the final scheduler. The middle arm uses EDX instead of EAX for the
+mask, adding one byte to `AND imm32`; the full arm uses EAX instead of
+ECX, taking that byte back. The two color stores and the shared scale
+suffix therefore do not need different tint values or a different total
+size. A source-level shared finish moves the `1.3f` field from `+0x53F`
+to `+0x58C` and raises the ordinary residual from **38 to 84** outside
+the displaced field. One-arm mode/color helpers, split mask statements,
+and a stop-and-clear helper leave the private result unchanged. No source
+retained.
+[Phase proof](../.analysis/replay/player-active-resume59-indicator-phase-proof.log) ·
+[Style controls](../.analysis/replay/player-active-resume59-style-edges.log) ·
+[Shared finish](../.analysis/replay/player-active-resume59-common-finish-fields.log).
+
 ## Shutdown uses the same bullet and item pool owners as the debug menu
 
 TH128 JP v1.00a, VC10 RTM `/GL`: `ShutdownGameThread` (`0x00426430`) now

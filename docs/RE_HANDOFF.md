@@ -1,13 +1,14 @@
 # TH128 reconstruction handoff
 
-**Resume with `player-active-system`.** The rebuilt canonical owner
-still emits **1,444/1,454 B / 67 decoded fields**. Compare the real
-sound-menu donor (**1,454 B / 64 replayed fields / 38 ordinary bytes**)
-against the canonical sound and charge paths before changing the indicator
-style tail. Keep the donor private until the affected callees and caller
-are verified. For `player-move-from-input`, watch dividend and retirement
-receiver lifetimes at `Color`, not another spelling of the snap branches.
-[Movement phase proof](../.analysis/replay/player-movement-dividend-phase-proof.log).
+**Resume with `player-active-system`.** The canonical owner emits
+**1,444/1,454 B / 67 decoded fields**. In the private real-menu context,
+all six audio calls bind to byte-matching `PlaySfx`/`StopSfx` support
+owners, but the caller does not match. Keep that donor private. Its
+**38 ordinary residual bytes** are in the indicator tail: middle/full
+mode masks use EDX/EAX, not EAX/ECX, so the middle arm is one byte longer
+and the full arm one byte shorter. Preserve the positioned `1.3f` field;
+probe mode-word lifetimes, not a shared scale label.
+[Phase proof](../.analysis/replay/player-active-resume59-indicator-phase-proof.log).
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
