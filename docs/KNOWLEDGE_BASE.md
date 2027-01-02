@@ -20027,6 +20027,24 @@ borrowing the live blend grows to **1,688 B / 27**.
 [Snap controls](../.analysis/replay/player-movement-live-x-snap-and-retirement.log) ·
 [Dividend controls](../.analysis/replay/player-movement-live-x-dividend-formation.log).
 
+**Publish the translated pair through its own reference receiver.** With
+`PublishOptionPosition`, VC10 loads origin Y before the X add and stores
+both lanes before loading the motion callback. The target's **53 B**
+window `+0x470..+0x4A5` agrees in place. The full cold owner gains **14**
+ordinary bytes with no regressions and retains all **38** linked bindings
+unchanged (**35** positioned), including the rebased retirement suffix.
+Listing differences fall **50 → 46**. Keeping the publications and
+callback in one helper, or copying the translated value through a native
+local pair, is neutral. Keeping a native weighted pair both as a return
+value and as an output loses eight positioned fields; a remaining-count
+option cursor adds five bytes. Strict replay still fails the three
+retirement fields; all five affected exact units pass.
+[Cold byte proof](../.analysis/replay/player-movement-translation-output-cold-proof.log) ·
+[Exact consumers](../.analysis/replay/player-movement-translation-output-cold-consumers.log) ·
+[Translation controls](../.analysis/replay/player-movement-translated-callback-inputs.log) ·
+[Cursor/reset](../.analysis/replay/player-movement-option-cursor-and-reset.log) ·
+[Weighted pair](../.analysis/replay/player-movement-weighted-step-receivers.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.

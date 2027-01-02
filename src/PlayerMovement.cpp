@@ -82,6 +82,12 @@ struct OptionTranslation {
     }
 };
 
+static __forceinline void PublishOptionPosition(PlayerOptionFixedPosition &position, const OptionTranslation &destination)
+{
+    position.x = destination.x;
+    position.y = destination.y;
+}
+
 struct OptionBlendNumerators {
     int x, y;
 
@@ -247,8 +253,7 @@ commitMotion:
         if ((flags & 0x10) == 0) {
             const PlayerOptionFixedPosition &offset = focused ? option.focusedOffset : option.unfocusedOffset;
             const OptionTranslation destination(fixedPosition, offset);
-            option.position.x = destination.x;
-            option.position.y = destination.y;
+            PublishOptionPosition(option.position, destination);
             PlayerOptionMotionCallback callback = MotionCallback(option);
             if (callback != 0)
                 callback(&option);
