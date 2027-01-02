@@ -8065,6 +8065,20 @@ first-line slot sampling and wait-6's manual cleanup exit.
 [Advance edges](../.analysis/replay/ending-text-and-wait-advance-edges.log) ·
 [Post-draw owner](../.analysis/replay/ending-first-line-owner-after-render.log).
 
+Sampling the wait count only on the non-manual path, then reusing it for
+skip eligibility, grows wait 5's owner to **1,712 B**, wait 6's to
+**1,728 B**, and both together to **1,744 B**. Passing the count to an
+inline eligibility helper also grows the owner; borrowing the timer in
+both waits is **1,732 B**. Feeding the completed remainder to all three
+wait-6 reset outputs keeps **1,696 B** and **44 external / 16 local**
+positions but raises listing differences from 62 to 65. Post-tested clear
+and stop cursors keep the same field positions, retain the extra loop
+NOP, and raise listing differences to 64; indexing the remaining stop
+range raises them to 69. Neither batch fixes the displaced opcode 4/5/6
+destinations. Keep the live timer fields and current loops.
+[Count and reset trials](../.analysis/replay/ending-wait-sampled-count-and-reset.log) ·
+[Loop cursor trials](../.analysis/replay/ending-clear-and-stop-cursors.log).
+
 ## Shared offset construction recovers the complete `0x25B` case
 
 JP v1.00a, VC10 RTM `/GL`: use the existing `AddShooterOffset` vector
