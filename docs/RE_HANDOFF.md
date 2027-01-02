@@ -4,10 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`ecl-run-main`: the sampled operand address fixes the right `<=` tag
-without disturbing OR. Keep the 7,453-byte owner and all 180 linked fields
-while isolating the seven remaining address-operand differences. Try the
-integer equality left tag or the three resume words next.
+`title-frame-update`: use the private route-reset donor to work on the
+idle demo prefix and the two mode-1 table destinations. Keep the
+published stage pointer and the positioned suffix. The latest ECL reader
+and result-join controls leave the seven-byte owner unchanged.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit ecl-run-main
+scripts/repo-python scripts/compare-linked-function.py --unit title-frame-update
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

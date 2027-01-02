@@ -50042,6 +50042,22 @@ affected exact consumers passed in **24** link contexts.
 [Float-only controls](../.analysis/replay/ecl-run-ordered-float-word.log) ·
 [Dispatch controls](../.analysis/replay/ecl-run-dispatch-family-order.log).
 
+On the **seven-byte** checkpoint, reusing the sampled-word reader for
+any subset of the three untagged resume words keeps **7,453 B** but fails
+field replay. A raw-only reader for all three emits **7,469 B**, and
+using it only for instruction and time emits **7,437 B**. The sampled
+reader also loses field replay in the integer add and equality controls.
+For `<`, combining the sampled right input with generic `Pop` on the left
+fixes the right tag, one resume load, and one add tag, but introduces the
+left-tag difference and moves later shared result edges (**14 ordinary
+bytes / 180 replayed fields**). Changing OR's result expression does not
+rejoin those edges; the mirrored `<` relation emits **7,429 B**. Keep the
+seven-byte owner unchanged.
+[Reader reuse](../.analysis/replay/ecl-run-seven-byte-reader-reuse.log) ·
+[Resume transfer](../.analysis/replay/ecl-run-seven-byte-resume-transfer.log) ·
+[Result joins](../.analysis/replay/ecl-run-seven-byte-result-joins.log) ·
+[Predicate controls](../.analysis/replay/ecl-run-less-than-predicate-ownership.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):
