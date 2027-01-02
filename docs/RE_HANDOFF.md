@@ -23,14 +23,19 @@ runtime-validated; diagnostic images are not playable builds.
 
 ## Pick up the next large owner
 
-Return to CardEffect's normal-hit sample and reject edges. Start from the
-current **4,540 B** linked candidate; keep the **1,251 B** prefix and the
-rebased hit and UI windows. Its volley provider is not the reason the hit
-window starts late: substituting the real aim callee changes only Volley.
+Continue `TitleCardHistory::RefreshRows`: both text paths now read the
+current record and advance the scan at the loop latch. The cold owner is
+**851 B / eight of 16 fields positioned**. Preserve the latch and the exact
+**2,812 B** `UpdateTitleMode10` caller. Next isolate the scaled-record base
+and name-copy pointer lifetimes through the seen-row VM search.
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit card-effect-manager-update
+scripts/repo-python scripts/compare-linked-function.py --unit title-card-history-rows
 ```
+
+CardEffect's normal-hit entry is still open. Keep the **1,251 B** prefix
+and the rebased hit and UI windows in the **4,540 B** candidate. A real
+aim provider changes only Volley, not the five-byte hit shift.
 
 `ShootEnemyVolley` remains **140/147 B** with the correct ESI shooter and
 ECX aim. Grouping it with `ShootSingleEnemyBullet` restores local

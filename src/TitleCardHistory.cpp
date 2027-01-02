@@ -109,7 +109,7 @@ int TitleCardHistory::RefreshRows() {
     }
     shownCount = 0;
     int row = 0;
-    for (; row < 10; ++row) {
+    for (; row < 10; ++index, ++row) {
         while (index < 250 && g_CardByteTable[index] != difficulty)
             ++index;
         if (index >= 250)
@@ -134,7 +134,7 @@ int TitleCardHistory::RefreshRows() {
             if (!vm)
                 id.id = 0;
             reinterpret_cast<AnmTextVmView *>(vm)->DrawTextAtHalfCenter(color, 0, 0, 0,
-                "No.%3d %s %3d/%4d/%4d", ++index, name, record.counter084,
+                "No.%3d %s %3d/%4d/%4d", index + 1, name, record.counter084,
                 record.counter080, record.counter08C);
         } else {
             AnmVm *vm = g_AnmManager->GetVmById(id);
@@ -145,7 +145,7 @@ int TitleCardHistory::RefreshRows() {
                 "No.%3d " "\201H\201H\201H\201H\201H\201H\201H"
                 "\201H\201H\201H\201H\201H\201H\201H"
                 "\201H\201H\201H\201H\201H\201H\201H" " %3d/%4d/%4d",
-                ++index, history->records[index].counter084, history->records[index].counter080, history->records[index].counter08C);
+                index + 1, record.counter084, record.counter080, record.counter08C);
         }
         ++shownCount;
     }

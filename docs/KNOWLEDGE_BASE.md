@@ -45559,6 +45559,24 @@ keeps that base in `EBX` across both arms and spills the record pointer;
 the candidate spills the base. About seventy declaration, loop and placement
 variants did not change that.
 
+### Card history displays counters from the current record before advancing
+
+JP TH128 v1.00a / VC10 RTM `/GL`, `TitleCardHistory::RefreshRows` (`0x0044CEF0`).
+The target loads all three unseen-row counters from the scaled current
+record **before** incrementing the display index. Do not combine `++index`
+with `records[index]` in one call; the maintained build read the following
+record in that arm. Use `index + 1` for the displayed number in both arms
+and advance the scan in the loop latch. The cold case now emits **851/851 B**,
+with all **16** field identities in order and **eight** positioned (was
+835 B and three positioned). Strict comparison still rejects the field
+locations. The seen-row list walk and the base/pointer register split
+remain open; splitting the record declaration into both arms returns to
+835 B. The **2,812 B / 174-field** `UpdateTitleMode10` remains exact cold;
+six other affected exact units passed using verified support objects.
+[Cold field audit](../.analysis/replay/title-card-history-current-record-cold-parity.log) ·
+[Seen/unseen controls](../.analysis/replay/title-card-current-record-followup.log) ·
+[Consumer comparisons](../.analysis/replay/title-card-history-current-record-consumer-parity.log).
+
 ## Two x87 operand-order levers (2026-12-24)
 
 Same compiler. When only the order of two `fld`/`fadd` or `fmul` operands
@@ -47114,6 +47132,10 @@ changed.
 [Lookup and latch controls](../.analysis/replay/curve-count-boss-lookups-and-latch.log) ·
 [Branch controls](../.analysis/replay/curve-count-branch-ownership-controls.log) ·
 [Point controls](../.analysis/replay/curve-count-point-and-query-ownership.log).
+Capturing a separate geometry manager and publishing it before or just
+after the contact test preserves the same **741 B / 28 fields / 28 bytes**.
+Publishing it only after the touch-flag store gives **43** differences
+without moving any field. [Publication controls](../.analysis/replay/curve-count-manager-publication.log).
 
 ## The laser cancels, and an inline helper that fixes operand order (2026-12-27)
 
@@ -49070,6 +49092,10 @@ matching rebased suffix; no source retained.
 [Native row and header](../.analysis/replay/player-init-native-shot-row-and-loader-header.log) ·
 [Cache publication](../.analysis/replay/player-init-cache-and-header-publication.log) ·
 [Failure ownership](../.analysis/replay/player-init-resource-failure-ownership.log).
+A packed two-word selector with the maintained preload still emits
+**1,484 B / eight positioned / nine listing differences**. Borrowing a
+native two-column table row also keeps 1,484 B and reopens two listing
+positions. [Selector-view controls](../.analysis/replay/player-init-selector-view-controls.log).
 
 ### GUI overlay preserves the world-VM alpha before the high-score color
 
