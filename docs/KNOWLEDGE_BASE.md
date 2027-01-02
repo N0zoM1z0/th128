@@ -47564,6 +47564,20 @@ additional fixes before replaying the 17 consumer contexts again.
 [Idle and reset](../.analysis/replay/title-frame-idle-gate-and-route-release.log) ·
 [Nonzero route order](../.analysis/replay/title-frame-nonzero-route-order.log).
 
+On the 65-field route-reset donor, using the measured run-state words
+at `+0x94` and `+0x98` instead of independent idle and demo-index symbols
+keeps **1,180 B / 65 external / 17 local positioned** after rebinding
+both to the same target addresses. The memory-form held-input test is
+unchanged. Returning the chosen replay path from the scene-flag update
+or borrowing the live path table is also neutral. A manual two-cursor
+copy keeps the extent but loses 11 external positions. Borrowing the
+stage-table base, the selected record, or both replay statistics is
+neutral, as is moving the old-rank sample across the first statistic
+store. Keep the stronger donor private; no additional source improvement.
+[Native idle words](../.analysis/replay/title-frame-native-idle-state.log) ·
+[Path and flag controls](../.analysis/replay/title-frame-idle-demo-path-and-flags.log) ·
+[Stage address and rank controls](../.analysis/replay/title-frame-stage-address-and-rank-order.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:

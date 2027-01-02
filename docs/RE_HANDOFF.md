@@ -4,11 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`title-frame-update`: keep the live demo index and publish the stage
-before reading replay statistics. Work on the held-input load and the
-mode-1 table/fallback edges. The shared route-reset donor positions one
-more field and matches the 25-byte route-zero block; keep it private
-until the next source batch. `laser-curve-draw` remains open.
+`laser-line-commands`: preserve the positioned volley suffix while
+working on the turn and bounce instruction order. The title-frame
+route-reset donor remains private; native idle state and replay-stage
+controls did not improve it. `laser-curve-draw` remains open.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -35,7 +34,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit title-frame-update
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-commands
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build
