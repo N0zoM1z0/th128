@@ -81,9 +81,9 @@ __forceinline void PublishDemoStage(int first, RibGameState &state, int &current
     state.stageNum = first;
     currentStage = first;
     runScene = 13;
+    publishedStage = stage;
     const RibDataHeader &header = *replay.dataHeader;
     const int field38 = header.field60;
-    publishedStage = stage;
     const int rank = state.rank;
     state.field38 = field38;
     previousRank = rank;

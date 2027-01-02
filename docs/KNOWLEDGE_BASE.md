@@ -47528,6 +47528,25 @@ unchanged after those builds.
 [Live cycle controls](../.analysis/replay/title-frame-live-cycle-result.log) ·
 [Scoped replay](../.analysis/replay/title-frame-live-cycle-cold-consumers.log).
 
+**Publish the selected stage before reading the replay header.** The
+cold **1,180 B** owner keeps all 97 identities and positions **64/79
+external and 17/18 local** (was 58/79 external). The stage scale-by-five
+LEA and header receiver now agree; the remaining stage-pointer store and
+old-rank load still run too early. The earlier exit edges now land at
+`+0x11D` and `+0x127`. The **407 B** BGM/early mode-0 window at
+`+0x137..+0x2CE` agrees in place with **29 fields**, and the **325 B**
+mode-11 suffix stays exact. Listing differences fall **30 → 22**; ordinary
+positions outside unresolved fields fall **96 → 51**. Strict replay
+still rejects the field set. Moving the stage store after the header
+address load reopens the tail (17 external positions, no local ones);
+borrowing the header pointer or giving the stage scan its own helper is
+neutral on the prior checkpoint. All **22 affected exact units in 17
+contexts** pass.
+[Cold window proof](../.analysis/replay/title-frame-stage-publish-cold-windows.log) ·
+[Input and stage controls](../.analysis/replay/title-frame-live-stage-and-input-sampling.log) ·
+[Publication edges](../.analysis/replay/title-frame-stage-publication-edges.log) ·
+[Scoped replay](../.analysis/replay/title-frame-stage-publish-cold-consumers.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:
