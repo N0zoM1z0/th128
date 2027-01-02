@@ -20089,6 +20089,30 @@ the original projection is neutral. No source retained.
 [Option receiver](../.analysis/replay/player-movement-live-option-update-owner.log) ·
 [Velocity and focus](../.analysis/replay/player-movement-live-velocity-and-focus-value.log).
 
+**A separate dividend output recovers the retirement window without
+expanding the frame.** In VC10 RTM `/GL`, returning sampled X while
+writing both dividends to a caller-local pair yields a private **1,681 B /
+30 positioned** `MoveFromInput` candidate. It preserves the **0x20** frame,
+exact **311 B** entry, **53 B** callback block, and all **38** field
+identities. The **71 B** collapse/retirement window agrees in place,
+including `MOV [ECX],0` and the three displaced canonical fields. Reset
+agrees at -1 B; the rebased rendering tail has two residual bytes instead
+of one. Four matching facing stack displacements reopen, and only the
+first (Y) product has a stack home (`ESP+0xC`), rather than the target's
+X/Y homes at `ESP+0xC` and `ESP+0x10`. This is a better retirement witness
+than the older `0x28`-frame donor, not a replacement for maintained source.
+
+Reusing the spent direction pair for the dividends loses the memory
+operand on both divides and emits **1,673–1,676 B / 27–28 positioned**.
+A separate displacement record with inline scaling yields the same
+listing as the dividend-output donor. Putting the native quotient pair
+through a result helper emits **1,677 B / 27 positioned** on that donor;
+a whole-pair snap on top of that grows to **1,686 B / 30**. Keep the
+original separate reset and the short-step result edges as references.
+[Window audit](../.analysis/replay/player-movement-dividend-out-parameter-windows.log) ·
+[Dividend controls](../.analysis/replay/player-movement-dividend-scratch.log) ·
+[Result controls](../.analysis/replay/player-movement-blend-result-contract.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.

@@ -1,11 +1,13 @@
 # TH128 reconstruction handoff
 
-**Resume with `player-move-from-input`.** Keep the exact 311 B entry and
-53 B position-publication block. Isolate the two-byte option-retirement
-shift without reopening the short steps or rendering tail. The private
-Y-lane donor has the wrong frame. `player-initialize` remains one byte
-short at the selector: the equal-extent direct-preload donor adds the
-byte in the later rank calculation, not in the loader setup.
+**Resume with `player-move-from-input`.** A private dividend-output
+candidate has the correct `0x20` frame, exact 311 B entry and 53 B
+callback block, and closes the 71 B retirement window in place. It is
+still 1,681/1,682 B with 30 of 38 fields positioned. Compare its quotient
+and snap layout to the maintained 1,682 B / 35-field-position candidate;
+keep the established callback and rendering windows.
+[Window audit](../.analysis/replay/player-movement-dividend-out-parameter-windows.log).
+`player-initialize` remains one byte short in the selector.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
