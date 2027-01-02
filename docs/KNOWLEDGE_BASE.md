@@ -47634,6 +47634,31 @@ store between the statistic and rank reads loses six positioned fields.
 [Stage and route controls](../.analysis/replay/title-frame-staged-fields-and-route-joins.log) ·
 [Timer controls](../.analysis/replay/title-frame-route-and-timer-publication.log).
 
+**Test idle-demo admission before resetting held input, and walk the demo
+copy from its source.** After incrementing the idle count, test `held == 0
+&& frames >= 1800`, then reset on the separate held-input edge. The full
+**78 B** entry now agrees, including the widened held-word load before the
+counter increment. Copy each byte with a source cursor and use its offset
+from the source start for the destination. That positions one more field
+and matches the **41 B** window `+0x70..+0x99` through the replay load and
+start of the rewind. Keep direct speed reads in this layout to preserve the
+x87 timer order and **869 B** suffix. VC10 RTM `/GL` still emits **1,180 B**:
+external positions improve **65 → 69 of 79**, all 18 local fields stay in
+place, and listing differences fall **18 → 11**. The **30** differing
+ordinary bytes outside unresolved fields are confined to path selection,
+index rewind, and stage publication. A destination-indexed copy holds the
+same field positions but reverses the cursor basis. The native stage-word
+pair and split live rewind are neutral; a local-only rewind shrinks the
+owner to **1,176 B** and loses dispatch positions. All **22 affected exact
+units in 17 contexts** pass, including `title-replay-select`. No exact promotion.
+[Cold windows](../.analysis/replay/title-frame-idle-copy-cold-windows.log) ·
+[Exact consumers](../.analysis/replay/title-frame-idle-copy-cold-consumers.log) ·
+[Gate controls](../.analysis/replay/title-frame-idle-gate-and-demo-copy.log) ·
+[Source-cursor controls](../.analysis/replay/title-frame-demo-source-cursor.log) ·
+[Timer and stage controls](../.analysis/replay/title-frame-demo-prefix-timer-and-stage.log) ·
+[Rewind controls](../.analysis/replay/title-frame-demo-rewind-and-stage-pair.log) ·
+[Selection controls](../.analysis/replay/title-frame-demo-selection-word.log).
+
 ### The replay slot loader inlines the manager constructor in the lifetime TU
 
 JP TH128 v1.00a, VC10 RTM `/GL /EHsc`, `LoadReplaySlot` at `0x004410F0`:

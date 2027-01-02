@@ -73,6 +73,18 @@ __forceinline void ClampInitialCursor(MenuCursor &cursor, int index)
     }
 }
 
+__forceinline void CopyTitleDemoPath(char *destination, const char *source)
+{
+    const char *cursor = source;
+    char ch;
+    do
+    {
+        ch = *cursor;
+        destination[cursor - source] = ch;
+        ++cursor;
+    } while (ch != '\0');
+}
+
 __forceinline void PublishDemoStage(int first, RibGameState &state, int &currentStage,
                                     GtStageInfo40 *&publishedStage, int &runScene,
                                     int &previousRank, const RibReplayMgr &replay)
@@ -92,16 +104,15 @@ __forceinline void PublishDemoStage(int first, RibGameState &state, int &current
 
 __forceinline void TickTitleTimer(ZunTimer &timer)
 {
-    const float &speed = *timer.gameSpeed;
     timer.previous = timer.current;
-    if (speed > (double)0.99f && speed < 1.01f)
+    if (*timer.gameSpeed > (double)0.99f && *timer.gameSpeed < 1.01f)
     {
         ++timer.current;
         timer.currentF = (float)((double)timer.currentF + 1.0);
     }
     else
     {
-        const float next = speed + timer.currentF;
+        const float next = *timer.gameSpeed + timer.currentF;
         timer.currentF = next;
         timer.current = (int)next;
     }
@@ -115,15 +126,11 @@ __declspec(noinline) int TitleFrameView::Update()
     {
         const unsigned int held = g_TitleHeldInput;
         ++g_TitleIdleFrames;
-        if (held != 0)
-        {
-            g_TitleIdleFrames = 0;
-        }
-        else if (g_TitleIdleFrames >= 1800)
+        if (held == 0 && g_TitleIdleFrames >= 1800)
         {
             const char *const demoPath = g_TitleDemoPaths[g_TitleDemoIndex];
             g_RibGameState.flags = (g_RibGameState.flags & ~0x40U) | 0x20U;
-            strcpy(g_TitleReplayPath, demoPath);
+            CopyTitleDemoPath(g_TitleReplayPath, demoPath);
             ReplayManagerView *demo = LoadReplaySlot(g_TitleReplayPath);
             RibReplayMgr *replay = reinterpret_cast<RibReplayMgr *>(demo);
             const int nextDemo = ++g_TitleDemoIndex;
@@ -138,6 +145,10 @@ __declspec(noinline) int TitleFrameView::Update()
             demo->~ReplayManagerView();
             ::operator delete(demo);
             g_TitleStartupRoute = 1;
+            g_TitleIdleFrames = 0;
+        }
+        else if (held != 0)
+        {
             g_TitleIdleFrames = 0;
         }
     }
