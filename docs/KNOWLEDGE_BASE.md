@@ -20045,6 +20045,18 @@ retirement fields; all five affected exact units pass.
 [Cursor/reset](../.analysis/replay/player-movement-option-cursor-and-reset.log) ·
 [Weighted pair](../.analysis/replay/player-movement-weighted-step-receivers.log).
 
+Putting the step test in the option loop with explicit X-advance and
+Y-snap edges grows the owner to **1,688 B / 27 positioned**. Nesting the
+reset alternative first gives **1,675 B / 26 positioned**; keeping the
+step helper and moving just the signed blend gate to the caller is
+neutral. Splitting the collapse position and state into borrowed outputs
+is also neutral: the clear still uses `[EDI-0x60]`. Applying the
+translated-position publisher pattern to the focus VM point keeps the
+extent and field positions but increases listing differences **46 → 53**
+and does not fix the vertical stack homes. No source retained.
+[Inline edges](../.analysis/replay/player-movement-inline-step-join.log) ·
+[Focus and collapse receivers](../.analysis/replay/player-movement-focus-and-collapse-publications.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.
@@ -48750,6 +48762,18 @@ all **34 fields** and goes from **18 to 10 ordinary differences** with no
 new differing bytes. The remaining differences are stack displacements,
 principally the equal-weight sample count and rotation/heading/effect
 scratch. All three exact peers passed in the same cold build.
+
+Separating the live scan index from the final count gives the same
+**1,769 B / 34 identities / one positioned** result as starting the count
+after rotation or after the full basis. Walking a mask pointer and
+computing the length after the scan yields **1,692 B / 32 identities**.
+Borrowing both angles into one step publisher is neutral at **1,773 B /
+34 replayed fields / 10 differences**. Moving the translate-and-rotate
+phase into a point output helper grows the owner to **1,781 B / 23
+positioned**. The target still requires swapping the existing count and
+scratch homes without changing either live range's emitted work.
+[Strict baseline](../.analysis/replay/line-box-resume62-strict.json) ·
+[Count and basis controls](../.analysis/replay/line-box-sample-count-and-relative-basis.log).
 
 The axis pair alone reopens the leading-cut Y/Z operands (**22 bytes**).
 Scalar offset-first adds alone leave six of those bytes open; the borrowed
