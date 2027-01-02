@@ -19992,6 +19992,25 @@ retained.
 [Blend and snap controls](../.analysis/replay/player-movement-short-step-joins-inputs.log) ·
 [Retirement audit](../.analysis/replay/player-movement-live-retired-id-trial-audit.log).
 
+**Return the unweighted X beside the two dividends, not inside their
+record.** With a separate inline Y advance, publishing X into a caller
+output restores the `0x20` frame and the full **1,682 B** extent in VC10
+RTM `/GL`. The cold owner resolves all **38** bindings and positions **35**
+(was 27); the listing count falls **78 → 53**. The **311 B** entry is
+unchanged, the **416 B** facing-through-focus window still has only the
+two vertical stack displacements, and the **277 B** rendering suffix
+misses only the loop count displacement at `+0x64F`. The two retirement
+calls and following scale literal are each two bytes early. The collapse
+copy and cutoff still match rebased by three bytes, but the reset has four
+ordinary register-byte differences. Keep the private 1,681 B witness for
+the retirement sequence. Quotient helpers that take each dividend by
+reference, or borrowing unweighted X inside the record, are neutral on
+that older witness. The new maintained owner fails strict field replay;
+all five affected exact consumers pass in five linked contexts.
+[Cold window proof](../.analysis/replay/player-movement-target-x-output-cold-windows.log) ·
+[Scoped consumers](../.analysis/replay/player-movement-target-x-output-consumers.log) ·
+[Quotient controls](../.analysis/replay/player-movement-short-quotient-owners.log).
+
 ### The player active system binds the freeze gauge, text and sound paths
 
 JP v1.00a / VC10 RTM `/GL`, `player-active-system` at `0x0043F1B0`.

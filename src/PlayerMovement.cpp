@@ -85,24 +85,35 @@ struct OptionTranslation {
 struct OptionBlendNumerators {
     int x, y;
 
-    __forceinline OptionBlendNumerators(const PlayerOptionFixedPosition &target, const PlayerOptionFixedPosition &current, int blend)
-        : x(target.x - current.x), y(target.y - current.y)
+    __forceinline OptionBlendNumerators(int &targetX, const PlayerOptionFixedPosition &target,
+        const PlayerOptionFixedPosition &current, int blend)
+        : x(target.x), y(target.y)
     {
+        targetX = x;
+        y -= current.y;
+        x -= current.x;
         y *= blend;
         x *= blend;
     }
 };
 
+static __forceinline void AdvanceOptionCoordinate(int &position, const int &step)
+{
+    position += step;
+}
+
 static __forceinline void SmoothOptionPosition(PlayerOptionFixedPosition &current, const PlayerOptionFixedPosition &target, int blend) {
     if (blend >= 30) {
-        const OptionBlendNumerators weighted(target, current, blend);
+        // The snap uses the unweighted X sampled while forming the two dividends.
+        int targetX;
+        const OptionBlendNumerators weighted(targetX, target, current, blend);
         const int x = weighted.x / 100;
         const int y = weighted.y / 100;
         if (x != 0 || y != 0) {
             current.x += x;
-            current.y += y;
+            AdvanceOptionCoordinate(current.y, y);
         } else {
-            current.x = target.x;
+            current.x = targetX;
             current.y = target.y;
         }
     }
