@@ -50022,6 +50022,26 @@ linked field replay. Keep the current producers and shared exits.
 [Integer inputs](../.analysis/replay/ecl-run-integer-equality-and-add-inputs.log) ·
 [Tag receiver controls](../.analysis/replay/ecl-run-comparison-tag-receivers.log).
 
+**Sample the right `<=` payload via `EclStackOperandAddress`, then read
+its tag through the committed context.** With the expected-type reader,
+VC10 RTM `/GL` fixes opcode 66 at `+0x102D` without moving any other
+ordinary byte or any of the **180 replayed fields** in the **7,453 B**
+owner. The residual drops **8 → 7**; unlike the generic jump reader, this
+form leaves both OR tags in place. The same helper in `<`, folding it into
+the jump reader, or specializing it to just float conversion did not
+preserve field replay. Reordering arithmetic or comparison cases also
+loses extent or field replay. Keep the separate ordered reader, and leave
+strict exact credit open: three resume loads, two add tags, the integer
+equality left tag, and the float `<` right tag still differ. All **45**
+affected exact consumers passed in **24** link contexts.
+[Cold strict comparison](../.analysis/replay/ecl-run-ordered-word-cold-strict.json) ·
+[Consumer replay](../.analysis/replay/ecl-run-ordered-word-cold-consumers.log) ·
+[Residual address encodings](../.analysis/replay/ecl-run-ordered-word-cold-sib-proof.log) ·
+[Ordered slot controls](../.analysis/replay/ecl-run-live-slot-and-typed-conversion.log) ·
+[Shared reader controls](../.analysis/replay/ecl-run-ordered-word-shared-reader.log) ·
+[Float-only controls](../.analysis/replay/ecl-run-ordered-float-word.log) ·
+[Dispatch controls](../.analysis/replay/ecl-run-dispatch-family-order.log).
+
 ### CallSub reads the popped payload through the committed stack cursor
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `EclRunContext::CallSub` (`0x0046DE50`):

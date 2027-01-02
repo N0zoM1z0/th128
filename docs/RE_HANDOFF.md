@@ -4,10 +4,10 @@
 **1,469 B / 39 fields**. Keep the separate inline endpoint translation;
 it rejoins the bottom-wall capacity reject with the shared coordinate
 loads. `segment-intersect-point` also still passes. Next use
-`ecl-run-main`: keep the 7,453-byte owner and all 180 linked fields while
-isolating the eight address-operand differences. The movement quotient,
-receiver, and velocity controls did not improve the 1,682-byte owner;
-keep the rebased retirement witness private.
+`ecl-run-main`: the sampled operand address fixes the right `<=` tag
+without disturbing OR. Keep the 7,453-byte owner and all 180 linked fields
+while isolating the seven remaining address-operand differences. Try the
+integer equality left tag or the three resume words next.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -54,7 +54,7 @@ bytes” means bytes remaining after the strict field replay succeeds.
 
 | Owner | Current evidence and next useful constraint |
 | --- | --- |
-| `ecl-run-main` | **7,453 B / 180 replayed fields / eight ordinary bytes**, all scale-one SIB base/index swaps. Use `EclRunMainUnalignedCaller`. The context-relative comparison reader closes float `==`, `!=` and `>=` without moving the shared exits. Keep it scoped to those inputs. The resume words, both integer add tags and the `59`, `64`, `66` comparison tags remain open. [Strict result](../.analysis/replay/ecl-run-context-float-cold-strict.json) · [Case/SIB census](../.analysis/replay/ecl-run-context-float-sib-proof.log). |
+| `ecl-run-main` | **7,453 B / 180 replayed fields / seven ordinary bytes**, all scale-one SIB base/index swaps. Use `EclRunMainUnalignedCaller`. Keep the sampled-word reader for the right `<=` input. The resume words, both integer add tags and the `59` and `64` comparison tags remain open. [Strict result](../.analysis/replay/ecl-run-ordered-word-cold-strict.json). |
 | `card-effect-manager-update` | **4,540 B / 40 listing positions / 123 of 171 external fields positioned**. The **1,251 B** prefix through the first length guard already agrees in place; the **2,062 B** grid/HUD suffix before the table misses only five stack displacements. Recover the sample entry and reject edges before touching the hit body. The rebased **458 B** hit/volley block only misses its two exits to the unmoved clear. The unpadded row control with `y <= -1` positions 133 fields but disturbs the prefix and still adds a result test; keep it as a donor. [In-place windows](../.analysis/replay/card-sweep-residual-windows.log) · [Hit proof](../.analysis/replay/card-sweep-rebased-handler-proof.log) · [Split values](../.analysis/replay/card-sweep-scoped-entry-allocation-proof.log). |
 | `item-manager-calc` | **2,824 B / 25 listing positions / 109 of 113 fields positioned**. Use `ItemManagerCalcFrontier`, not the incidental `ItemManagerCalc` copy. The floor is placed before retirement in early `FgFlowOpts`, not during final scheduling. Keep the exact rebased retirement/floor blocks and the motion, score and popup windows; returning the marker from retirement does not move the floor. [Rebased proof](../.analysis/replay/item-calc-post-point-retirement-layout.log) · [Placement trace](../.analysis/replay/item-calc-current-rank-placement-proof.log). |
 | `laser-curve-run-ex` | Maintained **1,976 B / 29 of 31 external identities / three positioned**. The private timeout-snapshot split is **2,004 B / 31 identities / 16 positioned**. It preserves both **119 B** first-interval windows and the **175 B** volley setup rebased at +5. Its case-8 terminal literal is still four bytes late. A signed cancel snapshot gives **1,996 B / 16 positioned**, but loses the volley window (167 B). Keep the 2,004 B split as the stronger donor; fix the two cursor exits without shortening the packet. [Timeout snapshot](../.analysis/replay/curve-ex-timeout-duration-snapshot-proof.log) · [Signed control](../.analysis/replay/curve-ex-volley-signed-capture-windows.log). Related `laser-curve-draw`: **863 B / 11 of 39 fields positioned** diagnostically. Keep the UV-before-index loop progress and the exact in-place [130 B submission suffix](../.analysis/replay/curve-draw-progress-cold-tail-proof.log). |

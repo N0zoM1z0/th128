@@ -544,6 +544,36 @@ static __forceinline int PopEclComparisonAtContext(EclRunContext &context, float
     return 0;
 }
 
+// The ordered operand uses the sampled word address and resolves its tag
+// through the context's committed cursor.
+static __forceinline int PopEclOrderedOperand(EclRunContext &context, void *outVal, char expectedType) {
+    EclRunStack &stack = context.stack;
+    int *out = (int *)outVal;
+    if (stack.sp - 4 < 0) {
+        return -1;
+    }
+    stack.sp -= 4;
+    const EclStackOperandAddress payload(stack);
+    *out = payload.Word();
+    if (expectedType != 0) {
+        stack.sp -= 4;
+        const char tag = *(reinterpret_cast<const char *>(&context) + offsetof(EclRunContext, stack) + stack.sp);
+        switch (tag) {
+        case 'f':
+            if (expectedType == 'i') {
+                *out = (int)(*(float *)outVal);
+            }
+            break;
+        case 'i':
+            if (expectedType == 'f') {
+                *(float *)outVal = (float)(*(int *)outVal);
+            }
+            break;
+        }
+    }
+    return 0;
+}
+
 int EclRunContext::Run(float deltaTime) {
     if (curInstr == NULL) {
         return -1;
@@ -826,7 +856,7 @@ int EclRunContext::Run(float deltaTime) {
             }
             case 66: {
                 float b, a;
-                PopEclFloatOperand(stack, &b);
+                PopEclOrderedOperand(*this, &b, 'f');
                 EclRunStack &operands = stack;
                 PopEclFloatOperand(operands, &a);
                 int r = (a <= b) ? 1 : 0;
