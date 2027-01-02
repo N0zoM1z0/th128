@@ -1,13 +1,11 @@
 # TH128 reconstruction handoff
 
-**Resume with one large owner.** `laser-reflect` is now exact at
-**1,469 B / 39 fields**. Keep the separate inline endpoint translation;
-it rejoins the bottom-wall capacity reject with the shared coordinate
-loads. `segment-intersect-point` also still passes. Next use
-`ending-script-run`: keep the in-case waits, real line draw, and full
-dispatch table while isolating the first-line and wait exits. The item
-floor-first donor reduces listing differences but worsens the full
-byte audit; keep the current item owner unchanged.
+**Resume with `laser-line-cancel-box`.** Its strict replay leaves ten stack
+operands, not missing fields. Keep the matched world-coordinate adds and
+test the shared count/rotation/effect lifetimes against the full owner.
+`laser-reflect` and `segment-intersect-point` are already exact. The latest
+`ending-script-run` controls did not improve the 1,696 B owner; keep the
+in-case waits, early wait-6 timer borrow, real line draw and full table.
 
 [PROGRESS.md](PROGRESS.md) is the status report. The full authored
 denominator is still unknown. The native Windows product has not been
@@ -34,7 +32,7 @@ scripts/repo-python scripts/verify-toolchain.py --check
 Start by checking the chosen owner's existing result, for example:
 
 ```bash
-scripts/repo-python scripts/compare-linked-function.py --unit ending-script-run
+scripts/repo-python scripts/compare-linked-function.py --unit laser-line-cancel-box
 ```
 
 A current receipt with a nonzero diff is useful frontier evidence. Build

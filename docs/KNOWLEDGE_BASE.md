@@ -49128,6 +49128,29 @@ move either arm. Keep the signed divide and the distinct wait-6 exits.
 [Wait-5 controls](../.analysis/replay/ending-wait-five-live-tick-owner.log) ·
 [Dispatch and payload controls](../.analysis/replay/ending-wait-payload-and-dispatch-view.log).
 
+The first-use operand register is shared across opcode 5, 6, 8–10 and
+13–17: the target retains the dispatch cursor in ECX and the current link
+uses EAX. Borrowing the dispatch cursor only for those first reads, then
+reloading after calls, leaves both the register and the **1,696 B / 62
+listing-position** baseline unchanged. A dispatch object that owns both
+the opcode and cursor emits **1,712 B / six external fields positioned**.
+Reversing the first-line test keeps the extent but moves all except one
+external field. Passing color and text separately to the draw is neutral;
+sharing the first-line slot resolver with subsequent lines adds seven
+listing differences. Keep the two resolutions separate.
+[Dispatch operands](../.analysis/replay/ending-dispatch-initial-operand-cohorts.log) ·
+[Line branch](../.analysis/replay/ending-line-branch-and-cursor-cohorts.log) ·
+[Draw inputs and ID](../.analysis/replay/ending-line-render-inputs-and-live-id.log).
+
+For wait 6, using the state for both count reads after decrement keeps the
+field positions but adds two listing differences; using the state also
+for the entry test drops the field positions from **44/69 external and
+16/19 local** to **29/69 and 8/19**. Borrowing the timer only after the
+initialization call is worse (**10/69 and 2/19**). The separately tested
+pressed/expiry edges are neutral in wait 6 but regress wait 5. Keep the
+early wait-6 timer borrow and both distinct exits. No source retained.
+[Live wait exits](../.analysis/replay/ending-wait-live-completion-cohorts.log).
+
 In `DrawGuiOverlay` (`0x00422680`), moving current-score draw ownership into
 the row helper widens the function to **1,752 B**, and the prepared-position
 pointer to **1,777 B**. Preparing the high score inside its number call is
