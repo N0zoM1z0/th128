@@ -49069,6 +49069,16 @@ inside the mask write ties the extent but loses field placement. These
 controls do not break the stack-color tie.
 [Count ownership controls](../.analysis/replay/line-box-sample-count-ownership.log).
 
+Using a signed `long` sample counter, converting it to `int` only at the
+scan boundary, or driving both the mark and increment from the same index
+all leave the **1,773 B / 34 fields / ten ordinary bytes** checkpoint
+unchanged. An inline indexed mask writer is also neutral. Using a mask
+cell pointer or borrowing the final bound by reference leaves the same ten
+stack bytes and adds 12 at the distant leading-cut X and Y adds; sampling
+the final bound by value does not reopen them. Keep the direct indexed
+store and the paired leading-cut inputs. No source retained.
+[Signed count and mask operands](../.analysis/replay/line-box-sample-mask-and-signed-count.log).
+
 A local record owning the mask and sample count emits **1,772 B** in
 both member orders, including with an inline constructor. Moving count
 initialization past the mask clear keeps **1,773 B** but moves fields.
