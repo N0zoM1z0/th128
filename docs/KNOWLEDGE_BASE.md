@@ -49026,6 +49026,15 @@ from 30 to 59. No source retained.
 [Following rate rows](../.analysis/replay/gui-overlay-chance-to-percent-row.log) ·
 [Score and time samples](../.analysis/replay/gui-overlay-score-and-best-time-samples.log).
 
+An inline bonus-style helper borrowing either the resolved VM or its
+packed color leaves the **1,750 B / 83 positioned** owner unchanged.
+Putting scale and alpha in the same helper as both best-time decoder
+outputs does not recover the target schedule: it moves two prefix
+fields and raises prefix ordinary differences **30 → 59**, with or
+without the ordinate or packed-color store in the helper. Keep the
+existing prefix and decoder boundary.
+[Style and output controls](../.analysis/replay/gui-overlay-bonus-style-and-decoder-outputs.log).
+
 ### Shutdown uses the same inline pause-slot setup as Mother draw
 
 JP TH128 v1.00a, VC10 RTM `/GL`, `ShutdownGameThread` at `0x00426430`:
@@ -51098,6 +51107,15 @@ the pulse rejection ahead of the contact-kind dispatch grows to
 grows to **4,572 B**. Keep the threshold in the pulse arm and the hit body
 intact. No source retained.
 [Clear and threshold controls](../.analysis/replay/card-sweep-contact-kind-and-clear-joins.log).
+
+The inclusive-row donor retains **4,540 B / 133 positioned fields**
+when the live length comparison is mirrored, but adds three listing
+differences. Returning the hit before advancing, even with the scoped
+row exits intact, emits **4,556 B / 47 positioned**. Giving the latch
+a separate miss return emits **4,620 B / 182 decoded fields** instead
+of 177. Keep the maintained **1,251 B** prefix and the existing hit and
+latch structure; do not promote the inclusive donor.
+[Terminal rejection controls](../.analysis/replay/card-sweep-terminal-rejection-owner.log).
 
 ### Curve EX's split successor stays oversized with the verified volley source
 
