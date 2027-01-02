@@ -26098,6 +26098,21 @@ No source retained.
 [Cancel flag controls](../.analysis/replay/line-ex-volley-cancel-flags.log) ·
 [Signed field offsets](../.analysis/replay/line-ex-signed-cancel-field-offsets.log).
 
+Using the dispatched busy mask in the turn and bounce shrinks the owner
+by one byte. Capturing the turn mode before writing `index + 1` instead
+emits **1,735 B**, while borrowing the mode is neutral. Reading the bounce
+mask through a live reference fixes the two distant volley packet-clear
+register bytes but raises the strict residual from **22 to 80** at
+unchanged extent and fields. Publishing bounce busy flags later in the
+arm loses field replay; an early empty-limit exit is neutral. For the
+volley, borrowing the lookahead record or sentinel slot before the clear
+and combining polar setup with the X translation are neutral. Sampling
+the packed launch word before the polar writer emits **1,735 B**. Keep the
+**1,734 B / 23 fields / 22 ordinary bytes** baseline; no source retained.
+[Timed argument controls](../.analysis/replay/line-ex-live-timed-command-arguments.log) ·
+[Bounce admission controls](../.analysis/replay/line-ex-bounce-admission-and-flag-publication.log) ·
+[Volley geometry controls](../.analysis/replay/line-ex-volley-packet-geometry-cohorts.log).
+
 #### Retaining the aim symbol and rooting the card callback separate two EX ABI effects
 
 JP TH128 v1.00a, VC10 RTM `/GL`: explicitly retaining the existing aim
